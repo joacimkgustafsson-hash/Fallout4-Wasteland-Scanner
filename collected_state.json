@@ -1,0 +1,54 @@
+{
+  "collected_by_char": {
+    "Daisy": [
+      "mag_grognak_2",
+      "mag_robcofun_2",
+      "mag_taboo_2",
+      "mag_grognak_1",
+      "mag_wsg_ranger",
+      "mag_wsg_1",
+      "mag_junktown_2",
+      "mag_taboo_1",
+      "bbh_perception",
+      "mag_grognak_wicked",
+      "bbh_repair",
+      "mag_covert_1",
+      "pa_museum",
+      "special_book",
+      "mag_hotrod_1",
+      "uniq_fatman_rdg"
+    ]
+  },
+  "unlocked_by_char": {
+    "Daisy": [
+      439908,
+      1451876,
+      546214,
+      945126,
+      1038921,
+      144906,
+      330157,
+      1772305,
+      1635090,
+      867442,
+      666804,
+      362517,
+      1115126,
+      2133266,
+      8562,
+      1668762,
+      471738,
+      494011
+    ]
+  },
+  "claimed_pa_by_char": {
+    "Daisy": [
+      225507
+    ]
+  },
+  "settings": {
+    "ntfy_enabled": false,
+    "ntfy_topic": "jocke-fo4-pipboy-77",
+    "pc_beep_enabled": false
+  }
+}

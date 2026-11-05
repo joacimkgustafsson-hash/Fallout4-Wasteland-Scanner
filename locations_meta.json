@@ -1,0 +1,2793 @@
+{
+  "vault_111": {
+    "coords": {
+      "x": -89272.0,
+      "y": 91369.3
+    },
+    "locks": [
+      {
+        "refr_fid": 1635090,
+        "kind": "Door",
+        "name": "Cryolator Case",
+        "level": "Master"
+      }
+    ]
+  },
+  "sanctuary_hills": {
+    "coords": {
+      "x": -80768.2,
+      "y": 88174.8
+    },
+    "locks": [
+      {
+        "refr_fid": 672059,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 412218,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Advanced"
+      }
+    ]
+  },
+  "red_rocket_cave": {
+    "coords": {
+      "x": -69379.0,
+      "y": 80148.0
+    },
+    "locks": []
+  },
+  "museum_of_freedom": {
+    "coords": {
+      "x": -57011.8,
+      "y": 70392.1
+    },
+    "locks": [
+      {
+        "refr_fid": 330157,
+        "kind": "Door",
+        "name": "Gate",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 666804,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Expert"
+      }
+    ]
+  },
+  "concord_speakeasy": {
+    "coords": {
+      "x": -60286.0,
+      "y": 72977.8
+    },
+    "locks": [
+      {
+        "refr_fid": 494011,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 546214,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 362517,
+        "kind": "Container",
+        "name": "Wall Safe",
+        "level": "Expert"
+      }
+    ]
+  },
+  "usaf_olivia": {
+    "coords": {
+      "x": -41433.9,
+      "y": 93037.6
+    },
+    "locks": [
+      {
+        "refr_fid": 1115126,
+        "kind": "Terminal",
+        "name": "Guard Terminal",
+        "level": "Advanced"
+      }
+    ]
+  },
+  "thicket_excavations": {
+    "coords": {
+      "x": -45165.0,
+      "y": 82241.1
+    },
+    "locks": []
+  },
+  "robotics_disposal": {
+    "coords": {
+      "x": -53451.2,
+      "y": 99311.9
+    },
+    "locks": []
+  },
+  "gorski_cabin": {
+    "coords": {
+      "x": -63734.5,
+      "y": 58183.4
+    },
+    "locks": []
+  },
+  "walden_pond": {
+    "coords": {
+      "x": -69326.5,
+      "y": 44242.7
+    },
+    "locks": [
+      {
+        "refr_fid": 144906,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Master"
+      },
+      {
+        "refr_fid": 439908,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Master"
+      }
+    ]
+  },
+  "sunshine_tidings": {
+    "coords": {
+      "x": -86685.5,
+      "y": 38379.4
+    },
+    "locks": []
+  },
+  "super_duper_mart": {
+    "coords": {
+      "x": -33029.7,
+      "y": 41006.2
+    },
+    "locks": [
+      {
+        "refr_fid": 471738,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 1451876,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Expert"
+      },
+      {
+        "refr_fid": 471617,
+        "kind": "Terminal",
+        "name": "Terminal",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 919961,
+        "kind": "Terminal",
+        "name": "Terminal",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 1772305,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Advanced"
+      }
+    ]
+  },
+  "switchboard": {
+    "coords": {
+      "x": -36600.0,
+      "y": 39200.0
+    },
+    "locks": [
+      {
+        "refr_fid": 886235,
+        "kind": "Terminal",
+        "name": "Terminal",
+        "level": "Master"
+      },
+      {
+        "refr_fid": 1731475,
+        "kind": "Terminal",
+        "name": "Central Terminal",
+        "level": "Expert"
+      },
+      {
+        "refr_fid": 1725929,
+        "kind": "Terminal",
+        "name": "Terminal",
+        "level": "Expert"
+      },
+      {
+        "refr_fid": 945126,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 1038921,
+        "kind": "Door",
+        "name": "Security Gate",
+        "level": "Advanced"
+      }
+    ]
+  },
+  "corvega_assembly_plant": {
+    "coords": {
+      "x": -34808.2,
+      "y": 32128.5
+    },
+    "locks": [
+      {
+        "refr_fid": 867442,
+        "kind": "Door",
+        "name": "Security Gate",
+        "level": "Master"
+      },
+      {
+        "refr_fid": 2133266,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Advanced"
+      }
+    ]
+  },
+  "arcjet_systems": {
+    "coords": {
+      "x": -67592.0,
+      "y": 20064.0
+    },
+    "locks": [
+      {
+        "refr_fid": 2047139,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 532477,
+        "kind": "Terminal",
+        "name": "Lab Control Terminal",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 907081,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Expert"
+      },
+      {
+        "refr_fid": 1164540,
+        "kind": "Terminal",
+        "name": "Lab Terminal",
+        "level": "Expert"
+      },
+      {
+        "refr_fid": 907083,
+        "kind": "Container",
+        "name": "Wall Safe",
+        "level": "Advanced"
+      }
+    ]
+  },
+  "cambridge_police_station": {
+    "coords": {
+      "x": -28908.5,
+      "y": 10171.9
+    },
+    "locks": [
+      {
+        "refr_fid": 229274,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Expert"
+      },
+      {
+        "refr_fid": 1097091,
+        "kind": "Terminal",
+        "name": "Recon Data Terminal",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 226133,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Expert"
+      },
+      {
+        "refr_fid": 407398,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Expert"
+      },
+      {
+        "refr_fid": 407423,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Advanced"
+      }
+    ]
+  },
+  "college_square": {
+    "coords": {
+      "x": -29692.6,
+      "y": 14911.9
+    },
+    "locks": [
+      {
+        "refr_fid": 399520,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Expert"
+      },
+      {
+        "refr_fid": 399391,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 1683166,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 1683106,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 407398,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Expert"
+      },
+      {
+        "refr_fid": 407423,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Advanced"
+      }
+    ]
+  },
+  "fraternal_post_115": {
+    "coords": {
+      "x": -26528.0,
+      "y": 3104.0
+    },
+    "locks": []
+  },
+  "cambridge_polymer_labs": {
+    "coords": {
+      "x": -27347.4,
+      "y": -2568.4
+    },
+    "locks": [
+      {
+        "refr_fid": 2069908,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Expert"
+      },
+      {
+        "refr_fid": 490669,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Master"
+      },
+      {
+        "refr_fid": 1533454,
+        "kind": "Terminal",
+        "name": "Door Control Terminal",
+        "level": "Expert"
+      }
+    ]
+  },
+  "greenetech_genetics": {
+    "coords": {
+      "x": -2667.1,
+      "y": 882.5
+    },
+    "locks": [
+      {
+        "refr_fid": 355738,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 1506186,
+        "kind": "Terminal",
+        "name": "Terminal",
+        "level": "Master"
+      },
+      {
+        "refr_fid": 355739,
+        "kind": "Terminal",
+        "name": "Terminal",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 355740,
+        "kind": "Terminal",
+        "name": "Terminal",
+        "level": "Master"
+      },
+      {
+        "refr_fid": 760552,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Expert"
+      },
+      {
+        "refr_fid": 347651,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 417659,
+        "kind": "Container",
+        "name": "Mayor's Safe",
+        "level": "Advanced"
+      }
+    ]
+  },
+  "beantown_brewery": {
+    "coords": {
+      "x": -42142.9,
+      "y": 4746.1
+    },
+    "locks": [
+      {
+        "refr_fid": 307389,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Expert"
+      },
+      {
+        "refr_fid": 909163,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Advanced"
+      }
+    ]
+  },
+  "weston_water": {
+    "coords": {
+      "x": -61250.7,
+      "y": -1831.1
+    },
+    "locks": [
+      {
+        "refr_fid": 941360,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Expert"
+      },
+      {
+        "refr_fid": 495143,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 941066,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 940541,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Expert"
+      }
+    ]
+  },
+  "vault_75": {
+    "coords": {
+      "x": 18994.8,
+      "y": 61599.4
+    },
+    "locks": [
+      {
+        "refr_fid": 865824,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Master"
+      },
+      {
+        "refr_fid": 796656,
+        "kind": "Door",
+        "name": "Sliding Door",
+        "level": "Expert"
+      },
+      {
+        "refr_fid": 865823,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Expert"
+      },
+      {
+        "refr_fid": 790287,
+        "kind": "Door",
+        "name": "Sliding Door",
+        "level": "Advanced"
+      }
+    ]
+  },
+  "slocums_joe_hq": {
+    "coords": {
+      "x": 17285.4,
+      "y": 58287.3
+    },
+    "locks": [
+      {
+        "refr_fid": 1873153,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Advanced"
+      }
+    ]
+  },
+  "med_tek_research": {
+    "coords": {
+      "x": 23112.8,
+      "y": 54460.9
+    },
+    "locks": []
+  },
+  "parsons_state_insane_asylum": {
+    "coords": {
+      "x": 52694.7,
+      "y": 86705.8
+    },
+    "locks": [
+      {
+        "refr_fid": 446156,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 446174,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Expert"
+      },
+      {
+        "refr_fid": 635078,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 1113599,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Advanced"
+      }
+    ]
+  },
+  "lynn_woods": {
+    "coords": {
+      "x": 42547.7,
+      "y": 90805.9
+    },
+    "locks": [
+      {
+        "refr_fid": 434481,
+        "kind": "Container",
+        "name": "Steamer Trunk",
+        "level": "Master"
+      }
+    ]
+  },
+  "breakheart_banks": {
+    "coords": {
+      "x": 36038.0,
+      "y": 77691.5
+    },
+    "locks": []
+  },
+  "saugus_ironworks": {
+    "coords": {
+      "x": 54454.3,
+      "y": 59023.1
+    },
+    "locks": [
+      {
+        "refr_fid": 292288,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Expert"
+      },
+      {
+        "refr_fid": 1579092,
+        "kind": "Terminal",
+        "name": "Terminal",
+        "level": "Advanced"
+      }
+    ]
+  },
+  "dunwich_borers": {
+    "coords": {
+      "x": 66904.7,
+      "y": 69940.0
+    },
+    "locks": []
+  },
+  "rook_family_house": {
+    "coords": {
+      "x": 94874.0,
+      "y": 86668.9
+    },
+    "locks": [
+      {
+        "refr_fid": 1193984,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Master"
+      }
+    ]
+  },
+  "museum_of_witchcraft": {
+    "coords": {
+      "x": 84599.7,
+      "y": 73939.5
+    },
+    "locks": [
+      {
+        "refr_fid": 1931527,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Expert"
+      }
+    ]
+  },
+  "sandy_coves": {
+    "coords": {
+      "x": 89531.3,
+      "y": 79111.7
+    },
+    "locks": []
+  },
+  "longneck_lukowskis": {
+    "coords": {
+      "x": 79992.0,
+      "y": 55488.0
+    },
+    "locks": [
+      {
+        "refr_fid": 289166,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 257967,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Master"
+      },
+      {
+        "refr_fid": 1047344,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Expert"
+      }
+    ]
+  },
+  "mahkra_fishpacking": {
+    "coords": {
+      "x": 83679.5,
+      "y": 99042.9
+    },
+    "locks": [
+      {
+        "refr_fid": 1695848,
+        "kind": "Door",
+        "name": "Security Gate",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 1695976,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Expert"
+      },
+      {
+        "refr_fid": 918520,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Advanced"
+      }
+    ]
+  },
+  "revere_satellite_array": {
+    "coords": {
+      "x": 51641.6,
+      "y": 37535.9
+    },
+    "locks": []
+  },
+  "revere_beach_station": {
+    "coords": {
+      "x": 57612.6,
+      "y": 29377.8
+    },
+    "locks": [
+      {
+        "refr_fid": 1083143,
+        "kind": "Terminal",
+        "name": "Terminal",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 1087027,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 288349,
+        "kind": "Container",
+        "name": "Steamer Trunk",
+        "level": "Master"
+      }
+    ]
+  },
+  "national_guard_training_yard": {
+    "coords": {
+      "x": 39114.2,
+      "y": 39581.5
+    },
+    "locks": [
+      {
+        "refr_fid": 468745,
+        "kind": "Terminal",
+        "name": "Barracks Access Terminal",
+        "level": "Expert"
+      },
+      {
+        "refr_fid": 725324,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 930258,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Master"
+      }
+    ]
+  },
+  "bunker_hill": {
+    "coords": {
+      "x": 18232.3,
+      "y": 14378.2
+    },
+    "locks": [
+      {
+        "refr_fid": 1205233,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Master"
+      },
+      {
+        "refr_fid": 1205234,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Master"
+      }
+    ]
+  },
+  "uss_constitution": {
+    "coords": {
+      "x": 27186.6,
+      "y": -4011.8
+    },
+    "locks": [
+      {
+        "refr_fid": 669978,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Master"
+      },
+      {
+        "refr_fid": 604295,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Expert"
+      },
+      {
+        "refr_fid": 603387,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 623872,
+        "kind": "Terminal",
+        "name": "Terminal",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 432094,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Advanced"
+      }
+    ]
+  },
+  "badtfel_regional_office": {
+    "coords": {
+      "x": 10518.0,
+      "y": 19758.8
+    },
+    "locks": [
+      {
+        "refr_fid": 220247,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Expert"
+      },
+      {
+        "refr_fid": 2227539,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 277294,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Expert"
+      },
+      {
+        "refr_fid": 2210000,
+        "kind": "Terminal",
+        "name": "Terminal",
+        "level": "Expert"
+      }
+    ]
+  },
+  "pickman_gallery": {
+    "coords": {
+      "x": 26023.6,
+      "y": 3203.5
+    },
+    "locks": [
+      {
+        "refr_fid": 567390,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Master"
+      },
+      {
+        "refr_fid": 567376,
+        "kind": "Container",
+        "name": "Pickman's Safe",
+        "level": "Master"
+      },
+      {
+        "refr_fid": 1599008,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Expert"
+      }
+    ]
+  },
+  "old_north_church": {
+    "coords": {
+      "x": 32562.1,
+      "y": 234.4
+    },
+    "locks": [
+      {
+        "refr_fid": 1727331,
+        "kind": "Terminal",
+        "name": "Terminal",
+        "level": "Expert"
+      }
+    ]
+  },
+  "cabot_house": {
+    "coords": {
+      "x": 18353.6,
+      "y": 2118.9
+    },
+    "locks": [
+      {
+        "refr_fid": 2004919,
+        "kind": "Terminal",
+        "name": "Terminal",
+        "level": "Master"
+      },
+      {
+        "refr_fid": 1990238,
+        "kind": "Terminal",
+        "name": "Terminal",
+        "level": "Expert"
+      },
+      {
+        "refr_fid": 793312,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Master"
+      }
+    ]
+  },
+  "boston_mayoral_shelter": {
+    "coords": {
+      "x": -101203.7,
+      "y": -15322.8
+    },
+    "locks": [
+      {
+        "refr_fid": 1790383,
+        "kind": "Terminal",
+        "name": "Terminal",
+        "level": "Expert"
+      },
+      {
+        "refr_fid": 1032828,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 1039477,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Master"
+      },
+      {
+        "refr_fid": 1439527,
+        "kind": "Terminal",
+        "name": "Terminal",
+        "level": "Master"
+      }
+    ]
+  },
+  "fort_hagen": {
+    "coords": {
+      "x": -87137.5,
+      "y": -1005.5
+    },
+    "locks": [
+      {
+        "refr_fid": 1255631,
+        "kind": "Terminal",
+        "name": "Terminal",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 1287002,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 1287004,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 629990,
+        "kind": "Terminal",
+        "name": "Terminal",
+        "level": "Master"
+      },
+      {
+        "refr_fid": 643742,
+        "kind": "Terminal",
+        "name": "Terminal",
+        "level": "Expert"
+      }
+    ]
+  },
+  "federal_ration_stockpile": {
+    "coords": {
+      "x": -90837.6,
+      "y": 29422.9
+    },
+    "locks": [
+      {
+        "refr_fid": 144881,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Expert"
+      },
+      {
+        "refr_fid": 1721481,
+        "kind": "Terminal",
+        "name": "Storage Lockup Terminal",
+        "level": "Master"
+      },
+      {
+        "refr_fid": 1724026,
+        "kind": "Terminal",
+        "name": "Storage Lockup Terminal",
+        "level": "Master"
+      }
+    ]
+  },
+  "vault_81": {
+    "coords": {
+      "x": -40789.7,
+      "y": -20621.4
+    },
+    "locks": [
+      {
+        "refr_fid": 2248994,
+        "kind": "Terminal",
+        "name": "Old Overseers Terminal",
+        "level": "Master"
+      },
+      {
+        "refr_fid": 1493554,
+        "kind": "Terminal",
+        "name": "Overseer's Terminal",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 897082,
+        "kind": "Door",
+        "name": "Sliding Door",
+        "level": "Expert"
+      },
+      {
+        "refr_fid": 1701364,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 2035634,
+        "kind": "Terminal",
+        "name": "Vault 81 Secure Access Terminal",
+        "level": "Expert"
+      }
+    ]
+  },
+  "diamond_city": {
+    "coords": {
+      "x": 1373.4,
+      "y": 410.8
+    },
+    "locks": [
+      {
+        "refr_fid": 1156065,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Expert"
+      },
+      {
+        "refr_fid": 1286814,
+        "kind": "Terminal",
+        "name": "Automated Security Terminal",
+        "level": "Expert"
+      },
+      {
+        "refr_fid": 8562,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 417659,
+        "kind": "Container",
+        "name": "Mayor's Safe",
+        "level": "Advanced"
+      }
+    ]
+  },
+  "vault_114": {
+    "coords": {
+      "x": 8019.6,
+      "y": -18075.2
+    },
+    "locks": [
+      {
+        "refr_fid": 310305,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Expert"
+      },
+      {
+        "refr_fid": 1292011,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Expert"
+      },
+      {
+        "refr_fid": 383974,
+        "kind": "Door",
+        "name": "Sliding Door",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 712837,
+        "kind": "Door",
+        "name": "Sliding Door",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 403162,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Master"
+      }
+    ]
+  },
+  "boston_public_library": {
+    "coords": {
+      "x": -3490.3,
+      "y": -22646.3
+    },
+    "locks": [
+      {
+        "refr_fid": 966310,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 1045499,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 984786,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Master"
+      }
+    ]
+  },
+  "hubris_comics": {
+    "coords": {
+      "x": 7149.0,
+      "y": -19572.8
+    },
+    "locks": [
+      {
+        "refr_fid": 420242,
+        "kind": "Door",
+        "name": "Display Case",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 419700,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Expert"
+      },
+      {
+        "refr_fid": 912667,
+        "kind": "Terminal",
+        "name": "Comic Store Terminal",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 420699,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Expert"
+      }
+    ]
+  },
+  "trinity_tower": {
+    "coords": {
+      "x": 3739.3,
+      "y": -24263.6
+    },
+    "locks": [
+      {
+        "refr_fid": 1025374,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 105825,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 1025375,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 1025388,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Expert"
+      },
+      {
+        "refr_fid": 1341631,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Master"
+      },
+      {
+        "refr_fid": 189347,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 1025402,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Expert"
+      }
+    ]
+  },
+  "mass_fusion_building": {
+    "coords": {
+      "x": 19808.0,
+      "y": -7072.0
+    },
+    "locks": [
+      {
+        "refr_fid": 1017437,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Master"
+      },
+      {
+        "refr_fid": 626561,
+        "kind": "Terminal",
+        "name": "Attendant's Terminal",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 1371889,
+        "kind": "Terminal",
+        "name": "Reactor Security Control",
+        "level": "Master"
+      },
+      {
+        "refr_fid": 1002694,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 1437507,
+        "kind": "Terminal",
+        "name": "Development Manager's Terminal",
+        "level": "Expert"
+      },
+      {
+        "refr_fid": 1430649,
+        "kind": "Terminal",
+        "name": "Security Office Terminal",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 1002706,
+        "kind": "Container",
+        "name": "Wall Safe",
+        "level": "Master"
+      },
+      {
+        "refr_fid": 1002705,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 645736,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Expert"
+      },
+      {
+        "refr_fid": 1443396,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Expert"
+      },
+      {
+        "refr_fid": 466777,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Expert"
+      },
+      {
+        "refr_fid": 1398867,
+        "kind": "Terminal",
+        "name": "Executive Research Lab Terminal",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 1423584,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Advanced"
+      }
+    ]
+  },
+  "fens_street_sewer": {
+    "coords": {
+      "x": -19309.4,
+      "y": -26817.5
+    },
+    "locks": [
+      {
+        "refr_fid": 1620509,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Expert"
+      },
+      {
+        "refr_fid": 173713,
+        "kind": "Terminal",
+        "name": "Terminal",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 1139462,
+        "kind": "Container",
+        "name": "Wall Safe",
+        "level": "Expert"
+      }
+    ]
+  },
+  "goodneighbor": {
+    "coords": {
+      "x": 20826.1,
+      "y": -11904.7
+    },
+    "locks": [
+      {
+        "refr_fid": 1092820,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Expert"
+      },
+      {
+        "refr_fid": 2048594,
+        "kind": "Terminal",
+        "name": "Bobbi's Terminal",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 2157526,
+        "kind": "Container",
+        "name": "Floor Safe",
+        "level": "Expert"
+      }
+    ]
+  },
+  "faneuil_hall": {
+    "coords": {
+      "x": 26407.4,
+      "y": -5545.8
+    },
+    "locks": [
+      {
+        "refr_fid": 419570,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Expert"
+      },
+      {
+        "refr_fid": 604295,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Expert"
+      },
+      {
+        "refr_fid": 603387,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 623872,
+        "kind": "Terminal",
+        "name": "Terminal",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 432094,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 606527,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Advanced"
+      }
+    ]
+  },
+  "combat_zone": {
+    "coords": {
+      "x": 13185.0,
+      "y": -23091.6
+    },
+    "locks": [
+      {
+        "refr_fid": 1082935,
+        "kind": "Terminal",
+        "name": "Terminal",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 1140636,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Expert"
+      }
+    ]
+  },
+  "boy_lston_club": {
+    "coords": {
+      "x": 11593.5,
+      "y": -21005.0
+    },
+    "locks": [
+      {
+        "refr_fid": 1759013,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Expert"
+      }
+    ]
+  },
+  "mass_bay_medical_center": {
+    "coords": {
+      "x": 19286.1,
+      "y": -26527.1
+    },
+    "locks": [
+      {
+        "refr_fid": 2263512,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Expert"
+      },
+      {
+        "refr_fid": 2263389,
+        "kind": "Terminal",
+        "name": "Terminal",
+        "level": "Expert"
+      },
+      {
+        "refr_fid": 700689,
+        "kind": "Door",
+        "name": "Trailer Door",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 1535312,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 706998,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Advanced"
+      }
+    ]
+  },
+  "vault_95": {
+    "coords": {
+      "x": -49106.9,
+      "y": -89462.2
+    },
+    "locks": [
+      {
+        "refr_fid": 131388,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 917272,
+        "kind": "Door",
+        "name": "Sliding Door",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 1247503,
+        "kind": "Door",
+        "name": "Sliding Door",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 1247661,
+        "kind": "Terminal",
+        "name": "Facilities Wing Terminal",
+        "level": "Master"
+      }
+    ]
+  },
+  "poseidon_energy": {
+    "coords": {
+      "x": 41824.0,
+      "y": -90112.0
+    },
+    "locks": [
+      {
+        "refr_fid": 329621,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Master"
+      },
+      {
+        "refr_fid": 329619,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Master"
+      }
+    ]
+  },
+  "quincy_ruins": {
+    "coords": {
+      "x": 29625.2,
+      "y": -89561.8
+    },
+    "locks": [
+      {
+        "refr_fid": 1599256,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Expert"
+      },
+      {
+        "refr_fid": 1730627,
+        "kind": "Container",
+        "name": "Wall Safe",
+        "level": "Expert"
+      },
+      {
+        "refr_fid": 1186597,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 1740801,
+        "kind": "Container",
+        "name": "Steamer Trunk",
+        "level": "Expert"
+      }
+    ]
+  },
+  "wreck_of_the_fms_northern_star": {
+    "coords": {
+      "x": 60962.6,
+      "y": -84373.2
+    },
+    "locks": [
+      {
+        "refr_fid": 295269,
+        "kind": "Terminal",
+        "name": "Terminal",
+        "level": "Expert"
+      },
+      {
+        "refr_fid": 1460247,
+        "kind": "Terminal",
+        "name": "Terminal",
+        "level": "Expert"
+      }
+    ]
+  },
+  "spectacle_island": {
+    "coords": {
+      "x": 74770.7,
+      "y": -59106.6
+    },
+    "locks": []
+  },
+  "atom_cats_garage": {
+    "coords": {
+      "x": 38379.5,
+      "y": -71075.1
+    },
+    "locks": []
+  },
+  "gunners_plaza": {
+    "coords": {
+      "x": -14182.4,
+      "y": -78684.0
+    },
+    "locks": [
+      {
+        "refr_fid": 538582,
+        "kind": "Container",
+        "name": "Wall Safe",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 518991,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 1098250,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 1725277,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Master"
+      },
+      {
+        "refr_fid": 1732895,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Master"
+      },
+      {
+        "refr_fid": 1107515,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Master"
+      }
+    ]
+  },
+  "milton_general_hospital": {
+    "coords": {
+      "x": -7838.5,
+      "y": -58291.7
+    },
+    "locks": [
+      {
+        "refr_fid": 194636,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 943913,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 943305,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Expert"
+      },
+      {
+        "refr_fid": 753490,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Advanced"
+      }
+    ]
+  },
+  "fallons_department_store": {
+    "coords": {
+      "x": -12726.9,
+      "y": -61941.5
+    },
+    "locks": [
+      {
+        "refr_fid": 1341968,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Expert"
+      },
+      {
+        "refr_fid": 1341970,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Master"
+      },
+      {
+        "refr_fid": 1342031,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 1342032,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 1342033,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Master"
+      },
+      {
+        "refr_fid": 1703410,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Master"
+      },
+      {
+        "refr_fid": 1703409,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Master"
+      },
+      {
+        "refr_fid": 1703406,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 1703408,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 1703404,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 1703407,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Advanced"
+      }
+    ]
+  },
+  "shaw_high_school": {
+    "coords": {
+      "x": -3432.2,
+      "y": -62774.6
+    },
+    "locks": [
+      {
+        "refr_fid": 939416,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Master"
+      },
+      {
+        "refr_fid": 615785,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Master"
+      },
+      {
+        "refr_fid": 615754,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Expert"
+      }
+    ]
+  },
+  "suffolk_county_charter_school": {
+    "coords": {
+      "x": 3077.6,
+      "y": -84298.7
+    },
+    "locks": [
+      {
+        "refr_fid": 1682249,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Expert"
+      },
+      {
+        "refr_fid": 181108,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Expert"
+      },
+      {
+        "refr_fid": 678274,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Expert"
+      },
+      {
+        "refr_fid": 984646,
+        "kind": "Terminal",
+        "name": "Terminal",
+        "level": "Expert"
+      }
+    ]
+  },
+  "university_point": {
+    "coords": {
+      "x": 23471.9,
+      "y": -57168.0
+    },
+    "locks": [
+      {
+        "refr_fid": 542152,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Expert"
+      },
+      {
+        "refr_fid": 527875,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Master"
+      },
+      {
+        "refr_fid": 574518,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 574385,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Expert"
+      },
+      {
+        "refr_fid": 574516,
+        "kind": "Door",
+        "name": "Security Gate",
+        "level": "Expert"
+      },
+      {
+        "refr_fid": 602679,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 1032218,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Master"
+      },
+      {
+        "refr_fid": 1032199,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 545905,
+        "kind": "Door",
+        "name": "Safe",
+        "level": "Master"
+      },
+      {
+        "refr_fid": 602931,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Expert"
+      }
+    ]
+  },
+  "shamrock_taphouse": {
+    "coords": {
+      "x": 31491.1,
+      "y": -17614.8
+    },
+    "locks": [
+      {
+        "refr_fid": 283443,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 283572,
+        "kind": "Door",
+        "name": "Hatch",
+        "level": "Expert"
+      },
+      {
+        "refr_fid": 1524378,
+        "kind": "Terminal",
+        "name": "Terminal",
+        "level": "Expert"
+      },
+      {
+        "refr_fid": 476016,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Expert"
+      },
+      {
+        "refr_fid": 1675261,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 304985,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Advanced"
+      }
+    ]
+  },
+  "harbormaster_hotel": {
+    "coords": {
+      "x": 28405.8,
+      "y": -20982.0
+    },
+    "locks": [
+      {
+        "refr_fid": 2243476,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 304985,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Advanced"
+      }
+    ]
+  },
+  "gwinnett_brewery": {
+    "coords": {
+      "x": 31750.0,
+      "y": -41667.4
+    },
+    "locks": [
+      {
+        "refr_fid": 321812,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 1615652,
+        "kind": "Terminal",
+        "name": "Terminal",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 1615775,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Advanced"
+      }
+    ]
+  },
+  "south_boston_military_checkpoint": {
+    "coords": {
+      "x": 24922.0,
+      "y": -47829.0
+    },
+    "locks": []
+  },
+  "andrew_station": {
+    "coords": {
+      "x": 21952.0,
+      "y": -42976.0
+    },
+    "locks": [
+      {
+        "refr_fid": 2355712,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Expert"
+      },
+      {
+        "refr_fid": 2397593,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 2355711,
+        "kind": "Terminal",
+        "name": "Terminal",
+        "level": "Expert"
+      },
+      {
+        "refr_fid": 641021,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 1733486,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Expert"
+      },
+      {
+        "refr_fid": 1738390,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Expert"
+      },
+      {
+        "refr_fid": 1590328,
+        "kind": "Door",
+        "name": "Trapdoor",
+        "level": "Master"
+      },
+      {
+        "refr_fid": 1738619,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 2063120,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Master"
+      }
+    ]
+  },
+  "the_castle": {
+    "coords": {
+      "x": 48321.9,
+      "y": -46600.1
+    },
+    "locks": []
+  },
+  "halluci_gen": {
+    "coords": {
+      "x": 6103.6,
+      "y": -13656.5
+    },
+    "locks": [
+      {
+        "refr_fid": 934719,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 937245,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Master"
+      },
+      {
+        "refr_fid": 935335,
+        "kind": "Terminal",
+        "name": "CEO's Terminal",
+        "level": "Expert"
+      },
+      {
+        "refr_fid": 938563,
+        "kind": "Terminal",
+        "name": "Observation Room Terminal",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 932277,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Expert"
+      },
+      {
+        "refr_fid": 942601,
+        "kind": "Terminal",
+        "name": "Decontamination Control Terminal",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 1045369,
+        "kind": "Terminal",
+        "name": "Lab Access Terminal",
+        "level": "Expert"
+      },
+      {
+        "refr_fid": 719036,
+        "kind": "Terminal",
+        "name": "Security Office Terminal",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 213721,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Master"
+      }
+    ]
+  },
+  "virgils_laboratory": {
+    "coords": {
+      "x": -75417.7,
+      "y": -89808.6
+    },
+    "locks": []
+  },
+  "the_institute": {
+    "coords": {
+      "x": -16775.3,
+      "y": 1159.7
+    },
+    "locks": [
+      {
+        "refr_fid": 1527116,
+        "kind": "Terminal",
+        "name": "Terminal",
+        "level": "Master"
+      },
+      {
+        "refr_fid": 1187061,
+        "kind": "Container",
+        "name": "Wall Safe",
+        "level": "Master"
+      },
+      {
+        "refr_fid": 1178907,
+        "kind": "Terminal",
+        "name": "Terminal",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 1178786,
+        "kind": "Terminal",
+        "name": "Terminal",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 2241145,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 1907113,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 670402,
+        "kind": "Terminal",
+        "name": "FEV Lab Entry Terminal",
+        "level": "Master"
+      }
+    ]
+  },
+  "vault_88": {
+    "coords": {
+      "x": 14544.5,
+      "y": -81255.9
+    },
+    "locks": [
+      {
+        "refr_fid": 969362,
+        "kind": "Door",
+        "name": "Sliding Door",
+        "level": "Expert"
+      },
+      {
+        "refr_fid": 1693597,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Advanced"
+      }
+    ]
+  },
+  "acadia_far_harbor": {
+    "coords": null,
+    "locks": []
+  },
+  "libertalia": {
+    "coords": {
+      "x": 79545.0,
+      "y": 17805.0
+    },
+    "locks": [
+      {
+        "refr_fid": 1696996,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 1194367,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Expert"
+      },
+      {
+        "refr_fid": 1194472,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 1172549,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 1197587,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 1696995,
+        "kind": "Terminal",
+        "name": "Terminal",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 1172463,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Advanced"
+      }
+    ]
+  },
+  "wreck_of_the_uss_riptide": {
+    "coords": {
+      "x": -17465.4,
+      "y": -9899.9
+    },
+    "locks": []
+  },
+  "egret_tours_marina": {
+    "coords": {
+      "x": -31166.3,
+      "y": -62889.0
+    },
+    "locks": [
+      {
+        "refr_fid": 1106455,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Advanced"
+      }
+    ]
+  },
+  "crater_house": {
+    "coords": {
+      "x": 90651.6,
+      "y": 69404.7
+    },
+    "locks": [
+      {
+        "refr_fid": 1327349,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Expert"
+      }
+    ]
+  },
+  "nahant_oceanological_society": {
+    "coords": {
+      "x": 105582.6,
+      "y": 24731.4
+    },
+    "locks": [
+      {
+        "refr_fid": 287608,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Expert"
+      },
+      {
+        "refr_fid": 524503,
+        "kind": "Container",
+        "name": "Wall Safe",
+        "level": "Advanced"
+      }
+    ]
+  },
+  "old_gullet_sinkhole": {
+    "coords": {
+      "x": 21780.9,
+      "y": 68194.2
+    },
+    "locks": [
+      {
+        "refr_fid": 2383399,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Advanced"
+      }
+    ]
+  },
+  "hardware_town": {
+    "coords": {
+      "x": -23475.6,
+      "y": -33961.0
+    },
+    "locks": [
+      {
+        "refr_fid": 167457,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 938802,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Master"
+      },
+      {
+        "refr_fid": 938804,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Advanced"
+      }
+    ]
+  },
+  "back_street_apparel": {
+    "coords": {
+      "x": -10737.5,
+      "y": -14488.5
+    },
+    "locks": [
+      {
+        "refr_fid": 321540,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 412016,
+        "kind": "Terminal",
+        "name": "Terminal",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 412534,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Master"
+      }
+    ]
+  },
+  "db_technical_high_school": {
+    "coords": {
+      "x": 13417.6,
+      "y": -30767.0
+    },
+    "locks": [
+      {
+        "refr_fid": 926966,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 245800,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 926817,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 1681326,
+        "kind": "Terminal",
+        "name": "Terminal",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 889515,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Expert"
+      }
+    ]
+  },
+  "jamaica_plain": {
+    "coords": {
+      "x": 9968.9,
+      "y": -63015.9
+    },
+    "locks": [
+      {
+        "refr_fid": 378988,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 1125969,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Expert"
+      },
+      {
+        "refr_fid": 378817,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Master"
+      },
+      {
+        "refr_fid": 1367308,
+        "kind": "Terminal",
+        "name": "Security Terminal",
+        "level": "Expert"
+      },
+      {
+        "refr_fid": 1367296,
+        "kind": "Terminal",
+        "name": "Security Terminal",
+        "level": "Expert"
+      },
+      {
+        "refr_fid": 989733,
+        "kind": "Container",
+        "name": "Wall Safe",
+        "level": "Expert"
+      },
+      {
+        "refr_fid": 1119038,
+        "kind": "Terminal",
+        "name": "Mayor's Terminal",
+        "level": "Expert"
+      }
+    ]
+  },
+  "ticonderoga": {
+    "coords": {
+      "x": 5023.0,
+      "y": 3699.9
+    },
+    "locks": [
+      {
+        "refr_fid": 130892,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Expert"
+      },
+      {
+        "refr_fid": 1860044,
+        "kind": "Terminal",
+        "name": "Terminal",
+        "level": "Expert"
+      },
+      {
+        "refr_fid": 130893,
+        "kind": "Terminal",
+        "name": "Terminal",
+        "level": "Expert"
+      },
+      {
+        "refr_fid": 107392,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Advanced"
+      }
+    ]
+  },
+  "easy_city_downs": {
+    "coords": {
+      "x": 54544.3,
+      "y": 12408.9
+    },
+    "locks": [
+      {
+        "refr_fid": 981881,
+        "kind": "Terminal",
+        "name": "Repair Shop Terminal",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 979936,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 1297450,
+        "kind": "Terminal",
+        "name": "Clubhouse Terminal",
+        "level": "Expert"
+      },
+      {
+        "refr_fid": 849630,
+        "kind": "Terminal",
+        "name": "Master Control Terminal",
+        "level": "Expert"
+      },
+      {
+        "refr_fid": 981780,
+        "kind": "Container",
+        "name": "Racetrack Lockbox",
+        "level": "Master"
+      },
+      {
+        "refr_fid": 981778,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Expert"
+      }
+    ]
+  },
+  "west_everett_estates": {
+    "coords": {
+      "x": 13591.4,
+      "y": 38601.0
+    },
+    "locks": [
+      {
+        "refr_fid": 1098353,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Expert"
+      },
+      {
+        "refr_fid": 1645919,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Expert"
+      },
+      {
+        "refr_fid": 607385,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 607709,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 1128789,
+        "kind": "Container",
+        "name": "Steamer Trunk",
+        "level": "Expert"
+      },
+      {
+        "refr_fid": 608434,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Master"
+      }
+    ]
+  },
+  "malden_center": {
+    "coords": {
+      "x": 14824.6,
+      "y": 58814.3
+    },
+    "locks": [
+      {
+        "refr_fid": 1158304,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 290525,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Advanced"
+      }
+    ]
+  },
+  "wattz_consumer_electronics": {
+    "coords": {
+      "x": -6048.0,
+      "y": 22912.0
+    },
+    "locks": [
+      {
+        "refr_fid": 662893,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Expert"
+      },
+      {
+        "refr_fid": 1059669,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 1075989,
+        "kind": "Door",
+        "name": "Security Gate",
+        "level": "Expert"
+      }
+    ]
+  },
+  "irish_pride_industries": {
+    "coords": {
+      "x": 18848.0,
+      "y": 26224.0
+    },
+    "locks": [
+      {
+        "refr_fid": 274910,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Master"
+      }
+    ]
+  },
+  "mass_pike_tunnel": {
+    "coords": {
+      "x": -5264.0,
+      "y": -33040.0
+    },
+    "locks": [
+      {
+        "refr_fid": 408023,
+        "kind": "Terminal",
+        "name": "Terminal",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 630124,
+        "kind": "Terminal",
+        "name": "Terminal",
+        "level": "Advanced"
+      }
+    ]
+  },
+  "charlestown_laundromat": {
+    "coords": {
+      "x": 19600.0,
+      "y": 22400.0
+    },
+    "locks": []
+  },
+  "sentinel_site": {
+    "coords": {
+      "x": -79765.6,
+      "y": -141218.4
+    },
+    "locks": []
+  },
+  "federal_surveillance_center": {
+    "coords": {
+      "x": -104709.4,
+      "y": -83907.3
+    },
+    "locks": []
+  },
+  "coast_guard_pier": {
+    "coords": {
+      "x": -33693.2,
+      "y": -51814.7
+    },
+    "locks": [
+      {
+        "refr_fid": 585406,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Expert"
+      },
+      {
+        "refr_fid": 585598,
+        "kind": "Door",
+        "name": "Sliding Door",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 585433,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Expert"
+      },
+      {
+        "refr_fid": 1691013,
+        "kind": "Terminal",
+        "name": "Evidence Room Terminal",
+        "level": "Expert"
+      },
+      {
+        "refr_fid": 1691023,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Advanced"
+      }
+    ]
+  },
+  "skylanes_flight_1981": {
+    "coords": {
+      "x": -5564.8,
+      "y": 78981.0
+    },
+    "locks": [
+      {
+        "refr_fid": 1174124,
+        "kind": "Container",
+        "name": "Hidden Compartment",
+        "level": "Master"
+      },
+      {
+        "refr_fid": 1209734,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Expert"
+      }
+    ]
+  },
+  "outpost_zimonja": {
+    "coords": {
+      "x": -10606.7,
+      "y": 100158.2
+    },
+    "locks": []
+  },
+  "east_boston_preparatory_school": {
+    "coords": {
+      "x": 45883.0,
+      "y": 12726.0
+    },
+    "locks": [
+      {
+        "refr_fid": 609232,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Advanced"
+      }
+    ]
+  },
+  "crater_of_atom": {
+    "coords": {
+      "x": -99710.9,
+      "y": -116049.8
+    },
+    "locks": []
+  },
+  "ranger_cabin": {
+    "coords": {
+      "x": -88073.7,
+      "y": 71694.4
+    },
+    "locks": []
+  },
+  "wicked_shipping_fleet_lockup": {
+    "coords": {
+      "x": -84696.4,
+      "y": 64375.8
+    },
+    "locks": [
+      {
+        "refr_fid": 1668762,
+        "kind": "Door",
+        "name": "Trailer Door",
+        "level": "Expert"
+      }
+    ]
+  }
+}

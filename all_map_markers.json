@@ -1,0 +1,2514 @@
+[
+  {
+    "refr_fid": 2219449,
+    "name": "Vault 81 Atrium",
+    "edid": "Vault81AtriumMapMarker",
+    "x": -40789.7,
+    "y": -20621.4,
+    "type": 15
+  },
+  {
+    "refr_fid": 2398645,
+    "name": "Peabody House",
+    "edid": "PeabodyHouseMapMarker",
+    "x": 34691.0,
+    "y": -93687.5,
+    "type": 3
+  },
+  {
+    "refr_fid": 2397824,
+    "name": "Wreck of the USS Riptide",
+    "edid": "",
+    "x": -17465.4,
+    "y": -9899.9,
+    "type": 45
+  },
+  {
+    "refr_fid": 2395342,
+    "name": "Lonely Chapel",
+    "edid": "",
+    "x": -90837.6,
+    "y": 29422.9,
+    "type": 20
+  },
+  {
+    "refr_fid": 2393208,
+    "name": "Tucker Memorial Bridge",
+    "edid": "",
+    "x": 1576.4,
+    "y": 31418.8,
+    "type": 19
+  },
+  {
+    "refr_fid": 2290180,
+    "name": "Fort Hagen Filling Station",
+    "edid": "FortHagenMapMarker001",
+    "x": -87137.5,
+    "y": -1005.5,
+    "type": 27
+  },
+  {
+    "refr_fid": 2251697,
+    "name": "Dartmouth Professional Building",
+    "edid": "",
+    "x": -1842.5,
+    "y": -29406.5,
+    "type": 54
+  },
+  {
+    "refr_fid": 2041401,
+    "name": "Weatherby Savings & Loan",
+    "edid": "",
+    "x": 27522.5,
+    "y": 13183.3,
+    "type": 11
+  },
+  {
+    "refr_fid": 2041399,
+    "name": "USS Constitution",
+    "edid": "",
+    "x": 27186.6,
+    "y": -4011.8,
+    "type": 64
+  },
+  {
+    "refr_fid": 1975035,
+    "name": "Relay Tower 0MC-810",
+    "edid": "",
+    "x": 25985.6,
+    "y": 38866.6,
+    "type": 42
+  },
+  {
+    "refr_fid": 1935398,
+    "name": "Relay Tower 0SC-527",
+    "edid": "",
+    "x": -4279.5,
+    "y": -48715.8,
+    "type": 42
+  },
+  {
+    "refr_fid": 1759779,
+    "name": "Coastal Cottage",
+    "edid": "CoastalCottageMapMarkerREF",
+    "x": 69518.9,
+    "y": 89355.3,
+    "type": 10
+  },
+  {
+    "refr_fid": 1753825,
+    "name": "Relay Tower 0DB-521",
+    "edid": "",
+    "x": -53973.9,
+    "y": -111388.3,
+    "type": 42
+  },
+  {
+    "refr_fid": 1492923,
+    "name": "Prost Bar",
+    "edid": "",
+    "x": 9758.3,
+    "y": -15683.2,
+    "type": 11
+  },
+  {
+    "refr_fid": 1484458,
+    "name": "Footbridge Camp",
+    "edid": "",
+    "x": -856.7,
+    "y": -13236.0,
+    "type": 24
+  },
+  {
+    "refr_fid": 1484456,
+    "name": "Marlborough House",
+    "edid": "",
+    "x": 2832.5,
+    "y": -14438.0,
+    "type": 9
+  },
+  {
+    "refr_fid": 1484276,
+    "name": "Warren Theater",
+    "edid": "",
+    "x": 10889.0,
+    "y": -26245.1,
+    "type": 11
+  },
+  {
+    "refr_fid": 1348627,
+    "name": "Jimbo's Tower",
+    "edid": "",
+    "x": 8323.7,
+    "y": -24087.4,
+    "type": 11
+  },
+  {
+    "refr_fid": 1348591,
+    "name": "Harbormaster Hotel",
+    "edid": "WaterfrontHotelMapMarkerREF",
+    "x": 28405.8,
+    "y": -20982.0,
+    "type": 11
+  },
+  {
+    "refr_fid": 1348589,
+    "name": "Union Man's Circle",
+    "edid": "UnionMansMapMarkerREF",
+    "x": 24922.3,
+    "y": -47829.8,
+    "type": 11
+  },
+  {
+    "refr_fid": 1348587,
+    "name": "Factory",
+    "edid": "FactoryMapMarkerREF",
+    "x": 27806.3,
+    "y": -36407.8,
+    "type": 33
+  },
+  {
+    "refr_fid": 1348575,
+    "name": "Ivan's",
+    "edid": "IvansMapMarkerREF",
+    "x": 42081.4,
+    "y": -43732.5,
+    "type": 10
+  },
+  {
+    "refr_fid": 1309149,
+    "name": "North End Graveyard",
+    "edid": "",
+    "x": 23840.0,
+    "y": 2976.0,
+    "type": 30
+  },
+  {
+    "refr_fid": 1276516,
+    "name": "Lexington Apartments",
+    "edid": "",
+    "x": -27751.1,
+    "y": 36870.7,
+    "type": 1
+  },
+  {
+    "refr_fid": 851725,
+    "name": "Evans Way Cul-de-Sac",
+    "edid": "",
+    "x": -13352.8,
+    "y": -34920.9,
+    "type": 11
+  },
+  {
+    "refr_fid": 826302,
+    "name": "Murkwater Construction Site",
+    "edid": "MurkwaterConstructionSiteMapMarkerREF",
+    "x": 5154.4,
+    "y": -95173.8,
+    "type": 39
+  },
+  {
+    "refr_fid": 763760,
+    "name": "Vault 114",
+    "edid": "",
+    "x": 8019.6,
+    "y": -18075.2,
+    "type": 15
+  },
+  {
+    "refr_fid": 693168,
+    "name": "Valenti Station",
+    "edid": "",
+    "x": 29380.5,
+    "y": -3039.5,
+    "type": 6
+  },
+  {
+    "refr_fid": 691309,
+    "name": "Mean Pastries",
+    "edid": "",
+    "x": 23950.0,
+    "y": 1204.6,
+    "type": 9
+  },
+  {
+    "refr_fid": 690753,
+    "name": "Apartment",
+    "edid": "",
+    "x": 21521.5,
+    "y": 3707.7,
+    "type": 9
+  },
+  {
+    "refr_fid": 673364,
+    "name": "Raider Drug Den",
+    "edid": "",
+    "x": 25092.0,
+    "y": 17358.0,
+    "type": 11
+  },
+  {
+    "refr_fid": 661225,
+    "name": "South Boston Graveyard",
+    "edid": "",
+    "x": 37029.7,
+    "y": -47622.1,
+    "type": 30
+  },
+  {
+    "refr_fid": 661224,
+    "name": "South Boston High School",
+    "edid": "",
+    "x": 31786.4,
+    "y": -49232.5,
+    "type": 44
+  },
+  {
+    "refr_fid": 655744,
+    "name": "Hub 360",
+    "edid": "",
+    "x": 22953.2,
+    "y": -19596.8,
+    "type": 54
+  },
+  {
+    "refr_fid": 655742,
+    "name": "Oakwood Residences",
+    "edid": "",
+    "x": 16819.3,
+    "y": -21425.8,
+    "type": 54
+  },
+  {
+    "refr_fid": 655165,
+    "name": "Navy Yard",
+    "edid": "",
+    "x": 22976.0,
+    "y": 10432.0,
+    "type": 10
+  },
+  {
+    "refr_fid": 654169,
+    "name": "Tower Apartments",
+    "edid": "",
+    "x": 11461.8,
+    "y": -3810.6,
+    "type": 11
+  },
+  {
+    "refr_fid": 654166,
+    "name": "Boston Bugle Building",
+    "edid": "",
+    "x": 18106.6,
+    "y": -4094.2,
+    "type": 54
+  },
+  {
+    "refr_fid": 585855,
+    "name": "Vault-Tec Regional HQ",
+    "edid": "VaultTecLocalOfficeRef",
+    "x": 12480.8,
+    "y": -9530.2,
+    "type": 54
+  },
+  {
+    "refr_fid": 572647,
+    "name": "Yangtze",
+    "edid": "YangtzeMapMarkerRef",
+    "x": 41475.6,
+    "y": -22655.2,
+    "type": 46
+  },
+  {
+    "refr_fid": 495026,
+    "name": "Boston Common",
+    "edid": "BostonCommonMapMarkerRef",
+    "x": 12705.6,
+    "y": -17196.1,
+    "type": 8
+  },
+  {
+    "refr_fid": 478176,
+    "name": "USS Constitution",
+    "edid": "USSConstitutionPostMapMarkerRef",
+    "x": 27359.9,
+    "y": -3844.0,
+    "type": 64
+  },
+  {
+    "refr_fid": 478175,
+    "name": "Weatherby Investment Trust",
+    "edid": "WeatherbyTrustMapMarkerRef",
+    "x": 27359.9,
+    "y": -3820.0,
+    "type": 54
+  },
+  {
+    "refr_fid": 466788,
+    "name": "Commonwealth Bank",
+    "edid": "CWealthBankMapMarker",
+    "x": 27367.0,
+    "y": -8134.4,
+    "type": 54
+  },
+  {
+    "refr_fid": 455458,
+    "name": "Garden Terrace",
+    "edid": "",
+    "x": 24278.7,
+    "y": -4063.9,
+    "type": 54
+  },
+  {
+    "refr_fid": 455364,
+    "name": "Fallen Skybridge",
+    "edid": "FallenSkybridgeMapMarker",
+    "x": 21460.4,
+    "y": -16121.0,
+    "type": 24
+  },
+  {
+    "refr_fid": 419400,
+    "name": "Water Street Apartments",
+    "edid": "WtrStAptsMapMarker",
+    "x": 21734.7,
+    "y": -14946.5,
+    "type": 11
+  },
+  {
+    "refr_fid": 419399,
+    "name": "35 Court",
+    "edid": "35CourtMapMarker",
+    "x": 29578.9,
+    "y": -12353.9,
+    "type": 54
+  },
+  {
+    "refr_fid": 419397,
+    "name": "Haymarket Mall",
+    "edid": "HaymarketMallMapMarkerRef",
+    "x": 21960.0,
+    "y": -3656.0,
+    "type": 11
+  },
+  {
+    "refr_fid": 408935,
+    "name": "Postal Square",
+    "edid": "",
+    "x": 26546.7,
+    "y": -14843.2,
+    "type": 11
+  },
+  {
+    "refr_fid": 177360,
+    "name": "Fort Hagen Satellite Array",
+    "edid": "",
+    "x": -100535.5,
+    "y": -2366.1,
+    "type": 62
+  },
+  {
+    "refr_fid": 109506,
+    "name": "Waypoint Echo",
+    "edid": "BoS301WaypointMMRef",
+    "x": -51720.1,
+    "y": -82807.0,
+    "type": 7
+  },
+  {
+    "refr_fid": 105583,
+    "name": "Boston Airport Ruins",
+    "edid": "BostonAirportRuinsMapMarkerRef",
+    "x": 47088.0,
+    "y": -5384.0,
+    "type": 3
+  },
+  {
+    "refr_fid": 1733265,
+    "name": "Malden Middle School",
+    "edid": "MaldenMiddleSchoolMapMarker",
+    "x": 18994.8,
+    "y": 61599.4,
+    "type": 44
+  },
+  {
+    "refr_fid": 1727336,
+    "name": "Paul Revere House",
+    "edid": "RevereHouseMapMarker",
+    "x": 30939.0,
+    "y": -1848.9,
+    "type": 10
+  },
+  {
+    "refr_fid": 1727334,
+    "name": "Old Corner Bookstore",
+    "edid": "OldCornerBookstoreMapMarker",
+    "x": 20928.0,
+    "y": -6144.0,
+    "type": 9
+  },
+  {
+    "refr_fid": 1727332,
+    "name": "Massachusetts State House",
+    "edid": "MassStHouseMapMarker",
+    "x": 12895.2,
+    "y": -12818.0,
+    "type": 5
+  },
+  {
+    "refr_fid": 1658806,
+    "name": "Medical Center Metro",
+    "edid": "MedicalCenterMetroMapMarker",
+    "x": 15598.8,
+    "y": -27821.5,
+    "type": 6
+  },
+  {
+    "refr_fid": 1658804,
+    "name": "Gwinnett Brewery",
+    "edid": "GwinnettBreweryMapMarkerRef2",
+    "x": 31750.0,
+    "y": -41667.4,
+    "type": 33
+  },
+  {
+    "refr_fid": 1646339,
+    "name": "Relay Tower 0BB-915",
+    "edid": "",
+    "x": -91276.8,
+    "y": 5004.6,
+    "type": 42
+  },
+  {
+    "refr_fid": 1645956,
+    "name": "Mass Bay Medical Center",
+    "edid": "BostonMedicalCenterMapMarker",
+    "x": 19286.1,
+    "y": -26527.1,
+    "type": 31
+  },
+  {
+    "refr_fid": 184222,
+    "name": "Spectacle Island",
+    "edid": "SpectacleIslandMapMarker",
+    "x": 74770.7,
+    "y": -59106.6,
+    "type": 8
+  },
+  {
+    "refr_fid": 1600464,
+    "name": "East Boston Police Station",
+    "edid": "",
+    "x": 39165.0,
+    "y": 9458.0,
+    "type": 58
+  },
+  {
+    "refr_fid": 1599291,
+    "name": "Nahant Sherrif's Department",
+    "edid": "",
+    "x": 83133.6,
+    "y": 28209.3,
+    "type": 58
+  },
+  {
+    "refr_fid": 1599290,
+    "name": "Quincy Police Station",
+    "edid": "",
+    "x": 29625.2,
+    "y": -89561.8,
+    "type": 58
+  },
+  {
+    "refr_fid": 1587915,
+    "name": "Natick Police Department",
+    "edid": "",
+    "x": -84458.1,
+    "y": -48120.3,
+    "type": 58
+  },
+  {
+    "refr_fid": 1532024,
+    "name": "South Boston Police Department",
+    "edid": "",
+    "x": 26155.5,
+    "y": -42843.3,
+    "type": 58
+  },
+  {
+    "refr_fid": 1474756,
+    "name": "Cambridge Crater",
+    "edid": "CambridgeCraterMapMarker",
+    "x": -1926.4,
+    "y": 7685.8,
+    "type": 11
+  },
+  {
+    "refr_fid": 1455259,
+    "name": "C.I.T. Ruins",
+    "edid": "CITRuinsMapMarker",
+    "x": -16793.7,
+    "y": -2777.4,
+    "type": 9
+  },
+  {
+    "refr_fid": 1436071,
+    "name": "Edge of the Glowing Sea",
+    "edid": "GlowingSeaEdgeMapMarker",
+    "x": -56092.3,
+    "y": -78515.8,
+    "type": 8
+  },
+  {
+    "refr_fid": 1430330,
+    "name": "Mass Fusion Executive Suite",
+    "edid": "MassFusionBuildingRoofMapMarkerRef",
+    "x": 19808.0,
+    "y": -7072.0,
+    "type": 54
+  },
+  {
+    "refr_fid": 1364335,
+    "name": "Railroad HQ",
+    "edid": "RailroadHQMapMarkerRef",
+    "x": 32562.1,
+    "y": 234.4,
+    "type": 60
+  },
+  {
+    "refr_fid": 1344671,
+    "name": "Police Precinct 8",
+    "edid": "",
+    "x": -7144.6,
+    "y": -23396.2,
+    "type": 58
+  },
+  {
+    "refr_fid": 1332084,
+    "name": "Bridgeway Trust",
+    "edid": "",
+    "x": -9586.3,
+    "y": -17027.6,
+    "type": 9
+  },
+  {
+    "refr_fid": 1332079,
+    "name": "South Fens Tower",
+    "edid": "",
+    "x": -12605.6,
+    "y": -32759.1,
+    "type": 54
+  },
+  {
+    "refr_fid": 1332077,
+    "name": "Brookline Building",
+    "edid": "",
+    "x": -19808.5,
+    "y": -21239.3,
+    "type": 11
+  },
+  {
+    "refr_fid": 1332075,
+    "name": "Parkview Apartments",
+    "edid": "FensPOImarker01",
+    "x": -21935.7,
+    "y": -28362.5,
+    "type": 1
+  },
+  {
+    "refr_fid": 1181734,
+    "name": "Christopher Columbus Park",
+    "edid": "",
+    "x": 33847.4,
+    "y": -5220.5,
+    "type": 8
+  },
+  {
+    "refr_fid": 1087582,
+    "name": "Weston Water Treatment Plant",
+    "edid": "WestonWaterTreatmentMapMarkerRef",
+    "x": -61250.7,
+    "y": -1831.1,
+    "type": 32
+  },
+  {
+    "refr_fid": 1087580,
+    "name": "Fairline Hill Estates",
+    "edid": "FairlineHillsMapMarker",
+    "x": -13878.2,
+    "y": -51513.5,
+    "type": 10
+  },
+  {
+    "refr_fid": 1087579,
+    "name": "Museum of Freedom",
+    "edid": "ConcordMuseumMapMarker",
+    "x": -57011.8,
+    "y": 70392.1,
+    "type": 5
+  },
+  {
+    "refr_fid": 1083800,
+    "name": "Lake Quannapowitt",
+    "edid": "LakeQuannapowittMapMarkerRef",
+    "x": 4448.3,
+    "y": 93224.1,
+    "type": 39
+  },
+  {
+    "refr_fid": 1055084,
+    "name": "Abandoned Shack",
+    "edid": "FederalSurveillanceMapMarkerRef001",
+    "x": -104709.4,
+    "y": -83907.3,
+    "type": 3
+  },
+  {
+    "refr_fid": 858159,
+    "name": "Mass Pike Tunnel East",
+    "edid": "",
+    "x": -5264.0,
+    "y": -33040.0,
+    "type": 13
+  },
+  {
+    "refr_fid": 858158,
+    "name": "Mass Pike Tunnel West",
+    "edid": "",
+    "x": -29693.2,
+    "y": -32666.3,
+    "type": 13
+  },
+  {
+    "refr_fid": 1013225,
+    "name": "General Atomics Factory",
+    "edid": "GeneralAtomicsFactoryMapMarker",
+    "x": 37859.4,
+    "y": -35456.2,
+    "type": 33
+  },
+  {
+    "refr_fid": 1007847,
+    "name": "Mass Fusion Containment Shed",
+    "edid": "MassFusionContainmentShedMapMarker",
+    "x": 19599.8,
+    "y": 78334.5,
+    "type": 4
+  },
+  {
+    "refr_fid": 986221,
+    "name": "Covenant",
+    "edid": "CovenantMapMarker",
+    "x": -7896.4,
+    "y": 47115.7,
+    "type": 13
+  },
+  {
+    "refr_fid": 974062,
+    "name": "Drumlin Diner",
+    "edid": "",
+    "x": -50291.5,
+    "y": 55078.9,
+    "type": 56
+  },
+  {
+    "refr_fid": 962130,
+    "name": "General Atomics Galleria",
+    "edid": "GeneralAtomicsCommercialCenterMapMarkerRef",
+    "x": 6244.0,
+    "y": 82260.0,
+    "type": 9
+  },
+  {
+    "refr_fid": 953536,
+    "name": "Nahant Chapel",
+    "edid": "",
+    "x": 101052.3,
+    "y": 33670.5,
+    "type": 20
+  },
+  {
+    "refr_fid": 781090,
+    "name": "Salem",
+    "edid": "SalemMapMarker001",
+    "x": 93443.7,
+    "y": 80551.9,
+    "type": 9
+  },
+  {
+    "refr_fid": 775333,
+    "name": "Sandy Coves Convalescent Home",
+    "edid": "SandyCovesConvalesentHomeMapMarker001",
+    "x": 89531.3,
+    "y": 79111.7,
+    "type": 31
+  },
+  {
+    "refr_fid": 768256,
+    "name": "Lynn Pier Parking",
+    "edid": "",
+    "x": 68952.1,
+    "y": 50418.0,
+    "type": 56
+  },
+  {
+    "refr_fid": 763963,
+    "name": "Recon Bunker Theta",
+    "edid": "ReconBunkerThetaMapMarkerRef",
+    "x": 20120.0,
+    "y": 101840.0,
+    "type": 52
+  },
+  {
+    "refr_fid": 736966,
+    "name": "Mercer Safehouse",
+    "edid": "MercerStationMapMarker",
+    "x": 27980.9,
+    "y": 17094.0,
+    "type": 60
+  },
+  {
+    "refr_fid": 736442,
+    "name": "Museum of Witchcraft",
+    "edid": "",
+    "x": 84599.7,
+    "y": 73939.5,
+    "type": 43
+  },
+  {
+    "refr_fid": 651890,
+    "name": "Vault 111",
+    "edid": "",
+    "x": -89272.0,
+    "y": 91369.3,
+    "type": 15
+  },
+  {
+    "refr_fid": 634944,
+    "name": "USS Constitution",
+    "edid": "USSConstitutionMapMarker",
+    "x": 27233.6,
+    "y": 13174.5,
+    "type": 64
+  },
+  {
+    "refr_fid": 593497,
+    "name": "The Prydwen",
+    "edid": "",
+    "x": 54805.5,
+    "y": -9271.7,
+    "type": 59
+  },
+  {
+    "refr_fid": 178946,
+    "name": "Ticonderoga",
+    "edid": "TiconderogaMapMarker",
+    "x": 5023.0,
+    "y": 3699.9,
+    "type": 54
+  },
+  {
+    "refr_fid": 617609,
+    "name": "Listening Post Bravo",
+    "edid": "ListeningPostBravoMapMarker",
+    "x": 38353.5,
+    "y": 62590.9,
+    "type": 52
+  },
+  {
+    "refr_fid": 576373,
+    "name": "Pickman Gallery",
+    "edid": "",
+    "x": 26023.6,
+    "y": 3203.5,
+    "type": 9
+  },
+  {
+    "refr_fid": 543723,
+    "name": "Boston Airport",
+    "edid": "BoSAirportMapMarker",
+    "x": 48073.9,
+    "y": -3332.0,
+    "type": 16
+  },
+  {
+    "refr_fid": 532792,
+    "name": "Concord",
+    "edid": "",
+    "x": -60286.0,
+    "y": 72977.8,
+    "type": 10
+  },
+  {
+    "refr_fid": 513718,
+    "name": "Greenetech Genetics",
+    "edid": "",
+    "x": -2667.1,
+    "y": 882.5,
+    "type": 54
+  },
+  {
+    "refr_fid": 494710,
+    "name": "Fiddler's Green Trailer Estates",
+    "edid": "",
+    "x": -76395.4,
+    "y": -294.5,
+    "type": 18
+  },
+  {
+    "refr_fid": 469576,
+    "name": "Sanctuary",
+    "edid": "SanctuaryMapMarker",
+    "x": -80768.2,
+    "y": 88174.8,
+    "type": 12
+  },
+  {
+    "refr_fid": 456148,
+    "name": "Abernathy Farm",
+    "edid": "",
+    "x": -76640.0,
+    "y": 67872.0,
+    "type": 26
+  },
+  {
+    "refr_fid": 420101,
+    "name": "Hubris Comics",
+    "edid": "HubrisComicsMapMarkerRef",
+    "x": 7149.0,
+    "y": -19572.8,
+    "type": 9
+  },
+  {
+    "refr_fid": 386608,
+    "name": "Jamaica Plain",
+    "edid": "JamaicaPlainMapMarkerRef",
+    "x": 9968.9,
+    "y": -63015.9,
+    "type": 10
+  },
+  {
+    "refr_fid": 292432,
+    "name": "Vault 81",
+    "edid": "Vault81MapMarker",
+    "x": -37803.2,
+    "y": -23720.9,
+    "type": 15
+  },
+  {
+    "refr_fid": 258101,
+    "name": "Combat Zone",
+    "edid": "CombatZoneMapMarker",
+    "x": 13185.0,
+    "y": -23091.6,
+    "type": 13
+  },
+  {
+    "refr_fid": 253798,
+    "name": "Bedford Station",
+    "edid": "BedfordStationMapMarker",
+    "x": -29602.4,
+    "y": 69760.6,
+    "type": 61
+  },
+  {
+    "refr_fid": 252598,
+    "name": "Cambridge Police Station",
+    "edid": "CambridgePDMapMarkerRef",
+    "x": -28908.5,
+    "y": 10171.9,
+    "type": 58
+  },
+  {
+    "refr_fid": 251955,
+    "name": "Longneck Lukowski's Cannery",
+    "edid": "LongneckLukowskisMapMarker",
+    "x": 79992.0,
+    "y": 55488.0,
+    "type": 33
+  },
+  {
+    "refr_fid": 156777,
+    "name": "Finch Farm",
+    "edid": "FinchFarmMapMarkerRef",
+    "x": 55168.0,
+    "y": 47680.0,
+    "type": 26
+  },
+  {
+    "refr_fid": 149850,
+    "name": "Outpost Zimonja",
+    "edid": "",
+    "x": -10606.7,
+    "y": 100158.2,
+    "type": 42
+  },
+  {
+    "refr_fid": 135471,
+    "name": "Trinity Tower",
+    "edid": "TrinityTowerMapMarker",
+    "x": 3739.3,
+    "y": -24263.6,
+    "type": 54
+  },
+  {
+    "refr_fid": 346175,
+    "name": "Mahkra Fishpacking",
+    "edid": "",
+    "x": 83679.5,
+    "y": 99042.9,
+    "type": 33
+  },
+  {
+    "refr_fid": 316734,
+    "name": "Parsons Creamery",
+    "edid": "",
+    "x": 49253.8,
+    "y": 99758.3,
+    "type": 4
+  },
+  {
+    "refr_fid": 152297,
+    "name": "Wilson Atomatoys Corporate HQ",
+    "edid": "AtomatoysCorporateHQMapMarkerRef",
+    "x": 6406.1,
+    "y": -29624.5,
+    "type": 56
+  },
+  {
+    "refr_fid": 151486,
+    "name": "Red Rocket Truck Stop",
+    "edid": "RedRocketTruckStopMapMarker",
+    "x": -69379.0,
+    "y": 80148.0,
+    "type": 27
+  },
+  {
+    "refr_fid": 151459,
+    "name": "Wicked Shipping Fleet Lockup",
+    "edid": "WickedShippingFleetLockupMapMarker",
+    "x": -84696.4,
+    "y": 64375.8,
+    "type": 4
+  },
+  {
+    "refr_fid": 151458,
+    "name": "Walden Pond",
+    "edid": "WaldenPondMapMarker",
+    "x": -69326.5,
+    "y": 44242.7,
+    "type": 39
+  },
+  {
+    "refr_fid": 151457,
+    "name": "Thicket Excavations",
+    "edid": "ThicketExcavationsMapMarker",
+    "x": -45165.0,
+    "y": 82241.1,
+    "type": 40
+  },
+  {
+    "refr_fid": 151456,
+    "name": "Sunshine Tidings Co-op",
+    "edid": "SunshineTidingsCoopMapMarker",
+    "x": -86685.5,
+    "y": 38379.4,
+    "type": 13
+  },
+  {
+    "refr_fid": 151455,
+    "name": "Robotics Disposal Ground",
+    "edid": "RoboticsDisposalGroundMapMarker",
+    "x": -53451.2,
+    "y": 99311.9,
+    "type": 36
+  },
+  {
+    "refr_fid": 151454,
+    "name": "Ranger Cabin",
+    "edid": "RangerCabinMarker",
+    "x": -88073.7,
+    "y": 71694.4,
+    "type": 3
+  },
+  {
+    "refr_fid": 151453,
+    "name": "Gorski Cabin",
+    "edid": "MurkyCabinMapMarker",
+    "x": -63734.5,
+    "y": 58183.4,
+    "type": 3
+  },
+  {
+    "refr_fid": 151452,
+    "name": "Lexington",
+    "edid": "LexingtonMapMarker",
+    "x": -33029.7,
+    "y": 41006.2,
+    "type": 1
+  },
+  {
+    "refr_fid": 151451,
+    "name": "Hesters Consumer Robotics",
+    "edid": "HestersConsumerRobotics",
+    "x": 21672.8,
+    "y": -29512.5,
+    "type": 9
+  },
+  {
+    "refr_fid": 151450,
+    "name": "Fort Hagen",
+    "edid": "FortHagenMapMarker",
+    "x": -87978.5,
+    "y": -5674.8,
+    "type": 7
+  },
+  {
+    "refr_fid": 151445,
+    "name": "Starlight Drive In",
+    "edid": "StarlightDriveInMapMarker",
+    "x": -39208.8,
+    "y": 57600.9,
+    "type": 23
+  },
+  {
+    "refr_fid": 151442,
+    "name": "Corvega Assembly Plant",
+    "edid": "CorvegaAssemblyPlantMapMarker",
+    "x": -34808.2,
+    "y": 32128.5,
+    "type": 33
+  },
+  {
+    "refr_fid": 123655,
+    "name": "Park Street Station",
+    "edid": "Vault114MapMarkerRef",
+    "x": 14878.1,
+    "y": -15941.3,
+    "type": 6
+  },
+  {
+    "refr_fid": 123654,
+    "name": "Swan's Pond",
+    "edid": "SwansPondMapMarkerRef",
+    "x": 11509.3,
+    "y": -18008.1,
+    "type": 47
+  },
+  {
+    "refr_fid": 123653,
+    "name": "Old Granary Burying Ground",
+    "edid": "OldGranaryBuryingGround",
+    "x": 15654.1,
+    "y": -13778.3,
+    "type": 30
+  },
+  {
+    "refr_fid": 120551,
+    "name": "Trinity Plaza",
+    "edid": "TrinityPlazaMapMarkerRef",
+    "x": 1342.8,
+    "y": -22208.7,
+    "type": 20
+  },
+  {
+    "refr_fid": 179522,
+    "name": "Andrew Station",
+    "edid": "AndrewStationMapMarkerRef",
+    "x": 21952.0,
+    "y": -42976.0,
+    "type": 6
+  },
+  {
+    "refr_fid": 179691,
+    "name": "Big John's Salvage",
+    "edid": "BigJohnsSalvageMapMarkerRef",
+    "x": 4970.4,
+    "y": -44640.0,
+    "type": 36
+  },
+  {
+    "refr_fid": 178961,
+    "name": "Boston Mayoral Shelter",
+    "edid": "BostonMayoralShelterMapMarkerRef",
+    "x": -101203.7,
+    "y": -15322.8,
+    "type": 52
+  },
+  {
+    "refr_fid": 178962,
+    "name": "Boston Public Library",
+    "edid": "BostonPublicLibraryMapMarkerRef",
+    "x": -3490.3,
+    "y": -22646.3,
+    "type": 5
+  },
+  {
+    "refr_fid": 179014,
+    "name": "Cabot House",
+    "edid": "CabotHouseMapMarkerRef",
+    "x": 18353.6,
+    "y": 2118.9,
+    "type": 9
+  },
+  {
+    "refr_fid": 179016,
+    "name": "Gunners Plaza",
+    "edid": "GNNMapMarkerRef",
+    "x": -14182.4,
+    "y": -78684.0,
+    "type": 42
+  },
+  {
+    "refr_fid": 179028,
+    "name": "Charles View Amphitheater",
+    "edid": "CharlesViewAmpitheatreMapMarkerRef",
+    "x": 6837.8,
+    "y": -8581.6,
+    "type": 3
+  },
+  {
+    "refr_fid": 179035,
+    "name": "Chestnut Hillock Reservoir",
+    "edid": "ChestnutHillockReservoirMapMarkerRef",
+    "x": -29037.0,
+    "y": -24806.0,
+    "type": 39
+  },
+  {
+    "refr_fid": 179038,
+    "name": "Electrical Hobbyist's Club",
+    "edid": "CountyWaterTowerMapMarkerRef",
+    "x": -58187.3,
+    "y": -53621.0,
+    "type": 4
+  },
+  {
+    "refr_fid": 179041,
+    "name": "Custom House Tower",
+    "edid": "CustomHouseTowerMapMarkerRef",
+    "x": 32759.2,
+    "y": -10065.7,
+    "type": 22
+  },
+  {
+    "refr_fid": 179050,
+    "name": "Cutler Bend",
+    "edid": "CutlerBendMapMarkerRef",
+    "x": -27473.9,
+    "y": -74349.2,
+    "type": 45
+  },
+  {
+    "refr_fid": 179073,
+    "name": "Fallon's Department Store",
+    "edid": "FallonsDepartmentStoreMapMarkerRef",
+    "x": -12726.9,
+    "y": -61941.5,
+    "type": 9
+  },
+  {
+    "refr_fid": 179107,
+    "name": "Faneuil Hall",
+    "edid": "FaneuilHallMapMarkerRef",
+    "x": 26407.4,
+    "y": -5545.8,
+    "type": 25
+  },
+  {
+    "refr_fid": 179134,
+    "name": "Federal Surveillance Center K-21B",
+    "edid": "FederalSurveillanceMapMarkerRef",
+    "x": -104787.4,
+    "y": -84110.8,
+    "type": 52
+  },
+  {
+    "refr_fid": 179152,
+    "name": "Forest Grove Marsh",
+    "edid": "ForestGroveMarshMapMarkerRef",
+    "x": -60894.7,
+    "y": -18509.5,
+    "type": 10
+  },
+  {
+    "refr_fid": 179174,
+    "name": "West Roxbury Station",
+    "edid": "ForestHillsStationMapMarkerRef",
+    "x": -7894.2,
+    "y": -63110.2,
+    "type": 6
+  },
+  {
+    "refr_fid": 179187,
+    "name": "Fort Strong",
+    "edid": "FortStrongMapMarkerRef",
+    "x": 76976.0,
+    "y": -17488.0,
+    "type": 7
+  },
+  {
+    "refr_fid": 179207,
+    "name": "Four Leaf Fishpacking Plant",
+    "edid": "FourLeafFishpackingMapMarkerRef",
+    "x": 33400.3,
+    "y": -32500.0,
+    "type": 35
+  },
+  {
+    "refr_fid": 179211,
+    "name": "Back Street Apparel",
+    "edid": "BackStreetApparelMapMarkerRef",
+    "x": -10737.5,
+    "y": -14488.5,
+    "type": 51
+  },
+  {
+    "refr_fid": 179226,
+    "name": "Wreck of the FMS Northern Star",
+    "edid": "NorthernStarMapMarkerRef",
+    "x": 60962.6,
+    "y": -84373.2,
+    "type": 45
+  },
+  {
+    "refr_fid": 179275,
+    "name": "Vault 95",
+    "edid": "Vault95MapMarkerRef",
+    "x": -49106.9,
+    "y": -89462.2,
+    "type": 15
+  },
+  {
+    "refr_fid": 179302,
+    "name": "USAF Satellite Station Olivia",
+    "edid": "USAFSatelliteMapMarkerRef",
+    "x": -41433.9,
+    "y": 93037.6,
+    "type": 62
+  },
+  {
+    "refr_fid": 179318,
+    "name": "The Shamrock Taphouse",
+    "edid": "ShamrockTaphouseMapMarker",
+    "x": 31491.1,
+    "y": -17614.8,
+    "type": 9
+  },
+  {
+    "refr_fid": 179340,
+    "name": "The Gwinnett Restaurant",
+    "edid": "GwinnettBreweryMapMarkerRef",
+    "x": 32818.8,
+    "y": -45179.5,
+    "type": 9
+  },
+  {
+    "refr_fid": 179352,
+    "name": "D.B. Technical High School",
+    "edid": "DBTechHighSchoolMapMarkerRef",
+    "x": 13417.6,
+    "y": -30767.0,
+    "type": 44
+  },
+  {
+    "refr_fid": 179365,
+    "name": "The Castle",
+    "edid": "CastleMapMarkerRef",
+    "x": 48321.9,
+    "y": -46600.1,
+    "type": 53
+  },
+  {
+    "refr_fid": 179431,
+    "name": "NH&M Freight Depot",
+    "edid": "NHMFreightDepotMapMarkerRef",
+    "x": -6426.7,
+    "y": -39689.5,
+    "type": 61
+  },
+  {
+    "refr_fid": 179486,
+    "name": "S. Boston Military Checkpoint",
+    "edid": "SouthBostonCheckpointMapMarkerRef",
+    "x": 14510.5,
+    "y": -46451.5,
+    "type": 7
+  },
+  {
+    "refr_fid": 179944,
+    "name": "Revere Satellite Array",
+    "edid": "RevereSatelliteArrayMapMarkerRef",
+    "x": 51641.6,
+    "y": 37535.9,
+    "type": 62
+  },
+  {
+    "refr_fid": 180013,
+    "name": "National Guard Training Yard",
+    "edid": "NationalGuardTrainingYardMapMarkerRef",
+    "x": 39114.2,
+    "y": 39581.5,
+    "type": 7
+  },
+  {
+    "refr_fid": 180161,
+    "name": "Super Duper Mart",
+    "edid": "SuperDuperMartMapMarker",
+    "x": -34491.4,
+    "y": 43176.0,
+    "type": 11
+  },
+  {
+    "refr_fid": 180163,
+    "name": "Gibson Point Pier",
+    "edid": "GibsonPointPierMapMarker",
+    "x": 65372.8,
+    "y": 41444.5,
+    "type": 38
+  },
+  {
+    "refr_fid": 180175,
+    "name": "West Everett Estates",
+    "edid": "WestEverettEstatesMapMarker",
+    "x": 13591.4,
+    "y": 38601.0,
+    "type": 10
+  },
+  {
+    "refr_fid": 180191,
+    "name": "Reeb Marina",
+    "edid": "ReebMarinaMapMarker",
+    "x": 58176.0,
+    "y": 37760.0,
+    "type": 38
+  },
+  {
+    "refr_fid": 180197,
+    "name": "Med-Tek Research",
+    "edid": "MedTekResearchMapMarker",
+    "x": 23112.8,
+    "y": 54460.9,
+    "type": 31
+  },
+  {
+    "refr_fid": 180222,
+    "name": "Taffington Boathouse",
+    "edid": "TaffingtonBoatHouseMapMarker",
+    "x": 6617.5,
+    "y": 46030.3,
+    "type": 9
+  },
+  {
+    "refr_fid": 180347,
+    "name": "Saugus Ironworks",
+    "edid": "SaugusIronWorksMapMarker",
+    "x": 54454.3,
+    "y": 59023.1,
+    "type": 33
+  },
+  {
+    "refr_fid": 180351,
+    "name": "Crater House",
+    "edid": "CraterHouseMapMarker",
+    "x": 90651.6,
+    "y": 69404.7,
+    "type": 41
+  },
+  {
+    "refr_fid": 180360,
+    "name": "Vault 75",
+    "edid": "Vault75MapMarker",
+    "x": 18994.8,
+    "y": 61599.4,
+    "type": 15
+  },
+  {
+    "refr_fid": 180437,
+    "name": "Slocum's Joe Corporate HQ",
+    "edid": "SlocumsJoeCorporateHQMapMarker",
+    "x": 17285.4,
+    "y": 58287.3,
+    "type": 11
+  },
+  {
+    "refr_fid": 180493,
+    "name": "Parsons State Insane Asylum",
+    "edid": "ParsonsStateMentalHospitalMapMarker",
+    "x": 52694.7,
+    "y": 86705.8,
+    "type": 31
+  },
+  {
+    "refr_fid": 180495,
+    "name": "Wildwood Cemetery",
+    "edid": "WildwoodCemeteryMapMarker",
+    "x": -11694.4,
+    "y": 67820.0,
+    "type": 30
+  },
+  {
+    "refr_fid": 180590,
+    "name": "Medford Memorial Hospital",
+    "edid": "MedfordMemorialMapMarker",
+    "x": 11072.0,
+    "y": 59584.0,
+    "type": 31
+  },
+  {
+    "refr_fid": 180592,
+    "name": "Skylanes Flight 1981",
+    "edid": "SkylanesFlight1981MapMarker",
+    "x": -5564.8,
+    "y": 78981.0,
+    "type": 16
+  },
+  {
+    "refr_fid": 180595,
+    "name": "Dark Hollow Pond",
+    "edid": "DarkHollowPondMapMarker",
+    "x": 9288.2,
+    "y": 74896.9,
+    "type": 39
+  },
+  {
+    "refr_fid": 180663,
+    "name": "Rook Family House",
+    "edid": "BarneysBunkerMapMarker",
+    "x": 94874.0,
+    "y": 86668.9,
+    "type": 10
+  },
+  {
+    "refr_fid": 181692,
+    "name": "Scrap Palace",
+    "edid": "ScrapPalaceMapMarkerRef",
+    "x": -44192.8,
+    "y": -74941.4,
+    "type": 36
+  },
+  {
+    "refr_fid": 181693,
+    "name": "Rocky Narrows Park",
+    "edid": "RockyNarrowsParkMapMarkerRef",
+    "x": -55195.8,
+    "y": 26826.6,
+    "type": 18
+  },
+  {
+    "refr_fid": 181744,
+    "name": "Robotics Pioneer Park",
+    "edid": "RoboticsPioneerParkMapMarkerRef",
+    "x": -49668.0,
+    "y": -68420.5,
+    "type": 28
+  },
+  {
+    "refr_fid": 181777,
+    "name": "Quincy Ruins",
+    "edid": "QuincyRuinsMapMarkerRef",
+    "x": 27461.7,
+    "y": -85580.0,
+    "type": 13
+  },
+  {
+    "refr_fid": 181836,
+    "name": "Quincy Quarries",
+    "edid": "QuincyQuarriesMapMarkerRef",
+    "x": 14544.5,
+    "y": -81255.9,
+    "type": 40
+  },
+  {
+    "refr_fid": 181837,
+    "name": "Boston Police Rationing Site",
+    "edid": "BostonPoliceRationingSiteMapMarkerRef",
+    "x": -16594.6,
+    "y": -39282.5,
+    "type": 61
+  },
+  {
+    "refr_fid": 181905,
+    "name": "Coast Guard Pier",
+    "edid": "CoastGuardPierMapMarkerRef",
+    "x": -33693.2,
+    "y": -51814.7,
+    "type": 7
+  },
+  {
+    "refr_fid": 181931,
+    "name": "Egret Tours Marina",
+    "edid": "EgretToursMarinaMapMarkerRef",
+    "x": -31166.3,
+    "y": -62889.0,
+    "type": 38
+  },
+  {
+    "refr_fid": 181987,
+    "name": "Westing Estate",
+    "edid": "FloodedPlaygroundMapMarkerRef",
+    "x": -47263.3,
+    "y": -43526.1,
+    "type": 39
+  },
+  {
+    "refr_fid": 182012,
+    "name": "ArcJet Systems",
+    "edid": "ArcjetSystemsMapMarkerRef",
+    "x": -67592.0,
+    "y": 20064.0,
+    "type": 33
+  },
+  {
+    "refr_fid": 182045,
+    "name": "Atom Cats Garage",
+    "edid": "AtomCatGarageMapMarkerRef",
+    "x": 38379.5,
+    "y": -71075.1,
+    "type": 36
+  },
+  {
+    "refr_fid": 182046,
+    "name": "Hardware Town",
+    "edid": "HardwareTownMapMarkerRef",
+    "x": -23475.6,
+    "y": -33961.0,
+    "type": 10
+  },
+  {
+    "refr_fid": 182059,
+    "name": "Hyde Park",
+    "edid": "HydeParkMapMarkerRef",
+    "x": 7100.9,
+    "y": -75153.4,
+    "type": 10
+  },
+  {
+    "refr_fid": 182062,
+    "name": "HalluciGen, Inc.",
+    "edid": "HalluciGenMapMarkerRef",
+    "x": 6103.6,
+    "y": -13656.5,
+    "type": 9
+  },
+  {
+    "refr_fid": 182063,
+    "name": "Jalbert Brothers Disposal",
+    "edid": "JalbertBrothersDisposalMapMarkerRef",
+    "x": -46588.0,
+    "y": 25835.7,
+    "type": 36
+  },
+  {
+    "refr_fid": 182135,
+    "name": "WRVR Broadcast Station",
+    "edid": "WRVRBroadcastCenterMapMarkerRef",
+    "x": -39728.0,
+    "y": -56840.0,
+    "type": 42
+  },
+  {
+    "refr_fid": 182144,
+    "name": "Lake Cochituate",
+    "edid": "LakeCochituateMapMarkerRef",
+    "x": -78974.2,
+    "y": -44483.9,
+    "type": 39
+  },
+  {
+    "refr_fid": 182274,
+    "name": "Mass Pike Interchange",
+    "edid": "MassPikeInterchangeMapMarkerRef",
+    "x": -69224.6,
+    "y": -34810.9,
+    "type": 24
+  },
+  {
+    "refr_fid": 182288,
+    "name": "University Point",
+    "edid": "MassStateCampusMapMarkerRef",
+    "x": 23471.9,
+    "y": -57168.0,
+    "type": 44
+  },
+  {
+    "refr_fid": 182305,
+    "name": "Natick Banks",
+    "edid": "NatickBanksMapMarkerRef",
+    "x": -86800.0,
+    "y": -47056.0,
+    "type": 10
+  },
+  {
+    "refr_fid": 182327,
+    "name": "Neponset Park",
+    "edid": "NeponsetParkMapMarkerRef",
+    "x": 21658.4,
+    "y": -72891.2,
+    "type": 39
+  },
+  {
+    "refr_fid": 182357,
+    "name": "Warwick Homestead",
+    "edid": "WarwickHomesteadMapMarkerRef",
+    "x": 57336.4,
+    "y": -74971.3,
+    "type": 26
+  },
+  {
+    "refr_fid": 182374,
+    "name": "Old North Church",
+    "edid": "OldNorthMapMarkerRef",
+    "x": 29036.9,
+    "y": 1093.0,
+    "type": 20
+  },
+  {
+    "refr_fid": 182397,
+    "name": "Poseidon Energy",
+    "edid": "PoseidonEnergyMapMarkerRef",
+    "x": 41824.0,
+    "y": -90112.0,
+    "type": 33
+  },
+  {
+    "refr_fid": 182601,
+    "name": "Fens Street Sewer",
+    "edid": "FensStreetSewerMapMarkerRef",
+    "x": -19309.4,
+    "y": -26817.5,
+    "type": 14
+  },
+  {
+    "refr_fid": 181601,
+    "name": "Malden Center",
+    "edid": "MaldenCenterMapMarker",
+    "x": 14824.6,
+    "y": 58814.3,
+    "type": 6
+  },
+  {
+    "refr_fid": 181460,
+    "name": "Rotten Landfill",
+    "edid": "RottenLandfillMapMarker",
+    "x": -22614.1,
+    "y": 62543.7,
+    "type": 36
+  },
+  {
+    "refr_fid": 181385,
+    "name": "Breakheart Banks",
+    "edid": "BreakheartBanksMapMarker",
+    "x": 36038.0,
+    "y": 77691.5,
+    "type": 26
+  },
+  {
+    "refr_fid": 180965,
+    "name": "Milton General Hospital",
+    "edid": "MiltonGeneralHospitalMapMarker",
+    "x": -7838.5,
+    "y": -58291.7,
+    "type": 31
+  },
+  {
+    "refr_fid": 180911,
+    "name": "Lynn Woods",
+    "edid": "LynnWoodsMapMarker",
+    "x": 42547.7,
+    "y": 90805.9,
+    "type": 13
+  },
+  {
+    "refr_fid": 180846,
+    "name": "Kingsport Lighthouse",
+    "edid": "KingsportLighthouseMapMarker",
+    "x": 89557.9,
+    "y": 59967.4,
+    "type": 38
+  },
+  {
+    "refr_fid": 180801,
+    "name": "Dunwich Borers",
+    "edid": "DunwichBorersMapMarker",
+    "x": 66904.7,
+    "y": 69940.0,
+    "type": 40
+  },
+  {
+    "refr_fid": 180699,
+    "name": "Hub City Auto Wreckers",
+    "edid": "HubCityAutoWreckersMapMarker",
+    "x": 61514.5,
+    "y": 57117.3,
+    "type": 36
+  },
+  {
+    "refr_fid": 180690,
+    "name": "Mystic Pines",
+    "edid": "MysticPinesMapMarker",
+    "x": -24233.2,
+    "y": 46668.5,
+    "type": 10
+  },
+  {
+    "refr_fid": 178831,
+    "name": "The Slog",
+    "edid": "TheSlogMapMarker",
+    "x": 52512.5,
+    "y": 70576.6,
+    "type": 26
+  },
+  {
+    "refr_fid": 178828,
+    "name": "Croup Manor",
+    "edid": "CroupManorMapMarker",
+    "x": 91189.4,
+    "y": 37248.3,
+    "type": 10
+  },
+  {
+    "refr_fid": 178823,
+    "name": "Revere Beach Station",
+    "edid": "RevereBeachStationMapMarker",
+    "x": 57612.6,
+    "y": 29377.8,
+    "type": 6
+  },
+  {
+    "refr_fid": 178763,
+    "name": "Poseiden Energy Turbine #18-F",
+    "edid": "PoseidenEnergyTurbineMapMarker",
+    "x": 10177.8,
+    "y": 30224.1,
+    "type": 33
+  },
+  {
+    "refr_fid": 178761,
+    "name": "Nahant Oceanological Society",
+    "edid": "NahantOceanologicalSocietyMapMarker",
+    "x": 105582.6,
+    "y": 24731.4,
+    "type": 38
+  },
+  {
+    "refr_fid": 178734,
+    "name": "Mass Gravel & Sand",
+    "edid": "MassGravelAndSandMapMarker",
+    "x": -19939.3,
+    "y": 26626.4,
+    "type": 40
+  },
+  {
+    "refr_fid": 178678,
+    "name": "Wattz Consumer Electronics",
+    "edid": "WattzStationMapMarker",
+    "x": -6048.0,
+    "y": 22912.0,
+    "type": 9
+  },
+  {
+    "refr_fid": 178654,
+    "name": "Shaw High School",
+    "edid": "CheleaCommunitySchoolExt",
+    "x": -3432.2,
+    "y": -62774.6,
+    "type": 44
+  },
+  {
+    "refr_fid": 178652,
+    "name": "Irish Pride Industries Shipyard",
+    "edid": "IrishPrideIndustriesShipyardMapMarker",
+    "x": 18848.0,
+    "y": 26224.0,
+    "type": 35
+  },
+  {
+    "refr_fid": 178537,
+    "name": "Federal Ration Stockpile",
+    "edid": "FederalRationStockPile",
+    "x": -83879.1,
+    "y": 23204.1,
+    "type": 52
+  },
+  {
+    "refr_fid": 178535,
+    "name": "Liberitalia",
+    "edid": "LibertaliaCaptainsCabinMapMarker",
+    "x": 79545.0,
+    "y": 17805.0,
+    "type": 55
+  },
+  {
+    "refr_fid": 178465,
+    "name": "College Square",
+    "edid": "CollegeSquareMapMarker",
+    "x": -29692.6,
+    "y": 14911.9,
+    "type": 11
+  },
+  {
+    "refr_fid": 178398,
+    "name": "Easy City Downs",
+    "edid": "EasyCityDownsMapMarkerRef",
+    "x": 54544.3,
+    "y": 12408.9,
+    "type": 3
+  },
+  {
+    "refr_fid": 178319,
+    "name": "East Boston Preparatory School",
+    "edid": "EastBostonPrepSchoolMapMarker",
+    "x": 45883.0,
+    "y": 12726.0,
+    "type": 44
+  },
+  {
+    "refr_fid": 178313,
+    "name": "Graygarden",
+    "edid": "GraygardenMapMarker",
+    "x": -47985.4,
+    "y": 18472.8,
+    "type": 26
+  },
+  {
+    "refr_fid": 178304,
+    "name": "Bunker Hill",
+    "edid": "BunkerHillMonumentMapMarker",
+    "x": 18232.3,
+    "y": 14378.2,
+    "type": 17
+  },
+  {
+    "refr_fid": 178297,
+    "name": "BADTFL Regional Office",
+    "edid": "BADTFLRegionalOfficeMapMarker",
+    "x": 10518.0,
+    "y": 19758.8,
+    "type": 56
+  },
+  {
+    "refr_fid": 178283,
+    "name": "Old Gullet Sinkhole",
+    "edid": "OldGulletSinkholeMapMarker",
+    "x": 21780.9,
+    "y": 68194.2,
+    "type": 39
+  },
+  {
+    "refr_fid": 178265,
+    "name": "Greater Mass Blood Clinic",
+    "edid": "GreaterMassBloodClinicMapMarker",
+    "x": -87589.7,
+    "y": -12080.7,
+    "type": 31
+  },
+  {
+    "refr_fid": 178238,
+    "name": "Mass Fusion Building",
+    "edid": "MassFusionBuildingMapMarker",
+    "x": 18693.8,
+    "y": -7164.1,
+    "type": 54
+  },
+  {
+    "refr_fid": 178140,
+    "name": "Beantown Brewery",
+    "edid": "BeantownBreweryMapMarker",
+    "x": -42142.9,
+    "y": 4746.1,
+    "type": 32
+  },
+  {
+    "refr_fid": 178124,
+    "name": "The Institute",
+    "edid": "InstituteMapMarker",
+    "x": -16775.3,
+    "y": 1159.7,
+    "type": 34
+  },
+  {
+    "refr_fid": 178122,
+    "name": "Fraternal Post 115",
+    "edid": "FraternalPost115MapMarker",
+    "x": -26528.0,
+    "y": 3104.0,
+    "type": 5
+  },
+  {
+    "refr_fid": 173243,
+    "name": "Suffolk County Charter School",
+    "edid": "SuffolkCountyCharterSchoolMapMarkerRef",
+    "x": 3077.6,
+    "y": -84298.7,
+    "type": 44
+  },
+  {
+    "refr_fid": 168396,
+    "name": "Roadside Pines Motel",
+    "edid": "RoadsidePinesMapMarkerRef",
+    "x": -89318.0,
+    "y": -41435.7,
+    "type": 56
+  },
+  {
+    "refr_fid": 152929,
+    "name": "Cambridge Polymer Labs",
+    "edid": "CambridgePolymerLabsMapMarker",
+    "x": -27347.4,
+    "y": -2568.4,
+    "type": 33
+  },
+  {
+    "refr_fid": 152804,
+    "name": "Wilson Atomatoys Factory",
+    "edid": "AtomatoysFactoryMapMarkerRef",
+    "x": 18906.3,
+    "y": -91393.1,
+    "type": 33
+  },
+  {
+    "refr_fid": 293370,
+    "name": "Mass Fusion Disposal Site",
+    "edid": "",
+    "x": -70692.8,
+    "y": -54919.9,
+    "type": 41
+  },
+  {
+    "refr_fid": 635313,
+    "name": "Tenpines Bluff",
+    "edid": "",
+    "x": -22154.8,
+    "y": 89056.1,
+    "type": 26
+  },
+  {
+    "refr_fid": 635327,
+    "name": "Nordhagen Beach",
+    "edid": "",
+    "x": 64214.7,
+    "y": 3311.3,
+    "type": 26
+  },
+  {
+    "refr_fid": 635343,
+    "name": "Oberland Station",
+    "edid": "",
+    "x": -46180.3,
+    "y": -4997.8,
+    "type": 26
+  },
+  {
+    "refr_fid": 635354,
+    "name": "County Crossing",
+    "edid": "",
+    "x": 38674.2,
+    "y": 31457.0,
+    "type": 26
+  },
+  {
+    "refr_fid": 635365,
+    "name": "Somerville Place",
+    "edid": "",
+    "x": -36033.7,
+    "y": -91751.7,
+    "type": 26
+  },
+  {
+    "refr_fid": 635376,
+    "name": "Greentop Nursery",
+    "edid": "",
+    "x": 29735.7,
+    "y": 67383.0,
+    "type": 26
+  },
+  {
+    "refr_fid": 637985,
+    "name": "Poseidon Reservoir",
+    "edid": "",
+    "x": -87711.3,
+    "y": -34164.8,
+    "type": 33
+  },
+  {
+    "refr_fid": 1197788,
+    "name": "Nahant Wharf",
+    "edid": "LibertaliaDocksMapMarker",
+    "x": 82153.8,
+    "y": 25431.3,
+    "type": 38
+  },
+  {
+    "refr_fid": 639884,
+    "name": "Dorchester Heights Monument",
+    "edid": "",
+    "x": 29610.0,
+    "y": -47920.5,
+    "type": 5
+  },
+  {
+    "refr_fid": 639886,
+    "name": "L Street Bathhouse",
+    "edid": "",
+    "x": 32951.8,
+    "y": -52946.2,
+    "type": 9
+  },
+  {
+    "refr_fid": 639888,
+    "name": "Hawthorne Estate",
+    "edid": "",
+    "x": 23777.9,
+    "y": -50443.9,
+    "type": 49
+  },
+  {
+    "refr_fid": 657054,
+    "name": "Long Wharf",
+    "edid": "LongWharfMapMarkerRef01",
+    "x": 40938.5,
+    "y": -8881.3,
+    "type": 38
+  },
+  {
+    "refr_fid": 664049,
+    "name": "Shenley's Oyster Bar",
+    "edid": "",
+    "x": 4801.1,
+    "y": -18039.3,
+    "type": 11
+  },
+  {
+    "refr_fid": 664088,
+    "name": "Layton Towers",
+    "edid": "",
+    "x": 1302.5,
+    "y": -30543.7,
+    "type": 1
+  },
+  {
+    "refr_fid": 678379,
+    "name": "Holy Mission Congregation",
+    "edid": "",
+    "x": -5428.1,
+    "y": -17064.1,
+    "type": 20
+  },
+  {
+    "refr_fid": 679944,
+    "name": "Boxing Gym",
+    "edid": "",
+    "x": 26750.2,
+    "y": 2325.5,
+    "type": 35
+  },
+  {
+    "refr_fid": 693968,
+    "name": "Cambridge Academic Center",
+    "edid": "",
+    "x": -23939.8,
+    "y": 10198.7,
+    "type": 11
+  },
+  {
+    "refr_fid": 693970,
+    "name": "Collegiate Administration Building",
+    "edid": "",
+    "x": -22337.4,
+    "y": 16284.0,
+    "type": 54
+  },
+  {
+    "refr_fid": 693972,
+    "name": "Cambridge Campus Diner",
+    "edid": "",
+    "x": -22087.6,
+    "y": 7850.0,
+    "type": 9
+  },
+  {
+    "refr_fid": 693982,
+    "name": "Campus Law Offices",
+    "edid": "",
+    "x": -19636.3,
+    "y": 5926.5,
+    "type": 11
+  },
+  {
+    "refr_fid": 693984,
+    "name": "Cambridge Graveyard",
+    "edid": "",
+    "x": -19200.0,
+    "y": 12752.0,
+    "type": 30
+  },
+  {
+    "refr_fid": 694000,
+    "name": "Cambridge Raider Base",
+    "edid": "",
+    "x": -11529.6,
+    "y": 15110.3,
+    "type": 13
+  },
+  {
+    "refr_fid": 694002,
+    "name": "Cambridge Hardware Store",
+    "edid": "",
+    "x": -15113.3,
+    "y": 17892.1,
+    "type": 10
+  },
+  {
+    "refr_fid": 694008,
+    "name": "Cambridge Baseball Diamond",
+    "edid": "",
+    "x": -8253.3,
+    "y": 10033.5,
+    "type": 8
+  },
+  {
+    "refr_fid": 694010,
+    "name": "Cambridge Church",
+    "edid": "",
+    "x": 3591.6,
+    "y": 18399.3,
+    "type": 20
+  },
+  {
+    "refr_fid": 694012,
+    "name": "Cambridge Construction Site",
+    "edid": "",
+    "x": 9393.9,
+    "y": 12229.4,
+    "type": 54
+  },
+  {
+    "refr_fid": 694026,
+    "name": "Cambridge Warehouse",
+    "edid": "",
+    "x": 5762.1,
+    "y": 15111.8,
+    "type": 4
+  },
+  {
+    "refr_fid": 694028,
+    "name": "Monsignor Plaza",
+    "edid": "",
+    "x": 4641.6,
+    "y": 8677.6,
+    "type": 1
+  },
+  {
+    "refr_fid": 694034,
+    "name": "East C.I.T. Raider Camp",
+    "edid": "",
+    "x": -9376.0,
+    "y": -320.0,
+    "type": 11
+  },
+  {
+    "refr_fid": 712073,
+    "name": "Crater of Atom",
+    "edid": "GlowingSeaCraterMapMarkerREF",
+    "x": -99710.9,
+    "y": -116049.8,
+    "type": 41
+  },
+  {
+    "refr_fid": 712076,
+    "name": "Skylanes Flight 1665",
+    "edid": "",
+    "x": -64854.2,
+    "y": -125006.3,
+    "type": 16
+  },
+  {
+    "refr_fid": 712078,
+    "name": "Hopesmarch Pentecostal Church",
+    "edid": "",
+    "x": -60448.1,
+    "y": -101168.7,
+    "type": 20
+  },
+  {
+    "refr_fid": 712080,
+    "name": "Cave",
+    "edid": "",
+    "x": -75417.7,
+    "y": -89808.6,
+    "type": 0
+  },
+  {
+    "refr_fid": 712083,
+    "name": "Cave",
+    "edid": "",
+    "x": -71997.0,
+    "y": -116780.5,
+    "type": 0
+  },
+  {
+    "refr_fid": 712084,
+    "name": "O�Neill Family Manufacturing",
+    "edid": "",
+    "x": -78873.6,
+    "y": -130105.4,
+    "type": 4
+  },
+  {
+    "refr_fid": 712086,
+    "name": "Capsized Factory",
+    "edid": "",
+    "x": -85175.8,
+    "y": -97384.5,
+    "type": 4
+  },
+  {
+    "refr_fid": 712088,
+    "name": "Forgotten Church",
+    "edid": "",
+    "x": -121180.1,
+    "y": -86049.0,
+    "type": 20
+  },
+  {
+    "refr_fid": 712090,
+    "name": "Vertibird Wreckage",
+    "edid": "",
+    "x": -62551.5,
+    "y": -109744.9,
+    "type": 16
+  },
+  {
+    "refr_fid": 712092,
+    "name": "Federal Supply Cache 84NE",
+    "edid": "",
+    "x": -91048.7,
+    "y": -74600.7,
+    "type": 52
+  },
+  {
+    "refr_fid": 712094,
+    "name": "Atlantic Offices",
+    "edid": "",
+    "x": -94747.8,
+    "y": -94894.4,
+    "type": 54
+  },
+  {
+    "refr_fid": 712096,
+    "name": "Decrepit Factory",
+    "edid": "",
+    "x": -109093.4,
+    "y": -121065.8,
+    "type": 33
+  },
+  {
+    "refr_fid": 712098,
+    "name": "Decayed Reactor Site",
+    "edid": "",
+    "x": -117022.9,
+    "y": -107646.3,
+    "type": 32
+  },
+  {
+    "refr_fid": 712100,
+    "name": "Sentinel Site",
+    "edid": "",
+    "x": -79765.6,
+    "y": -141218.4,
+    "type": 63
+  },
+  {
+    "refr_fid": 738900,
+    "name": "Rocky Cave",
+    "edid": "",
+    "x": -116397.0,
+    "y": -136728.8,
+    "type": 0
+  },
+  {
+    "refr_fid": 819279,
+    "name": "Founder's Triangle",
+    "edid": "",
+    "x": -21461.6,
+    "y": -25709.9,
+    "type": 11
+  },
+  {
+    "refr_fid": 1294124,
+    "name": "Hugo's Hole",
+    "edid": "",
+    "x": 73386.2,
+    "y": 72231.5,
+    "type": 41
+  },
+  {
+    "refr_fid": 1484461,
+    "name": "Boylston Club",
+    "edid": "BoylstonClubMapMarkerREF",
+    "x": 11593.5,
+    "y": -21005.0,
+    "type": 9
+  },
+  {
+    "refr_fid": 1484463,
+    "name": "Science Center Gift Shop",
+    "edid": "",
+    "x": 9596.0,
+    "y": 6023.1,
+    "type": 38
+  },
+  {
+    "refr_fid": 1484465,
+    "name": "Camp Kendall",
+    "edid": "CampKendallMapMarkerREF",
+    "x": 2235.1,
+    "y": -1361.3,
+    "type": 11
+  },
+  {
+    "refr_fid": 1484466,
+    "name": "Kendall Parking Garage",
+    "edid": "",
+    "x": -927.6,
+    "y": 3075.7,
+    "type": 11
+  },
+  {
+    "refr_fid": 1484472,
+    "name": "Major Crossroad",
+    "edid": "",
+    "x": -11871.6,
+    "y": 4695.9,
+    "type": 11
+  },
+  {
+    "refr_fid": 1484473,
+    "name": "Kendall Hospital",
+    "edid": "",
+    "x": -15164.8,
+    "y": 9908.3,
+    "type": 31
+  },
+  {
+    "refr_fid": 1493510,
+    "name": "Freeway Pileup",
+    "edid": "",
+    "x": 13384.2,
+    "y": -33877.5,
+    "type": 19
+  },
+  {
+    "refr_fid": 1493522,
+    "name": "Back Alley Camp",
+    "edid": "",
+    "x": 17510.8,
+    "y": -31376.9,
+    "type": 3
+  },
+  {
+    "refr_fid": 1493524,
+    "name": "Ticker Tape Lounge",
+    "edid": "",
+    "x": 21591.6,
+    "y": -22744.5,
+    "type": 11
+  },
+  {
+    "refr_fid": 1493526,
+    "name": "Pizza Parlour",
+    "edid": "",
+    "x": 28873.2,
+    "y": 5435.6,
+    "type": 11
+  },
+  {
+    "refr_fid": 1493528,
+    "name": "Raider Alleyway Outpost",
+    "edid": "",
+    "x": -4528.4,
+    "y": -15218.0,
+    "type": 11
+  },
+  {
+    "refr_fid": 1493531,
+    "name": "Lil' Gentry Playground",
+    "edid": "",
+    "x": 14516.2,
+    "y": -6060.1,
+    "type": 8
+  },
+  {
+    "refr_fid": 1493533,
+    "name": "Hangman's Alley",
+    "edid": "",
+    "x": -20574.6,
+    "y": -17968.4,
+    "type": 11
+  },
+  {
+    "refr_fid": 1493534,
+    "name": "Subway Station",
+    "edid": "",
+    "x": -25456.0,
+    "y": -20336.0,
+    "type": 6
+  },
+  {
+    "refr_fid": 1493536,
+    "name": "Flagon Tunnel",
+    "edid": "",
+    "x": -16447.6,
+    "y": -18528.9,
+    "type": 11
+  },
+  {
+    "refr_fid": 1907431,
+    "name": "Radio Tower 3SM-U81",
+    "edid": "",
+    "x": 14423.3,
+    "y": 88399.2,
+    "type": 42
+  },
+  {
+    "refr_fid": 1908840,
+    "name": "Relay Tower 1DL-109",
+    "edid": "",
+    "x": -51070.1,
+    "y": -11633.6,
+    "type": 42
+  },
+  {
+    "refr_fid": 117464,
+    "name": "Diamond City Market",
+    "edid": "DiamondCityMarketMapMarkerREF",
+    "x": 1373.4,
+    "y": 410.8,
+    "type": 13
+  },
+  {
+    "refr_fid": 117461,
+    "name": "Diamond City",
+    "edid": "DiamondCityMapMarkerRef",
+    "x": -1080.9,
+    "y": -2097.6,
+    "type": 2
+  },
+  {
+    "refr_fid": 1403031,
+    "name": "Home Plate",
+    "edid": "DiamondCityPlayerHouseMapMarker",
+    "x": 3162.5,
+    "y": 1861.4,
+    "type": 13
+  },
+  {
+    "refr_fid": 140840,
+    "name": "Goodneighbor",
+    "edid": "GoodneighborMapMarker",
+    "x": 20826.1,
+    "y": -11904.7,
+    "type": 29
+  }
+]

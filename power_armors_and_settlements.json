@@ -1,0 +1,445 @@
+{
+  "power_armors": [
+    {
+      "refr_fid": 2398599,
+      "furn_type": "PowerArmorFurnitureT60_AtomCat_NoHelmet",
+      "suit_label": "T-60 Power Armor",
+      "x": 38781.8,
+      "y": -71935.1,
+      "near_name": "Atom Cats Garage",
+      "near_dist_m": 14
+    },
+    {
+      "refr_fid": 2164743,
+      "furn_type": "LvlPowerArmorFurniture",
+      "suit_label": "Leveled Power Armor (Hel rustning, skalar med din Level — X-01 vid Lv 28+!)",
+      "x": 29854.3,
+      "y": -11186.9,
+      "near_name": "35 Court",
+      "near_dist_m": 17
+    },
+    {
+      "refr_fid": 1479719,
+      "furn_type": "LvlPowerArmorFurniturePartialNoCore",
+      "suit_label": "Leveled Power Armor (Delvis rustning, skalar med din Level)",
+      "x": -47479.8,
+      "y": 96614.0,
+      "near_name": "Robotics Disposal Ground",
+      "near_dist_m": 94
+    },
+    {
+      "refr_fid": 225507,
+      "furn_type": "PowerArmorFurnitureT45_NoCore_Partial_Dmg50",
+      "suit_label": "T-45 Power Armor",
+      "x": -55701.2,
+      "y": 68382.9,
+      "near_name": "Museum of Freedom",
+      "near_dist_m": 34
+    },
+    {
+      "refr_fid": 1990542,
+      "furn_type": "LvlPowerArmorFurniturePartialNoCore",
+      "suit_label": "Leveled Power Armor (Delvis rustning, skalar med din Level)",
+      "x": 14511.9,
+      "y": 32483.8,
+      "near_name": "Poseiden Energy Turbine #18-F",
+      "near_dist_m": 70
+    },
+    {
+      "refr_fid": 553958,
+      "furn_type": "BoSPowerArmorFurnitureKnight",
+      "suit_label": "Brotherhood T-60 Power Armor",
+      "x": 24217.5,
+      "y": 47409.0,
+      "near_name": "Med-Tek Research",
+      "near_dist_m": 102
+    },
+    {
+      "refr_fid": 1389252,
+      "furn_type": "LvlPowerArmorFurniture",
+      "suit_label": "Leveled Power Armor (Hel rustning, skalar med din Level — X-01 vid Lv 28+!)",
+      "x": 33375.4,
+      "y": 6710.3,
+      "near_name": "Pizza Parlour",
+      "near_dist_m": 67
+    },
+    {
+      "refr_fid": 1388849,
+      "furn_type": "LvlPowerArmorFurniturePartial",
+      "suit_label": "Leveled Power Armor (Delvis rustning, skalar med din Level)",
+      "x": 47513.7,
+      "y": 47288.5,
+      "near_name": "Finch Farm",
+      "near_dist_m": 109
+    },
+    {
+      "refr_fid": 1387185,
+      "furn_type": "LvlPowerArmorFurniture",
+      "suit_label": "Leveled Power Armor (Hel rustning, skalar med din Level — X-01 vid Lv 28+!)",
+      "x": 35187.2,
+      "y": 39760.5,
+      "near_name": "National Guard Training Yard",
+      "near_dist_m": 56
+    },
+    {
+      "refr_fid": 1388359,
+      "furn_type": "LvlPowerArmorFurnitureNoCore",
+      "suit_label": "Leveled Power Armor (Hel rustning, skalar med din Level — X-01 vid Lv 28+!)",
+      "x": 80481.6,
+      "y": 36873.4,
+      "near_name": "Nahant Sherrif's Department",
+      "near_dist_m": 129
+    },
+    {
+      "refr_fid": 1435098,
+      "furn_type": "LvlPowerArmorFurniturePartialNoCore",
+      "suit_label": "Leveled Power Armor (Delvis rustning, skalar med din Level)",
+      "x": 17865.5,
+      "y": -68349.7,
+      "near_name": "Neponset Park",
+      "near_dist_m": 85
+    },
+    {
+      "refr_fid": 1387208,
+      "furn_type": "LvlPowerArmorFurniture",
+      "suit_label": "Leveled Power Armor (Hel rustning, skalar med din Level — X-01 vid Lv 28+!)",
+      "x": 12715.2,
+      "y": -46091.0,
+      "near_name": "S. Boston Military Checkpoint",
+      "near_dist_m": 26
+    },
+    {
+      "refr_fid": 1435140,
+      "furn_type": "LvlPowerArmorFurniturePartialNoCore",
+      "suit_label": "Leveled Power Armor (Delvis rustning, skalar med din Level)",
+      "x": 4012.4,
+      "y": -55450.3,
+      "near_name": "Jamaica Plain",
+      "near_dist_m": 138
+    },
+    {
+      "refr_fid": 1387177,
+      "furn_type": "LvlPowerArmorFurniturePartial",
+      "suit_label": "Leveled Power Armor (Delvis rustning, skalar med din Level)",
+      "x": 72500.0,
+      "y": -4797.1,
+      "near_name": "Nordhagen Beach",
+      "near_dist_m": 166
+    },
+    {
+      "refr_fid": 1387167,
+      "furn_type": "LvlPowerArmorFurniturePartial",
+      "suit_label": "Leveled Power Armor (Delvis rustning, skalar med din Level)",
+      "x": -83503.7,
+      "y": 21693.5,
+      "near_name": "Federal Ration Stockpile",
+      "near_dist_m": 22
+    },
+    {
+      "refr_fid": 1901423,
+      "furn_type": "LvlPowerArmorFurniturePartial",
+      "suit_label": "Leveled Power Armor (Delvis rustning, skalar med din Level)",
+      "x": -75468.8,
+      "y": 1025.1,
+      "near_name": "Fiddler's Green Trailer Estates",
+      "near_dist_m": 23
+    },
+    {
+      "refr_fid": 1373655,
+      "furn_type": "LvlPowerArmorFurniture",
+      "suit_label": "Leveled Power Armor (Hel rustning, skalar med din Level — X-01 vid Lv 28+!)",
+      "x": -37686.4,
+      "y": 17057.8,
+      "near_name": "College Square",
+      "near_dist_m": 118
+    },
+    {
+      "refr_fid": 1435105,
+      "furn_type": "LvlPowerArmorFurniturePartial",
+      "suit_label": "Leveled Power Armor (Delvis rustning, skalar med din Level)",
+      "x": -49779.6,
+      "y": 40975.7,
+      "near_name": "Drumlin Diner",
+      "near_dist_m": 202
+    },
+    {
+      "refr_fid": 1434683,
+      "furn_type": "LvlPowerArmorFurniturePartial",
+      "suit_label": "Leveled Power Armor (Delvis rustning, skalar med din Level)",
+      "x": -10343.0,
+      "y": 28106.3,
+      "near_name": "Wattz Consumer Electronics",
+      "near_dist_m": 96
+    },
+    {
+      "refr_fid": 1373656,
+      "furn_type": "LvlPowerArmorFurniturePartial",
+      "suit_label": "Leveled Power Armor (Delvis rustning, skalar med din Level)",
+      "x": -16587.6,
+      "y": 54209.3,
+      "near_name": "Rotten Landfill",
+      "near_dist_m": 147
+    },
+    {
+      "refr_fid": 1433927,
+      "furn_type": "LvlPowerArmorFurniturePartial",
+      "suit_label": "Leveled Power Armor (Delvis rustning, skalar med din Level)",
+      "x": -17143.5,
+      "y": 90788.5,
+      "near_name": "Tenpines Bluff",
+      "near_dist_m": 76
+    },
+    {
+      "refr_fid": 1753091,
+      "furn_type": "LvlPowerArmorFurnitureRaider",
+      "suit_label": "Raider Power Armor",
+      "x": -69851.0,
+      "y": -115015.9,
+      "near_name": "Cave",
+      "near_dist_m": 40
+    },
+    {
+      "refr_fid": 1860832,
+      "furn_type": "LvlPowerArmorFurniturePartial",
+      "suit_label": "Leveled Power Armor (Delvis rustning, skalar med din Level)",
+      "x": -67721.1,
+      "y": -36877.0,
+      "near_name": "Mass Pike Interchange",
+      "near_dist_m": 37
+    },
+    {
+      "refr_fid": 1479827,
+      "furn_type": "LvlPowerArmorFurniturePartialNoCore",
+      "suit_label": "Leveled Power Armor (Delvis rustning, skalar med din Level)",
+      "x": -85389.3,
+      "y": -60036.7,
+      "near_name": "Natick Police Department",
+      "near_dist_m": 171
+    },
+    {
+      "refr_fid": 1388778,
+      "furn_type": "LvlPowerArmorFurniturePartialNoCore",
+      "suit_label": "Leveled Power Armor (Delvis rustning, skalar med din Level)",
+      "x": -88668.5,
+      "y": -18443.7,
+      "near_name": "Greater Mass Blood Clinic",
+      "near_dist_m": 92
+    },
+    {
+      "refr_fid": 1479572,
+      "furn_type": "LvlPowerArmorFurniturePartial",
+      "suit_label": "Leveled Power Armor (Delvis rustning, skalar med din Level)",
+      "x": -77676.2,
+      "y": -25562.1,
+      "near_name": "Mass Pike Interchange",
+      "near_dist_m": 179
+    },
+    {
+      "refr_fid": 1435139,
+      "furn_type": "LvlPowerArmorFurniturePartialNoCore",
+      "suit_label": "Leveled Power Armor (Delvis rustning, skalar med din Level)",
+      "x": -3466.1,
+      "y": -95469.6,
+      "near_name": "Murkwater Construction Site",
+      "near_dist_m": 123
+    }
+  ],
+  "settlements": [
+    {
+      "refr_fid": 2033425,
+      "edid": "FensRaiderCampWorkshopRef",
+      "x": -20706.6,
+      "y": -18532.1,
+      "name": "Hangman's Alley"
+    },
+    {
+      "refr_fid": 1999338,
+      "edid": "Farm05WorkshopRef",
+      "x": -35732.8,
+      "y": -91515.2,
+      "name": "Somerville Place"
+    },
+    {
+      "refr_fid": 119010,
+      "edid": "StarlightDriveinWorkshopRef",
+      "x": -40650.2,
+      "y": 60418.4,
+      "name": "Starlight Drive In"
+    },
+    {
+      "refr_fid": 1495694,
+      "edid": "MurkwaterConstructionSiteWorkshopREF",
+      "x": 5143.5,
+      "y": -95302.8,
+      "name": "Murkwater Construction Site"
+    },
+    {
+      "refr_fid": 1463509,
+      "edid": "SunshineTidingsWorkshopREF",
+      "x": -85924.7,
+      "y": 38877.2,
+      "name": "Sunshine Tidings Co-op"
+    },
+    {
+      "refr_fid": 1463503,
+      "edid": "JamaicaPlainWorkshopREF",
+      "x": 8712.4,
+      "y": -65830.3,
+      "name": "Jamaica Plain"
+    },
+    {
+      "refr_fid": 1463485,
+      "edid": "CroupManorWorkshopREF",
+      "x": 90857.6,
+      "y": 37769.9,
+      "name": "Croup Manor"
+    },
+    {
+      "refr_fid": 1463480,
+      "edid": "KingsportLighthouseWorkshopREF",
+      "x": 90560.9,
+      "y": 60331.7,
+      "name": "Kingsport Lighthouse"
+    },
+    {
+      "refr_fid": 1458977,
+      "edid": "EgretToursMarinaWorkshopREF",
+      "x": -30583.1,
+      "y": -64083.1,
+      "name": "Egret Tours Marina"
+    },
+    {
+      "refr_fid": 1449803,
+      "edid": "SpectacleIslandWorkshopRef",
+      "x": 76494.5,
+      "y": -64030.7,
+      "name": "Spectacle Island"
+    },
+    {
+      "refr_fid": 1268368,
+      "edid": "TaffingtonBoatHouseWorkshopREF",
+      "x": 6170.0,
+      "y": 46319.4,
+      "name": "Taffington Boathouse"
+    },
+    {
+      "refr_fid": 918789,
+      "edid": "CovenantWorkshopRef",
+      "x": -6392.3,
+      "y": 46395.6,
+      "name": "Covenant"
+    },
+    {
+      "refr_fid": 104790,
+      "edid": "BunkerHillWorkshop",
+      "x": 17321.8,
+      "y": 13151.2,
+      "name": "Bunker Hill"
+    },
+    {
+      "refr_fid": 456133,
+      "edid": "AbernathyFarmWorkshop",
+      "x": -76967.4,
+      "y": 67777.9,
+      "name": "Abernathy Farm"
+    },
+    {
+      "refr_fid": 421558,
+      "edid": "CastleWorkshopRef",
+      "x": 49563.1,
+      "y": -46795.1,
+      "name": "The Castle"
+    },
+    {
+      "refr_fid": 347054,
+      "edid": "RedRocketWorkshopREF",
+      "x": -70384.3,
+      "y": 79520.0,
+      "name": "Red Rocket Truck Stop"
+    },
+    {
+      "refr_fid": 150054,
+      "edid": "RelayTowerZimonjaWorkshopREFDUPLICATE000",
+      "x": -10832.6,
+      "y": 100275.7,
+      "name": "Outpost Zimonja"
+    },
+    {
+      "refr_fid": 151806,
+      "edid": "SanctuaryWorkshopREF",
+      "x": -79047.5,
+      "y": 89586.5,
+      "name": "Sanctuary"
+    },
+    {
+      "refr_fid": 635279,
+      "edid": "GraygardenWorkshopRef",
+      "x": -47565.0,
+      "y": 16621.5,
+      "name": "Graygarden"
+    },
+    {
+      "refr_fid": 635287,
+      "edid": "SlogWorkshopRef",
+      "x": 50747.3,
+      "y": 70409.8,
+      "name": "The Slog"
+    },
+    {
+      "refr_fid": 635293,
+      "edid": "FinchFarmWorkshopRef",
+      "x": 55392.0,
+      "y": 47605.3,
+      "name": "Finch Farm"
+    },
+    {
+      "refr_fid": 635301,
+      "edid": "WarwickHomesteadWorkshopRef",
+      "x": 56641.0,
+      "y": -76524.3,
+      "name": "Warwick Homestead"
+    },
+    {
+      "refr_fid": 635308,
+      "edid": "Farm01WorkshopRef",
+      "x": -22190.0,
+      "y": 89346.0,
+      "name": "Tenpines Bluff"
+    },
+    {
+      "refr_fid": 635326,
+      "edid": "Farm02WorkshopRef",
+      "x": 64136.3,
+      "y": 3531.7,
+      "name": "Nordhagen Beach"
+    },
+    {
+      "refr_fid": 635345,
+      "edid": "Farm03WorkshopRef",
+      "x": -45666.4,
+      "y": -4482.4,
+      "name": "Oberland Station"
+    },
+    {
+      "refr_fid": 635355,
+      "edid": "Farm04WorkshopRef",
+      "x": 38521.2,
+      "y": 31611.4,
+      "name": "County Crossing"
+    },
+    {
+      "refr_fid": 635377,
+      "edid": "Farm06WorkshopRef",
+      "x": 29790.3,
+      "y": 66834.8,
+      "name": "Greentop Nursery"
+    },
+    {
+      "refr_fid": 1476933,
+      "edid": "POICoastalCottageWorkshopRef",
+      "x": 69546.2,
+      "y": 88423.6,
+      "name": "Coastal Cottage"
+    }
+  ]
+}
