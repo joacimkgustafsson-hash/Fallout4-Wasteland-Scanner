@@ -17,7 +17,10 @@
       "special_book",
       "mag_hotrod_1",
       "uniq_fatman_rdg",
-      "uniq_bigjim"
+      "uniq_bigjim",
+      "mag_total_hack_1",
+      "mag_awesome_skylanes",
+      "mag_junktown_mystic"
     ]
   },
   "unlocked_by_char": {
@@ -39,7 +42,15 @@
       8562,
       1668762,
       471738,
-      494011
+      494011,
+      1209734,
+      1174124,
+      2205487,
+      466385,
+      1683106,
+      1683166,
+      407398,
+      407423
     ]
   },
   "claimed_pa_by_char": {

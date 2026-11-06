@@ -2789,5 +2789,123 @@
         "level": "Expert"
       }
     ]
+  },
+  "mystic_pines": {
+    "coords": {
+      "x": -24233.2,
+      "y": 46668.5
+    },
+    "locks": [
+      {
+        "refr_fid": 2205487,
+        "kind": "Door",
+        "name": "Källardörr till generatorn (Fusion Core)",
+        "level": "Expert"
+      },
+      {
+        "refr_fid": 466385,
+        "kind": "Door",
+        "name": "Säkerhetsgaller",
+        "level": "Expert"
+      }
+    ]
+  },
+  "fort_strong": {
+    "coords": {
+      "x": 76976.0,
+      "y": -17488.0
+    },
+    "locks": []
+  },
+  "boston_common": {
+    "coords": {
+      "x": 12705.6,
+      "y": -17196.1
+    },
+    "locks": []
+  },
+  "mass_pike_interchange": {
+    "coords": {
+      "x": -69224.6,
+      "y": -34810.9
+    },
+    "locks": []
+  },
+  "hyde_park": {
+    "coords": {
+      "x": 7100.9,
+      "y": -75153.4
+    },
+    "locks": []
+  },
+  "greater_mass_blood_clinic": {
+    "coords": {
+      "x": -87589.7,
+      "y": -12080.7
+    },
+    "locks": []
+  },
+  "big_johns_salvage": {
+    "coords": {
+      "x": 4970.4,
+      "y": -44640.0
+    },
+    "locks": []
+  },
+  "four_leaf_fishpacking": {
+    "coords": {
+      "x": 33400.3,
+      "y": -32500.0
+    },
+    "locks": []
+  },
+  "west_roxbury_station": {
+    "coords": {
+      "x": -7894.2,
+      "y": -63110.2
+    },
+    "locks": []
+  },
+  "poseidon_energy_turbine": {
+    "coords": {
+      "x": 10177.8,
+      "y": 30224.1
+    },
+    "locks": []
+  },
+  "general_atomics_factory": {
+    "coords": {
+      "x": 27806.3,
+      "y": -36407.8
+    },
+    "locks": []
+  },
+  "reeb_marina": {
+    "coords": {
+      "x": 58176.0,
+      "y": 37760.0
+    },
+    "locks": []
+  },
+  "trinity_plaza": {
+    "coords": {
+      "x": 1342.8,
+      "y": -22208.7
+    },
+    "locks": []
+  },
+  "wrvr_broadcast_station": {
+    "coords": {
+      "x": -39728.0,
+      "y": -56840.0
+    },
+    "locks": []
+  },
+  "fiddlers_green": {
+    "coords": {
+      "x": -76395.4,
+      "y": -294.5
+    },
+    "locks": []
   }
 }

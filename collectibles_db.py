@@ -881,6 +881,13 @@ COLLECTIBLES_LOCATIONS = [
                 "title": "Kellogg's Pistol (.44 Revolver)",
                 "effect": "Fyller på alla dina Action Points vid en Critical Hit!",
                 "where": "Plockas från Kellogg när du besegrar honom."
+            },
+            {
+                "id": "mag_robcofun_pipfall",
+                "type": "magazine",
+                "title": "RobCo Fun (Pip-Fall Minispel!)",
+                "effect": "Spelbart Pip-Boy minispel på holotape (Pip-Fall)",
+                "where": "I sovrummet precis intill Kelloggs rum (Fort Hagen Command Center / FortHagen02) – under nattduksbordet på golvet."
             }
         ]
     },
@@ -2036,6 +2043,238 @@ COLLECTIBLES_LOCATIONS = [
                 "where": "På skrivbordet i kontorsdelen av den stora lagerlokalen (där nyckeln till lastbilssläpen också ligger)."
             }
         ]
+    },
+    {
+        "id": "mystic_pines",
+        "name": "Mystic Pines",
+        "aliases": ["Mystic Pines", "MysticPinesExt", "MysticPines01"],
+        "region": "Lexington (North)",
+        "items": [
+            {
+                "id": "mag_junktown_mystic",
+                "type": "magazine",
+                "title": "Tales of a Junktown Jerky Vendor #5",
+                "effect": "Permanenta rabatter hos alla försäljare i Commonwealth!",
+                "where": "Inne i ålderdomshemmet: i sällskapsrummet precis norr om huvudentrén, på sideboard-bordet bredvid TV:n och oljelampan mot västra väggen."
+            },
+            {
+                "id": "item_fusion_core_mystic",
+                "type": "special",
+                "title": "Fusion Core (i källargeneratorn)",
+                "effect": "100% laddad Fusion Core för Power Armor / Gatling Laser",
+                "where": "I källaren bakom den låsta blå dörren (Expert/Advanced) – sitter monterad i den stora gröna generatorn."
+            }
+        ]
+    },
+    {
+        "id": "fort_strong",
+        "name": "Fort Strong",
+        "aliases": ["Fort Strong", "FortStrong01", "FortStrongExt"],
+        "region": "Boston Harbor (Östra öarna)",
+        "items": [
+            {
+                "id": "mag_covert_strong",
+                "type": "magazine",
+                "title": "U.S. Covert Operations Manual #5",
+                "effect": "Svårare att upptäckas när du smyger",
+                "where": "I generalens hörn-kontor på bottenvåningen – på det stora metallskrivbordet bredvid terminalen."
+            }
+        ]
+    },
+    {
+        "id": "boston_common",
+        "name": "Boston Common",
+        "aliases": ["Boston Common", "Parkman Bandstand", "Vault114Ext"],
+        "region": "Central Boston",
+        "items": [
+            {
+                "id": "mag_grognak_boston_common",
+                "type": "magazine",
+                "title": "Grognak the Barbarian #6",
+                "effect": "+5% kritisk skada med närstridsvapen",
+                "where": "Inne i musikpaviljongen (Parkman Bandstand) mitt i parken – på golvet bredvid ett skelett."
+            }
+        ]
+    },
+    {
+        "id": "mass_pike_interchange",
+        "name": "Mass Pike Interchange",
+        "aliases": ["Mass Pike Interchange", "MassPikeInterchangeExt04"],
+        "region": "Western Commonwealth (Gunner-fäste på motorvägen)",
+        "items": [
+            {
+                "id": "mag_grognak_masspike",
+                "type": "magazine",
+                "title": "Grognak the Barbarian #7",
+                "effect": "+5% kritisk skada med närstridsvapen",
+                "where": "Uppe i Gunner-lägret på den upphöjda motorvägen (ta den gula hissen upp) – inne i baracken på toalettstolen."
+            }
+        ]
+    },
+    {
+        "id": "hyde_park",
+        "name": "Hyde Park",
+        "aliases": ["Hyde Park", "HydeParkExt"],
+        "region": "Southern Commonwealth",
+        "items": [
+            {
+                "id": "mag_grognak_hydepark",
+                "type": "magazine",
+                "title": "Grognak the Barbarian #9",
+                "effect": "+5% kritisk skada med närstridsvapen",
+                "where": "I det sydvästra trähuset på styltor som Raiderna byggt ovanför vattnet – på bordet bredvid sovsäcken."
+            }
+        ]
+    },
+    {
+        "id": "greater_mass_blood_clinic",
+        "name": "Greater Mass Blood Clinic",
+        "aliases": ["Greater Mass Blood Clinic", "GreaterMassBloodClinicExt02"],
+        "region": "Western Commonwealth",
+        "items": [
+            {
+                "id": "mag_msj_bloodclinic",
+                "type": "magazine",
+                "title": "Massachusetts Surgical Journal #7",
+                "effect": "+2% limb damage",
+                "where": "På skrivbordet i kontoret på övervåningen (lås upp dörren via terminalen intill)."
+            }
+        ]
+    },
+    {
+        "id": "big_johns_salvage",
+        "name": "Big John's Salvage",
+        "aliases": ["Big John's Salvage", "BigJohnsSalvageExt04"],
+        "region": "South Boston / Dorchester",
+        "items": [
+            {
+                "id": "mag_junktown_bigjohn",
+                "type": "magazine",
+                "title": "Tales of a Junktown Jerky Vendor #1",
+                "effect": "Bättre priser hos alla försäljare permanent!",
+                "where": "I det lilla träskjulet/kontoret på andra våningen ovanför bilskroten – på skrivbordet."
+            }
+        ]
+    },
+    {
+        "id": "four_leaf_fishpacking",
+        "name": "Four Leaf Fishpacking Plant",
+        "aliases": ["Four Leaf Fishpacking Plant", "FourLeafFishpacking01"],
+        "region": "South Boston",
+        "items": [
+            {
+                "id": "mag_junktown_fourleaf",
+                "type": "magazine",
+                "title": "Tales of a Junktown Jerky Vendor #2",
+                "effect": "Bättre priser hos alla försäljare permanent!",
+                "where": "I källarens omklädningsrum i västra flygeln – på en bänk mellan plåtskåpen bredvid rullbandet."
+            }
+        ]
+    },
+    {
+        "id": "west_roxbury_station",
+        "name": "West Roxbury Station",
+        "aliases": ["West Roxbury Station", "WestRoxburyStation01"],
+        "region": "Southwestern Commonwealth",
+        "items": [
+            {
+                "id": "mag_tumblers_westroxbury",
+                "type": "magazine",
+                "title": "Tumblers Today #3",
+                "effect": "Lättare att dyrka lås",
+                "where": "I underhållsrummet bakom den låsta säkerhetsdörren nere vid tunnelbaneperrongen – på en plåthylla."
+            }
+        ]
+    },
+    {
+        "id": "poseidon_energy_turbine",
+        "name": "Poseiden Energy Turbine #18-F",
+        "aliases": ["Poseiden Energy Turbine #18-F", "PoseidonEnergyTurbineExt"],
+        "region": "North-Central Commonwealth",
+        "items": [
+            {
+                "id": "mag_tumblers_poseidon",
+                "type": "magazine",
+                "title": "Tumblers Today #5",
+                "effect": "Lättare att dyrka lås",
+                "where": "På metallhyllan i det upphöjda kontrollrummet ovanför turbinerna."
+            }
+        ]
+    },
+    {
+        "id": "general_atomics_factory",
+        "name": "General Atomics Factory",
+        "aliases": ["General Atomics Factory", "Factory", "GeneralAtomicsFactory01"],
+        "region": "South Boston",
+        "items": [
+            {
+                "id": "mag_tesla_genatomics",
+                "type": "magazine",
+                "title": "Tesla Science Magazine #1",
+                "effect": "+5% kritisk skada med energivapen",
+                "where": "I det centrala kontorsrummet på övervåningen – på metallskrivbordet bredvid terminalen."
+            }
+        ]
+    },
+    {
+        "id": "reeb_marina",
+        "name": "Reeb Marina",
+        "aliases": ["Reeb Marina", "ReebMarinaExt"],
+        "region": "Eastern Waterfront / Fort Strong-bukten",
+        "items": [
+            {
+                "id": "mag_tesla_reeb",
+                "type": "magazine",
+                "title": "Tesla Science Magazine #9",
+                "effect": "+5% kritisk skada med energivapen",
+                "where": "I den lilla lagerbyggnaden på arbetsbänken bredvid terminalen och Mister Handy-robotdelarna."
+            }
+        ]
+    },
+    {
+        "id": "trinity_plaza",
+        "name": "Trinity Plaza (Trinity Church)",
+        "aliases": ["Trinity Plaza", "Trinity Church", "TrinityChurch01", "TrinityPlaza01"],
+        "region": "Downtown Boston",
+        "items": [
+            {
+                "id": "mag_awesome_trinity",
+                "type": "magazine",
+                "title": "Astoundingly Awesome Tales #2",
+                "effect": "+5% skada mot Mirelurks och insekter",
+                "where": "Inne i Trinity Church (öster om tornet) – på predikstolen längst fram i kyrksalen."
+            }
+        ]
+    },
+    {
+        "id": "wrvr_broadcast_station",
+        "name": "WRVR Broadcast Station",
+        "aliases": ["WRVR Broadcast Station", "WRVRBroadcastCenter01"],
+        "region": "Western River / Coast Guard",
+        "items": [
+            {
+                "id": "mag_live_love_wrvr",
+                "type": "magazine",
+                "title": "Live & Love #3",
+                "effect": "Companions har +10 bärkapacitet och gör mer skada",
+                "where": "Inne i själva radiostudion vid mikrofonbordet där George Cooper sänder."
+            }
+        ]
+    },
+    {
+        "id": "fiddlers_green",
+        "name": "Fiddler's Green Trailer Estates",
+        "aliases": ["Fiddler's Green Trailer Estates", "FiddlersGreenExt"],
+        "region": "Western Commonwealth (nära Fort Hagen)",
+        "items": [
+            {
+                "id": "mag_live_love_fiddlers",
+                "type": "magazine",
+                "title": "Live & Love #4",
+                "effect": "+25% mer hälsa när du dricker alkohol",
+                "where": "Inne i husvagnen längst norrut i parken (med ett kassaskåp och skelett i sängen) – på sidobordet."
+            }
+        ]
     }
 ]
 
@@ -2114,6 +2353,7 @@ ITEM_FORMIDS = {
     "mag_junktown_3":         {"book_fid": 0x092A66, "refr_fid": 0x180A2B},  # Longneck Lukowski's Cannery
     "mag_junktown_4":         {"book_fid": 0x092A6A, "refr_fid": 0x049830},  # Wreck of the FMS Northern Star
     "mag_junktown_5":         {"book_fid": 0x092A68, "refr_fid": 0x185CDF},  # Gwinnett Brewery
+    "mag_junktown_mystic":    {"book_fid": 0x092A67, "refr_fid": 0x185CBC},  # Mystic Pines
 
     "mag_tesla_1":            {"book_fid": 0x092A78, "refr_fid": 0x184D96},  # ArcJet Systems
     "mag_tesla_2":            {"book_fid": 0x092A7B, "refr_fid": 0x185CB4},  # Mahkra Fishpacking
@@ -2189,6 +2429,23 @@ ITEM_FORMIDS = {
 
     "mag_la_coiffe_1":        {"book_fid": 0x09473E, "refr_fid": 0x184D89},  # Fallon's Department Store
     "mag_la_coiffe_2":        {"book_fid": 0x1C63ED, "refr_fid": 0x240CFD},  # Charlestown Laundromat
+
+    # Additional magazines
+    "mag_covert_strong":          {"book_fid": 0x08E73B, "refr_fid": 0x184DAE},  # Fort Strong
+    "mag_grognak_boston_common":  {"book_fid": 0x08E746, "refr_fid": 0x185CDB},  # Boston Common
+    "mag_grognak_masspike":       {"book_fid": 0x08E747, "refr_fid": 0x185CB7},  # Mass Pike Interchange
+    "mag_grognak_hydepark":       {"book_fid": 0x08E749, "refr_fid": 0x184DBE},  # Hyde Park
+    "mag_msj_bloodclinic":        {"book_fid": 0x08E750, "refr_fid": 0x184DB6},  # Greater Mass Blood Clinic
+    "mag_junktown_bigjohn":       {"book_fid": 0x092A63, "refr_fid": 0x184D8D},  # Big John's Salvage
+    "mag_junktown_fourleaf":      {"book_fid": 0x092A64, "refr_fid": 0x184DAF},  # Four Leaf Fishpacking Plant
+    "mag_tumblers_westroxbury":   {"book_fid": 0x092A70, "refr_fid": 0x03ECEA},  # West Roxbury Station
+    "mag_tumblers_poseidon":      {"book_fid": 0x092A72, "refr_fid": 0x185CC7},  # Poseiden Energy Turbine #18-F
+    "mag_tesla_genatomics":       {"book_fid": 0x092A79, "refr_fid": 0x2212FD},  # General Atomics Factory
+    "mag_tesla_reeb":             {"book_fid": 0x092A80, "refr_fid": 0x185CCC},  # Reeb Marina
+    "mag_awesome_trinity":        {"book_fid": 0x1696A7, "refr_fid": 0x23B4FA},  # Trinity Plaza (Trinity Church)
+    "mag_robcofun_pipfall":       {"book_fid": 0x184DC4, "refr_fid": 0x249C80},  # Fort Hagen Command Center
+    "mag_live_love_wrvr":         {"book_fid": 0x184DC6, "refr_fid": 0x184DC5},  # WRVR Broadcast Station
+    "mag_live_love_fiddlers":     {"book_fid": 0x185CC2, "refr_fid": 0x185CC3},  # Fiddler's Green Trailer Estates
 
     # Unique Weapons & Equipment (static REFRs + CustomItemQuest dynamic named instances)
     "uniq_fatman_rdg":        {"refr_fid": 0x1C1450, "any_cf": True},         # Fat Man at Robotics Disposal Ground

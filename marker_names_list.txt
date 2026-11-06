@@ -1,0 +1,314 @@
+35 Court
+Abandoned Shack
+Abernathy Farm
+Andrew Station
+Apartment
+ArcJet Systems
+Atlantic Offices
+Atom Cats Garage
+BADTFL Regional Office
+Back Alley Camp
+Back Street Apparel
+Beantown Brewery
+Bedford Station
+Big John's Salvage
+Boston Airport
+Boston Airport Ruins
+Boston Bugle Building
+Boston Common
+Boston Mayoral Shelter
+Boston Police Rationing Site
+Boston Public Library
+Boxing Gym
+Boylston Club
+Breakheart Banks
+Bridgeway Trust
+Brookline Building
+Bunker Hill
+C.I.T. Ruins
+Cabot House
+Cambridge Academic Center
+Cambridge Baseball Diamond
+Cambridge Campus Diner
+Cambridge Church
+Cambridge Construction Site
+Cambridge Crater
+Cambridge Graveyard
+Cambridge Hardware Store
+Cambridge Police Station
+Cambridge Polymer Labs
+Cambridge Raider Base
+Cambridge Warehouse
+Camp Kendall
+Campus Law Offices
+Capsized Factory
+Cave
+Cave
+Charles View Amphitheater
+Chestnut Hillock Reservoir
+Christopher Columbus Park
+Coast Guard Pier
+Coastal Cottage
+College Square
+Collegiate Administration Building
+Combat Zone
+Commonwealth Bank
+Concord
+Corvega Assembly Plant
+County Crossing
+Covenant
+Crater House
+Crater of Atom
+Croup Manor
+Custom House Tower
+Cutler Bend
+D.B. Technical High School
+Dark Hollow Pond
+Dartmouth Professional Building
+Decayed Reactor Site
+Decrepit Factory
+Diamond City
+Diamond City Market
+Dorchester Heights Monument
+Drumlin Diner
+Dunwich Borers
+East Boston Police Station
+East Boston Preparatory School
+East C.I.T. Raider Camp
+Easy City Downs
+Edge of the Glowing Sea
+Egret Tours Marina
+Electrical Hobbyist's Club
+Evans Way Cul-de-Sac
+Factory
+Fairline Hill Estates
+Fallen Skybridge
+Fallon's Department Store
+Faneuil Hall
+Federal Ration Stockpile
+Federal Supply Cache 84NE
+Federal Surveillance Center K-21B
+Fens Street Sewer
+Fiddler's Green Trailer Estates
+Finch Farm
+Flagon Tunnel
+Footbridge Camp
+Forest Grove Marsh
+Forgotten Church
+Fort Hagen
+Fort Hagen Filling Station
+Fort Hagen Satellite Array
+Fort Strong
+Founder's Triangle
+Four Leaf Fishpacking Plant
+Fraternal Post 115
+Freeway Pileup
+Garden Terrace
+General Atomics Factory
+General Atomics Galleria
+Gibson Point Pier
+Goodneighbor
+Gorski Cabin
+Graygarden
+Greater Mass Blood Clinic
+Greenetech Genetics
+Greentop Nursery
+Gunners Plaza
+Gwinnett Brewery
+HalluciGen, Inc.
+Hangman's Alley
+Harbormaster Hotel
+Hardware Town
+Hawthorne Estate
+Haymarket Mall
+Hesters Consumer Robotics
+Holy Mission Congregation
+Home Plate
+Hopesmarch Pentecostal Church
+Hub 360
+Hub City Auto Wreckers
+Hubris Comics
+Hugo's Hole
+Hyde Park
+Irish Pride Industries Shipyard
+Ivan's
+Jalbert Brothers Disposal
+Jamaica Plain
+Jimbo's Tower
+Kendall Hospital
+Kendall Parking Garage
+Kingsport Lighthouse
+L Street Bathhouse
+Lake Cochituate
+Lake Quannapowitt
+Layton Towers
+Lexington
+Lexington Apartments
+Liberitalia
+Lil' Gentry Playground
+Listening Post Bravo
+Lonely Chapel
+Long Wharf
+Longneck Lukowski's Cannery
+Lynn Pier Parking
+Lynn Woods
+Mahkra Fishpacking
+Major Crossroad
+Malden Center
+Malden Middle School
+Marlborough House
+Mass Bay Medical Center
+Mass Fusion Building
+Mass Fusion Containment Shed
+Mass Fusion Disposal Site
+Mass Fusion Executive Suite
+Mass Gravel & Sand
+Mass Pike Interchange
+Mass Pike Tunnel East
+Mass Pike Tunnel West
+Massachusetts State House
+Mean Pastries
+Med-Tek Research
+Medford Memorial Hospital
+Medical Center Metro
+Mercer Safehouse
+Milton General Hospital
+Monsignor Plaza
+Murkwater Construction Site
+Museum of Freedom
+Museum of Witchcraft
+Mystic Pines
+NH&M Freight Depot
+Nahant Chapel
+Nahant Oceanological Society
+Nahant Sherrif's Department
+Nahant Wharf
+Natick Banks
+Natick Police Department
+National Guard Training Yard
+Navy Yard
+Neponset Park
+Nordhagen Beach
+North End Graveyard
+Oakwood Residences
+Oberland Station
+Old Corner Bookstore
+Old Granary Burying Ground
+Old Gullet Sinkhole
+Old North Church
+Outpost Zimonja
+O�Neill Family Manufacturing
+Park Street Station
+Parkview Apartments
+Parsons Creamery
+Parsons State Insane Asylum
+Paul Revere House
+Peabody House
+Pickman Gallery
+Pizza Parlour
+Police Precinct 8
+Poseiden Energy Turbine #18-F
+Poseidon Energy
+Poseidon Reservoir
+Postal Square
+Prost Bar
+Quincy Police Station
+Quincy Quarries
+Quincy Ruins
+Radio Tower 3SM-U81
+Raider Alleyway Outpost
+Raider Drug Den
+Railroad HQ
+Ranger Cabin
+Recon Bunker Theta
+Red Rocket Truck Stop
+Reeb Marina
+Relay Tower 0BB-915
+Relay Tower 0DB-521
+Relay Tower 0MC-810
+Relay Tower 0SC-527
+Relay Tower 1DL-109
+Revere Beach Station
+Revere Satellite Array
+Roadside Pines Motel
+Robotics Disposal Ground
+Robotics Pioneer Park
+Rocky Cave
+Rocky Narrows Park
+Rook Family House
+Rotten Landfill
+S. Boston Military Checkpoint
+Salem
+Sanctuary
+Sandy Coves Convalescent Home
+Saugus Ironworks
+Science Center Gift Shop
+Scrap Palace
+Sentinel Site
+Shaw High School
+Shenley's Oyster Bar
+Skylanes Flight 1665
+Skylanes Flight 1981
+Slocum's Joe Corporate HQ
+Somerville Place
+South Boston Graveyard
+South Boston High School
+South Boston Police Department
+South Fens Tower
+Spectacle Island
+Starlight Drive In
+Subway Station
+Suffolk County Charter School
+Sunshine Tidings Co-op
+Super Duper Mart
+Swan's Pond
+Taffington Boathouse
+Tenpines Bluff
+The Castle
+The Gwinnett Restaurant
+The Institute
+The Prydwen
+The Shamrock Taphouse
+The Slog
+Thicket Excavations
+Ticker Tape Lounge
+Ticonderoga
+Tower Apartments
+Trinity Plaza
+Trinity Tower
+Tucker Memorial Bridge
+USAF Satellite Station Olivia
+USS Constitution
+USS Constitution
+USS Constitution
+Union Man's Circle
+University Point
+Valenti Station
+Vault 111
+Vault 114
+Vault 75
+Vault 81
+Vault 81 Atrium
+Vault 95
+Vault-Tec Regional HQ
+Vertibird Wreckage
+WRVR Broadcast Station
+Walden Pond
+Warren Theater
+Warwick Homestead
+Water Street Apartments
+Wattz Consumer Electronics
+Waypoint Echo
+Weatherby Investment Trust
+Weatherby Savings & Loan
+West Everett Estates
+West Roxbury Station
+Westing Estate
+Weston Water Treatment Plant
+Wicked Shipping Fleet Lockup
+Wildwood Cemetery
+Wilson Atomatoys Corporate HQ
+Wilson Atomatoys Factory
+Wreck of the FMS Northern Star
+Wreck of the USS Riptide
+Yangtze

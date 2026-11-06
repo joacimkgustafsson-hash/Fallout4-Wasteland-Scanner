@@ -27,6 +27,7 @@ STATE_FILE = BASE_DIR / "collected_state.json"
 META_FILE = BASE_DIR / "locations_meta.json"
 MARKERS_FILE = BASE_DIR / "all_map_markers.json"
 PA_SETTLEMENTS_FILE = BASE_DIR / "power_armors_and_settlements.json"
+POI_LORE_FILE = BASE_DIR / "all_poi_lore.json"
 WORLDMAP_PNG = BASE_DIR / "worldmap.png"
 SAVES_DIR = Path(os.path.expanduser("~")) / "Documents" / "My Games" / "Fallout4" / "Saves"
 PORT = 8080
@@ -45,6 +46,13 @@ if MARKERS_FILE.exists():
         ALL_MAP_MARKERS = json.loads(MARKERS_FILE.read_text(encoding="utf-8"))
     except Exception:
         ALL_MAP_MARKERS = []
+
+ALL_POI_LORE: dict = {}
+if POI_LORE_FILE.exists():
+    try:
+        ALL_POI_LORE = json.loads(POI_LORE_FILE.read_text(encoding="utf-8"))
+    except Exception:
+        ALL_POI_LORE = {}
 
 PA_AND_SETTLEMENTS: dict = {"power_armors": [], "settlements": []}
 if PA_SETTLEMENTS_FILE.exists():
@@ -700,6 +708,70 @@ class RadarState:
                     }
                 )
 
+            # Build all_pois list (all 314 map markers with lore, coordinates, and live distance)
+            loc_by_name = {}
+            for el in enriched_locations:
+                loc_by_name[el["name"].strip().lower()] = el
+                for a in el.get("aliases", []):
+                    loc_by_name[a.strip().lower()] = el
+
+            all_pois_out = []
+            for m in ALL_MAP_MARKERS:
+                refr_fid = m["refr_fid"]
+                m_name = m["name"].strip()
+                lore_info = ALL_POI_LORE.get(str(refr_fid), {})
+                matched_el = loc_by_name.get(m_name.lower())
+
+                dist_m = None
+                direction = None
+                if px is not None and py is not None:
+                    dx = m["x"] - px
+                    dy = m["y"] - py
+                    dist_m = int(round(math.hypot(dx, dy) / 70.0))
+                    direction = compass_direction(dx, dy)
+
+                poi_id = matched_el["id"] if matched_el else f"poi_{refr_fid}"
+                items = matched_el["items"] if matched_el else []
+                locks = matched_el["locks"] if matched_el else []
+                rem_count = matched_el["remaining_count"] if matched_el else 0
+                lock_count = matched_el["locked_count"] if matched_el else 0
+
+                cat = lore_info.get("category", "Intressepunkt")
+                thr = lore_info.get("threat", "Måttlig")
+                ene = lore_info.get("enemies", "Okända")
+                lor = lore_info.get("lore", "")
+
+                all_pois_out.append(
+                    {
+                        "id": poi_id,
+                        "refr_fid": refr_fid,
+                        "name": m_name,
+                        "category": cat,
+                        "threat": thr,
+                        "enemies": ene,
+                        "lore": lor,
+                        "coords": {"x": m["x"], "y": m["y"]},
+                        "dist_m": dist_m,
+                        "direction": direction,
+                        "type": m.get("type", 0),
+                        "has_collectibles": bool(items),
+                        "items": items,
+                        "locks": locks,
+                        "remaining_count": rem_count,
+                        "locked_count": lock_count,
+                    }
+                )
+
+                if matched_el:
+                    matched_el["category"] = cat
+                    matched_el["threat"] = thr
+                    matched_el["enemies"] = ene
+                    matched_el["lore"] = lor
+
+            all_pois_out.sort(
+                key=lambda x: (x["dist_m"] is None, x["dist_m"] if x["dist_m"] is not None else 999999)
+            )
+
             # Sort by distance ascending (locations with known distance first!)
             enriched_locations.sort(
                 key=lambda x: (x["dist_m"] is None, x["dist_m"] if x["dist_m"] is not None else 999999)
@@ -792,6 +864,7 @@ class RadarState:
                     "total_collected": total_collected,
                 },
                 "locations": enriched_locations,
+                "all_pois": all_pois_out,
                 "power_armors": power_armors_out,
                 "settlements": settlements_out,
             }
@@ -1139,7 +1212,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
         <button style="padding:5px 10px; font-size:0.78rem;" onclick="zoomMap(0.74)">➖ Zooma ut</button>
         <button style="padding:5px 10px; font-size:0.78rem;" onclick="resetMapView()">🗺️ Hela kartan</button>
         <button id="btnPAMarkers" class="armed" style="padding:5px 10px; font-size:0.78rem;" onclick="togglePAMapMarkers()">🛡️ Power Armors: PÅ</button>
-        <button id="btnAllMarkers" style="padding:5px 10px; font-size:0.78rem;" onclick="toggleAllMapMarkers()">⚪ Alla 314 platser: AV</button>
+        <button id="btnAllMarkers" class="armed" style="padding:5px 10px; font-size:0.78rem;" onclick="toggleAllMapMarkers()">⚪ Alla 314 platser: PÅ</button>
       </div>
     </div>
     <div style="font-size:0.8rem; color:#9effb5; margin-bottom:8px; display:flex; flex-wrap:wrap; gap:12px;">
@@ -1149,7 +1222,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
       <span>🟣 <b>Power Armor (ohämtad)</b></span>
       <span>🏠 <b>Dina Settlements</b></span>
       <span>🔴 <b>Olåst Kassaskåp/Terminal</b></span>
-      <span><i>(Dra för att panorera • Tryck på en prick för att inspektera!)</i></span>
+      <span><i>(Dra för att panorera • <b>Nyp med två fingrar för att zooma</b> • Tryck på en prick för fälthandbok!)</i></span>
     </div>
     <div style="position:relative; width:100%; height:480px; border:1.5px solid var(--pip-green); border-radius:6px; overflow:hidden; background:#030b04; touch-action:none;">
       <canvas id="pipboyMapCanvas" style="width:100%; height:100%; display:block; cursor:grab;"></canvas>
@@ -1180,9 +1253,10 @@ HTML_PAGE = r"""<!DOCTYPE html>
     <div class="filter-tabs">
       <button id="tabUncollected" class="armed" onclick="setFilter('uncollected')">🧭 Närmast (Kvar att hämta)</button>
       <button id="tabPowerArmor" onclick="setFilter('power_armor')">🛡️ Power Armors (27)</button>
+      <button id="tabPoiLore" onclick="setFilter('poi_lore')">📜 Fälthandbok (314 POIs)</button>
       <button id="tabLocks" onclick="setFilter('locks')">🔐 Har Olåsta Lås / Terminaler</button>
       <button id="tabBobble" onclick="setFilter('bobblehead')">🎯 Bobbleheads (20)</button>
-      <button id="tabAll" onclick="setFilter('all')">🗺️ Alla platser</button>
+      <button id="tabAll" onclick="setFilter('all')">🗺️ Alla med loot</button>
     </div>
 
     <div id="locationsList" class="loc-grid"></div>
@@ -1222,7 +1296,7 @@ let mapLoaded = false;
 mapImg.onload = () => { mapLoaded = true; drawPipboyMap(); };
 
 let allMarkersData = [];
-let showAll314Markers = false;
+let showAll314Markers = true;
 let showPAMarkers = true;
 let showAllSettlements = false;
 fetch('/api/markers').then(r => r.json()).then(d => { allMarkersData = d.markers || []; drawPipboyMap(); }).catch(() => {});
@@ -1323,7 +1397,7 @@ function drawPipboyMap() {
     ctx.drawImage(mapImg, originX, originY, side, side);
   }
 
-  // Optional: Draw all 314 vanilla map markers in subtle green
+  // Draw all 314 vanilla map markers
   if (showAll314Markers && allMarkersData.length > 0) {
     ctx.font = '10px Consolas, monospace';
     for (const m of allMarkersData) {
@@ -1331,13 +1405,36 @@ function drawPipboyMap() {
       const sx = originX + uv.u * side;
       const sy = originY + uv.v * side;
       if (sx < -20 || sx > W + 20 || sy < -20 || sy > H + 20) continue;
-      ctx.fillStyle = 'rgba(34, 255, 85, 0.42)';
-      ctx.beginPath();
-      ctx.arc(sx, sy, 2.5, 0, Math.PI * 2);
-      ctx.fill();
-      if (mapZoom >= 3.0) {
-        ctx.fillStyle = 'rgba(180, 255, 200, 0.55)';
-        ctx.fillText(m.name, sx + 5, sy + 3);
+
+      const isSelected = (selectedMapLocId === `poi_${m.refr_fid}` || selectedMapLocId === m.name);
+
+      if (isSelected) {
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.arc(sx, sy, 7.5, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.fillStyle = '#22ff55';
+        ctx.beginPath();
+        ctx.arc(sx, sy, 4.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.font = 'bold 12px Consolas, monospace';
+        ctx.fillStyle = '#020c03';
+        ctx.fillText(m.name, sx + 9, sy + 4);
+        ctx.fillStyle = '#ffffff';
+        ctx.fillText(m.name, sx + 8, sy + 3);
+        ctx.font = '10px Consolas, monospace';
+      } else {
+        ctx.fillStyle = 'rgba(34, 255, 85, 0.45)';
+        ctx.beginPath();
+        ctx.arc(sx, sy, 2.8, 0, Math.PI * 2);
+        ctx.fill();
+        if (mapZoom >= 2.8) {
+          ctx.fillStyle = 'rgba(180, 255, 200, 0.65)';
+          ctx.fillText(m.name, sx + 5, sy + 3);
+        }
       }
     }
   }
@@ -1494,14 +1591,19 @@ function initMapInteractions() {
   const canvas = document.getElementById('pipboyMapCanvas');
   if (!canvas) return;
 
+  let isPinching = false;
+  let startPinchDist = 0;
+  let startPinchZoom = 1.0;
+
   function onPointerDown(x, y) {
+    if (isPinching) return;
     isDraggingMap = true;
     dragMoved = false;
     dragStartX = x;
     dragStartY = y;
   }
   function onPointerMove(x, y) {
-    if (!isDraggingMap) return;
+    if (isPinching || !isDraggingMap) return;
     const dx = x - dragStartX;
     const dy = y - dragStartY;
     if (Math.hypot(dx, dy) > 5) dragMoved = true;
@@ -1513,9 +1615,10 @@ function initMapInteractions() {
     drawPipboyMap();
   }
   function onPointerUp(x, y) {
+    if (isPinching) return;
     if (!isDraggingMap) return;
     isDraggingMap = false;
-    if (!dragMoved && appData && appData.locations) {
+    if (!dragMoved && appData) {
       const rect = canvas.getBoundingClientRect();
       const cx = x - rect.left;
       const cy = y - rect.top;
@@ -1525,18 +1628,38 @@ function initMapInteractions() {
       const originY = H / 2 - mapCenterV * side;
 
       let bestLoc = null;
-      let bestDist = 24;
-      for (const loc of appData.locations) {
-        if (!loc.coords) continue;
-        const uv = worldToUV(loc.coords.x, loc.coords.y);
-        const sx = originX + uv.u * side;
-        const sy = originY + uv.v * side;
-        const d = Math.hypot(cx - sx, cy - sy);
-        if (d < bestDist) {
-          bestDist = d;
-          bestLoc = loc;
+      let bestDist = 26;
+
+      // 1. Check collectible locations first
+      if (appData.locations) {
+        for (const loc of appData.locations) {
+          if (!loc.coords) continue;
+          const uv = worldToUV(loc.coords.x, loc.coords.y);
+          const sx = originX + uv.u * side;
+          const sy = originY + uv.v * side;
+          const d = Math.hypot(cx - sx, cy - sy);
+          if (d < bestDist) {
+            bestDist = d;
+            bestLoc = loc;
+          }
         }
       }
+
+      // 2. Check all 314 POIs
+      if (!bestLoc && appData.all_pois) {
+        for (const poi of appData.all_pois) {
+          if (!poi.coords) continue;
+          const uv = worldToUV(poi.coords.x, poi.coords.y);
+          const sx = originX + uv.u * side;
+          const sy = originY + uv.v * side;
+          const d = Math.hypot(cx - sx, cy - sy);
+          if (d < bestDist) {
+            bestDist = d;
+            bestLoc = poi;
+          }
+        }
+      }
+
       if (bestLoc) {
         selectedMapLocId = bestLoc.id;
         renderActiveDungeon();
@@ -1549,16 +1672,62 @@ function initMapInteractions() {
   window.addEventListener('mousemove', e => onPointerMove(e.clientX, e.clientY));
   window.addEventListener('mouseup', e => onPointerUp(e.clientX, e.clientY));
 
+  // Touch support: 1-finger drag/pan & 2-finger pinch-to-zoom for tablet/mobile
   canvas.addEventListener('touchstart', e => {
-    if (e.touches.length === 1) onPointerDown(e.touches[0].clientX, e.touches[0].clientY);
-  }, {passive: true});
+    if (e.touches.length === 2) {
+      e.preventDefault();
+      isPinching = true;
+      isDraggingMap = false;
+      const t0 = e.touches[0];
+      const t1 = e.touches[1];
+      startPinchDist = Math.hypot(t0.clientX - t1.clientX, t0.clientY - t1.clientY);
+      startPinchZoom = mapZoom;
+    } else if (e.touches.length === 1 && !isPinching) {
+      onPointerDown(e.touches[0].clientX, e.touches[0].clientY);
+    }
+  }, {passive: false});
+
   canvas.addEventListener('touchmove', e => {
-    if (e.touches.length === 1) {
+    if (e.touches.length === 2 && isPinching) {
+      e.preventDefault();
+      const t0 = e.touches[0];
+      const t1 = e.touches[1];
+      const currentDist = Math.hypot(t0.clientX - t1.clientX, t0.clientY - t1.clientY);
+      if (startPinchDist > 5) {
+        dragMoved = true;
+        const scale = currentDist / startPinchDist;
+        const newZoom = Math.max(1.0, Math.min(12.0, startPinchZoom * scale));
+
+        const rect = canvas.getBoundingClientRect();
+        const midX = (t0.clientX + t1.clientX) / 2 - rect.left;
+        const midY = (t0.clientY + t1.clientY) / 2 - rect.top;
+        const W = canvas.width, H = canvas.height;
+        const oldSide = Math.min(W, H) * mapZoom;
+        const newSide = Math.min(W, H) * newZoom;
+
+        const uAtMid = mapCenterU + (midX - W / 2) / oldSide;
+        const vAtMid = mapCenterV + (midY - H / 2) / oldSide;
+
+        mapZoom = newZoom;
+        mapCenterU = Math.max(0.0, Math.min(1.0, uAtMid - (midX - W / 2) / newSide));
+        mapCenterV = Math.max(0.0, Math.min(1.0, vAtMid - (midY - H / 2) / newSide));
+
+        drawPipboyMap();
+      }
+    } else if (e.touches.length === 1 && !isPinching) {
       e.preventDefault();
       onPointerMove(e.touches[0].clientX, e.touches[0].clientY);
     }
   }, {passive: false});
+
   canvas.addEventListener('touchend', e => {
+    if (isPinching) {
+      if (e.touches.length < 2) {
+        isPinching = false;
+        dragMoved = true; // prevents firing click/select on release
+      }
+      return;
+    }
     const t = e.changedTouches[0];
     if (t) onPointerUp(t.clientX, t.clientY);
   });
@@ -1706,11 +1875,18 @@ async function saveSettings() {
 
 function setFilter(f) {
   currentFilter = f;
-  document.getElementById('tabUncollected').className = (f === 'uncollected') ? 'armed' : '';
-  document.getElementById('tabPowerArmor').className = (f === 'power_armor') ? 'armed' : '';
-  document.getElementById('tabLocks').className = (f === 'locks') ? 'armed' : '';
-  document.getElementById('tabBobble').className = (f === 'bobblehead') ? 'armed' : '';
-  document.getElementById('tabAll').className = (f === 'all') ? 'armed' : '';
+  const tabs = {
+    'uncollected': 'tabUncollected',
+    'power_armor': 'tabPowerArmor',
+    'poi_lore': 'tabPoiLore',
+    'locks': 'tabLocks',
+    'bobblehead': 'tabBobble',
+    'all': 'tabAll'
+  };
+  Object.keys(tabs).forEach(k => {
+    const el = document.getElementById(tabs[k]);
+    if (el) el.className = (k === f) ? 'armed' : '';
+  });
   renderLocationsList();
 }
 
@@ -1787,30 +1963,86 @@ function renderSettlementsList() {
   }).join('');
 }
 
+function readPoiLore(locId) {
+  if (!audioArmed) enableTabletAudio();
+  let loc = (appData?.locations || []).find(l => l.id === locId);
+  if (!loc && appData?.all_pois) {
+    loc = appData.all_pois.find(p => p.id === locId || `poi_${p.refr_fid}` === locId);
+  }
+  if (!loc) return;
+  const parts = [loc.name];
+  if (loc.category) parts.push(`Kategori: ${loc.category}`);
+  if (loc.threat) parts.push(`Hotnivå: ${loc.threat}`);
+  if (loc.enemies) parts.push(`Fiender: ${loc.enemies}`);
+  if (loc.lore) parts.push(loc.lore);
+  if (loc.items && loc.items.length > 0) {
+    const uncol = loc.items.filter(i => !i.collected);
+    if (uncol.length > 0) {
+      parts.push(`Här finns ${uncol.length} värdefulla föremål att samla.`);
+    }
+  }
+  speakSwedish(parts.join('. '));
+}
+
 function renderActiveDungeon() {
   const container = document.getElementById('activeItemsContainer');
   const titleEl = document.getElementById('activeTitle');
   const regionEl = document.getElementById('activeRegion');
 
   let loc = null;
-  if (selectedMapLocId && appData?.locations) {
-    loc = appData.locations.find(l => l.id === selectedMapLocId) || null;
+  if (selectedMapLocId) {
+    if (appData?.locations) {
+      loc = appData.locations.find(l => l.id === selectedMapLocId) || null;
+    }
+    if (!loc && appData?.all_pois) {
+      loc = appData.all_pois.find(p => p.id === selectedMapLocId || `poi_${p.refr_fid}` === selectedMapLocId) || null;
+    }
   }
   if (!loc) {
     loc = appData?.active_location;
   }
 
   if (!loc) {
-    titleEl.innerText = '📍 INGEN DUNGEON ELLER KARTPLATS VALD ÄNNU';
+    titleEl.innerText = '📍 INGEN KARTPLATS VALD ÄNNU';
     regionEl.innerText = '';
-    container.innerHTML = '<div style="color:#9effb5;">Gå in genom en dörr i spelet eller <b>tryck på en prick på kartan nedan</b> så visas platsens collectibles och svåra lås direkt här!</div>';
+    container.innerHTML = '<div style="color:#9effb5;">Gå in genom en dörr i spelet eller <b>tryck på valfri prick på kartan nedan</b> så visas platsens fälthandbok, historia, fiender, svåra lås och collectibles direkt!</div>';
     return;
   }
 
   const distTxt = (loc.dist_m !== null && loc.dist_m !== undefined) ? ` • 🧭 ${loc.dist_m} m ${loc.direction || ''}` : '';
-  titleEl.innerText = `📍 ${loc.name} (${loc.remaining_count} kvar)${distTxt}`;
-  regionEl.innerHTML = `${loc.region || ''} <button style="padding:3px 8px; font-size:0.74rem; margin-left:6px;" onclick="simulateAlert('${loc.id}')">🔊 Läs upp</button>`;
-  container.innerHTML = loc.items.map(renderItemCard).join('') + renderLocksBar(loc.locks);
+  const remCount = (loc.remaining_count !== undefined) ? loc.remaining_count : 0;
+  titleEl.innerText = `📍 ${loc.name} ${remCount > 0 ? `(${remCount} kvar)` : ''}${distTxt}`;
+
+  const catBadge = loc.category ? `<span class="badge" style="background:rgba(34,255,85,0.14); border:1px solid var(--pip-green-dim); color:var(--pip-green);">🏷️ ${loc.category}</span>` : '';
+  const threatBadge = loc.threat ? `<span class="badge" style="background:rgba(255,170,0,0.14); border:1px solid rgba(255,170,0,0.4); color:var(--pip-amber);">⚠️ Hot: ${loc.threat}</span>` : '';
+  const enemyBadge = loc.enemies ? `<span class="badge" style="background:rgba(255,80,80,0.14); border:1px solid rgba(255,80,80,0.35); color:#ff9999;">💀 Fiender: ${loc.enemies}</span>` : '';
+
+  regionEl.innerHTML = `
+    <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+      ${catBadge} ${threatBadge} ${enemyBadge}
+      <button style="padding:4px 9px; font-size:0.75rem; margin-left:4px;" onclick="readPoiLore('${loc.id}')">🔊 Läs upp fälthandbok</button>
+    </div>
+  `;
+
+  let loreHtml = '';
+  if (loc.lore) {
+    loreHtml = `
+      <div style="margin-bottom:12px; padding:10px 12px; background:rgba(6,25,12,0.65); border-left:3px solid var(--pip-green); font-size:0.88rem; line-height:1.48; color:#d8ffd9; border-radius:3px;">
+        📜 <b>Historik & Fälthandbok:</b> ${loc.lore}
+      </div>
+    `;
+  }
+
+  let itemsHtml = '';
+  if (loc.items && loc.items.length > 0) {
+    itemsHtml = loc.items.map(renderItemCard).join('');
+  } else {
+    itemsHtml = `<div style="padding:8px; color:#8cd89e; font-size:0.83rem;">ℹ️ Inga unika perk-tidningar eller bobbleheads är katalogiserade här. Platsen är fri att utforska för ammunition, skrot och förkrigsfynd!</div>`;
+  }
+
+  const locksHtml = renderLocksBar(loc.locks);
+
+  container.innerHTML = loreHtml + itemsHtml + locksHtml;
 }
 
 function renderLocationsList() {
@@ -1848,6 +2080,46 @@ function renderLocationsList() {
               ${statusBadge}
               <button style="padding:5px 9px; font-size:0.76rem;" onclick="centerOnCoords(${pa.x}, ${pa.y}, 4.2)">🗺️ Visa på kartan</button>
             </div>
+          </div>
+        </div>
+      `;
+    }).join('');
+    return;
+  }
+
+  // Special mode: All 314 POIs Field Guide / Lore tab
+  if (currentFilter === 'poi_lore') {
+    const pois = (appData.all_pois || []).filter(p => {
+      if (!q) return true;
+      return (p.name + ' ' + (p.category || '') + ' ' + (p.threat || '') + ' ' + (p.enemies || '') + ' ' + (p.lore || '')).toLowerCase().includes(q);
+    });
+    if (pois.length === 0) {
+      listEl.innerHTML = '<div style="padding:12px; color:#9effb5;">Inga platser i fälthandboken matchade din sökning.</div>';
+      return;
+    }
+    listEl.innerHTML = pois.map(p => {
+      const distBadge = (p.dist_m !== null && p.dist_m !== undefined)
+        ? `<span class="dist-pill">🧭 ${p.dist_m} m ${p.direction || ''}</span>`
+        : '';
+      const colBadge = (p.remaining_count > 0)
+        ? `<span class="badge badge-magazine" style="font-size:0.75rem;">⭐ ${p.remaining_count} värdesak kvar</span>`
+        : (p.has_collectibles ? `<span class="status-pill">✓ Rensad</span>` : `<span class="status-pill" style="opacity:0.6;">⚪ Utforskning</span>`);
+      return `
+        <div style="border:1px solid var(--pip-green-dim); border-radius:6px; padding:10px; background:rgba(12,18,22,0.7);">
+          <div class="loc-header">
+            <div>
+              <div class="loc-name" style="color:var(--pip-green);">📍 ${p.name}</div>
+              <div style="font-size:0.78rem; color:var(--pip-amber); margin-top:2px;">🏷️ ${p.category} • ⚠️ Hot: ${p.threat} • 💀 ${p.enemies}</div>
+            </div>
+            <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+              ${distBadge}
+              ${colBadge}
+              <button style="padding:5px 9px; font-size:0.76rem;" onclick="centerOnCoords(${p.coords.x}, ${p.coords.y}, 3.8); selectedMapLocId='${p.id}'; renderActiveDungeon();">🗺️ Visa på kartan</button>
+              <button style="padding:5px 9px; font-size:0.76rem;" onclick="readPoiLore('${p.id}')">🔊 Läs upp</button>
+            </div>
+          </div>
+          <div style="font-size:0.83rem; line-height:1.42; color:#c6ffd0; margin-top:8px; padding-left:8px; border-left:2px solid var(--pip-green-dim);">
+            ${p.lore}
           </div>
         </div>
       `;
