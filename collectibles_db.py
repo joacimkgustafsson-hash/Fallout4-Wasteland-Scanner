@@ -2189,6 +2189,25 @@ ITEM_FORMIDS = {
 
     "mag_la_coiffe_1":        {"book_fid": 0x09473E, "refr_fid": 0x184D89},  # Fallon's Department Store
     "mag_la_coiffe_2":        {"book_fid": 0x1C63ED, "refr_fid": 0x240CFD},  # Charlestown Laundromat
+
+    # Unique Weapons & Equipment (static REFRs + CustomItemQuest dynamic named instances)
+    "uniq_fatman_rdg":        {"refr_fid": 0x1C1450, "any_cf": True},         # Fat Man at Robotics Disposal Ground
+    "uniq_cryolator":         {"refr_fid": 0x198A16},                         # Cryolator in Vault 111
+    "uniq_junkjet":           {"refr_fid": 0x1BBE35},                         # Junk Jet in ArcJet Systems
+    "uniq_bigjim":            {"custom_name": b"Big Jim\x00"},
+    "uniq_reba2":             {"custom_name": b"Reba II\x00"},
+    "uniq_fusil_terribles":   {"custom_name": b"Le Fusil Terribles\x00"},
+    "uniq_pickmans_blade":    {"custom_name": b"Pickman's Blade\x00"},
+    "uniq_eddie_peace":       {"custom_name": b"Eddie's Peace\x00"},
+    "uniq_kremvh":            {"custom_name": b"Kremvh's Tooth\x00"},
+    "uniq_prototype_up77":    {"custom_name": b"Limitless Potential\x00"},
+    "uniq_world_series_bat":  {"custom_name": b"2076 World Series Baseball Bat\x00"},
+    "uniq_kelloggs_pistol":   {"custom_name": b"Kellogg's Pistol\x00"},
+    "uniq_grognak_axe":       {"custom_name": b"Grognak's Axe\x00"},
+    "uniq_deliverer":         {"custom_name": b"Deliverer\x00"},
+    "uniq_broadsider":        {"custom_name": b"Broadsider\x00"},
+    "uniq_overseers_guardian":{"custom_name": b"Overseer's Guardian\x00"},
+    "uniq_last_minute":       {"custom_name": b"The Last Minute\x00"},
 }
 
 

@@ -200,6 +200,8 @@ def scan_save_binary_state(fos_path: Path) -> tuple[set[str], set[int], set[int]
 
         pos = cf_off
         cf_map: dict[int, tuple[int, int, bytes]] = {}
+        picked_dynamic_blobs: list[bytes] = []
+        pending_dyn: list[tuple[int, bytes]] = []
         n_data = len(data)
 
         for _ in range(cf_count):
@@ -224,7 +226,22 @@ def scan_save_binary_state(fos_path: Path) -> tuple[set[str], set[int], set[int]
             payload = data[pos : pos + len1]
             pos += len1
             if (b0 >> 6) == 1:
-                cf_map[ref_val & 0x3FFFFF] = (rec_type, cf_flags, payload)
+                fid_low = ref_val & 0x3FFFFF
+                cf_map[fid_low] = (rec_type, cf_flags, payload)
+                # Container/Workshop/Vendor chest (rec_type==0) or Player inventory (fid==0x14)
+                if (cf_flags & 0x08000000) != 0 and len1 > 32 and (rec_type == 0 or fid_low == 0x14):
+                    picked_dynamic_blobs.append(payload)
+            elif (b0 >> 6) == 2 and rec_type == 0:
+                marker = b"\x1c" + bytes([b0, b1, b2])
+                m_idx = payload.find(marker)
+                if m_idx != -1 and m_idx + 7 <= len(payload):
+                    owner_b0 = payload[m_idx + 4]
+                    owner_fid = ((owner_b0 & 0x3F) << 16) | (payload[m_idx + 5] << 8) | payload[m_idx + 6]
+                    pending_dyn.append((owner_fid, payload))
+
+        for owner_fid, payload in pending_dyn:
+            if owner_fid == 0x14 or (owner_fid in cf_map and cf_map[owner_fid][0] == 0):
+                picked_dynamic_blobs.append(payload)
 
         player_pl = cf_map.get(0x14, (0, 0, b""))[2]
 
@@ -233,6 +250,7 @@ def scan_save_binary_state(fos_path: Path) -> tuple[set[str], set[int], set[int]
             book_fid = fids.get("book_fid")
             refr_fid = fids.get("refr_fid")
             misc_fid = fids.get("misc_fid")
+            custom_name = fids.get("custom_name")
 
             if book_fid and book_fid in cf_map:
                 if (cf_map[book_fid][1] & 0x40) != 0:
@@ -240,7 +258,11 @@ def scan_save_binary_state(fos_path: Path) -> tuple[set[str], set[int], set[int]
                     continue
 
             if refr_fid and refr_fid in cf_map:
-                if (cf_map[refr_fid][1] & 0x400) != 0:
+                r_flags, r_pl = cf_map[refr_fid][1], cf_map[refr_fid][2]
+                if (r_flags & 0x400) != 0:
+                    detected_items.add(item_id)
+                    continue
+                if fids.get("any_cf") and r_flags == 1 and len(r_pl) == 6 and r_pl[3] == 0:
                     detected_items.add(item_id)
                     continue
 
@@ -248,6 +270,11 @@ def scan_save_binary_state(fos_path: Path) -> tuple[set[str], set[int], set[int]
                 ref_val = 0x400000 | misc_fid
                 ref_be = bytes([(ref_val >> 16) & 0xFF, (ref_val >> 8) & 0xFF, ref_val & 0xFF])
                 if ref_be in player_pl:
+                    detected_items.add(item_id)
+                    continue
+
+            if custom_name:
+                if any(custom_name in blob for blob in picked_dynamic_blobs):
                     detected_items.add(item_id)
                     continue
 
