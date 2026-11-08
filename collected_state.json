@@ -20,7 +20,10 @@
       "uniq_bigjim",
       "mag_total_hack_1",
       "mag_awesome_skylanes",
-      "mag_junktown_mystic"
+      "mag_junktown_mystic",
+      "mag_junktown_1",
+      "mag_picket_2",
+      "mag_live_love_fiddlers"
     ]
   },
   "unlocked_by_char": {
@@ -50,12 +53,17 @@
       1683106,
       1683166,
       407398,
-      407423
+      407423,
+      940541,
+      941066,
+      495143,
+      941360
     ]
   },
   "claimed_pa_by_char": {
     "Daisy": [
-      225507
+      225507,
+      1901423
     ]
   },
   "settings": {

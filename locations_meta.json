@@ -2799,13 +2799,13 @@
       {
         "refr_fid": 2205487,
         "kind": "Door",
-        "name": "Källardörr till generatorn (Fusion Core)",
+        "name": "Basement door to generator (Fusion Core)",
         "level": "Expert"
       },
       {
         "refr_fid": 466385,
         "kind": "Door",
-        "name": "Säkerhetsgaller",
+        "name": "Security gate",
         "level": "Expert"
       }
     ]
@@ -2905,6 +2905,13 @@
     "coords": {
       "x": -76395.4,
       "y": -294.5
+    },
+    "locks": []
+  },
+  "graygarden_homestead": {
+    "coords": {
+      "x": -47565.0,
+      "y": 16621.5
     },
     "locks": []
   }

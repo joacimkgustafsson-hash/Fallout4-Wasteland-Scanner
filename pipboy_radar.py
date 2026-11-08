@@ -21,6 +21,9 @@ from urllib.parse import urlparse
 import requests
 
 from collectibles_db import COLLECTIBLES_LOCATIONS, ITEM_FORMIDS, match_location
+from faction_quests_db import FACTION_QUESTS, PEACE_ENDING_GUIDE
+from dungeon_advisor_db import evaluate_dungeon_decision
+from dungeon_floorplans_db import DUNGEON_FLOORPLANS
 
 BASE_DIR = Path(__file__).resolve().parent
 STATE_FILE = BASE_DIR / "collected_state.json"
@@ -28,6 +31,7 @@ META_FILE = BASE_DIR / "locations_meta.json"
 MARKERS_FILE = BASE_DIR / "all_map_markers.json"
 PA_SETTLEMENTS_FILE = BASE_DIR / "power_armors_and_settlements.json"
 POI_LORE_FILE = BASE_DIR / "all_poi_lore.json"
+UNMARKED_SECRETS_FILE = BASE_DIR / "unmarked_secrets.json"
 WORLDMAP_PNG = BASE_DIR / "worldmap.png"
 SAVES_DIR = Path(os.path.expanduser("~")) / "Documents" / "My Games" / "Fallout4" / "Saves"
 PORT = 8080
@@ -46,6 +50,13 @@ if MARKERS_FILE.exists():
         ALL_MAP_MARKERS = json.loads(MARKERS_FILE.read_text(encoding="utf-8"))
     except Exception:
         ALL_MAP_MARKERS = []
+
+UNMARKED_SECRETS: list = []
+if UNMARKED_SECRETS_FILE.exists():
+    try:
+        UNMARKED_SECRETS = json.loads(UNMARKED_SECRETS_FILE.read_text(encoding="utf-8"))
+    except Exception:
+        UNMARKED_SECRETS = []
 
 ALL_POI_LORE: dict = {}
 if POI_LORE_FILE.exists():
@@ -74,9 +85,9 @@ def get_lan_ip() -> str:
 
 
 def compass_direction(dx: float, dy: float) -> str:
-    """Return Swedish 8-point compass direction from (dx, dy)."""
+    """Return English 8-point compass direction from (dx, dy)."""
     angle = (math.degrees(math.atan2(dx, dy)) + 360.0) % 360.0
-    dirs = ["N", "NO", "Ö", "SO", "S", "SV", "V", "NV"]
+    dirs = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"]
     idx = int((angle + 22.5) // 45.0) % 8
     return dirs[idx]
 
@@ -188,10 +199,11 @@ def scan_save_binary_state(fos_path: Path) -> tuple[set[str], set[int], set[int]
     unlocked_refrs: set[int] = set()
     claimed_pa_refrs: set[int] = set()
     settlements_live: dict[int, dict] = {}
+    active_quests: set[int] = set()
     try:
         data = fos_path.read_bytes()
         if len(data) < 256 or not data.startswith(b"FO4_SAVEGAME"):
-            return detected_items, unlocked_refrs, claimed_pa_refrs, settlements_live
+            return detected_items, unlocked_refrs, claimed_pa_refrs, settlements_live, active_quests
 
         hsize = struct.unpack_from("<I", data, 12)[0]
         wh_pos = 16 + hsize - 8
@@ -236,6 +248,8 @@ def scan_save_binary_state(fos_path: Path) -> tuple[set[str], set[int], set[int]
             if (b0 >> 6) == 1:
                 fid_low = ref_val & 0x3FFFFF
                 cf_map[fid_low] = (rec_type, cf_flags, payload)
+                if rec_type == 8:
+                    active_quests.add(fid_low)
                 # Container/Workshop/Vendor chest (rec_type==0) or Player inventory (fid==0x14)
                 if (cf_flags & 0x08000000) != 0 and len1 > 32 and (rec_type == 0 or fid_low == 0x14):
                     picked_dynamic_blobs.append(payload)
@@ -325,15 +339,15 @@ def scan_save_binary_state(fos_path: Path) -> tuple[set[str], set[int], set[int]
             warnings = []
             if owned and pop > 0:
                 if beds < pop:
-                    warnings.append(f"Saknar sängar ({beds}/{pop})")
+                    warnings.append(f"Bed shortage ({beds}/{pop})")
                 if food < pop:
-                    warnings.append(f"Saknar mat ({food:.0f}/{pop})")
+                    warnings.append(f"Food shortage ({food:.0f}/{pop})")
                 if water < pop:
-                    warnings.append(f"Saknar vatten ({water:.0f}/{pop})")
+                    warnings.append(f"Water shortage ({water:.0f}/{pop})")
                 if safety < (pop + food + water) * 0.5 or safety == 0:
-                    warnings.append(f"Lågt försvar ({safety:.0f})")
+                    warnings.append(f"Low defense ({safety:.0f} vs {pop} pop)")
                 if unassigned > 0:
-                    warnings.append(f"{unassigned} arbetslösa")
+                    warnings.append(f"{unassigned} unassigned")
 
             settlements_live[rfid] = {
                 "owned": owned,
@@ -352,7 +366,7 @@ def scan_save_binary_state(fos_path: Path) -> tuple[set[str], set[int], set[int]
 
     except Exception:
         pass
-    return detected_items, unlocked_refrs, claimed_pa_refrs, settlements_live
+    return detected_items, unlocked_refrs, claimed_pa_refrs, settlements_live, active_quests
 
 
 class RadarState:
@@ -362,6 +376,7 @@ class RadarState:
         self.unlocked_by_char: dict[str, list[int]] = {}
         self.claimed_pa_by_char: dict[str, list[int]] = {}
         self.settlements_by_char: dict[str, dict] = {}
+        self.quests_by_char: dict[str, set[int]] = {}
         self.settings = {
             "ntfy_enabled": False,
             "ntfy_topic": "jocke-fo4-pipboy-77",
@@ -422,7 +437,8 @@ class RadarState:
 
     def _sync_from_save(self, fos_path: Path, info: dict):
         char_key = (info.get("player_name") or "Default").strip()
-        auto_items, auto_locks, auto_pa, live_settlements = scan_save_binary_state(fos_path)
+        auto_items, auto_locks, auto_pa, live_settlements, live_quests = scan_save_binary_state(fos_path)
+        self.quests_by_char[char_key] = live_quests
 
         lst = self.collected_by_char.setdefault(char_key, [])
         ulst = self.unlocked_by_char.setdefault(char_key, [])
@@ -575,19 +591,19 @@ class RadarState:
         if not uncollected and not locked_locks and not simulated:
             return
 
-        parts = [f"Lystring {char_name}! Du är i {matched_loc['name']}."]
+        parts = [f"Attention {char_name}! You are at {matched_loc['name']}."]
         if uncollected:
             titles = ", ".join(i["title"] for i in uncollected)
             parts.append(
-                f"Här finns {len(uncollected)} {'collectible' if len(uncollected) == 1 else 'collectibles'} kvar: {titles}."
+                f"There are {len(uncollected)} {'collectible' if len(uncollected) == 1 else 'collectibles'} remaining here: {titles}."
             )
         elif simulated:
             titles = ", ".join(i["title"] for i in matched_loc["items"])
-            parts.append(f"Collectibles på denna plats: {titles}.")
+            parts.append(f"Collectibles at this location: {titles}.")
 
         if locked_locks:
             lk_summary = ", ".join(f"{lk['level']} {lk['name']}" for lk in locked_locks[:3])
-            parts.append(f"Här finns även svåra lås eller terminaler: {lk_summary}.")
+            parts.append(f"Advanced locks or terminals in this area: {lk_summary}.")
 
         speech_text = " ".join(parts)
 
@@ -646,7 +662,7 @@ class RadarState:
                 if not lk["unlocked"]:
                     icon = "💻" if lk["kind"] == "Terminal" else "🔒"
                     lines.append(f"{icon} {lk['level']} {lk['kind']}: {lk['name']}")
-            body = "\n".join(lines) if lines else "Allt här är redan taget/upplåst!"
+            body = "\n".join(lines) if lines else "All items here have already been retrieved/unlocked!"
             requests.post(
                 f"https://ntfy.sh/{topic}",
                 data=body.encode("utf-8"),
@@ -664,6 +680,7 @@ class RadarState:
         with self.lock:
             char_name = self.latest_save["player_name"] if self.latest_save else "Daisy"
             collected_ids = set(self.collected_by_char.get(char_name, []))
+            user_quests = self.quests_by_char.get(char_name, set())
             px, py = self.last_player_coords if self.last_player_coords else (None, None)
 
             enriched_locations = []
@@ -692,9 +709,11 @@ class RadarState:
                     dist_m = int(round(math.hypot(dx, dy) / 70.0))
                     direction = compass_direction(dx, dy)
 
+                advisor = evaluate_dungeon_decision(loc["id"], loc["name"], user_quests)
                 enriched_locations.append(
                     {
                         "id": loc["id"],
+                        "quest_advisor": advisor,
                         "name": loc["name"],
                         "region": loc.get("region", ""),
                         "aliases": loc["aliases"],
@@ -737,13 +756,15 @@ class RadarState:
                 lock_count = matched_el["locked_count"] if matched_el else 0
 
                 cat = lore_info.get("category", "Intressepunkt")
-                thr = lore_info.get("threat", "Måttlig")
-                ene = lore_info.get("enemies", "Okända")
+                thr = lore_info.get("threat", "Moderate")
+                ene = lore_info.get("enemies", "Unknown")
                 lor = lore_info.get("lore", "")
 
+                poi_advisor = evaluate_dungeon_decision(poi_id, m_name, user_quests)
                 all_pois_out.append(
                     {
                         "id": poi_id,
+                        "quest_advisor": poi_advisor,
                         "refr_fid": refr_fid,
                         "name": m_name,
                         "category": cat,
@@ -783,6 +804,44 @@ class RadarState:
                     if el["id"] == self.latest_matched_location["id"]:
                         active_loc = el
                         break
+                if not active_loc and self.latest_matched_location:
+                    advisor = evaluate_dungeon_decision(self.latest_matched_location["id"], self.latest_matched_location["name"], user_quests)
+                    c = LOCATIONS_META.get(self.latest_matched_location["id"], {}).get("coords") or {"x": px or 0, "y": py or 0}
+                    active_loc = {
+                        **self.latest_matched_location,
+                        "items": self.latest_matched_location.get("items", []),
+                        "locks": [],
+                        "locked_count": 0,
+                        "remaining_count": 0,
+                        "coords": c,
+                        "dist_m": 0,
+                        "direction": "Here",
+                        "quest_advisor": advisor,
+                        "lore": "Interior location or settlement structure. Safe to explore and scavenge for scrap, components, and ammunition."
+                    }
+
+            # Build Unmarked Secrets list (sorted by distance from player)
+            unmarked_secrets_out = []
+            for sec in UNMARKED_SECRETS:
+                dist_m = None
+                direction = None
+                if px is not None and py is not None:
+                    dx = sec["x"] - px
+                    dy = sec["y"] - py
+                    dist_m = int(round(math.hypot(dx, dy) / 70.0))
+                    direction = compass_direction(dx, dy)
+                sec_adv = evaluate_dungeon_decision(sec["id"], sec["name"], user_quests)
+                unmarked_secrets_out.append({
+                    **sec,
+                    "coords": {"x": sec["x"], "y": sec["y"]},
+                    "dist_m": dist_m,
+                    "direction": direction,
+                    "quest_advisor": sec_adv,
+                    "is_unmarked": True
+                })
+            unmarked_secrets_out.sort(
+                key=lambda x: (x["dist_m"] is None, x["dist_m"] if x["dist_m"] is not None else 999999)
+            )
 
             # Build Power Armors list (sorted by distance from player)
             claimed_pa_set = set(self.claimed_pa_by_char.get(char_name, []))
@@ -798,7 +857,7 @@ class RadarState:
                 power_armors_out.append(
                     {
                         **pa,
-                        "name": f"Nära {pa['near_name']}",
+                        "name": f"Near {pa['near_name']}",
                         "refr_hex": f"0x{pa['refr_fid']:06X}",
                         "claimed": pa["refr_fid"] in claimed_pa_set,
                         "dist_m": dist_m,
@@ -840,6 +899,43 @@ class RadarState:
                         "direction": direction,
                     }
                 )
+
+            # Build Faction Progression and Point of No Return data
+            user_quests = self.quests_by_char.get(char_name, set())
+            factions_out = {}
+            for fac_key, fac in FACTION_QUESTS.items():
+                q_list = fac["quests"]
+                highest_idx = -1
+                for idx, q in enumerate(q_list):
+                    if q["fid"] in user_quests:
+                        highest_idx = idx
+
+                processed_quests = []
+                for idx, q in enumerate(q_list):
+                    if idx < highest_idx:
+                        st = "completed"
+                    elif idx == highest_idx:
+                        st = "active"
+                    else:
+                        st = "not_started"
+                    processed_quests.append({
+                        **q,
+                        "status": st
+                    })
+                factions_out[fac_key] = {
+                    "id": fac["id"],
+                    "name": fac["name"],
+                    "icon": fac["icon"],
+                    "color": fac["color"],
+                    "summary": fac["summary"],
+                    "max_safe_quest": fac["max_safe_quest"],
+                    "key_rewards": fac["key_rewards"],
+                    "quests": processed_quests,
+                    "active_quest": processed_quests[highest_idx]["name"] if highest_idx >= 0 else None,
+                    "completed_count": sum(1 for q in processed_quests if q["status"] == "completed"),
+                    "total_count": len(processed_quests)
+                }
+
             settlements_out.sort(
                 key=lambda x: (
                     not x["owned"],
@@ -867,11 +963,15 @@ class RadarState:
                 "all_pois": all_pois_out,
                 "power_armors": power_armors_out,
                 "settlements": settlements_out,
+                "unmarked_secrets": unmarked_secrets_out,
+                "factions": factions_out,
+                "peace_guide": PEACE_ENDING_GUIDE,
+                "floorplans": DUNGEON_FLOORPLANS,
             }
 
 
 HTML_PAGE = r"""<!DOCTYPE html>
-<html lang="sv">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
@@ -1167,6 +1267,120 @@ HTML_PAGE = r"""<!DOCTYPE html>
     flex: 1;
     min-width: 180px;
   }
+
+  /* Faction Questlines & Cutoff Radar Styles */
+  .tier-badge {
+    display: inline-block;
+    font-size: 0.68rem;
+    font-weight: bold;
+    padding: 2px 7px;
+    border-radius: 3px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+  .tier-safe {
+    background: rgba(34, 255, 85, 0.16);
+    border: 1px solid var(--pip-green-dim);
+    color: var(--pip-green);
+  }
+  .tier-caution {
+    background: rgba(255, 184, 43, 0.2);
+    border: 1px solid var(--pip-amber);
+    color: var(--pip-amber);
+    font-weight: bold;
+  }
+  .tier-danger {
+    background: rgba(255, 60, 60, 0.24);
+    border: 1px solid var(--pip-red);
+    color: #ff9e9e;
+    font-weight: bold;
+  }
+  .tier-endgame {
+    background: rgba(196, 102, 255, 0.2);
+    border: 1px solid #c466ff;
+    color: #e5b8ff;
+  }
+  .quest-node {
+    background: rgba(10, 22, 13, 0.7);
+    border: 1px solid var(--pip-green-dim);
+    border-radius: 5px;
+    padding: 9px 11px;
+    margin-bottom: 8px;
+    transition: all 0.2s ease;
+  }
+  .quest-node.active {
+    border-color: var(--pip-amber);
+    background: rgba(42, 32, 8, 0.82);
+    box-shadow: 0 0 10px rgba(255, 184, 43, 0.35);
+  }
+  .quest-node.completed {
+    opacity: 0.72;
+    border-color: rgba(34, 255, 85, 0.35);
+  }
+  .warning-box {
+    background: rgba(255, 50, 50, 0.18);
+    border-left: 3px solid var(--pip-red);
+    padding: 7px 10px;
+    margin-top: 6px;
+    border-radius: 3px;
+    font-size: 0.79rem;
+    line-height: 1.4;
+    color: #ffb8b8;
+  }
+
+  /* Dungeon Floorplan Modal */
+  .floorplan-modal-backdrop {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(2, 8, 4, 0.88);
+    backdrop-filter: blur(5px);
+    z-index: 9999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+  }
+  .floorplan-modal-dialog {
+    background: #041206;
+    border: 2px solid var(--pip-green);
+    border-radius: 8px;
+    max-width: 960px;
+    width: 100%;
+    max-height: 92vh;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 0 32px rgba(34, 255, 85, 0.35);
+    overflow: hidden;
+  }
+  .floorplan-header {
+    padding: 12px 16px;
+    background: rgba(8, 28, 12, 0.96);
+    border-bottom: 1.5px solid var(--pip-green);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .floorplan-body {
+    padding: 16px;
+    overflow-y: auto;
+    flex: 1;
+  }
+  .floorplan-svg-wrap {
+    width: 100%;
+    border: 1.5px solid var(--pip-green-dim);
+    border-radius: 6px;
+    overflow: hidden;
+    background: #041206;
+    box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.8);
+    margin-bottom: 14px;
+  }
+  .floorplan-svg-wrap svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
 </style>
 </head>
 <body>
@@ -1175,54 +1389,105 @@ HTML_PAGE = r"""<!DOCTYPE html>
   <div class="brand">
     <span style="font-size:1.5rem;">☢️</span>
     <div>
-      <h1>Pip-Boy Collectible Radar</h1>
-      <div id="charStatus" style="font-size:0.8rem; color:#9effb5;">Ansluter till Commonwealth...</div>
+      <h1>Pip-Boy 3000 Live Radar & Field Guide</h1>
+      <div id="charStatus" style="font-size:0.8rem; color:#9effb5;">Connecting to Commonwealth...</div>
     </div>
   </div>
-  <div class="status-pill" id="saveStatus">Väntar på sparfil...</div>
+  <div class="status-pill" id="saveStatus">Waiting for save file...</div>
 </header>
 
 <div class="container">
 
   <div class="radar-controls">
     <button id="btnArmAudio" onclick="enableTabletAudio()">
-      🔇 Tryck här för att aktivera Platt-Ljud & Röst
+      🔇 Tap here to enable Audio & Voice Alerts
     </button>
     <button class="amber" onclick="simulateAlert()">
-      ⚡ Testa Pling & Röst nu (Demo)
+      ⚡ Test Audio Chime & Speech (Demo)
+    </button>
+    <button id="btnFactionToggle" class="amber" style="font-weight:bold; border-color:#e5b8ff; color:#f0d4ff;" onclick="toggleFactionGuide()">
+      ⚔️ Faction Quests & Cutoffs
     </button>
   </div>
 
   <!-- Current / Last Entered Dungeon Alert Panel -->
   <div class="panel panel-Alert" id="activeDungeonPanel">
     <div class="panel-title">
-      <span id="activeTitle">📍 SENASTE DUNGEON / VALD PLATS PÅ KARTAN</span>
+      <span id="activeTitle">📍 CURRENT DUNGEON / SELECTED LOCATION</span>
       <span id="activeRegion" style="font-size:0.82rem; color:var(--pip-amber);"></span>
     </div>
-    <div id="activeItemsContainer">Laddar aktuell plats...</div>
+    <div id="activeItemsContainer">Loading location details...</div>
+  </div>
+
+  
+  <!-- Faction Questlines & Cutoff Radar Panel -->
+  <div class="panel" id="factionGuidePanel">
+    <div class="panel-title">
+      <span>⚔️ FACTION QUESTLINES & POINT OF NO RETURN RADAR</span>
+      <div style="display:flex; gap:6px; align-items:center;">
+        <span style="font-size:0.8rem; color:#9effb5;">Live Save Sync</span>
+        <button style="padding:4px 9px; font-size:0.75rem;" onclick="toggleFactionGuide()">Hide Panel</button>
+      </div>
+    </div>
+
+    <!-- Golden Rule Peace Strategy Banner -->
+    <div style="background:rgba(255,184,43,0.12); border:1.5px solid var(--pip-amber); border-radius:6px; padding:12px; margin-bottom:12px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; cursor:pointer;" onclick="togglePeaceSteps()">
+        <span style="font-weight:bold; color:var(--pip-amber); font-size:0.95rem;">🕊️ The 3-Faction Peace Strategy: Keep Minutemen, Brotherhood & Railroad ALL alive!</span>
+        <span id="peaceToggleIcon" style="color:var(--pip-amber); font-size:0.82rem;">[Click to View 8 Golden Steps]</span>
+      </div>
+      <div id="peaceStepsContainer" style="display:none; margin-top:10px; font-size:0.84rem; line-height:1.55; color:#ffe8b3; border-top:1px dashed rgba(255,184,43,0.4); padding-top:8px;">
+        <ol style="margin:0; padding-left:20px;">
+          <li style="margin-bottom:4px;"><b>Brotherhood of Steel:</b> Progress until you complete <i>'Blind Betrayal'</i>. Turn it in to Maxson to get Paladin rank and T-60 Paladin armor. <b>DO NOT SPEAK TO KELLS FOR 'TACTICAL THINKING'!</b> (Speaking to Kells immediately makes the Railroad hostile).</li>
+          <li style="margin-bottom:4px;"><b>The Railroad:</b> Complete <i>'Tradecraft'</i> with Deacon. Complete PAM's DIA Cache missions to unlock <b>Ballistic Weave</b> from Tinker Tom. Progress <i>'Underground Undercover'</i> until it says 'Continue working with Father'.</li>
+          <li style="margin-bottom:4px;"><b>The Institute:</b> Complete <i>'Mankind - Redefined'</i> and <i>'The Battle of Bunker Hill'</i>. Walk through the battle peacefully, free the synths, and tell Father on the CIT roof you were ambushed.</li>
+          <li style="margin-bottom:4px;"><b>STOP BEFORE MASS FUSION:</b> Do NOT board the BoS Vertibird or enter the Institute relay to Mass Fusion!</li>
+          <li style="margin-bottom:4px;"><b>Get Banished from the Institute:</b> Tell Father you disagree with his vision, or eliminate a non-essential scientist inside the Institute.</li>
+          <li style="margin-bottom:4px;"><b>Fallback to Minutemen:</b> Speak with Preston Garvey. Defend the Castle in <i>'Defend the Castle'</i> against Institute synths.</li>
+          <li style="margin-bottom:4px;"><b>Issue the Evacuation Alarm:</b> In <i>'The Nuclear Option (Minutemen)'</i>, trigger the evacuation protocol before detonating the reactor. This keeps Desdemona and the Railroad friendly!</li>
+          <li><b>Ultimate Peace Result:</b> The Institute is eliminated. The Minutemen, Brotherhood of Steel, and Railroad all celebrate your triumph and coexist peacefully across the Commonwealth!</li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- Faction Filter Tabs -->
+    <div class="filter-tabs" style="margin-bottom:12px;">
+      <button id="btnFacAll" class="armed" onclick="setFactionView('all')">🌐 All 4 Factions</button>
+      <button id="btnFacBos" onclick="setFactionView('brotherhood')">🛡️ Brotherhood of Steel</button>
+      <button id="btnFacRr" onclick="setFactionView('railroad')">🚂 The Railroad</button>
+      <button id="btnFacInst" onclick="setFactionView('institute')">🔬 The Institute</button>
+      <button id="btnFacMin" onclick="setFactionView('minutemen')">🏛️ The Minutemen</button>
+    </div>
+
+    <!-- Faction Columns Container -->
+    <div id="factionColumnsContainer" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:12px;">
+      Loading faction questlines...
+    </div>
   </div>
 
   <!-- Interactive Pip-Boy Commonwealth Map & Radar -->
   <div class="panel">
     <div class="panel-title">
-      <span>🗺️ COMMONWEALTH PIP-BOY KARTA & LIVE-RADAR</span>
+      <span>🗺️ COMMONWEALTH PIP-BOY MAP & LIVE RADAR</span>
       <div style="display:flex; gap:6px; flex-wrap:wrap;">
-        <button style="padding:5px 10px; font-size:0.78rem;" onclick="centerOnPlayer(3.2)">🎯 Centrera på dig</button>
-        <button style="padding:5px 10px; font-size:0.78rem;" onclick="zoomMap(1.35)">➕ Zooma in</button>
-        <button style="padding:5px 10px; font-size:0.78rem;" onclick="zoomMap(0.74)">➖ Zooma ut</button>
-        <button style="padding:5px 10px; font-size:0.78rem;" onclick="resetMapView()">🗺️ Hela kartan</button>
-        <button id="btnPAMarkers" class="armed" style="padding:5px 10px; font-size:0.78rem;" onclick="togglePAMapMarkers()">🛡️ Power Armors: PÅ</button>
-        <button id="btnAllMarkers" class="armed" style="padding:5px 10px; font-size:0.78rem;" onclick="toggleAllMapMarkers()">⚪ Alla 314 platser: PÅ</button>
+        <button style="padding:5px 10px; font-size:0.78rem;" onclick="centerOnPlayer(3.2)">🎯 Center on You</button>
+        <button style="padding:5px 10px; font-size:0.78rem;" onclick="zoomMap(1.35)">➕ Zoom In</button>
+        <button style="padding:5px 10px; font-size:0.78rem;" onclick="zoomMap(0.74)">➖ Zoom Out</button>
+        <button style="padding:5px 10px; font-size:0.78rem;" onclick="resetMapView()">🗺️ Full Map</button>
+        <button id="btnPAMarkers" class="armed" style="padding:5px 10px; font-size:0.78rem;" onclick="togglePAMapMarkers()">🛡️ Power Armors: ON</button>
+        <button id="btnUnmarkedSecrets" class="armed" style="padding:5px 10px; font-size:0.78rem; border-color:#00e5ff; color:#b3f7ff;" onclick="toggleUnmarkedSecrets()">👁️ Unmarked Secrets (15): ON</button>
+        <button id="btnAllMarkers" class="armed" style="padding:5px 10px; font-size:0.78rem;" onclick="toggleAllMapMarkers()">⚪ All 314 Locations: ON</button>
       </div>
     </div>
     <div style="font-size:0.8rem; color:#9effb5; margin-bottom:8px; display:flex; flex-wrap:wrap; gap:12px;">
-      <span>🔵 <b>DU (med 100m / 300m radar)</b></span>
-      <span>🟡 <b>Bobblehead kvar</b></span>
-      <span>🟢 <b>Tidning/Vapen kvar</b></span>
-      <span>🟣 <b>Power Armor (ohämtad)</b></span>
-      <span>🏠 <b>Dina Settlements</b></span>
-      <span>🔴 <b>Olåst Kassaskåp/Terminal</b></span>
-      <span><i>(Dra för att panorera • <b>Nyp med två fingrar för att zooma</b> • Tryck på en prick för fälthandbok!)</i></span>
+      <span>🔵 <b>YOU (with 100m / 300m radar)</b></span>
+      <span>🟡 <b>Bobblehead uncollected</b></span>
+      <span>🟢 <b>Magazine / Unique uncollected</b></span>
+      <span>🟣 <b>Power Armor (unclaimed)</b></span>
+      <span>🔷 <b>Unmarked Secret (X-01, Gainer, Gold...)</b></span>
+      <span>🏠 <b>Your Settlements</b></span>
+      <span>🔴 <b>Locked Safe / Terminal</b></span>
+      <span><i>(Drag to pan • <b>Pinch with two fingers to zoom</b> • Tap any marker for field guide!)</i></span>
     </div>
     <div style="position:relative; width:100%; height:480px; border:1.5px solid var(--pip-green); border-radius:6px; overflow:hidden; background:#030b04; touch-action:none;">
       <canvas id="pipboyMapCanvas" style="width:100%; height:100%; display:block; cursor:grab;"></canvas>
@@ -1232,10 +1497,10 @@ HTML_PAGE = r"""<!DOCTYPE html>
   <!-- Live Settlement Status Panel -->
   <div class="panel">
     <div class="panel-title">
-      <span>🏠 SETTLEMENT-STATUS (Live från sparfilen)</span>
+      <span>🏠 SETTLEMENT STATUS (Live from save file)</span>
       <div style="display:flex; gap:8px; align-items:center;">
         <span id="settlementSummary" style="font-size:0.84rem; color:#9effb5;"></span>
-        <button id="btnShowAllSettlements" style="padding:4px 9px; font-size:0.76rem;" onclick="toggleShowAllSettlements()">Visa alla 28: AV</button>
+        <button id="btnShowAllSettlements" style="padding:4px 9px; font-size:0.76rem;" onclick="toggleShowAllSettlements()">Show all 28: OFF</button>
       </div>
     </div>
     <div id="settlementsList" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:10px;"></div>
@@ -1244,19 +1509,25 @@ HTML_PAGE = r"""<!DOCTYPE html>
   <!-- Search & Nearest Locations Radar -->
   <div class="panel">
     <div class="panel-title">
-      <span>🧭 NÄRMASTE PLATSERNA I RADARN (Sorterade efter avstånd från dig!)</span>
+      <span>🧭 NEAREST LOCATIONS (Sorted by distance from you!)</span>
       <span id="totalProgress" style="font-size:0.85rem;"></span>
     </div>
 
-    <input type="text" id="searchInput" class="search-input" placeholder="Skriv platsnamn, Bobblehead, Power Armor, tidning eller låsnivå (t.ex. Master, Expert, Corvega...)" oninput="renderLocationsList()">
+    <input type="text" id="searchInput" class="search-input" placeholder="Search location, Bobblehead, Power Armor, magazine, enemy, or lock level (e.g. Master, Expert, Corvega, Swan...)" oninput="renderLocationsList()">
 
     <div class="filter-tabs">
-      <button id="tabUncollected" class="armed" onclick="setFilter('uncollected')">🧭 Närmast (Kvar att hämta)</button>
+      <button id="tabUncollected" class="armed" onclick="setFilter('uncollected')">🧭 Nearest (Uncollected)</button>
+      <button id="tabBlueprints" style="border-color:#22ff55; color:#ffffff; background:rgba(34,255,85,0.18);" onclick="setFilter('blueprints')">📐 Blueprints &amp; Maps</button>
+      <button id="tabAdvisorSafe" onclick="setFilter('advisor_safe')">🟢 Safe to Clear (Standalone)</button>
+      <button id="tabAdvisorWait" onclick="setFilter('advisor_wait')">⏳ Wait (Future Quests)</button>
+      <button id="tabAdvisorActive" onclick="setFilter('advisor_active')">⚡ Active Quests</button>
+      <button id="tabAdvisorLocal" onclick="setFilter('advisor_local')">⭐ Local Quests</button>
+      <button id="tabUnmarkedSecrets" onclick="setFilter('unmarked_secrets')">👁️ Unmarked Secrets (15)</button>
       <button id="tabPowerArmor" onclick="setFilter('power_armor')">🛡️ Power Armors (27)</button>
-      <button id="tabPoiLore" onclick="setFilter('poi_lore')">📜 Fälthandbok (314 POIs)</button>
-      <button id="tabLocks" onclick="setFilter('locks')">🔐 Har Olåsta Lås / Terminaler</button>
+      <button id="tabPoiLore" onclick="setFilter('poi_lore')">📜 Field Guide (314 POIs)</button>
+      <button id="tabLocks" onclick="setFilter('locks')">🔐 Has Locked Safes / Terminals</button>
       <button id="tabBobble" onclick="setFilter('bobblehead')">🎯 Bobbleheads (20)</button>
-      <button id="tabAll" onclick="setFilter('all')">🗺️ Alla med loot</button>
+      <button id="tabAll" onclick="setFilter('all')">🗺️ All Locations with Loot</button>
     </div>
 
     <div id="locationsList" class="loc-grid"></div>
@@ -1265,19 +1536,35 @@ HTML_PAGE = r"""<!DOCTYPE html>
   <!-- Android Background Push (ntfy) & PC Sound Settings -->
   <div class="panel">
     <div class="panel-title">
-      <span>📱 Inställningar för Notiser & Ljud</span>
+      <span>📱 Notification & Sound Settings</span>
     </div>
     <div class="ntfy-box">
       <label style="display:flex; align-items:center; gap:6px; cursor:pointer;">
-        <input type="checkbox" id="chkNtfy" onchange="saveSettings()"> Push-notis via ntfy.sh:
+        <input type="checkbox" id="chkNtfy" onchange="saveSettings()"> Push notifications via ntfy.sh:
       </label>
-      <input type="text" id="txtNtfyTopic" class="ntfy-input" placeholder="t.ex. jocke-fo4-pipboy-77" onchange="saveSettings()">
+      <input type="text" id="txtNtfyTopic" class="ntfy-input" placeholder="e.g. jocke-fo4-pipboy-77" onchange="saveSettings()">
       <label style="display:flex; align-items:center; gap:6px; cursor:pointer; margin-left:8px;">
-        <input type="checkbox" id="chkPcBeep" onchange="saveSettings()"> Pip-ljud även i PC-högtalarna
+        <input type="checkbox" id="chkPcBeep" onchange="saveSettings()"> Pip-Boy beep on PC speakers
       </label>
     </div>
   </div>
 
+</div>
+
+<!-- Floorplan / Architectural Blueprint Modal -->
+<div id="floorplanModal" class="floorplan-modal-backdrop" onclick="onFloorplanBackdropClick(event)">
+  <div class="floorplan-modal-dialog" onclick="event.stopPropagation()">
+    <div class="floorplan-header">
+      <div>
+        <div id="fpModalTitle" style="font-size:1.1rem; font-weight:bold; color:var(--pip-green); text-shadow:0 0 8px rgba(34,255,85,0.6);">📐 ARCHITECTURAL BLUEPRINT</div>
+        <div id="fpModalSubtitle" style="font-size:0.80rem; color:#b0ffbb;">Floorplan Schematic &amp; Clearance Walkthrough</div>
+      </div>
+      <button style="padding:6px 12px; font-size:0.82rem; border-color:var(--pip-red); color:#ff9e9e;" onclick="closeFloorplanModal()">✕ CLOSE</button>
+    </div>
+    <div class="floorplan-body" id="fpModalBody">
+      <!-- Injected dynamically -->
+    </div>
+  </div>
 </div>
 
 <script>
@@ -1298,6 +1585,17 @@ mapImg.onload = () => { mapLoaded = true; drawPipboyMap(); };
 let allMarkersData = [];
 let showAll314Markers = true;
 let showPAMarkers = true;
+let showUnmarkedSecrets = true;
+
+function toggleUnmarkedSecrets() {
+  showUnmarkedSecrets = !showUnmarkedSecrets;
+  const btn = document.getElementById('btnUnmarkedSecrets');
+  if (btn) {
+    btn.className = showUnmarkedSecrets ? 'armed' : '';
+    btn.innerText = showUnmarkedSecrets ? '👁️ Unmarked Secrets (15): ON' : '👁️ Unmarked Secrets (15): OFF';
+  }
+  drawPipboyMap();
+}
 let showAllSettlements = false;
 fetch('/api/markers').then(r => r.json()).then(d => { allMarkersData = d.markers || []; drawPipboyMap(); }).catch(() => {});
 
@@ -1356,7 +1654,7 @@ function togglePAMapMarkers() {
   showPAMarkers = !showPAMarkers;
   const btn = document.getElementById('btnPAMarkers');
   btn.className = showPAMarkers ? 'armed' : '';
-  btn.innerText = showPAMarkers ? '🛡️ Power Armors: PÅ' : '🛡️ Power Armors: AV';
+  btn.innerText = showPAMarkers ? '🛡️ Power Armors: ON' : '🛡️ Power Armors: OFF';
   drawPipboyMap();
 }
 
@@ -1364,7 +1662,7 @@ function toggleAllMapMarkers() {
   showAll314Markers = !showAll314Markers;
   const btn = document.getElementById('btnAllMarkers');
   btn.className = showAll314Markers ? 'armed' : '';
-  btn.innerText = showAll314Markers ? '⚪ Alla 314 platser: PÅ' : '⚪ Alla 314 platser: AV';
+  btn.innerText = showAll314Markers ? '⚪ All 314 Locations: ON' : '⚪ All 314 Locations: OFF';
   drawPipboyMap();
 }
 
@@ -1372,9 +1670,45 @@ function toggleShowAllSettlements() {
   showAllSettlements = !showAllSettlements;
   const btn = document.getElementById('btnShowAllSettlements');
   btn.className = showAllSettlements ? 'armed' : '';
-  btn.innerText = showAllSettlements ? 'Visa alla 28: PÅ' : 'Visa alla 28: AV';
+  btn.innerText = showAllSettlements ? 'Show all 28: ON' : 'Show all 28: OFF';
   renderSettlementsList();
+    renderFactionGuide();
 }
+
+function drawPill(ctx, x, y, w, h, fill, stroke, strokeWidth) {
+  const r = 4;
+  ctx.save();
+  ctx.beginPath();
+  if (ctx.roundRect) {
+    ctx.roundRect(x, y, w, h, r);
+  } else {
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + w - r, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx.lineTo(x, y + r);
+    ctx.quadraticCurveTo(x, y, x + r, y);
+    ctx.closePath();
+  }
+  if (fill) {
+    ctx.fillStyle = fill;
+    ctx.fill();
+  }
+  if (stroke) {
+    ctx.strokeStyle = stroke;
+    ctx.lineWidth = strokeWidth || 1;
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+let mouseMapX = null;
+let mouseMapY = null;
+let hoveredSpiderItems = [];
+let activeSpiderClusterKey = null;
 
 function drawPipboyMap() {
   const canvas = document.getElementById('pipboyMapCanvas');
@@ -1397,9 +1731,11 @@ function drawPipboyMap() {
     ctx.drawImage(mapImg, originX, originY, side, side);
   }
 
-  // Draw all 314 vanilla map markers
+  const labelCandidates = [];
+  hoveredSpiderItems = [];
+
+  // 1. Draw all 314 vanilla map markers
   if (showAll314Markers && allMarkersData.length > 0) {
-    ctx.font = '10px Consolas, monospace';
     for (const m of allMarkersData) {
       const uv = worldToUV(m.x, m.y);
       const sx = originX + uv.u * side;
@@ -1420,26 +1756,47 @@ function drawPipboyMap() {
         ctx.arc(sx, sy, 4.5, 0, Math.PI * 2);
         ctx.fill();
 
-        ctx.font = 'bold 12px Consolas, monospace';
-        ctx.fillStyle = '#020c03';
-        ctx.fillText(m.name, sx + 9, sy + 4);
-        ctx.fillStyle = '#ffffff';
-        ctx.fillText(m.name, sx + 8, sy + 3);
-        ctx.font = '10px Consolas, monospace';
+        labelCandidates.push({
+          id: `poi_${m.refr_fid}`,
+          name: m.name,
+          displayTitle: m.name,
+          sx: sx,
+          sy: sy,
+          color: '#ffffff',
+          isSelected: true,
+          priority: 90,
+          kind: 'poi',
+          raw: m
+        });
       } else {
         ctx.fillStyle = 'rgba(34, 255, 85, 0.45)';
         ctx.beginPath();
         ctx.arc(sx, sy, 2.8, 0, Math.PI * 2);
         ctx.fill();
+
         if (mapZoom >= 2.8) {
-          ctx.fillStyle = 'rgba(180, 255, 200, 0.65)';
-          ctx.fillText(m.name, sx + 5, sy + 3);
+          const isDupe = (appData?.settlements && appData.settlements.some(s => s.name.toLowerCase() === m.name.toLowerCase())) ||
+                         (appData?.locations && appData.locations.some(l => l.name.toLowerCase() === m.name.toLowerCase()));
+          if (!isDupe) {
+            labelCandidates.push({
+              id: `poi_${m.refr_fid}`,
+              name: m.name,
+              displayTitle: m.name,
+              sx: sx,
+              sy: sy,
+              color: 'rgba(180, 255, 200, 0.85)',
+              isSelected: false,
+              priority: 30,
+              kind: 'poi',
+              raw: m
+            });
+          }
         }
       }
     }
   }
 
-  // Draw owned Settlements as distinct house squares
+  // 2. Draw owned Settlements as distinct house squares
   if (appData && appData.settlements) {
     for (const st of appData.settlements) {
       if (!st.owned && !showAllSettlements) continue;
@@ -1455,17 +1812,25 @@ function drawPipboyMap() {
       ctx.fillRect(sx - 5, sy - 5, 10, 10);
       ctx.strokeRect(sx - 5, sy - 5, 10, 10);
 
-      if (st.owned && (mapZoom >= 1.6 || hasWarn)) {
-        ctx.font = 'bold 11px Consolas, monospace';
-        ctx.fillStyle = '#020c03';
-        ctx.fillText(`🏠 ${st.name} (${st.happiness}%)`, sx + 8, sy + 4);
-        ctx.fillStyle = hasWarn ? '#ffaa44' : '#a8ffbe';
-        ctx.fillText(`🏠 ${st.name} (${st.happiness}%)`, sx + 7, sy + 3);
+      const isSel = (selectedMapLocId === (st.id || st.name));
+      if (st.owned && (mapZoom >= 1.6 || hasWarn || isSel)) {
+        labelCandidates.push({
+          id: st.id || st.name,
+          name: st.name,
+          displayTitle: `🏠 ${st.name}${st.owned ? ` (${st.happiness}%)` : ''}`,
+          sx: sx,
+          sy: sy,
+          color: hasWarn ? '#ffaa44' : '#a8ffbe',
+          isSelected: isSel,
+          priority: isSel ? 92 : 60,
+          kind: 'settlement',
+          raw: st
+        });
       }
     }
   }
 
-  // Draw Power Armor spawns as purple diamonds
+  // 3. Draw Power Armor spawns as purple diamonds
   if (showPAMarkers && appData && appData.power_armors) {
     for (const pa of appData.power_armors) {
       const uv = worldToUV(pa.x, pa.y);
@@ -1487,14 +1852,60 @@ function drawPipboyMap() {
       ctx.stroke();
 
       if (!pa.claimed && mapZoom >= 2.1) {
-        ctx.font = '10px Consolas, monospace';
-        ctx.fillStyle = '#e0b3ff';
-        ctx.fillText(`🛡️ PA`, sx + r + 3, sy + 3);
+        labelCandidates.push({
+          id: `pa_${pa.refr_hex}`,
+          name: pa.name,
+          displayTitle: `🛡️ PA (${pa.suit_label})`,
+          sx: sx,
+          sy: sy,
+          color: '#e0b3ff',
+          isSelected: false,
+          priority: 50,
+          kind: 'pa',
+          raw: pa
+        });
       }
     }
   }
 
-  // Draw collectible & lock locations
+  // 4. Draw Unmarked Secrets as bright cyan circles with eye glyphs
+  if (showUnmarkedSecrets && appData && appData.unmarked_secrets) {
+    for (const sec of appData.unmarked_secrets) {
+      const uv = worldToUV(sec.x, sec.y);
+      const sx = originX + uv.u * side;
+      const sy = originY + uv.v * side;
+      if (sx < -40 || sx > W + 40 || sy < -40 || sy > H + 40) continue;
+
+      const isSelected = (selectedMapLocId === sec.id);
+      const r = isSelected ? 8.0 : 5.8;
+
+      ctx.fillStyle = isSelected ? '#ffffff' : '#00e5ff';
+      ctx.strokeStyle = '#021820';
+      ctx.lineWidth = isSelected ? 2.5 : 1.8;
+
+      ctx.beginPath();
+      ctx.arc(sx, sy, r, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      if (isSelected || mapZoom >= 1.6) {
+        labelCandidates.push({
+          id: sec.id,
+          name: sec.name,
+          displayTitle: `👁️ ${sec.name}`,
+          sx: sx,
+          sy: sy,
+          color: isSelected ? '#ffffff' : '#80f0ff',
+          isSelected: isSelected,
+          priority: isSelected ? 96 : 80,
+          kind: 'secret',
+          raw: sec
+        });
+      }
+    }
+  }
+
+  // 5. Draw collectible & lock locations
   if (appData && appData.locations) {
     for (const loc of appData.locations) {
       if (!loc.coords) continue;
@@ -1538,22 +1949,29 @@ function drawPipboyMap() {
       ctx.stroke();
 
       if (mapZoom >= 1.8 || hasUncolBobble || isSelected) {
-        ctx.font = isSelected ? 'bold 12px Consolas, monospace' : '11px Consolas, monospace';
-        ctx.fillStyle = '#020c03';
-        ctx.fillText(loc.name, sx + radius + 4, sy + 4);
-        ctx.fillStyle = isSelected ? '#ffffff' : color;
-        ctx.fillText(loc.name, sx + radius + 3, sy + 3);
+        const prefix = hasUncolBobble ? '🎯 ' : (loc.remaining_count > 0 ? '⭐ ' : '📍 ');
+        labelCandidates.push({
+          id: loc.id,
+          name: loc.name,
+          displayTitle: `${prefix}${loc.name}`,
+          sx: sx,
+          sy: sy,
+          color: isSelected ? '#ffffff' : color,
+          isSelected: isSelected,
+          priority: isSelected ? 95 : (hasUncolBobble ? 75 : 65),
+          kind: 'location',
+          raw: loc
+        });
       }
     }
   }
 
-  // Draw Player position + Radar distance rings (100m, 300m)
+  // 6. Draw Player position + Radar distance rings (100m, 300m)
   if (appData?.player_coords && appData.player_coords.x !== null) {
     const puv = worldToUV(appData.player_coords.x, appData.player_coords.y);
     const px = originX + puv.u * side;
     const py = originY + puv.v * side;
 
-    // 100m = 7000 units, 300m = 21000 units
     const r100 = (7000.0 / WORLD_SPAN) * side;
     const r300 = (21000.0 / WORLD_SPAN) * side;
 
@@ -1571,7 +1989,6 @@ function drawPipboyMap() {
       ctx.fillText('300m', px + 4, py - r300 + 11);
     }
 
-    // Player marker
     ctx.fillStyle = '#48d1ff';
     ctx.beginPath();
     ctx.arc(px, py, 7, 0, Math.PI * 2);
@@ -1581,10 +1998,230 @@ function drawPipboyMap() {
     ctx.stroke();
 
     const pname = appData?.latest_save?.player_name || 'DU';
-    ctx.font = 'bold 12px Consolas, monospace';
-    ctx.fillStyle = '#48d1ff';
-    ctx.fillText(`🎯 ${pname}`, px + 10, py + 4);
+    labelCandidates.push({
+      id: 'player',
+      name: pname,
+      displayTitle: `🎯 ${pname} (You)`,
+      sx: px,
+      sy: py,
+      color: '#48d1ff',
+      isSelected: false,
+      priority: 100,
+      kind: 'player',
+      raw: null
+    });
   }
+
+  // 7. Spatial Clustering & Hover Explosion (Spiderifier)
+  const clusters = [];
+  const visited = new Set();
+  const CLUSTER_THRESH = 42; // Proximity threshold in screen pixels
+
+  for (let i = 0; i < labelCandidates.length; i++) {
+    if (visited.has(i)) continue;
+    const cluster = [labelCandidates[i]];
+    visited.add(i);
+
+    for (let j = i + 1; j < labelCandidates.length; j++) {
+      if (visited.has(j)) continue;
+      const cand = labelCandidates[j];
+      const isClose = cluster.some(m => Math.hypot(m.sx - cand.sx, m.sy - cand.sy) < CLUSTER_THRESH);
+      if (isClose) {
+        cluster.push(cand);
+        visited.add(j);
+      }
+    }
+    cluster.sort((a, b) => b.priority - a.priority);
+    clusters.push(cluster);
+  }
+
+  let anyHovered = false;
+  let newActiveKey = null;
+
+  for (const cluster of clusters) {
+    const cx = cluster.reduce((sum, m) => sum + m.sx, 0) / cluster.length;
+    const cy = cluster.reduce((sum, m) => sum + m.sy, 0) / cluster.length;
+    const clusterKey = cluster.map(m => m.id).sort().join('|');
+
+    if (cluster.length === 1) {
+      // Single uncrowded marker
+      const item = cluster[0];
+      ctx.font = item.isSelected ? 'bold 12px Consolas, monospace' : '11px Consolas, monospace';
+      const tw = ctx.measureText(item.displayTitle).width;
+      const pillW = tw + 14;
+      const pillH = 20;
+      const pillX = item.sx + 8;
+      const pillY = item.sy - 10;
+      const pad = 5;
+
+      const isSingleHovered = (!isDraggingMap && mouseMapX !== null && mouseMapY !== null &&
+        ((mouseMapX >= pillX - pad && mouseMapX <= pillX + pillW + pad &&
+          mouseMapY >= pillY - pad && mouseMapY <= pillY + pillH + pad) ||
+         Math.hypot(mouseMapX - item.sx, mouseMapY - item.sy) < 14));
+
+      if (isSingleHovered) anyHovered = true;
+
+      drawPill(
+        ctx,
+        pillX,
+        pillY,
+        pillW,
+        pillH,
+        isSingleHovered ? 'rgba(8, 44, 20, 0.98)' : 'rgba(2, 14, 6, 0.90)',
+        (item.isSelected || isSingleHovered) ? '#ffffff' : (item.color || 'rgba(34, 255, 85, 0.4)'),
+        (item.isSelected || isSingleHovered) ? 2.2 : 1
+      );
+      ctx.fillStyle = (item.isSelected || isSingleHovered) ? '#ffffff' : item.color;
+      ctx.fillText(item.displayTitle, pillX + 7, pillY + 14);
+
+      hoveredSpiderItems.push({
+        item: item,
+        x: pillX,
+        y: pillY,
+        w: pillW,
+        h: pillH
+      });
+
+    } else {
+      // Cluster with multiple markers (Spiderifier)
+      const N = cluster.length;
+      const R = Math.max(58, 34 + N * 18);
+      const distToCenter = (mouseMapX !== null && mouseMapY !== null) ? Math.hypot(mouseMapX - cx, mouseMapY - cy) : 999999;
+
+      let isExploded = false;
+      if (!isDraggingMap && mouseMapX !== null && mouseMapY !== null) {
+        if (activeSpiderClusterKey === clusterKey) {
+          // Already exploded: keep open with generous radius covering center and all fanned-out pills
+          if (distToCenter <= R + 95) {
+            isExploded = true;
+            newActiveKey = clusterKey;
+          }
+        } else if (!newActiveKey) {
+          // Trigger explosion when hovering near the center or any marker in the cluster
+          if (distToCenter < 48 || cluster.some(m => Math.hypot(mouseMapX - m.sx, mouseMapY - m.sy) < 40)) {
+            isExploded = true;
+            newActiveKey = clusterKey;
+          }
+        }
+      }
+
+      if (isExploded) {
+        // 💥 CLUSTER EXPLOSION (Spiderifier) 💥
+        // Faint glowing boundary circle around the cluster
+        ctx.save();
+        ctx.strokeStyle = 'rgba(34, 255, 85, 0.35)';
+        ctx.lineWidth = 1.2;
+        ctx.setLineDash([4, 4]);
+        ctx.beginPath();
+        ctx.arc(cx, cy, R + 14, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.restore();
+
+        for (let k = 0; k < N; k++) {
+          const item = cluster[k];
+          const angle = (k / N) * 2 * Math.PI - Math.PI / 2;
+          let fx = cx + Math.cos(angle) * R;
+          let fy = cy + Math.sin(angle) * R;
+
+          ctx.font = 'bold 11px Consolas, monospace';
+          const tw = ctx.measureText(item.displayTitle).width;
+          const pillW = tw + 16;
+          const pillH = 22;
+
+          fx = Math.max(pillW / 2 + 10, Math.min(W - pillW / 2 - 10, fx));
+          fy = Math.max(pillH / 2 + 10, Math.min(H - pillH / 2 - 10, fy));
+
+          // Exploded pill position
+          const pillX = fx - pillW / 2;
+          const pillY = fy - pillH / 2;
+          const pad = 5;
+
+          const isNodeHovered = (!isDraggingMap && mouseMapX !== null && mouseMapY !== null &&
+            mouseMapX >= pillX - pad && mouseMapX <= pillX + pillW + pad &&
+            mouseMapY >= pillY - pad && mouseMapY <= pillY + pillH + pad);
+
+          if (isNodeHovered) {
+            anyHovered = true;
+            newActiveKey = clusterKey; // Keep cluster alive unconditionally while hovering over any pill!
+          }
+
+          // Spider connecting line
+          ctx.save();
+          ctx.strokeStyle = isNodeHovered ? '#ffffff' : (item.color || '#22ff55');
+          ctx.lineWidth = isNodeHovered ? 2.4 : 1.4;
+          ctx.setLineDash(isNodeHovered ? [] : [3, 3]);
+          ctx.beginPath();
+          ctx.moveTo(item.sx, item.sy);
+          ctx.lineTo(fx, fy);
+          ctx.stroke();
+          ctx.restore();
+
+          // Origin anchor dot
+          ctx.fillStyle = isNodeHovered ? '#ffffff' : item.color;
+          ctx.beginPath();
+          ctx.arc(item.sx, item.sy, isNodeHovered ? 4.5 : 3, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Draw the full text box (pill)
+          drawPill(
+            ctx,
+            pillX,
+            pillY,
+            pillW,
+            pillH,
+            isNodeHovered ? 'rgba(10, 48, 22, 0.98)' : 'rgba(3, 16, 7, 0.92)',
+            isNodeHovered ? '#ffffff' : (item.isSelected ? '#ffffff' : item.color),
+            isNodeHovered ? 2.4 : (item.isSelected ? 2 : 1.2)
+          );
+
+          ctx.fillStyle = isNodeHovered ? '#ffffff' : item.color;
+          ctx.fillText(item.displayTitle, pillX + 8, pillY + 15);
+
+          hoveredSpiderItems.push({
+            item: item,
+            x: pillX,
+            y: pillY,
+            w: pillW,
+            h: pillH
+          });
+        }
+
+      } else {
+        // 💤 CROWDED BUT NOT HOVERED
+        const topItem = cluster[0];
+        ctx.font = topItem.isSelected ? 'bold 12px Consolas, monospace' : '11px Consolas, monospace';
+        const tw = ctx.measureText(topItem.displayTitle).width;
+        const pillW = tw + 12;
+        const pillH = 18;
+        const pillX = topItem.sx + 8;
+        const pillY = topItem.sy - 9;
+
+        drawPill(ctx, pillX, pillY, pillW, pillH, 'rgba(2, 14, 6, 0.90)', topItem.isSelected ? '#ffffff' : (topItem.color || 'rgba(34, 255, 85, 0.4)'), topItem.isSelected ? 2 : 1);
+        ctx.fillStyle = topItem.isSelected ? '#ffffff' : topItem.color;
+        ctx.fillText(topItem.displayTitle, pillX + 6, pillY + 13);
+
+        const badgeText = `+${cluster.length - 1} ✦`;
+        ctx.font = 'bold 10px Consolas, monospace';
+        const bw = ctx.measureText(badgeText).width + 10;
+        const bx = pillX + pillW + 4;
+        const by = pillY;
+
+        const isBadgeHovered = (!isDraggingMap && mouseMapX !== null && mouseMapY !== null &&
+          mouseMapX >= bx - 3 && mouseMapX <= bx + bw + 3 &&
+          mouseMapY >= by - 3 && mouseMapY <= by + pillH + 3);
+
+        if (isBadgeHovered) anyHovered = true;
+
+        drawPill(ctx, bx, by, bw, pillH, isBadgeHovered ? 'rgba(255, 184, 43, 0.40)' : 'rgba(255, 184, 43, 0.20)', 'rgba(255, 184, 43, 0.85)', isBadgeHovered ? 2 : 1);
+        ctx.fillStyle = '#ffb82b';
+        ctx.fillText(badgeText, bx + 5, by + 12);
+      }
+    }
+  }
+
+  activeSpiderClusterKey = newActiveKey;
+  canvas.style.cursor = isDraggingMap ? 'grabbing' : (anyHovered ? 'pointer' : 'grab');
 }
 
 function initMapInteractions() {
@@ -1622,6 +2259,22 @@ function initMapInteractions() {
       const rect = canvas.getBoundingClientRect();
       const cx = x - rect.left;
       const cy = y - rect.top;
+
+      // Check if user clicked on one of the exploded/spiderified items first!
+      if (hoveredSpiderItems && hoveredSpiderItems.length > 0) {
+        for (const sp of hoveredSpiderItems) {
+          const pad = 5;
+          if (cx >= sp.x - pad && cx <= sp.x + sp.w + pad && cy >= sp.y - pad && cy <= sp.y + sp.h + pad) {
+            if (sp.item.id && sp.item.id !== 'player') {
+              selectedMapLocId = sp.item.id;
+              renderActiveDungeon();
+              drawPipboyMap();
+              return;
+            }
+          }
+        }
+      }
+
       const W = canvas.width, H = canvas.height;
       const side = Math.min(W, H) * mapZoom;
       const originX = W / 2 - mapCenterU * side;
@@ -1641,6 +2294,20 @@ function initMapInteractions() {
           if (d < bestDist) {
             bestDist = d;
             bestLoc = loc;
+          }
+        }
+      }
+
+      // Check Unmarked Secrets
+      if (!bestLoc && showUnmarkedSecrets && appData.unmarked_secrets) {
+        for (const sec of appData.unmarked_secrets) {
+          const uv = worldToUV(sec.x, sec.y);
+          const sx = originX + uv.u * side;
+          const sy = originY + uv.v * side;
+          const d = Math.hypot(cx - sx, cy - sy);
+          if (d < bestDist) {
+            bestDist = d;
+            bestLoc = sec;
           }
         }
       }
@@ -1669,6 +2336,20 @@ function initMapInteractions() {
   }
 
   canvas.addEventListener('mousedown', e => onPointerDown(e.clientX, e.clientY));
+  canvas.addEventListener('mousemove', e => {
+    const rect = canvas.getBoundingClientRect();
+    mouseMapX = e.clientX - rect.left;
+    mouseMapY = e.clientY - rect.top;
+    if (!isDraggingMap) {
+      drawPipboyMap();
+    }
+  });
+  canvas.addEventListener('mouseleave', () => {
+    activeSpiderClusterKey = null;
+    mouseMapX = null;
+    mouseMapY = null;
+    drawPipboyMap();
+  });
   window.addEventListener('mousemove', e => onPointerMove(e.clientX, e.clientY));
   window.addEventListener('mouseup', e => onPointerUp(e.clientX, e.clientY));
 
@@ -1766,12 +2447,12 @@ function enableTabletAudio() {
     audioArmed = true;
     const btn = document.getElementById('btnArmAudio');
     btn.className = 'armed';
-    btn.innerText = '🔊 Platt-Ljud & Röst AKTIV (Redo!)';
+    btn.innerText = '🔊 Audio & Voice ACTIVE (Ready!)';
 
     playPipBoyChime();
-    speakSwedish('Pip-Boy radar aktiverad. Närmaste platserna visas nu överst.');
+    speakSwedish('Pip-Boy radar activated. Nearest locations are now displayed at the top.');
   } catch (e) {
-    alert('Kunde inte starta ljud: ' + e);
+    alert('Could not initialize audio: ' + e);
   }
 }
 
@@ -1800,7 +2481,7 @@ function speakSwedish(text) {
   try {
     window.speechSynthesis.cancel();
     const utter = new SpeechSynthesisUtterance(text);
-    utter.lang = 'sv-SE';
+    utter.lang = 'en-US';
     utter.rate = 1.02;
     window.speechSynthesis.speak(utter);
   } catch (e) {}
@@ -1808,8 +2489,8 @@ function speakSwedish(text) {
 
 function badgeForType(t) {
   if (t === 'bobblehead') return '<span class="badge badge-bobblehead">Bobblehead</span>';
-  if (t === 'magazine') return '<span class="badge badge-magazine">Tidning</span>';
-  if (t === 'unique') return '<span class="badge badge-unique">Unikt Vapen/Utrustning</span>';
+  if (t === 'magazine') return '<span class="badge badge-magazine">Magazine</span>';
+  if (t === 'unique') return '<span class="badge badge-unique">Unique Weapon/Gear</span>';
   if (t === 'power_armor') return '<span class="badge badge-power_armor">Power Armor</span>';
   return '<span class="badge badge-special">Bonus</span>';
 }
@@ -1823,7 +2504,7 @@ function renderItemCard(item) {
       <div style="flex:1;">
         <div class="item-title">${badgeForType(item.type)} ${item.title}</div>
         <div class="item-effect">⚡ ${item.effect}</div>
-        <div class="item-where">📍 <b>Var:</b> ${item.where}</div>
+        <div class="item-where">📍 <b>Location:</b> ${item.where}</div>
       </div>
     </div>
   `;
@@ -1834,10 +2515,10 @@ function renderLocksBar(locks) {
   const chips = locks.map(lk => {
     const icon = lk.kind === 'Terminal' ? '💻' : (lk.kind === 'Door' ? '🚪' : '🔒');
     const cls = 'lock-chip' + (lk.level === 'Master' ? ' master' : '') + (lk.unlocked ? ' unlocked' : '');
-    const status = lk.unlocked ? ' (Upplåst ✓)' : '';
+    const status = lk.unlocked ? ' (Unlocked ✓)' : '';
     return `<span class="${cls}">${icon} <b>${lk.level}</b>: ${lk.name}${status}</span>`;
   }).join('');
-  return `<div class="locks-bar"><span style="font-size:0.78rem; color:#9effb5; align-self:center;">Svåra lås/terminaler:</span> ${chips}</div>`;
+  return `<div class="locks-bar"><span style="font-size:0.78rem; color:#9effb5; align-self:center;">Advanced locks/terminals:</span> ${chips}</div>`;
 }
 
 async function toggleCollectible(itemId) {
@@ -1877,6 +2558,12 @@ function setFilter(f) {
   currentFilter = f;
   const tabs = {
     'uncollected': 'tabUncollected',
+    'advisor_safe': 'tabAdvisorSafe',
+    'advisor_wait': 'tabAdvisorWait',
+    'advisor_active': 'tabAdvisorActive',
+    'advisor_local': 'tabAdvisorLocal',
+    'blueprints': 'tabBlueprints',
+    'unmarked_secrets': 'tabUnmarkedSecrets',
     'power_armor': 'tabPowerArmor',
     'poi_lore': 'tabPoiLore',
     'locks': 'tabLocks',
@@ -1899,12 +2586,12 @@ function renderSettlementsList() {
   const totalPop = owned.reduce((acc, s) => acc + (s.population || 0), 0);
   const totalUnassigned = owned.reduce((acc, s) => acc + (s.unassigned || 0), 0);
   if (sumEl) {
-    sumEl.innerText = `Ägda: ${owned.length} / ${appData.settlements.length} • Invånare: ${totalPop} (${totalUnassigned} arbetslösa)`;
+    sumEl.innerText = `Owned: ${owned.length} / ${appData.settlements.length} • Settlers: ${totalPop} (${totalUnassigned} unassigned)`;
   }
 
   const visible = showAllSettlements ? appData.settlements : owned;
   if (visible.length === 0) {
-    listEl.innerHTML = '<div style="padding:10px; color:#9effb5;">Inga ägda settlements hittades i sparfilen ännu.</div>';
+    listEl.innerHTML = '<div style="padding:10px; color:#9effb5;">No owned settlements found in save file yet.</div>';
     return;
   }
 
@@ -1919,22 +2606,22 @@ function renderSettlementsList() {
             <b>🏠 ${st.name}</b>
             <div style="display:flex; gap:6px; align-items:center;">
               ${distBadge}
-              <button style="padding:3px 7px; font-size:0.72rem;" onclick="centerOnCoords(${st.x}, ${st.y}, 3.6)">🗺️ Karta</button>
+              <button style="padding:3px 7px; font-size:0.72rem;" onclick="centerOnCoords(${st.x}, ${st.y}, 3.6)">🗺️ Map</button>
             </div>
           </div>
-          <div style="font-size:0.8rem; color:#88cc99; margin-top:4px;">Ej upplåst / ägd ännu</div>
+          <div style="font-size:0.8rem; color:#88cc99; margin-top:4px;">Unclaimed settlement</div>
         </div>
       `;
     }
 
     const hasWarn = st.warnings && st.warnings.length > 0;
     const borderCol = hasWarn ? 'var(--pip-amber)' : 'var(--pip-green)';
-    const trendArrow = st.happiness_target > st.happiness ? `📈 → ${st.happiness_target}%` : (st.happiness_target < st.happiness ? `📉 → ${st.happiness_target}%` : `• Mål ${st.happiness_target}%`);
+    const trendArrow = st.happiness_target > st.happiness ? `📈 → ${st.happiness_target}%` : (st.happiness_target < st.happiness ? `📉 → ${st.happiness_target}%` : `• Target ${st.happiness_target}%`);
     const warnHtml = hasWarn
       ? `<div style="margin-top:7px; display:flex; flex-wrap:wrap; gap:5px;">` +
         st.warnings.map(w => `<span style="background:rgba(255,92,92,0.2); border:1px solid var(--pip-red); color:#ff9e9e; font-size:0.75rem; padding:2px 6px; border-radius:4px; font-weight:bold;">⚠️ ${w}</span>`).join('') +
         `</div>`
-      : `<div style="margin-top:6px; font-size:0.76rem; color:#77ff99;">✓ Alla basbehov uppfyllda</div>`;
+      : `<div style="margin-top:6px; font-size:0.76rem; color:#77ff99;">✓ All basic needs met</div>`;
 
     return `
       <div style="border:1.5px solid ${borderCol}; border-radius:6px; padding:10px; background:rgba(8,26,11,0.78);">
@@ -1942,20 +2629,20 @@ function renderSettlementsList() {
           <div style="font-weight:bold; font-size:0.98rem;">🏠 ${st.name}</div>
           <div style="display:flex; gap:5px; align-items:center;">
             ${distBadge}
-            <button style="padding:3px 7px; font-size:0.72rem;" onclick="centerOnCoords(${st.x}, ${st.y}, 3.6)">🗺️ Karta</button>
+            <button style="padding:3px 7px; font-size:0.72rem;" onclick="centerOnCoords(${st.x}, ${st.y}, 3.6)">🗺️ Map</button>
           </div>
         </div>
         <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:6px; margin-top:8px; font-size:0.83rem;">
-          <div>👥 <b>Pop:</b> ${st.population} ${st.unassigned > 0 ? `<span style="color:var(--pip-amber);">(${st.unassigned} fria)</span>` : ''}</div>
-          <div>😊 <b>Lycka:</b> ${st.happiness}% <span style="font-size:0.74rem; color:#9effb5;">(${trendArrow})</span></div>
-          <div>🛏️ <b>Sängar:</b> <span style="color:${st.beds < st.population ? 'var(--pip-red)' : 'var(--pip-green)'};">${st.beds}</span></div>
-          <div>🌽 <b>Mat:</b> <span style="color:${st.food < st.population ? 'var(--pip-red)' : 'var(--pip-green)'};">${st.food}</span></div>
-          <div>💧 <b>Vatten:</b> <span style="color:${st.water < st.population ? 'var(--pip-red)' : 'var(--pip-green)'};">${st.water}</span></div>
-          <div>🛡️ <b>Försvar:</b> <span style="color:${st.safety < st.population ? 'var(--pip-red)' : 'var(--pip-green)'};">${st.safety}</span></div>
+          <div>👥 <b>Pop:</b> ${st.population} ${st.unassigned > 0 ? `<span style="color:var(--pip-amber);">(${st.unassigned} unassigned)</span>` : ''}</div>
+          <div>😊 <b>Happiness:</b> ${st.happiness}% <span style="font-size:0.74rem; color:#9effb5;">(${trendArrow})</span></div>
+          <div>🛏️ <b>Beds:</b> <span style="color:${st.beds < st.population ? 'var(--pip-red)' : 'var(--pip-green)'};">${st.beds}</span></div>
+          <div>🌽 <b>Food:</b> <span style="color:${st.food < st.population ? 'var(--pip-red)' : 'var(--pip-green)'};">${st.food}</span></div>
+          <div>💧 <b>Water:</b> <span style="color:${st.water < st.population ? 'var(--pip-red)' : 'var(--pip-green)'};">${st.water}</span></div>
+          <div>🛡️ <b>Defense:</b> <span style="color:${st.safety < st.population ? 'var(--pip-red)' : 'var(--pip-green)'};">${st.safety}</span></div>
         </div>
         <div style="display:flex; justify-content:space-between; align-items:center; margin-top:5px; font-size:0.78rem; color:#9effb5;">
-          <span>⚡ Ström: ${st.power}</span>
-          <span>📻 Rekryteringsradio: ${st.radio > 0 ? 'PÅ 📡' : 'AV'}</span>
+          <span>⚡ Power: ${st.power}</span>
+          <span>📻 Recruitment Beacon: ${st.radio > 0 ? 'ON 📡' : 'OFF'}</span>
         </div>
         ${warnHtml}
       </div>
@@ -1971,14 +2658,14 @@ function readPoiLore(locId) {
   }
   if (!loc) return;
   const parts = [loc.name];
-  if (loc.category) parts.push(`Kategori: ${loc.category}`);
-  if (loc.threat) parts.push(`Hotnivå: ${loc.threat}`);
-  if (loc.enemies) parts.push(`Fiender: ${loc.enemies}`);
+  if (loc.category) parts.push(`Category: ${loc.category}`);
+  if (loc.threat) parts.push(`Threat level: ${loc.threat}`);
+  if (loc.enemies) parts.push(`Enemies: ${loc.enemies}`);
   if (loc.lore) parts.push(loc.lore);
   if (loc.items && loc.items.length > 0) {
     const uncol = loc.items.filter(i => !i.collected);
     if (uncol.length > 0) {
-      parts.push(`Här finns ${uncol.length} värdefulla föremål att samla.`);
+      parts.push(`There are ${uncol.length} valuable items to collect here.`);
     }
   }
   speakSwedish(parts.join('. '));
@@ -1997,30 +2684,41 @@ function renderActiveDungeon() {
     if (!loc && appData?.all_pois) {
       loc = appData.all_pois.find(p => p.id === selectedMapLocId || `poi_${p.refr_fid}` === selectedMapLocId) || null;
     }
+    if (!loc && appData?.unmarked_secrets) {
+      loc = appData.unmarked_secrets.find(s => s.id === selectedMapLocId) || null;
+    }
+    if (!loc && appData?.settlements) {
+      loc = appData.settlements.find(s => s.id === selectedMapLocId || s.name === selectedMapLocId) || null;
+    }
   }
   if (!loc) {
     loc = appData?.active_location;
   }
 
   if (!loc) {
-    titleEl.innerText = '📍 INGEN KARTPLATS VALD ÄNNU';
+    titleEl.innerText = '📍 NO LOCATION SELECTED YET';
     regionEl.innerText = '';
-    container.innerHTML = '<div style="color:#9effb5;">Gå in genom en dörr i spelet eller <b>tryck på valfri prick på kartan nedan</b> så visas platsens fälthandbok, historia, fiender, svåra lås och collectibles direkt!</div>';
+    container.innerHTML = '<div style="color:#9effb5;">Step through any door in-game or <b>tap any marker on the map below</b> to inspect field notes, history, enemies, locks, and collectibles!</div>';
     return;
   }
 
   const distTxt = (loc.dist_m !== null && loc.dist_m !== undefined) ? ` • 🧭 ${loc.dist_m} m ${loc.direction || ''}` : '';
   const remCount = (loc.remaining_count !== undefined) ? loc.remaining_count : 0;
-  titleEl.innerText = `📍 ${loc.name} ${remCount > 0 ? `(${remCount} kvar)` : ''}${distTxt}`;
+  titleEl.innerText = `📍 ${loc.name} ${remCount > 0 ? `(${remCount} left)` : ''}${distTxt}`;
 
   const catBadge = loc.category ? `<span class="badge" style="background:rgba(34,255,85,0.14); border:1px solid var(--pip-green-dim); color:var(--pip-green);">🏷️ ${loc.category}</span>` : '';
-  const threatBadge = loc.threat ? `<span class="badge" style="background:rgba(255,170,0,0.14); border:1px solid rgba(255,170,0,0.4); color:var(--pip-amber);">⚠️ Hot: ${loc.threat}</span>` : '';
-  const enemyBadge = loc.enemies ? `<span class="badge" style="background:rgba(255,80,80,0.14); border:1px solid rgba(255,80,80,0.35); color:#ff9999;">💀 Fiender: ${loc.enemies}</span>` : '';
+  const threatBadge = loc.threat ? `<span class="badge" style="background:rgba(255,170,0,0.14); border:1px solid rgba(255,170,0,0.4); color:var(--pip-amber);">⚠️ Threat: ${loc.threat}</span>` : '';
+  const enemyBadge = loc.enemies ? `<span class="badge" style="background:rgba(255,80,80,0.14); border:1px solid rgba(255,80,80,0.35); color:#ff9999;">💀 Enemies: ${loc.enemies}</span>` : '';
+
+  const hasFloorplan = (appData?.floorplans && (appData.floorplans[loc.id] || Object.values(appData.floorplans).find(f => f.cell_id === loc.id || f.name.toLowerCase() === (loc.name || '').toLowerCase()))) ? true : false;
+  const fpTargetId = hasFloorplan ? (appData.floorplans[loc.id] ? loc.id : Object.keys(appData.floorplans).find(k => appData.floorplans[k].cell_id === loc.id || appData.floorplans[k].name.toLowerCase() === (loc.name || '').toLowerCase())) : null;
+  const fpBtn = hasFloorplan ? `<button style="padding:4px 10px; font-size:0.75rem; border-color:#22ff55; color:#ffffff; background:rgba(34,255,85,0.22); font-weight:bold; cursor:pointer;" onclick="openFloorplanModal('${fpTargetId}')">📐 View Blueprint</button>` : '';
 
   regionEl.innerHTML = `
     <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
       ${catBadge} ${threatBadge} ${enemyBadge}
-      <button style="padding:4px 9px; font-size:0.75rem; margin-left:4px;" onclick="readPoiLore('${loc.id}')">🔊 Läs upp fälthandbok</button>
+      <button style="padding:4px 9px; font-size:0.75rem; margin-left:4px;" onclick="readPoiLore('${loc.id}')">🔊 Read Field Guide</button>
+      ${fpBtn}
     </div>
   `;
 
@@ -2028,7 +2726,7 @@ function renderActiveDungeon() {
   if (loc.lore) {
     loreHtml = `
       <div style="margin-bottom:12px; padding:10px 12px; background:rgba(6,25,12,0.65); border-left:3px solid var(--pip-green); font-size:0.88rem; line-height:1.48; color:#d8ffd9; border-radius:3px;">
-        📜 <b>Historik & Fälthandbok:</b> ${loc.lore}
+        📜 <b>History & Field Notes:</b> ${loc.lore}
       </div>
     `;
   }
@@ -2037,18 +2735,111 @@ function renderActiveDungeon() {
   if (loc.items && loc.items.length > 0) {
     itemsHtml = loc.items.map(renderItemCard).join('');
   } else {
-    itemsHtml = `<div style="padding:8px; color:#8cd89e; font-size:0.83rem;">ℹ️ Inga unika perk-tidningar eller bobbleheads är katalogiserade här. Platsen är fri att utforska för ammunition, skrot och förkrigsfynd!</div>`;
+    itemsHtml = `<div style="padding:8px; color:#8cd89e; font-size:0.83rem;">ℹ️ No unique perk magazines or bobbleheads cataloged here. Free to scavenge for ammo, scrap, and pre-war loot!</div>`;
   }
 
   const locksHtml = renderLocksBar(loc.locks);
 
-  container.innerHTML = loreHtml + itemsHtml + locksHtml;
+    const adv = loc.quest_advisor || { status: 'standalone', badge_text: '🟢 SAFE TO CLEAR NOW', badge_color: '#22ff55', quest_name: 'Standalone Location', faction: 'None', advice: 'Standalone Commonwealth location. No blocking main or faction quests. Safe to explore and loot immediately!' };
+  const advHtml = `
+    <div style="margin-bottom:12px; padding:10px 14px; background:rgba(6,22,12,0.88); border:1.5px solid ${adv.badge_color}; border-radius:6px; box-shadow:0 0 10px ${adv.badge_color}33;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:6px;">
+        <span class="badge" style="font-size:0.84rem; font-weight:bold; background:${adv.badge_color}22; border:1px solid ${adv.badge_color}; color:${adv.badge_color}; padding:4px 10px;">
+          ${adv.badge_text}
+        </span>
+        <span style="font-size:0.80rem; color:#c6ffd0;">
+          Quest: <b style="color:#ffffff;">${adv.quest_name}</b> ${adv.faction && adv.faction !== 'None' ? `(${adv.faction})` : ''}
+        </span>
+      </div>
+      <div style="font-size:0.86rem; line-height:1.44; color:#ffffff;">
+        💡 <b>Clearance Advice:</b> ${adv.advice}
+      </div>
+    </div>
+  `;
+
+  if (loc.is_unmarked) {
+    const secHtml = `
+      <div style="margin-bottom:12px; padding:12px 14px; background:rgba(0,229,255,0.12); border:1.5px solid #00e5ff; border-radius:6px; box-shadow:0 0 12px rgba(0,229,255,0.25);">
+        <div style="font-weight:bold; color:#00e5ff; font-size:0.92rem; margin-bottom:4px;">
+          🎁 Unmarked Secret Loot:
+        </div>
+        <div style="color:#ffffff; font-size:0.90rem; font-weight:bold;">
+          ${loc.secret_loot}
+        </div>
+        <div style="color:#d8f8ff; font-size:0.85rem; line-height:1.48; margin-top:8px;">
+          ${loc.description}
+        </div>
+        <div style="color:#ffe066; font-size:0.83rem; line-height:1.4; margin-top:8px; padding-top:8px; border-top:1px dashed rgba(0,229,255,0.35);">
+          💡 <b>Entry & Tactical Tips:</b> ${loc.tips}
+        </div>
+      </div>
+    `;
+    container.innerHTML = secHtml;
+    return;
+  }
+
+  let floorplanBanner = '';
+  if (hasFloorplan) {
+    floorplanBanner = `
+      <div style="margin-bottom:12px; padding:11px 14px; background:rgba(34,255,85,0.12); border:1.5px solid var(--pip-green); border-radius:6px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; box-shadow:0 0 14px rgba(34,255,85,0.22);">
+        <div>
+          <div style="font-weight:bold; color:var(--pip-green); font-size:0.92rem; display:flex; align-items:center; gap:6px;">
+            <span>📐 ARCHITECTURAL BLUEPRINT AVAILABLE</span>
+          </div>
+          <div style="color:#d8ffd9; font-size:0.80rem; margin-top:2px;">
+            Multi-level interior vector schematic with elevation, drainage pumps, and loot pins.
+          </div>
+        </div>
+        <button style="padding:7px 15px; font-size:0.82rem; font-weight:bold; background:var(--pip-green); color:#031004; border:none; border-radius:4px; cursor:pointer; font-family:Consolas, monospace; letter-spacing:0.5px; box-shadow:0 0 10px rgba(34,255,85,0.5);" onclick="openFloorplanModal('${fpTargetId}')">
+          📐 VIEW INTERIOR MAP
+        </button>
+      </div>
+    `;
+  }
+
+  container.innerHTML = floorplanBanner + advHtml + loreHtml + itemsHtml + locksHtml;
 }
 
 function renderLocationsList() {
   if (!appData) return;
   const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
   const listEl = document.getElementById('locationsList');
+
+  // Special mode: Unmarked Secrets tab
+  if (currentFilter === 'unmarked_secrets') {
+    const secs = (appData.unmarked_secrets || []).filter(s => {
+      if (!q) return true;
+      return (s.name + ' ' + s.category + ' ' + s.secret_loot + ' ' + s.description + ' ' + s.tips).toLowerCase().includes(q);
+    });
+    if (secs.length === 0) {
+      listEl.innerHTML = '<div style="padding:12px; color:#9effb5;">No unmarked secrets matched your search.</div>';
+      return;
+    }
+    listEl.innerHTML = secs.map(s => {
+      const distBadge = (s.dist_m !== null && s.dist_m !== undefined) ? `<span class="dist-pill">🧭 ${s.dist_m} m ${s.direction || ''}</span>` : '';
+      return `
+        <div style="border:1.5px solid #00e5ff; border-radius:6px; padding:12px; background:rgba(2,20,26,0.78); box-shadow:0 0 8px rgba(0,229,255,0.15);">
+          <div class="loc-header">
+            <div>
+              <div class="loc-name" style="color:#70f0ff;">👁️ ${s.name}</div>
+              <div class="loc-region" style="color:var(--pip-amber);">⚠️ Threat: ${s.threat}</div>
+            </div>
+            <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+              ${distBadge}
+              <button style="padding:5px 9px; font-size:0.76rem; border-color:#00e5ff; color:#a6f5ff;" onclick="centerOnCoords(${s.x}, ${s.y}, 3.5); selectedMapLocId='${s.id}'; renderActiveDungeon();">🗺️ Show on Map</button>
+              <button style="padding:5px 9px; font-size:0.76rem;" onclick="speakSwedish('${s.name.replace("'", "")}. ${s.secret_loot.replace("'", "")}')">🔊 Read Aloud</button>
+            </div>
+          </div>
+          <div style="margin-top:8px; padding:8px 10px; background:rgba(0,229,255,0.08); border-left:3px solid #00e5ff; border-radius:3px; font-size:0.83rem; line-height:1.4; color:#ffffff;">
+            🎁 <b>Secret Loot:</b> ${s.secret_loot}
+            <div style="color:#cceeff; margin-top:4px;">${s.description}</div>
+            <div style="color:#ffe066; margin-top:4px; font-size:0.80rem;">💡 <b>Entry / Tips:</b> ${s.tips}</div>
+          </div>
+        </div>
+      `;
+    }).join('');
+    return;
+  }
 
   // Special mode: Power Armors tab
   if (currentFilter === 'power_armor') {
@@ -2057,7 +2848,7 @@ function renderLocationsList() {
       return (pa.name + ' ' + pa.suit_label + ' ' + pa.near_name).toLowerCase().includes(q);
     });
     if (pas.length === 0) {
-      listEl.innerHTML = '<div style="padding:12px; color:#9effb5;">Inga Power Armors matchade din sökning.</div>';
+      listEl.innerHTML = '<div style="padding:12px; color:#9effb5;">No Power Armors matched your search.</div>';
       return;
     }
     listEl.innerHTML = pas.map(pa => {
@@ -2065,20 +2856,20 @@ function renderLocationsList() {
         ? `<span class="dist-pill">🧭 ${pa.dist_m} m ${pa.direction || ''}</span>`
         : '';
       const statusBadge = pa.claimed
-        ? `<span class="status-pill" style="opacity:0.6;">✓ Redan hämtad / flyttad</span>`
-        : `<span class="status-pill" style="border-color:#c466ff; color:#e5b8ff; background:rgba(196,102,255,0.16); font-weight:bold;">🛡️ KVAR I VÄRLDEN</span>`;
+        ? `<span class="status-pill" style="opacity:0.6;">✓ Already claimed / moved</span>`
+        : `<span class="status-pill" style="border-color:#c466ff; color:#e5b8ff; background:rgba(196,102,255,0.16); font-weight:bold;">🛡️ IN THE WASTELAND</span>`;
       return `
         <div style="border:1px solid ${pa.claimed ? 'var(--pip-green-dim)' : '#c466ff'}; border-radius:6px; padding:10px; background:rgba(12,18,22,0.7); ${pa.claimed ? 'opacity:0.55;' : ''}">
           <div class="loc-header">
             <div>
               <div class="loc-name" style="color:${pa.claimed ? 'var(--pip-green)' : '#e5b8ff'};">🛡️ ${pa.name}</div>
-              <div class="loc-region" style="color:var(--pip-amber);">⚡ Modell: ${pa.suit_label}</div>
-              <div style="font-size:0.84rem; color:#b8ffcc; margin-top:3px;">📍 Utomhus-spawn i Commonwealth (${pa.near_dist_m} m från <b>${pa.near_name}</b>) • RefID: ${pa.refr_hex}</div>
+              <div class="loc-region" style="color:var(--pip-amber);">⚡ Model: ${pa.suit_label}</div>
+              <div style="font-size:0.84rem; color:#b8ffcc; margin-top:3px;">📍 Outdoor spawn in Commonwealth (${pa.near_dist_m} m from <b>${pa.near_name}</b>) • RefID: ${pa.refr_hex}</div>
             </div>
             <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
               ${distBadge}
               ${statusBadge}
-              <button style="padding:5px 9px; font-size:0.76rem;" onclick="centerOnCoords(${pa.x}, ${pa.y}, 4.2)">🗺️ Visa på kartan</button>
+              <button style="padding:5px 9px; font-size:0.76rem;" onclick="centerOnCoords(${pa.x}, ${pa.y}, 4.2)">🗺️ Show on Map</button>
             </div>
           </div>
         </div>
@@ -2094,7 +2885,7 @@ function renderLocationsList() {
       return (p.name + ' ' + (p.category || '') + ' ' + (p.threat || '') + ' ' + (p.enemies || '') + ' ' + (p.lore || '')).toLowerCase().includes(q);
     });
     if (pois.length === 0) {
-      listEl.innerHTML = '<div style="padding:12px; color:#9effb5;">Inga platser i fälthandboken matchade din sökning.</div>';
+      listEl.innerHTML = '<div style="padding:12px; color:#9effb5;">No locations in the field guide matched your search.</div>';
       return;
     }
     listEl.innerHTML = pois.map(p => {
@@ -2102,22 +2893,29 @@ function renderLocationsList() {
         ? `<span class="dist-pill">🧭 ${p.dist_m} m ${p.direction || ''}</span>`
         : '';
       const colBadge = (p.remaining_count > 0)
-        ? `<span class="badge badge-magazine" style="font-size:0.75rem;">⭐ ${p.remaining_count} värdesak kvar</span>`
-        : (p.has_collectibles ? `<span class="status-pill">✓ Rensad</span>` : `<span class="status-pill" style="opacity:0.6;">⚪ Utforskning</span>`);
+        ? `<span class="badge badge-magazine" style="font-size:0.75rem;">⭐ ${p.remaining_count} collectible left</span>`
+        : (p.has_collectibles ? `<span class="status-pill">✓ Cleared</span>` : `<span class="status-pill" style="opacity:0.6;">⚪ Exploration</span>`);
       return `
         <div style="border:1px solid var(--pip-green-dim); border-radius:6px; padding:10px; background:rgba(12,18,22,0.7);">
           <div class="loc-header">
             <div>
               <div class="loc-name" style="color:var(--pip-green);">📍 ${p.name}</div>
-              <div style="font-size:0.78rem; color:var(--pip-amber); margin-top:2px;">🏷️ ${p.category} • ⚠️ Hot: ${p.threat} • 💀 ${p.enemies}</div>
+              <div style="font-size:0.78rem; color:var(--pip-amber); margin-top:2px;">🏷️ ${p.category} • ⚠️ Threat: ${p.threat} • 💀 ${p.enemies}</div>
             </div>
             <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
               ${distBadge}
               ${colBadge}
-              <button style="padding:5px 9px; font-size:0.76rem;" onclick="centerOnCoords(${p.coords.x}, ${p.coords.y}, 3.8); selectedMapLocId='${p.id}'; renderActiveDungeon();">🗺️ Visa på kartan</button>
-              <button style="padding:5px 9px; font-size:0.76rem;" onclick="readPoiLore('${p.id}')">🔊 Läs upp</button>
+              ${(appData?.floorplans && (appData.floorplans[p.id] || appData.floorplans[`poi_${p.refr_fid}`])) ? `<button style="padding:5px 9px; font-size:0.76rem; border-color:#22ff55; color:#22ff55; background:rgba(34,255,85,0.12);" onclick="openFloorplanModal('${p.id}')">📐 Blueprint</button>` : ''}
+              <button style="padding:5px 9px; font-size:0.76rem;" onclick="centerOnCoords(${p.coords.x}, ${p.coords.y}, 3.8); selectedMapLocId='${p.id}'; renderActiveDungeon();">🗺️ Show on Map</button>
+              <button style="padding:5px 9px; font-size:0.76rem;" onclick="readPoiLore('${p.id}')">🔊 Read Aloud</button>
             </div>
           </div>
+          ${p.quest_advisor ? `
+            <div style="margin:6px 0 8px 0; padding:5px 9px; background:${p.quest_advisor.badge_color}18; border-left:3px solid ${p.quest_advisor.badge_color}; border-radius:3px; font-size:0.79rem; line-height:1.35; color:#ffffff;">
+              <span style="font-weight:bold; color:${p.quest_advisor.badge_color};">${p.quest_advisor.badge_text}</span>
+              <div style="color:#e0e0e0; margin-top:2px;">${p.quest_advisor.advice}</div>
+            </div>
+          ` : ''}
           <div style="font-size:0.83rem; line-height:1.42; color:#c6ffd0; margin-top:8px; padding-left:8px; border-left:2px solid var(--pip-green-dim);">
             ${p.lore}
           </div>
@@ -2136,6 +2934,21 @@ function renderLocationsList() {
     if (currentFilter === 'uncollected') {
       return loc.remaining_count > 0;
     }
+    if (currentFilter === 'advisor_safe') {
+      return (loc.quest_advisor && loc.quest_advisor.status === 'standalone');
+    }
+    if (currentFilter === 'advisor_wait') {
+      return (loc.quest_advisor && loc.quest_advisor.status === 'wait');
+    }
+    if (currentFilter === 'advisor_active') {
+      return (loc.quest_advisor && loc.quest_advisor.status === 'active');
+    }
+    if (currentFilter === 'advisor_local') {
+      return (loc.quest_advisor && loc.quest_advisor.status === 'local_quest');
+    }
+    if (currentFilter === 'blueprints') {
+      return (appData?.floorplans && (appData.floorplans[loc.id] || Object.values(appData.floorplans).find(f => f.cell_id === loc.id || f.name.toLowerCase() === loc.name.toLowerCase())));
+    }
     if (currentFilter === 'locks') {
       return loc.locked_count > 0;
     }
@@ -2146,7 +2959,7 @@ function renderLocationsList() {
   });
 
   if (filtered.length === 0) {
-    listEl.innerHTML = '<div style="padding:12px; color:#9effb5;">Inga platser matchade ditt filter.</div>';
+    listEl.innerHTML = '<div style="padding:12px; color:#9effb5;">No locations matched your filter.</div>';
     return;
   }
 
@@ -2163,13 +2976,157 @@ function renderLocationsList() {
           </div>
           <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
             ${distBadge}
-            <span class="status-pill">${loc.remaining_count} kvar</span>
-            <button style="padding:5px 9px; font-size:0.76rem;" onclick="simulateAlert('${loc.id}')">🔊 Läs upp</button>
+            <span class="status-pill">${loc.remaining_count} left</span>
+            ${(appData?.floorplans && (appData.floorplans[loc.id] || Object.values(appData.floorplans).find(f => f.cell_id === loc.id || f.name.toLowerCase() === loc.name.toLowerCase()))) ? `<button style="padding:5px 9px; font-size:0.76rem; border-color:#22ff55; color:#22ff55; background:rgba(34,255,85,0.12); font-weight:bold;" onclick="openFloorplanModal('${appData.floorplans[loc.id] ? loc.id : Object.keys(appData.floorplans).find(k => appData.floorplans[k].cell_id === loc.id || appData.floorplans[k].name.toLowerCase() === loc.name.toLowerCase())}')">📐 Blueprint</button>` : ''}
+            <button style="padding:5px 9px; font-size:0.76rem;" onclick="simulateAlert('${loc.id}')">🔊 Read Aloud</button>
           </div>
         </div>
+        ${loc.quest_advisor ? `
+          <div style="margin:7px 0 9px 0; padding:6px 10px; background:${loc.quest_advisor.badge_color}18; border-left:3px solid ${loc.quest_advisor.badge_color}; border-radius:3px; font-size:0.81rem; line-height:1.35; color:#ffffff;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:4px;">
+              <span style="font-weight:bold; color:${loc.quest_advisor.badge_color};">${loc.quest_advisor.badge_text}</span>
+              ${loc.quest_advisor.quest_name && loc.quest_advisor.quest_name !== 'None (Standalone)' ? `<span style="font-size:0.77rem; color:#b0ffb8;">${loc.quest_advisor.quest_name}</span>` : ''}
+            </div>
+            <div style="color:#d5e5d5; margin-top:3px;">${loc.quest_advisor.advice}</div>
+          </div>
+        ` : ''}
         <div style="margin-top:8px;">
           ${loc.items.map(renderItemCard).join('')}
           ${renderLocksBar(loc.locks)}
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+
+let currentFactionView = 'all';
+let showPeaceSteps = false;
+
+function toggleFactionGuide() {
+  const p = document.getElementById('factionGuidePanel');
+  if (!p) return;
+  const isHidden = (p.style.display === 'none');
+  p.style.display = isHidden ? 'block' : 'none';
+  const btn = document.getElementById('btnFactionToggle');
+  if (btn) btn.className = isHidden ? 'armed' : 'amber';
+  if (isHidden) {
+    p.scrollIntoView({behavior: 'smooth', block: 'start'});
+  }
+}
+
+function togglePeaceSteps() {
+  showPeaceSteps = !showPeaceSteps;
+  const c = document.getElementById('peaceStepsContainer');
+  const ic = document.getElementById('peaceToggleIcon');
+  if (c) c.style.display = showPeaceSteps ? 'block' : 'none';
+  if (ic) ic.innerText = showPeaceSteps ? '[Click to Collapse]' : '[Click to View 8 Golden Steps]';
+}
+
+function setFactionView(fKey) {
+  currentFactionView = fKey;
+  ['btnFacAll', 'btnFacBos', 'btnFacRr', 'btnFacInst', 'btnFacMin'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.className = '';
+  });
+  const activeMap = {
+    'all': 'btnFacAll',
+    'brotherhood': 'btnFacBos',
+    'railroad': 'btnFacRr',
+    'institute': 'btnFacInst',
+    'minutemen': 'btnFacMin'
+  };
+  const activeBtn = document.getElementById(activeMap[fKey]);
+  if (activeBtn) activeBtn.className = 'armed';
+  renderFactionGuide();
+}
+
+function renderFactionGuide() {
+  if (!appData || !appData.factions) return;
+  const container = document.getElementById('factionColumnsContainer');
+  if (!container) return;
+
+  const facKeys = (currentFactionView === 'all')
+    ? ['brotherhood', 'railroad', 'institute', 'minutemen']
+    : [currentFactionView];
+
+  container.innerHTML = facKeys.map(k => {
+    const fac = appData.factions[k];
+    if (!fac) return '';
+
+    const questItemsHtml = fac.quests.map(q => {
+      let statusBadge = '';
+      if (q.status === 'completed') {
+        statusBadge = '<span class="badge" style="background:rgba(34,255,85,0.18); border:1px solid #22ff55; color:#22ff55; font-size:0.72rem;">✓ COMPLETED</span>';
+      } else if (q.status === 'active') {
+        statusBadge = '<span class="badge" style="background:rgba(255,184,43,0.3); border:1px solid #ffb82b; color:#ffb82b; font-size:0.74rem; font-weight:bold; animation:pulseBorder 1.8s infinite;">⚡ ACTIVE (IN QUEST LOG)</span>';
+      } else {
+        statusBadge = '<span class="badge" style="background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.22); color:#aaa; font-size:0.72rem;">⚪ Not Started</span>';
+      }
+
+      let tierBadge = '';
+      if (q.tier === 'safe') {
+        tierBadge = '<span class="tier-badge tier-safe">🟢 SAFE ZONE</span>';
+      } else if (q.tier === 'caution') {
+        tierBadge = '<span class="tier-badge tier-caution">🟡 SWEET SPOT / CAUTION</span>';
+      } else if (q.tier === 'danger') {
+        tierBadge = '<span class="tier-badge tier-danger">🔴 POINT OF NO RETURN</span>';
+      } else if (q.tier === 'endgame') {
+        tierBadge = '<span class="tier-badge tier-endgame">🏁 ENDGAME</span>';
+      } else {
+        tierBadge = '<span class="tier-badge tier-safe">⚪ OPTIONAL</span>';
+      }
+
+      const warnHtml = q.cutoff_warning
+        ? `<div class="warning-box">⚠️ ${q.cutoff_warning}</div>`
+        : '';
+
+      const nodeClass = 'quest-node ' + (q.status === 'active' ? 'active' : (q.status === 'completed' ? 'completed' : ''));
+
+      return `
+        <div class="${nodeClass}">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
+            <div style="font-weight:bold; font-size:0.88rem; color:${q.status === 'active' ? 'var(--pip-amber)' : (q.status === 'completed' ? 'var(--pip-green)' : '#ddd')};">
+              ${q.name}
+            </div>
+            <div style="display:flex; gap:5px; align-items:center;">
+              ${statusBadge}
+              ${tierBadge}
+            </div>
+          </div>
+          <div style="font-size:0.8rem; color:#b0e6bf; margin-top:4px; line-height:1.35;">
+            ${q.desc}
+          </div>
+          ${warnHtml}
+        </div>
+      `;
+    }).join('');
+
+    const rewardsPills = (fac.key_rewards || []).map(r => `
+      <span style="display:inline-block; font-size:0.73rem; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.18); border-radius:3px; padding:2px 6px; margin:2px 2px 0 0; color:#c6ffd0;">
+        🎁 ${r}
+      </span>
+    `).join('');
+
+    return `
+      <div style="border:1.5px solid ${fac.color || 'var(--pip-green)'}; border-radius:6px; padding:12px; background:rgba(6,18,10,0.85); display:flex; flex-direction:column;">
+        <div style="border-bottom:1px solid ${fac.color || 'var(--pip-green)'}; padding-bottom:8px; margin-bottom:10px;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-size:1.1rem; font-weight:bold; color:${fac.color};">${fac.icon} ${fac.name}</span>
+            <span class="status-pill" style="border-color:${fac.color}; color:${fac.color}; font-size:0.75rem;">${fac.completed_count} / ${fac.total_count} Done</span>
+          </div>
+          <div style="font-size:0.8rem; color:#9effb5; margin-top:4px;">
+            ${fac.summary}
+          </div>
+          <div style="margin-top:8px; background:rgba(255,184,43,0.14); border:1px solid var(--pip-amber); padding:5px 8px; border-radius:4px; font-size:0.78rem; color:#ffe599;">
+            🛑 <b>Max Safe Point:</b> ${fac.max_safe_quest}
+          </div>
+          <div style="margin-top:8px;">
+            ${rewardsPills}
+          </div>
+        </div>
+        <div style="flex:1; overflow-y:auto; max-height:560px; padding-right:4px;">
+          ${questItemsHtml}
         </div>
       </div>
     `;
@@ -2185,13 +3142,13 @@ async function fetchStatus() {
     if (data.latest_save) {
       const s = data.latest_save;
       document.getElementById('charStatus').innerText =
-        `Karaktär: ${s.player_name} (Level ${s.level}) • Nuvarande zon: ${s.location_name}`;
+        `Character: ${s.player_name} (Level ${s.level}) • Current Zone: ${s.location_name}`;
       document.getElementById('saveStatus').innerText =
-        `Senaste save: ${s.time_str.split(' ')[1]}`;
+        `Last save: ${s.time_str.split(' ')[1]}`;
     }
 
     document.getElementById('totalProgress').innerText =
-      `Hittade (${data.stats.character}): ${data.stats.total_collected} / ${data.stats.total_items}`;
+      `Collected (${data.stats.character}): ${data.stats.total_collected} / ${data.stats.total_items}`;
 
     if (!hasCenteredInitially && data.player_coords && data.player_coords.x !== null) {
       hasCenteredInitially = true;
@@ -2216,10 +3173,84 @@ async function fetchStatus() {
 
     renderActiveDungeon();
     renderSettlementsList();
+    renderFactionGuide();
     renderLocationsList();
     drawPipboyMap();
   } catch (e) {}
 }
+
+function openFloorplanModal(locId) {
+  if (!appData?.floorplans) return;
+  const fp = appData.floorplans[locId] || Object.values(appData.floorplans).find(f => f.cell_id === locId || f.name.toLowerCase() === (locId || '').toLowerCase());
+  if (!fp) {
+    alert("Architectural floorplan not yet mapped for this location.");
+    return;
+  }
+  document.getElementById('fpModalTitle').innerText = `📐 ${fp.name.toUpperCase()}`;
+  document.getElementById('fpModalSubtitle').innerText = `${fp.quest ? `Quest: ${fp.quest} • ` : ''}Interior Cell: ${fp.cell_id}`;
+
+  let levelSvg = '';
+  if (fp.levels && fp.levels.length > 0) {
+    const lvl = fp.levels[0];
+    levelSvg = `
+      <div class="floorplan-svg-wrap">
+        <svg viewBox="${lvl.svg_viewbox}" xmlns="http://www.w3.org/2000/svg">
+          ${lvl.svg_content}
+        </svg>
+      </div>
+    `;
+  }
+
+  let stepsHtml = '';
+  if (fp.walkthrough_steps && fp.walkthrough_steps.length > 0) {
+    stepsHtml = `
+      <div style="margin-top:14px;">
+        <div style="font-weight:bold; color:var(--pip-amber); font-size:0.95rem; margin-bottom:10px; display:flex; align-items:center; gap:6px;">
+          <span>🚶 STEP-BY-STEP CLEARANCE WALKTHROUGH</span>
+        </div>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:10px;">
+          ${fp.walkthrough_steps.map(s => `
+            <div style="background:rgba(6,24,12,0.85); border:1px solid var(--pip-green-dim); border-left:3.5px solid #22ff55; border-radius:5px; padding:10px 12px;">
+              <div style="font-weight:bold; color:#22ff55; font-size:0.86rem; margin-bottom:4px;">
+                ${s.step}. ${s.title}
+              </div>
+              <div style="color:#d8ffd9; font-size:0.82rem; line-height:1.45;">
+                ${s.desc}
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `;
+  }
+
+  document.getElementById('fpModalBody').innerHTML = `
+    <div style="margin-bottom:12px; padding:10px 14px; background:rgba(34,255,85,0.06); border-left:3px solid var(--pip-green); font-size:0.86rem; line-height:1.45; color:#c6ffd0;">
+      📜 <b>Facility Overview:</b> ${fp.summary}
+    </div>
+    ${levelSvg}
+    ${stepsHtml}
+  `;
+
+  document.getElementById('floorplanModal').style.display = 'flex';
+}
+
+function closeFloorplanModal() {
+  const modal = document.getElementById('floorplanModal');
+  if (modal) modal.style.display = 'none';
+}
+
+function onFloorplanBackdropClick(e) {
+  if (e.target && e.target.id === 'floorplanModal') {
+    closeFloorplanModal();
+  }
+}
+
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') {
+    closeFloorplanModal();
+  }
+});
 
 setInterval(fetchStatus, 1200);
 fetchStatus();

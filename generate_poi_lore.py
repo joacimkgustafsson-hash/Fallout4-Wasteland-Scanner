@@ -1,6 +1,6 @@
 """
-Generates all_poi_lore.json containing categories, danger levels, enemy factions,
-and rich Swedish lore & historical field notes for all 314 map markers in Fallout 4.
+Generates all_poi_lore.json containing categories, threat levels, enemy factions,
+and rich English lore & historical field notes for all 314 map markers in Fallout 4.
 """
 import json
 from pathlib import Path
@@ -13,582 +13,582 @@ OUTPUT_FILE = BASE_DIR / "all_poi_lore.json"
 # Detailed hand-crafted lore, anecdotes and tactical field notes for Commonwealth locations
 SPECIFIC_LORE = {
     "35 Court": {
-        "category": "Skyskrapa / Företag",
-        "threat": "Mycket Hög",
+        "category": "Skyscraper / Corporate",
+        "threat": "Very High",
         "enemies": "Assaultron & Sentry Bot",
-        "lore": "En till synes anonym kontorsbyggnad i Boston. På taket finns dock ett hemligt försvarslarm: om du aktiverar terminalerna släpps en tung Assaultron och en Sentry Bot lös. Överlever du väntar en full uppsättning X-01 Power Armor i säkerhetsburen vid level 28+!"
+        "lore": "A nondescript downtown office building. On the rooftop, a concealed security alarm triggers upon pressing both terminal buttons, deploying an Assaultron and a heavy Sentry Bot. Surviving the ambush unlocks a security pod containing a full set of X-01 Power Armor (at Level 28+)!"
     },
     "Abandoned Shack": {
-        "category": "Hemlig Bunker",
-        "threat": "Extrem",
-        "enemies": "Synths & Försvarskanoner",
-        "lore": "Ett förfallet skjul i Glowing Sea som ser helt öde ut på ytan. I källaren gömmer sig 'Federal Surveillance Center K-21B' – en topphemlig underjordisk regeringsbunker fullspäckad med övervakningsutrustning och fientliga synths."
+        "category": "Secret Government Bunker",
+        "threat": "Extreme",
+        "enemies": "Synths & Automated Defense Turrets",
+        "lore": "A dilapidated shack in the Glowing Sea that looks entirely deserted from the surface. In the cellar lies Federal Surveillance Center K-21B – a top-secret government intelligence installation packed with classified electronic eavesdropping gear and hostile synths."
     },
     "Abernathy Farm": {
-        "category": "Bosättning / Gård",
-        "threat": "Låg",
-        "enemies": "Vänliga bönder (Blake, Connie & Lucy)",
-        "lore": "En familjeägd gård byggd runt en gigantisk högspänningsstolpe. Familjen sörjer dottern Mary som mördades av raiders från USAF Satellite Station Olivia för att stjäla hennes medaljong."
+        "category": "Settlement / Farm",
+        "threat": "Low",
+        "enemies": "Friendly Settlers (Blake, Connie & Lucy)",
+        "lore": "A multi-story wooden farmhouse built around a massive high-voltage transmission tower. The Abernathy family is in mourning over their daughter Mary, who was murdered by raiders from USAF Satellite Station Olivia for her locket."
     },
     "Andrew Station": {
-        "category": "Tunnelbana / Avlopp",
-        "threat": "Hög",
-        "enemies": "Raiders (Eddie Winter-gänget)",
-        "lore": "Översvämmad tunnelbanestation som ockuperats av raiders. I de djupaste tunnlarna har den förkrigstida maffiabossen Eddie Winter låst in sig i en förseglad skyddsbunker efter att ha blivit ghoul frivilligt före bomberna föll."
+        "category": "Subway Station / Sewers",
+        "threat": "High",
+        "enemies": "Raiders (Eddie Winter gang)",
+        "lore": "A flooded MBTA subway station occupied by raiders. Deep inside the utility tunnels, notorious pre-war mob boss Eddie Winter sealed himself inside a fallout bunker after undergoing experimental radiation therapy to become a ghoul prior to the Great War."
     },
     "ArcJet Systems": {
-        "category": "Förkrigsföretag / Flyg- & rymd",
-        "threat": "Måttlig",
+        "category": "Pre-War Aerospace Facility",
+        "threat": "Moderate",
         "enemies": "Gen 1 & Gen 2 Synths",
-        "lore": "Ett rymd- och försvarsteknikföretag som utvecklade djuprymds-raketmotorer. Här testades XMB-raketmotorn för Mars-uppdraget. Platsen där Paladin Danse från Brotherhood of Steel hjälper dig hämta Deep Range Transmitter."
+        "lore": "An aerospace and defense contractor that developed deep-space propulsion systems. The facility houses the test chamber for the XMB booster rocket intended for the manned Mars mission. Paladin Danse of the Brotherhood assists you in retrieving the Deep Range Transmitter here."
     },
     "Atom Cats Garage": {
-        "category": "Neutral Bosättning / Verkstad",
-        "threat": "Låg (Vänliga)",
-        "enemies": "Atom Cats (Zeke, Rowdy m.fl.)",
-        "lore": "Commonwealths coolaste gäng! En 1950-tals raggarkultur dedikerad till poesi, coola solglasögon och custom-målade Power Armors med flammor. Håller till på en gammal bensinstation på Warwick-halvön."
+        "category": "Neutral Settlement / Garage",
+        "threat": "Low (Friendly)",
+        "enemies": "Atom Cats (Zeke, Rowdy, Bluejay)",
+        "lore": "The coolest gang in the Commonwealth! A 1950s greaser subculture dedicated to beat poetry, slick sunglasses, and custom flame-painted Power Armor suits. Stationed at a fortified pre-war service station on the Warwick peninsula."
     },
     "BADTFL Regional Office": {
-        "category": "Statlig / Polis & Juridik",
-        "threat": "Måttlig",
+        "category": "Government / Law Enforcement",
+        "threat": "Moderate",
         "enemies": "Raiders",
-        "lore": "Federala byrån för alkohol, droger, tobak och skjutvapen. Innehåller arrestlokaler, beslagtaget smuggelgods och personliga loggar om hur lagens långa arm försökte hålla ordning dagarna före atomkriget."
+        "lore": "The regional field office for the Bureau of Alcohol, Drugs, Tobacco, Firearms and Lasers. Features lockup holding cells, contraband lockups, and terminal logs documenting federal attempts to maintain martial law in Boston during the food riots of October 2077."
     },
     "Back Street Apparel": {
-        "category": "Klädesbutik / Raider-fäste",
-        "threat": "Måttlig",
-        "enemies": "Raiders (ledda av Clutch)",
-        "lore": "En förkrigstida modebutik som förvandlats till raider-högkvarter. Övervåningen rymmer en makaber samling skyltdockor uppställda i bisarra poser och provhytter omgjorda till tortyrceller."
+        "category": "Apparel Store / Raider Stronghold",
+        "threat": "Moderate",
+        "enemies": "Raiders (led by Clutch)",
+        "lore": "A trendy pre-war boutique converted into a raider safehouse. The upper floors feature a macabre collection of mannequins positioned in bizarre vignettes alongside dressing rooms turned into torture chambers."
     },
     "Beantown Brewery": {
-        "category": "Industri / Bryggeri",
-        "threat": "Måttlig",
-        "enemies": "Raiders (ledda av Tower Tom)",
-        "lore": "Bostons anrika bryggeri för Gwinnett Beer. Raidarledaren Tower Tom försöker desperat hålla igång ölbryggningen samtidigt som han i hemlighet fejkar att hans kidnappade bror fortfarande lever för att kräva mer mat från Red Tourette på Federal Food Cache."
+        "category": "Industrial / Brewery",
+        "threat": "Moderate",
+        "enemies": "Raiders (led by Tower Tom)",
+        "lore": "The historic Boston production facility for Gwinnett Beer. Raider chieftain Tower Tom struggles to keep the brewing vats operating while concealing the accidental death of his captive rival Vadim Bobrov to keep receiving food shipments from Red Tourette at Federal Food Cache."
     },
     "Bedford Station": {
-        "category": "Järnväg / Station",
-        "threat": "Måttlig",
+        "category": "Railroad Station",
+        "threat": "Moderate",
         "enemies": "Feral Ghouls",
-        "lore": "En övergiven tågstation längs de norra spåren. Användes som hemlig flyktrutt och 'Dead Drop' av The Railroad för att smuggla undan synths till frihet innan stationen översvämmades av ghouls."
+        "lore": "An abandoned train depot along the northern rail line. Utilized as an escape junction and 'Dead Drop' by The Railroad for smuggling escaped synths northward before ghoul hordes overrun the tracks."
     },
     "Big John's Salvage": {
-        "category": "Skrotupplag / Industri",
-        "threat": "Hög",
+        "category": "Scrapyard / Industrial",
+        "threat": "High",
         "enemies": "Super Mutants",
-        "lore": "Ett enormt bilskrotupplag som ockuperats av Super Mutants. Djupt under en av de uppochnervända fraktcontainrarna finns Big Johns hemliga bombskydd där familjen stängde in sig 2077 – ventilationen kan startas från elcentralen på taket."
+        "lore": "A sprawling automobile junkyard overrun by Super Mutants. Concealed beneath an overturned shipping container is Big John's buried family fallout shelter; restoring power from the breaker on the salvage office roof activates the intake ventilation system."
     },
     "Boston Airport": {
-        "category": "Militärbas / Flygplats",
-        "threat": "Varierande (BoS / Feral Ghouls)",
-        "enemies": "Brotherhood of Steel / Feral Ghouls i bagagekällaren",
-        "lore": "Logan International Airport, nu ombyggd till Brotherhood of Steels framskjutna bas i Commonwealth där det gigantiska luftskeppet Prydwen ankrar. I bagagehanteringen under marken lurar dussintals strålningsskadade ghouls."
+        "category": "Military Airbase / BOS Outpost",
+        "threat": "Variable (Brotherhood / Feral Ghouls)",
+        "enemies": "Brotherhood of Steel / Feral Ghouls in baggage basement",
+        "lore": "The ruins of Logan International Airport, now repurposed as the primary Commonwealth staging ground for the Brotherhood of Steel where the giant dirigible Prydwen docks. The subterranean baggage terminal remains infested with irradiated feral ghouls."
     },
     "Boston Bugle Building": {
-        "category": "Media / Skyskrapa",
-        "threat": "Måttlig",
+        "category": "News Media / High-Rise",
+        "threat": "Moderate",
         "enemies": "Super Mutants / Ghouls",
-        "lore": "Huvudkontoret för Commonwealths största förkrigstidning. På redaktionens terminaler kan du läsa de allra sista desperata nyhetsartiklarna som trycktes sekunder innan atombomberna detonerade den 23 oktober 2077."
+        "lore": "The headquarters of Boston's premier pre-war newspaper. Terminals across the newsroom preserve the frantic, final news stories filed minutes before nuclear detonations shattered the city on October 23, 2077."
     },
     "Boston Common": {
-        "category": "Park / Landmärke",
-        "threat": "Mycket Hög (Swan!)",
+        "category": "Public Park / Historic Landmark",
+        "threat": "Very High (Swan!)",
         "enemies": "Swan (Super Mutant Behemoth)",
-        "lore": "Amerikas äldsta stadspark. Freedom Trail börjar här vid fontänen. Parkens damm döljer dock Swan – en förskräcklig och tragisk Behemoth iklädd båtdelar som sover under vattnet tills en intet ont anande vandrare närmar sig."
+        "lore": "The oldest city park in America. The historic Freedom Trail begins at the fountain here. The central duck pond conceals Swan – an infamous Super Mutant Behemoth clad in swan boat debris who lies dormant beneath the surface until provoked."
     },
     "Boston Mayoral Shelter": {
-        "category": "Regeringsbunker",
-        "threat": "Hög",
+        "category": "Executive Fallout Shelter",
+        "threat": "High",
         "enemies": "Synths / Feral Ghouls",
-        "lore": "Bostons borgmästare förskingrade skattemedel för att i hemlighet bygga en lyxbunker åt sin familj under Natick Banks. När bomberna föll samlades arga medborgare utanför och bröt sig in, vilket slutade i en tragedi som bevarats på hologram."
+        "lore": "Boston's Mayor embezzled city tax dollars to construct an opulent underground fallout bunker for his family beneath Natick Banks. During the Great War, enraged local citizens stormed the facility, leading to a tragic showdown preserved on holotape."
     },
     "Boston Public Library": {
-        "category": "Kultur / Bibliotek",
-        "threat": "Måttlig",
-        "enemies": "Super Mutants & Automatiserade Sentry-system",
-        "lore": "Ett storslaget förkrigsbibliotek. Borgmästarens vaktrobotar försvarar fortfarande boksamlingarna mot invaderande supermutanter. Du kan lämna in försenade förkrigsböcker i bokautomaten för att få belöningspolletter!"
+        "category": "Public Library / Cultural",
+        "threat": "Moderate",
+        "enemies": "Super Mutants & Automated Security Turrets",
+        "lore": "A majestic pre-war public library. Automated security Protectrons and turrets continue to defend the historic book collections against invading Super Mutants. You can return overdue pre-war books to the book return kiosk for reward tokens!"
     },
     "Boylston Club": {
-        "category": "Sluten Societetsklubb",
-        "threat": "Låg (Tragisk historia)",
-        "enemies": "Inga (Skelett & Förgiftat vin)",
-        "lore": "En exklusiv privatklubb för Bostons absoluta elitpolitiker och miljardärer. Några dagar efter bomberna föll samlades medlemmarna, skålade i förgiftat årgångsvin och tog sina egna liv snarare än att leva i den förstörda världen."
+        "category": "Exclusive Gentlemen's Club",
+        "threat": "Low (Tragic History)",
+        "enemies": "None (Skeletons & Poisoned Wine)",
+        "lore": "An exclusive private society for Boston's highest political and financial elites. Days after the bombs fell, members gathered, toasted with poisoned vintage wine, and chose suicide rather than living in the ruined wasteland."
     },
     "Bunker Hill": {
-        "category": "Handelsstad / Monument",
-        "threat": "Låg (Neutral mark)",
-        "enemies": "Karavaner, vakter och handlare",
-        "lore": "Commonwealths centrala karavan- och handelsnav byggt runt det historiska revolutionsmonumentet. Platsen för det dramatiska tresidiga slaget mellan The Institute, Brotherhood of Steel och The Railroad."
+        "category": "Caravan Trade Hub / Historic Monument",
+        "threat": "Low (Neutral Ground)",
+        "enemies": "Caravans, Guards, Traders",
+        "lore": "The central caravan junction and trading hub of the Commonwealth, built around the historic Revolutionary War obelisk. The site of a pivotal three-way battle between the Institute, the Brotherhood of Steel, and the Railroad."
     },
     "C.I.T. Ruins": {
-        "category": "Universitet / Ruin",
-        "threat": "Måttlig",
+        "category": "University Ruins / Institute Above-Ground",
+        "threat": "Moderate",
         "enemies": "Super Mutants & Synths",
-        "lore": "Ruinerna av Commonwealth Institute of Technology (motsvarigheten till MIT). På ytan en sönderbombad ruinhall ockuperad av mutanter – men rakt under grunden döljer sig The Institute: civilisationens mest avancerade och fruktade underjordiska forskningsanläggning."
+        "lore": "The ruins of the Commonwealth Institute of Technology (Fallout's MIT). On the surface, a shattered rotunda held by Super Mutants – but directly beneath its foundation lies The Institute: the most advanced and feared underground scientific society in post-war America."
     },
     "Cabot House": {
-        "category": "Historisk Herrgård",
-        "threat": "Låg / Hög (Beroende på val)",
-        "enemies": "Familjen Cabot / Sentry Bots",
-        "lore": "Ett fullständigt intakt viktorianskt residens som ser ut som om kriget aldrig inträffat. Jack Cabot och hans familj har levt i över 400 år tack vare ett mystiskt utomjordiskt serum utvunnet från hans fader Lorenzo, som sitter fången i Parsons State Hospital."
+        "category": "Historic Victorian Manor",
+        "threat": "Variable",
+        "enemies": "Cabot Family / Sentry Bots",
+        "lore": "A pristine Victorian mansion that appears as if the war never occurred. Jack Cabot and his family have lived for over 400 years thanks to a mysterious alien artifact serum extracted from his father Lorenzo, imprisoned in Parsons State Insane Asylum."
     },
     "Cambridge Police Station": {
-        "category": "Militär utpost / Polis",
-        "threat": "Måttlig",
-        "enemies": "Feral Ghouls (Anfaller) / Brotherhood of Steel (Försvarar)",
-        "lore": "Den första operativa basen för Brotherhood of Steels spaningsstyrka 'Recon Squad Gladius' under befäl av Paladin Danse, Scribe Haylen och Knight Rhys."
+        "category": "BOS Outpost / Police Station",
+        "threat": "Moderate",
+        "enemies": "Feral Ghouls (Attackers) / Brotherhood of Steel (Defenders)",
+        "lore": "The fortified initial field base of Brotherhood of Steel Recon Squad Gladius, commanded by Paladin Danse alongside Scribe Haylen and Knight Rhys."
     },
     "Cambridge Polymer Labs": {
-        "category": "Förkrigslaboratorium",
-        "threat": "Måttlig",
-        "enemies": "Feral Ghouls & Säkerhetsrobotar",
-        "lore": "En biokemisk forskningsanläggning där personalen låstes in under kriget av robotchefen Molly för att slutföra militärforskning på piezonukleär polymer. Du kan själv slutföra forskningen och tillverka Piezonucleic Power Armor Chest!"
+        "category": "Pre-War Research Laboratory",
+        "threat": "Moderate",
+        "enemies": "Feral Ghouls & Security Robots",
+        "lore": "A biochemical research lab where the research staff was sealed in by the automated Miss Nanny director Molly to complete defense research on piezonuclear polymers during the war. You can finish the experiment yourself to craft the Piezonucleic Power Armor Chest!"
     },
     "Charles View Amphitheater": {
-        "category": "Sekthögkvarter / Teater",
-        "threat": "Måttlig",
-        "enemies": "Pillars of the Community (Sekten)",
-        "lore": "En utomhusamfiteater vid floden där den karismatiske Brother Thomas lurar vandrare att ge upp alla sina ägodelar för att 'bli initierade' i sekten 'Pillars of the Community'."
+        "category": "Cult Headquarters / Amphitheater",
+        "threat": "Moderate",
+        "enemies": "Pillars of the Community Cultists",
+        "lore": "An outdoor amphitheater along the Charles River where the charismatic Brother Thomas cons naive travelers into surrendering all their possessions under the guise of 'initiation' into the Pillars of the Community cult."
     },
     "Chestnut Hillock Reservoir": {
-        "category": "Vattenreservoar",
-        "threat": "Måttlig",
+        "category": "Water Reservoir",
+        "threat": "Moderate",
         "enemies": "Bloodbugs & Radroaches",
-        "lore": "En förkrigstida dricksvattenreservoar omgärdad av övergivna stugor. Vattnet är kraftigt bestrålat och skogarna runt omkring kryllar av muterade jätteinsekter."
+        "lore": "A pre-war municipal drinking water reservoir surrounded by rustic cabins. The waters are heavily irradiated, and the surrounding shoreline swarms with mutated bloodbugs."
     },
     "Coastal Cottage": {
-        "category": "Bosättning / Kuststuga",
-        "threat": "Måttlig",
+        "category": "Coastal Settlement",
+        "threat": "Moderate",
         "enemies": "Raiders / Mirelurks",
-        "lore": "En halvt raserad sommarstuga på klipporna i nordöstra hörnet av kartan. Rymmer ett gigantisk stenhål i marken som kan byggas över till ett unikt underjordiskt hem."
+        "lore": "A battered seaside cottage overlooking the northeastern cliffs. Features a large gaping crater in the ground that can be built over into a unique sunken bunker homestead."
     },
     "College Square": {
-        "category": "Torg / Tunnelbana",
-        "threat": "Hög",
-        "enemies": "Stora skaror Feral Ghouls",
-        "lore": "Ett pittoreskt torg vid tunnelbaneuppgången i Cambridge som blivit ett inferno av ghoul-svärmar. Terminalerna i tunnelbanan visar hur stationen förvandlades till en karantänzon när smittan bröt ut."
+        "category": "Town Square / Subway Hub",
+        "threat": "High",
+        "enemies": "Large swarms of Feral Ghouls",
+        "lore": "A picturesque university square and MBTA subway entrance in Cambridge that has become an inferno of ghoul swarms. Station terminals reveal how the hub became an infected quarantine zone during the initial fallout."
     },
     "Combat Zone": {
-        "category": "Gladiatorscen / Nöjeslokal",
-        "threat": "Hög",
-        "enemies": "Raiders (Publik) & Cait (Gladiator)",
-        "lore": "En före detta teater som raiders gjort om till en illegal fighting-arena. Ägaren Tommy Lonegan arrangerar blodiga burmatcher där du möter den irländska slagskämpen Cait som kan rekryteras som följeslagare."
+        "category": "Gladiator Arena / Underground Fight Club",
+        "threat": "High",
+        "enemies": "Raiders (Audience) & Cait (Cage Fighter)",
+        "lore": "A former theater converted by raiders into a bloodsport cage-fighting ring. Ringmaster Tommy Lonegan hosts violent matches where you meet the fierce Irish brawler Cait, who can be recruited as a companion."
     },
     "Concord": {
-        "category": "Historisk Stad",
-        "threat": "Måttlig",
-        "enemies": "Raiders & Deathclaw i kloakerna",
-        "lore": "Amerikanska frihetskrigets vagga där 'The shot heard 'round the world' avfyrades 1775. Här träffar du Preston Garvey och de sista överlevande Minutemen i Museum of Freedom."
+        "category": "Historic Colonial Town",
+        "threat": "Moderate",
+        "enemies": "Raiders & Subterranean Deathclaw",
+        "lore": "The birthplace of the American Revolution where the 'Shot Heard 'Round the World' was fired in 1775. Here you rescue Preston Garvey and the last surviving Minutemen inside the Museum of Freedom."
     },
     "Corvega Assembly Plant": {
-        "category": "Bilfabrik / Raider-fort",
-        "threat": "Hög",
-        "enemies": "Dussintals Raiders (ledda av Jared)",
-        "lore": "En massiv bilfabrik där Chryslus Corvega-bilar monterades före kriget. Raiderledaren Jared är besatt av 'The Sight' (Mama Murphys visioner) och har byggt ett invecklat fäste av catwalks högt upp i fabrikstaket."
+        "category": "Automobile Assembly Plant / Raider Fortress",
+        "threat": "High",
+        "enemies": "Dozens of Raiders (led by Jared)",
+        "lore": "A massive Chryslus manufacturing plant where Chryslus Corvega cars were built before the war. Raider leader Jared, obsessed with 'The Sight' (Mama Murphy's visions), has turned the elevated gantry walkways into a fortified redoubt."
     },
     "Covenant": {
-        "category": "Befäst Bosättning",
-        "threat": "Varierande",
-        "enemies": "Invånare / Safehouse-vakter",
-        "lore": "En idyllisk liten by omgiven av höga murar och beväpnade vakter. För att få komma in måste man genomgå det märkliga 'SAFE-testet' – ett personlighetstest konstruerat för att avslöja förrymda synths."
+        "category": "Fortified Settlement",
+        "threat": "Variable",
+        "enemies": "Residents / Safehouse Guards",
+        "lore": "An uncanny, idyllic suburban community surrounded by high walls and armed guards. Entry requires taking the mysterious 'S.A.F.E. Test' – a modified psychological evaluation designed to identify escaped synths."
     },
     "Crater House": {
-        "category": "Sektnäste",
-        "threat": "Hög",
-        "enemies": "Children of Atom (Gammavapen)",
-        "lore": "En bosättning byggd i en radioaktiv bombkrater vid kusten. Children of Atom tillber den 'heliga atomglöden' och attackerar inkräktare med dödliga Gammakanoner och strålningsgranater."
+        "category": "Cult Enclave",
+        "threat": "High",
+        "enemies": "Children of Atom (Gamma Guns)",
+        "lore": "A coastal settlement built directly inside an irradiated bomb crater. The Children of Atom worship the holy glow and defend their shrine with lethal Gamma Guns and radiation grenades."
     },
     "Crater of Atom": {
-        "category": "Religiöst Centrum / Ground Zero",
-        "threat": "Extrem (Massiv radioaktivitet)",
+        "category": "Religious Shrine / Nuclear Ground Zero",
+        "threat": "Extreme (Lethal Radiation)",
         "enemies": "Children of Atom (Mother Isolde)",
-        "lore": "Själva nedslagsplatsen för atombomben som ödelade Boston den 23 oktober 2077. Ligger mitt i Glowing Sea och är det heligaste pilgrimsmålet för Children of Atom. Ta med Hazmat Suit eller Power Armor!"
+        "lore": "The primary detonation point of the nuclear warhead that devastated Boston on October 23, 2077. Situated in the heart of the Glowing Sea, it serves as the holiest pilgrimage site for the Children of Atom. Bring a Hazmat Suit or Power Armor!"
     },
     "Custom House Tower": {
-        "category": "Landmärke / Klocktorn",
-        "threat": "Måttlig",
+        "category": "Historic Clocktower / Skyscraper",
+        "threat": "Moderate",
         "enemies": "Super Mutants & Raiders",
-        "lore": "En historisk 150 meter hög skyskrapa från 1915 med ett berömt klocktorn. Tornets inre döljer en dödlig fällfylld trappa med vaktrobotar och prickskyttar som bevakar hamninloppet."
+        "lore": "A historic 496-foot skyscraper completed in 1915 featuring an iconic clock tower. The interior houses automated security turrets and sniper nests overlooking Boston Harbor."
     },
     "Dark Hollow Pond": {
-        "category": "Vattendrag / Vildmark",
-        "threat": "Måttlig",
+        "category": "Forest Pond / Wilderness",
+        "threat": "Moderate",
         "enemies": "Mirelurks & Molerats",
-        "lore": "En dunkel skogstjärn nära Sanctuary. En populär jakt- och fiskeplats före kriget, nu hemvist för aggressiva träskvarelser."
+        "lore": "A murky, shadowed woodland pond near Sanctuary Hills. A popular pre-war fishing hole, now home to hostile marsh creatures."
     },
     "Dartmouth Professional Building": {
-        "category": "Kontorskomplex",
-        "threat": "Hög",
+        "category": "Corporate Office Complex",
+        "threat": "High",
         "enemies": "Super Mutants",
-        "lore": "Ett modernt kontorshus i centrala Boston som tagits över av mutanter som använder hisschakten och hängande nät fyllda med människoben som avskräckande dekoration."
+        "lore": "A modern multi-story office building in downtown Boston occupied by Super Mutants, who have adorned the elevator shafts and stairwells with bone totems and meat bags."
     },
     "Diamond City": {
-        "category": "Huvudstad / Megastad",
-        "threat": "Ingen (Säker zon)",
-        "enemies": "Säkerhetsvakter (Vänliga)",
-        "lore": "'The Great Green Jewel of the Commonwealth'. En myllrande stad byggd helt inuti basebollstadion Fenway Park. Här finns marknader, detektiven Nick Valentines byrå, borgmästare McDonoughs kontor och stadens radiostation."
+        "category": "Capital Settlement / Mega-City",
+        "threat": "None (Safe Zone)",
+        "enemies": "Security Guards (Friendly)",
+        "lore": "'The Great Green Jewel of the Commonwealth'. A thriving fortified city built entirely inside Fenway Park baseball stadium. Home to bustling markets, Valentine Detective Agency, Mayor McDonough's office, and Diamond City Radio."
     },
     "Dunwich Borers": {
-        "category": "Gruva / Kultplats",
-        "threat": "Mycket Hög",
-        "enemies": "Raiders på ytan, Förvildade Ghouls i djupet",
-        "lore": "Ett stenbrott som döljer en mörk hemlighet med Lovecraft-influenser. I de djupaste gruvgångarna upplever du hallucinationer från förkrigsritualer. På botten av en underjordisk offerbrunn ligger den unika dolken Kremvh's Tooth."
+        "category": "Quarry / Occult Excavation",
+        "threat": "Very High",
+        "enemies": "Raiders on surface, Feral Ghouls in the deep",
+        "lore": "A deep marble quarry concealing a Lovecraftian occult secret. In the lowest unflooded mine shafts, players experience supernatural hallucinations of pre-war human sacrifices. At the bottom of a flooded pit lies the sacrificial blade Kremvh's Tooth."
     },
     "East Boston Preparatory School": {
-        "category": "Skola / Fäste",
-        "threat": "Måttlig",
-        "enemies": "Raiders (Judge m.fl.)",
-        "lore": "En förkrigsskola där eleverna tränades inför elitskolor. Ockuperas nu av raiders som har riggat fällor i klassrummen och spärrat in fångar i rektorns arkiv."
+        "category": "Prep School / Raider Fort",
+        "threat": "Moderate",
+        "enemies": "Raiders (Judge and crew)",
+        "lore": "A prestigious pre-war private school where students were groomed for Ivy League admission. Now fortified by raiders who have rigged classrooms with tripwires and holding cells."
     },
     "Easy City Downs": {
-        "category": "Kappsköpningsbana / Nöje",
-        "threat": "Måttlig",
-        "enemies": "Raiders & Robotjockeys (Epperly m.fl.)",
-        "lore": "En raserad travbana där raiders ordnar vadslagning med modifierade robotar som tävlar runt banan. Om du smyger upp till kommentatorstornet kan du hacka terminalen och omprogrammera robotarna att attackera raidersen!"
+        "category": "Derby Racetrack / Raider Den",
+        "threat": "Moderate",
+        "enemies": "Raiders & Robot Jockeys (Epperly and mob)",
+        "lore": "A ruined thoroughbred racetrack where raiders wager on modified Protectron and Mr. Handy robot jockeys racing around the oval. Infiltrating the announcer's box allows you to hack the race terminal and turn the robots against their raider masters!"
     },
     "Echo Lake Lumber": {
-        "category": "Sågverk / Kust",
-        "threat": "Hög",
+        "category": "Coastal Lumber Mill",
+        "threat": "High",
         "enemies": "Feral Ghouls",
-        "lore": "Ett gammalt timmer- och sågverksområde med rostiga maskiner och övergivna lagerlokaler där ghouls flockas i dunklet."
+        "lore": "An expansive historic lumber mill with rusted machinery, towering sawdust silos, and cavernous warehouses where feral ghouls lurk in the dark."
     },
     "Faneuil Hall": {
-        "category": "Historiskt Monument / Marknad",
-        "threat": "Mycket Hög",
-        "enemies": "Super Mutants (flera Warlords & Masters)",
-        "lore": "'The Cradle of Liberty'. En av USA:s mest historiska byggnader från 1742. Inuti har Super Mutants byggt ett veritabelt slakthus med hängande köttkrokar och sprängfällor i trapporna."
+        "category": "Historic Meeting Hall / Marketplace",
+        "threat": "Very High",
+        "enemies": "Super Mutants (Warlords & Masters)",
+        "lore": "'The Cradle of Liberty'. One of America's most historic buildings, dating back to 1742. Inside, high-level Super Mutants have established a gruesome stronghold complete with hanging meat sacks and explosive stair traps."
     },
     "Federal Surveillance Center K-21B": {
-        "category": "Hemlig Bunker / Militär",
-        "threat": "Extrem",
-        "enemies": "Synths & Automatiska Laser-turrets",
-        "lore": "Dold under Abandoned Shack i Glowing Sea. En förkrigstida avlyssningscentral för militär underrättelsetjänst som övervakade radiotrafik från potentiella kärnvapenhot."
+        "category": "Classified Surveillance Bunker",
+        "threat": "Extreme",
+        "enemies": "Synths & Laser Turrets",
+        "lore": "Concealed beneath the Abandoned Shack in the Glowing Sea. A military intelligence command bunker designed to monitor intercontinental ballistic missile telemetry and nuclear communications."
     },
     "Fiddler's Green Trailer Estates": {
-        "category": "Husvagnspark",
-        "threat": "Måttlig",
+        "category": "Trailer Estates",
+        "threat": "Moderate",
         "enemies": "Feral Ghouls",
-        "lore": "En idyllisk husvagnspark för arbetarfamiljer före kriget. I en låst husvagn finns den rörande barnberättelsen om 'The New Squirrel' inspelad på holotape."
+        "lore": "A middle-class pre-war mobile home community. Inside a locked trailer lies the touching recorded children's story 'The New Squirrel' on holotape."
     },
     "Fort Hagen": {
-        "category": "Militärbas / Fästning",
-        "threat": "Mycket Hög",
-        "enemies": "Synths & Kelloggs legoknektar",
-        "lore": "En armébas med luftvärnskanoner och underjordiska kommandocentraler. Det var här lego-mördaren Kellogg barrikaderade sig med The Institutes synths – platsen för er ödesdigra uppgörelse om din son Shaun."
+        "category": "Military Stronghold / Fortress",
+        "threat": "Very High",
+        "enemies": "Synths & Kellogg's Mercenaries",
+        "lore": "An army fortress equipped with rooftop anti-aircraft batteries and subterranean command bunkers. The stronghold where Institute operative Conrad Kellogg barricades himself – the site of your fateful confrontation regarding Shaun."
     },
     "Fort Strong": {
-        "category": "Militärbas / Ö-fäste",
-        "threat": "Hög",
-        "enemies": "Super Mutants (inkl. Behemoth)",
-        "lore": "En historisk kustartillerifästning på en halvö. Här utvecklades mini-nukes och 'Fat Man'-katapulten före kriget. Brotherhood of Steel rensar basen i en dramatisk Vertibird-luftlandsättning."
+        "category": "Island Artillery Fortress",
+        "threat": "High",
+        "enemies": "Super Mutants (including Behemoth)",
+        "lore": "A historic coastal artillery installation on a peninsula where experimental mini-nukes and the 'Fat Man' catapult launcher were developed. The Brotherhood cleanses the fortress in a dramatic Vertibird air assault."
     },
     "Four Leaf Fishpacking Plant": {
-        "category": "Konservfabrik / Kust",
-        "threat": "Måttlig",
+        "category": "Fishpacking Plant",
+        "threat": "Moderate",
         "enemies": "Feral Ghouls",
-        "lore": "En fiskkonservfabrik vid hamnen som döljer ett hemligt källarlabb där ägarna tillverkade droger och förvarade smuggelgods under fisktankarna."
+        "lore": "A harbor cannery concealing a basement laboratory where pre-war management secretly manufactured chems and stashed smuggling contraband beneath the brine processing tanks."
     },
     "General Atomics Factory": {
-        "category": "Robotfabrik",
-        "threat": "Måttlig",
-        "enemies": "Defekta Mr. Handy-robotar & Sentry Bots",
-        "lore": "General Atomics tillverkningsfabrik för Mr. Handy och Miss Nanny. Om du går igenom deras 'Kvalitetskontroll-utställning' i showroom måste du lösa tre förkrigstida hushålls-pussel för att låsa upp kassavalvet!"
+        "category": "Robotics Manufacturing Plant",
+        "threat": "Moderate",
+        "enemies": "Malfunctioning Mr. Handys & Sentry Bots",
+        "lore": "The assembly plant for General Atomics' Mr. Handy and Miss Nanny units. Traversing the showroom Quality Assurance demonstration requires solving three pre-war domestic household puzzles to unlock the executive safe!"
     },
     "General Atomics Galleria": {
-        "category": "Köpcentrum / Robotutställning",
-        "threat": "Varierande",
-        "enemies": "Förvirrade säljrobotar (Gutsy, Handy)",
-        "lore": "Ett retrofuturistiskt köpcentrum som drivs till 100% av robotar. De har väntat i 210 år på att den mänsklige chefen ska inviga centret. Genom att återställa systemet via chefens dator kan du öppna alla butiker för fredlig handel!"
+        "category": "Robotic Commercial Center",
+        "threat": "Variable",
+        "enemies": "Erratic Retail Robots (Mr. Gutsy, Handy)",
+        "lore": "A retro-futuristic open-air mall staffed 100% by automated robots awaiting the human Director's grand opening for 210 years. Resetting the administration terminal allows you to open all shops for peaceful commerce!"
     },
     "Goodneighbor": {
-        "category": "Fristad / Gangsterstad",
-        "threat": "Låg (Stad)",
-        "enemies": "Trigermen & Vakter (Vänliga)",
-        "lore": "'A town of the misfits, by the misfits, for the misfits'. Grundad av ghouls som förvisades från Diamond City. Styrs av den karismatiske ghoul-ledaren John Hancock. Rymmer baren The Third Rail och minneskliniken Memory Den."
+        "category": "Independent City / Gangster Haven",
+        "threat": "Low (Settlement)",
+        "enemies": "Trigermen & Neighborhood Watch (Friendly)",
+        "lore": "'A town of the misfits, by the misfits, for the misfits'. Founded by ghouls exiled from Diamond City. Governed by charismatic ghoul mayor John Hancock. Features the Third Rail speakeasy and the Memory Den."
     },
     "Greater Mass Blood Clinic": {
-        "category": "Medicinsk Klinik",
-        "threat": "Måttlig",
+        "category": "Medical Blood Clinic",
+        "threat": "Moderate",
         "enemies": "Bloodbugs",
-        "lore": "En privat blodgivningscentral. Personalens terminaler avslöjar en skandal där sjukhusledningen sålde donerat blod dyrt på svarta marknaden strax innan kriget."
+        "lore": "A private blood donation center. Medical terminal archives expose a massive pre-war healthcare scandal where management sold donated blood on the black market immediately before the war."
     },
     "Gunners Plaza": {
-        "category": "Militärt Högkvarter / TV-hus",
-        "threat": "Extrem",
-        "enemies": "Gunners elitstyrkor (Captain Wes, Cruz m.fl.)",
-        "lore": "Tidigare huvudkontor för KGOR-TV. Nu det tungt befästa huvudsätet för legoknektsarmén Gunners. Byggnaden är riggad med laserturrets, missilramper, assaultrons och prickskyttar på taket."
+        "category": "Gunner Headquarters / Broadcast Plaza",
+        "threat": "Extreme",
+        "enemies": "Gunner Elite Forces (Captain Wes, Cruz, Ryder)",
+        "lore": "Former broadcasting studio of KGOR-TV, now the heavily fortified primary military base of the Gunner mercenary army. Bristling with automated laser turrets, missile launchers, assaultrons, and rooftop snipers."
     },
     "Hangman's Alley": {
-        "category": "Bosättning / Gränd",
-        "threat": "Måttlig (före befrielse)",
+        "category": "Alleyway Settlement",
+        "threat": "Moderate (Before liberation)",
         "enemies": "Raiders",
-        "lore": "En trång gränd mitt i Boston som omvandlats till en vertikal bosättning. Extremt populär bland överlevare på grund av sitt centrala läge precis bredvid Diamond City och Charles River."
+        "lore": "A narrow Boston back-alley converted into a vertical urban settlement. Highly coveted by wastelanders due to its prime central location adjacent to Diamond City and the Charles River."
     },
     "Hubris Comics": {
-        "category": "Serietidningsförlag / Butik",
-        "threat": "Måttlig",
-        "enemies": "Feral Ghouls (inkl. Glowing One på taket)",
-        "lore": "Förlaget bakom Silver Shroud, Grognak the Barbarian och Manta Man! Här finns rekvisitan från TV-studion: den äkta Silver Shroud-kostymen och Grognaks stridsyxa bakom en låst monter."
+        "category": "Comic Publishing HQ / Store",
+        "threat": "Moderate",
+        "enemies": "Feral Ghouls (including Glowing One on top floor)",
+        "lore": "The publishing headquarters of the Silver Shroud, Grognak the Barbarian, and Manta Man! Contains authentic TV studio props: the Silver Shroud costume and Grognak's Battleaxe locked in a display case."
     },
     "Hyde Park": {
-        "category": "Översvämmad Förort / Bysamhälle",
-        "threat": "Hög",
-        "enemies": "Raiders (ledda av Scarl)",
-        "lore": "En delvis dränkt förort där gatorna blivit till kanaler och raiders byggt träbroar mellan villornas övervåningar för att navigera utan att röra det radioaktiva vattnet."
+        "category": "Flooded Suburb",
+        "threat": "High",
+        "enemies": "Raiders (led by Scarl)",
+        "lore": "A submerged residential district where streets have become canals. Raiders have built an elaborate network of wooden catwalks across the roofs to navigate without stepping into irradiated waters."
     },
     "Irish Pride Industries Shipyard": {
-        "category": "Varv / Båttillverkning",
-        "threat": "Måttlig",
+        "category": "Shipyard & Boat Basin",
+        "threat": "Moderate",
         "enemies": "Mirelurks",
-        "lore": "Ett anrikt varv för trålare och fritidsbåtar. Ägaren Rory Rigwell försökte bygga en säker bunker inuti en halvfärdig båtskrov men blev instängd av muterade kräftdjur."
+        "lore": "A boatyard specialized in industrial trawlers. Owner Rory Rigwell attempted to construct a secure survival shelter inside a drydocked trawler hull, only to be trapped by nesting Mirelurks."
     },
     "Listening Post Bravo": {
-        "category": "Militär Bunker / Avlyssning",
-        "threat": "Måttlig",
-        "enemies": "Säkerhetsrobotar / Feral Ghouls",
-        "lore": "En hemlig militär avlyssningspost kamouflerad som en anonym radiosändare i skogen. Det var hit Paladin Danse flydde när hans hemlighet avslöjades."
+        "category": "Military Listening Post",
+        "threat": "Moderate",
+        "enemies": "Security Turrets / Feral Ghouls",
+        "lore": "A classified military signal intercept station disguised as a routine radio repeater in the northern woods. The sanctuary where Paladin Danse retreats when his true identity is uncovered."
     },
     "Mass Fusion Building": {
-        "category": "Energibolag / Skyskrapa",
-        "threat": "Mycket Hög",
+        "category": "Energy Conglomerate Skyscraper",
+        "threat": "Very High",
         "enemies": "Brotherhood of Steel / The Institute",
-        "lore": "Huvudkontoret för Commonwealths största energikoncern. I reaktorn högst upp i tornet finns en Beryllium Agitator – nyckeln till att driva Liberty Prime eller The Institutes reaktor."
+        "lore": "The corporate headquarters of the Commonwealth's dominant energy provider. Its rooftop glass reactor houses the Beryllium Agitator – the critical energy source needed to power Liberty Prime or the Institute's reactor."
     },
     "Mass Pike Interchange": {
-        "category": "Motorvägsbro / Utpost",
-        "threat": "Hög",
+        "category": "Elevated Highway Outpost",
+        "threat": "High",
         "enemies": "Gunners",
-        "lore": "En motorvägskorsning högt uppe i luften på den raserade motorvägsbron. Gunners har byggt ett fäste med hiss från marken, beväpnat med missilgevär och Power Armor."
+        "lore": "A tactical military outpost built upon the elevated highway overpass accessible via an industrial ground lift. Gunners garrison the overpass with missile launchers, sniper perches, and Power Armor suits."
     },
     "Med-Tek Research": {
-        "category": "Medicinskt Laboratorium",
-        "threat": "Hög",
-        "enemies": "Feral Ghouls & Säkerhetsdörrar",
-        "lore": "Ett topphemligt läkemedelsföretag som experimenterade med botemedel mot biologiska stridsmedel. Hit reser du tillsammans med legoknekten MacCready för att finna medicinen som kan rädda hans sjuke son Duncan."
+        "category": "Pharmaceutical Research Facility",
+        "threat": "High",
+        "enemies": "Feral Ghouls & Security Grid",
+        "lore": "A high-security biomedical research lab that developed cures for military biological warfare agents. You venture here alongside companion MacCready to find the Prevent cure for his sick son Duncan."
     },
     "Museum of Freedom": {
-        "category": "Museum / Historiskt landmärke",
-        "threat": "Måttlig",
-        "enemies": "Raiders (Gristle m.fl.)",
-        "lore": "Byggnaden där du räddar Preston Garvey och Sturges i början av äventyret. På taket står en kraschad Vertibird med en T-45 Power Armor och en Minigun redo att monteras loss!"
+        "category": "Museum of History & Freedom",
+        "threat": "Moderate",
+        "enemies": "Raiders (Gristle and gang)",
+        "lore": "The colonial history museum where you rescue Preston Garvey and Sturges early in your journey. The rooftop holds a downed Vertibird with a suit of T-45 Power Armor and a mounted Minigun."
     },
     "Museum of Witchcraft": {
-        "category": "Museum / Skräckfäste",
-        "threat": "Extrem (Savage Deathclaw)",
+        "category": "Museum of Witchcraft / Apex Predator Nest",
+        "threat": "Extreme (Savage Deathclaw)",
         "enemies": "Savage Deathclaw",
-        "lore": "Ett gammalt häxmuseum i Salem där Gunners skickades in för att hämta Deathclaw-ägg. Kropparna av elitknektar ligger utspridda över golvet medan monstret dundrar på övervåningen."
+        "lore": "A spooky historic museum in Salem where a squad of Gunner mercenaries was dispatched to retrieve Deathclaw eggs. The corpses of elite soldiers litter the ground as the monster roars on the floor above."
     },
     "Mystic Pines": {
-        "category": "Äldreboende / Vårdhem",
-        "threat": "Låg",
+        "category": "Retirement Home",
+        "threat": "Low",
         "enemies": "Radroaches",
-        "lore": "Ett förkrigstida äldreboende med vacker utsikt över sjön. Trots tidens tand är lokalerna förvånansvärt intakta och rymmer en tidning ('Tales of a Junktown Jerky Vendor') och en Fusion Core i källaren."
+        "lore": "A peaceful pre-war senior living facility overlooking the lake. The interior remains remarkably preserved, housing a copy of 'Tales of a Junktown Jerky Vendor' and a basement Fusion Core."
     },
     "Nahant Oceanological Society": {
-        "category": "Marinbiologiskt Labb",
-        "threat": "Måttlig",
+        "category": "Oceanological Research Center",
+        "threat": "Moderate",
         "enemies": "Mirelurks",
-        "lore": "Ett oceanografiskt forskningscenter på halvön Nahant. Forskarnas anteckningar vittnar om att de studerade förändringar i havsekosystemet strax innan det globala kriget bröt ut."
+        "lore": "A marine research laboratory situated on the rocky Nahant peninsula. Scientist logs detail anomalous ecological shifts and radiation spikes in the Atlantic waters immediately prior to 2077."
     },
     "National Guard Training Yard": {
-        "category": "Militärbas / Förråd",
-        "threat": "Hög",
+        "category": "National Guard Armory & Training Yard",
+        "threat": "High",
         "enemies": "Feral Ghouls (Glowing Ones) & Sentry Bot",
-        "lore": "Nationalgardets övningsfält och vapenarsenal. Innehåller stora mängder militärt materiel. När du öppnar dörren till vapenförrådet aktiveras en fientlig vaktande Sentry Bot på gårdsplanen."
+        "lore": "A military motor pool, barracks, and armory depot. Packed with military hardware. Breaching the armory bunker triggers an automated Sentry Bot guard on the central parade grounds."
     },
     "Old North Church": {
-        "category": "Historisk Kyrka / Hemlig Bas",
-        "threat": "Måttlig",
-        "enemies": "Feral Ghouls i katakomberna",
-        "lore": "Bostons äldsta kyrkobyggnad (1723) där signalen 'One if by land, two if by sea' tändes under revolutionen. I kryptan under altaret finns hemliga högkvarteret för The Railroad bakom ett snurrande kodlås."
+        "category": "Historic Church / Secret Railroad HQ",
+        "threat": "Moderate",
+        "enemies": "Feral Ghouls in the catacombs",
+        "lore": "Boston's oldest standing church (1723), famous for Paul Revere's lantern signal 'One if by land, two if by sea'. The crypt beneath the altar conceals the secret headquarters of The Railroad behind a rotating dial door."
     },
     "Parsons State Insane Asylum": {
-        "category": "Mentalsjukhus / Fästning",
-        "threat": "Mycket Hög",
+        "category": "State Insane Asylum / Fortress",
+        "threat": "Very High",
         "enemies": "Mercenaries & Lorenzo Cabot",
-        "lore": "Ett mentalsjukhus omgivet av taggtråd och beväpnade vakter. I en specialbyggd fängelsecell i djupaste källaren sitter Lorenzo Cabot, hållen fången av sin egen son sedan 1898 på grund av en utomjordisk artefakt på hans huvud."
+        "lore": "A psychiatric facility surrounded by razor wire and heavy defenses. In a specialized containment chamber deep underground, Lorenzo Cabot is imprisoned by his son due to an alien crown granting telekinetic powers."
     },
     "Pickman Gallery": {
-        "category": "Konstgalleri / Skräck",
-        "threat": "Hög",
-        "enemies": "Raiders & Pickman själv",
-        "lore": "Ett privat konstgalleri i North End. Galleristen Pickman mördar raiders och målar makabra tavlor med deras blod. Räddar du honom ger han dig den unika blödande stiletten 'Pickman's Blade'."
+        "category": "Art Gallery / Horror House",
+        "threat": "High",
+        "enemies": "Raiders & Pickman himself",
+        "lore": "A macabre private art gallery in Boston's North End. The reclusive artist Pickman hunts raiders and paints chilling portraits using their blood. Rescuing him yields the unique bleeding blade 'Pickman's Blade'."
     },
     "Poseidon Energy": {
-        "category": "Kraftverk / Skyskrapa",
-        "threat": "Mycket Hög",
-        "enemies": "Raiders (ledda av Cutthroat Jack) & Assaultrons",
-        "lore": "Ett gigantiskt förkrigskraftverk vid kusten. Ägdes av det ökända konglomeratet Poseidon Energy som hade djupa kopplingar till militären och Enclave före kriget."
+        "category": "Power Plant / Heavy Industry",
+        "threat": "Very High",
+        "enemies": "Raiders (led by Cutthroat Jack) & Assaultrons",
+        "lore": "A massive coastal power generating facility owned by Poseidon Energy – a corrupt pre-war conglomerate with deep ties to the US military and the pre-war Enclave shadow government."
     },
     "Prost Bar": {
-        "category": "Hemlig Bar / Påskägg",
-        "threat": "Ingen",
-        "enemies": "Inga",
-        "lore": "En underjordisk bar nära Boston Common som är en exakt hyllning till TV-serien 'Cheers'! Baren har samma planlösning, och skeletten på barstolarna bär kläder som matchar karaktärerna Norm, Cliff och Frasier."
+        "category": "Underground Speakeasy / Tribute Bar",
+        "threat": "None",
+        "enemies": "None",
+        "lore": "A subterranean tavern near Boston Common that is a meticulous homage to the classic TV series 'Cheers'! The floor plan, bar layout, and clothed skeletons closely replicate Norm, Cliff, and Frasier."
     },
     "Quincy Ruins": {
-        "category": "Raserad Stad / Fästning",
-        "threat": "Extrem",
-        "enemies": "Gunners elit (Clint, Tessa, Baker)",
-        "lore": "Platsen för den beryktade 'Quincy Massacre' där förrädaren Clint sålde ut Minutemen till Gunners. Gatorna är späckade med prickskyttar, fat-man-avfyrare och power armor-trupper."
+        "category": "Ruined Town / Fortified Gunner Stronghold",
+        "threat": "Extreme",
+        "enemies": "Gunner Commanders (Clint, Tessa, Baker)",
+        "lore": "Site of the infamous 'Quincy Massacre', where Minuteman defector Clint betrayed his comrades to the Gunners. The multi-level ruins are fortified with snipers, Fat Man launchers, and heavy Power Armor troops."
     },
     "Red Rocket Truck Stop": {
-        "category": "Bensinstation / Bosättning",
-        "threat": "Låg",
-        "enemies": "Molerats bakom huset",
-        "lore": "En klassisk retro-bensinstation strax utanför Sanctuary Hills. Det var här du mötte den lojale hunden Dogmeat för första gången. Under stationen finns en hemlig grotta fylld med radioaktivt avfall."
+        "category": "Truck Stop / Workshop Settlement",
+        "threat": "Low",
+        "enemies": "Molerats behind building",
+        "lore": "A vintage retro-futuristic service station just outside Sanctuary Hills. This is where you first meet your loyal companion Dogmeat. A secret waste disposal cave lies beneath the hill behind the station."
     },
     "Revere Satellite Array": {
-        "category": "Militär Satellitbas",
-        "threat": "Mycket Hög",
+        "category": "Military Satellite Relay Array",
+        "threat": "Very High",
         "enemies": "Super Mutants",
-        "lore": "En militär bas med gigantiska parabolantenner som reser sig över landskapet. Ockuperas av supermutanter som har placerat ut prickskyttar och missilskyttar i skålarna på antennerna."
+        "lore": "A military communications installation featuring gigantic satellite dish antennas towering over the landscape. Occupied by Super Mutants who have positioned snipers and missile gunners inside the dish bowls."
     },
     "Salem": {
-        "category": "Kuststad / Häxstad",
-        "threat": "Hög",
-        "enemies": "Mirelurks (Barney Rook försvarar)",
-        "lore": "Den historiska häxstaden vid kusten. Gatorna är nu översvämmade av aggressiva Mirelurks, men prickskytten Barney Rook försvarar sitt hem från taket med sitt modifierade jaktgevär 'Reba II'."
+        "category": "Historic Coastal Town",
+        "threat": "High",
+        "enemies": "Mirelurks (Barney Rook defending)",
+        "lore": "The historic seaside witch-trial town. The streets are now prowled by Mirelurks, but eccentric coastal marksman Barney Rook holds down his home from the rooftop with his customized sniper rifle 'Reba II'."
     },
     "Sanctuary Hills": {
-        "category": "Hemstad / Bosättning",
-        "threat": "Ingen",
-        "enemies": "Inga (Ditt hem)",
-        "lore": "Ditt hem före det stora kriget 2077. Här bodde du med din partner och sonen Shaun. Efter att du tinats upp ur Vault 111 återvänder du hit och möter din trogne robotbutler Codsworth."
+        "category": "Pre-War Sanctuary / Player Home",
+        "threat": "None",
+        "enemies": "None (Player Base)",
+        "lore": "Your tranquil suburban home prior to the nuclear war of 2077, where you lived with your spouse and infant son Shaun. After emerging from Vault 111, you reunite here with your loyal robotic butler Codsworth."
     },
     "Saugus Ironworks": {
-        "category": "Stålverk / Fästning",
-        "threat": "Mycket Hög",
-        "enemies": "The Forged (Pyroman-raiders ledda av Slag)",
-        "lore": "Ett brinnande stålverk ockuperat av raider-kulten 'The Forged'. De tillber eld och flytande slagg och kräver att nya rekryter bevisar sitt mod genom tortyr. Här finns svärdet Shishkebab!"
+        "category": "Ironworks Foundry / Pyromaniac Fortress",
+        "threat": "Very High",
+        "enemies": "The Forged (Flamethrower raiders led by Slag)",
+        "lore": "A blazing foundry seized by 'The Forged' – a ruthless raider cult obsessed with fire and molten metal. Recruits must prove their loyalty through intense trials by fire. Houses the flaming sword Shishkebab!"
     },
     "Spectacle Island": {
-        "category": "Privat Ö / Megabosättning",
-        "threat": "Hög",
+        "category": "Private Island Settlement",
+        "threat": "High",
         "enemies": "Mirelurk Queen & Mirelurks",
-        "lore": "Den största byggbara bosättningen i hela Commonwealth. Ön var ett lyxigt privat reträtt före kriget. För att säkra ön måste du aktivera en ljudsändare på en strandad båt som skrämmer bort monstren."
+        "lore": "The largest buildable workshop territory in the Commonwealth. A private resort estate before the war. Claiming the island requires activating an acoustic sonic emitter on a beached tugboat to drive off the sea beasts."
     },
     "Sunshine Tidings Co-op": {
-        "category": "Hippiekollektiv / Bosättning",
-        "threat": "Låg",
-        "enemies": "Feral Ghouls (före befrielse)",
-        "lore": "Ett före detta hippie- och jordbrukskollektiv. På gården rullar den fredlige Mr. Handy-roboten 'Professor Goodfeels' runt och upprepar 'Far out!' och 'Peace, man!' till alla besökare."
+        "category": "Co-op Farm / Commune Settlement",
+        "threat": "Low",
+        "enemies": "Feral Ghouls (Before clearing)",
+        "lore": "A former rural farming commune. The tranquil hippie Protectron 'Professor Goodfeels' patrols the grounds, peacefully greeting wastelanders with 'Far out!' and 'Groovy, man!'"
     },
     "The Castle": {
-        "category": "Historiskt Fort / Minutemen HQ",
-        "threat": "Hög (Mirelurk Queen)",
-        "enemies": "Mirelurks (före befrielse)",
-        "lore": "Fort Independence – en stjärnformad granitfästning från 1634. Det legendariska högkvarteret för Commonwealth Minutemen tills det föll 2040 efter ett anfall av ett gigantiskt havsvidunder."
+        "category": "Star Fort / Minutemen Central HQ",
+        "threat": "High (Mirelurk Queen)",
+        "enemies": "Mirelurks (Before clearing)",
+        "lore": "Fort Independence – a historic five-pointed granite bastion dating back to 1634. The legendary central headquarters of the Minutemen until a cataclysmic attack by a colossal sea beast broke the garrison in 2040."
     },
     "The Dig": {
-        "category": "Underjordisk Utgrävning",
-        "threat": "Måttlig",
+        "category": "Underground Heist Tunnel",
+        "threat": "Moderate",
         "enemies": "Molerats & Eyebots",
-        "lore": "En illegal hemlig tunnel som grävs av Bobbi No-Nose under Goodneighbors gator för att spränga sig in i Diamond Citys hemliga borgmästarvalv."
+        "lore": "An illicit subterranean excavation organized by Bobbi No-Nose beneath the streets of Goodneighbor, aiming to drill directly into Mayor McDonough's secret vault in Diamond City."
     },
     "The Prydwen": {
-        "category": "Militärt Luftskepp",
-        "threat": "Neutral / Hög",
+        "category": "Brotherhood Command Airship",
+        "threat": "Neutral / High",
         "enemies": "Brotherhood of Steel (Elder Maxson)",
-        "lore": "Brotherhood of Steels 40 000 ton tunga luftskepp, byggt ur resterna av Enclaves flygbas i Capital Wasteland. Skeppet svävar över Boston Airport och fungerar som flygande kommandobas."
+        "lore": "A 40,000-ton nuclear-powered airship constructed by the Brotherhood of Steel from the remnants of the Enclave's Adams Air Force Base. Looms over Boston Airport as a flying flagship and military headquarters."
     },
     "Thicket Excavations": {
-        "category": "Stenbrott",
-        "threat": "Varierande",
+        "category": "Flooded Stone Quarry",
+        "threat": "Variable",
         "enemies": "Mirelurks / Raiders (Sully Mathis)",
-        "lore": "Ett gigantiskt översvämmat dagbrott. Entreprenören Sully Mathis ber dig laga pumpstationen för att tömma brottet. Gör du det återvänder du senare för att upptäcka att han är en raiderboss som byggt ett massivt fort på botten!"
+        "lore": "A massive flooded quarry. Entrepreneur Sully Mathis requests assistance repairing the water drainage pump. Returning after draining reveals Sully was a raider boss who fortified the drained basin as an armed camp!"
     },
     "Trinity Tower": {
-        "category": "Skyskrapa / Radiomast",
-        "threat": "Extrem",
-        "enemies": "Super Mutants (Fist m.fl.)",
-        "lore": "Commonwealths högsta skyskrapa. På toppen håller mutanterna radioprataren Rex Goodman och den filosofiske supermutanten Strong fångna i en bur medan de spelar Macbeth över radionätet."
+        "category": "Broadcast Skyscraper",
+        "threat": "Extreme",
+        "enemies": "Super Mutants (Fist and gang)",
+        "lore": "The tallest skyscraper in the Commonwealth. At the summit, Super Mutants hold radio actor Rex Goodman and the Shakespeare-reciting mutant Strong in a cage while broadcasting Macbeth monologues across Boston."
     },
     "USS Constitution": {
-        "category": "Historiskt Skepp / Fregatt",
-        "threat": "Låg (Vänliga)",
-        "enemies": "Robotbesättning (Captain Ironsides)",
-        "lore": "'Old Ironsides' – världens äldsta sjögående örlogsfartyg. Dess besättning av patriotiska robotar har monterat raketmotorer på träskrovet i ett bisarrt försök att flyga till Atlanten, men kraschade på taket till en bank!"
+        "category": "Historic Naval Frigate",
+        "threat": "Low (Friendly)",
+        "enemies": "Robot Crew (Captain Ironsides)",
+        "lore": "'Old Ironsides' – the world's oldest commissioned naval vessel afloat. Its crew of patriotic robots installed auxiliary rocket boosters on the wooden hull to fly to the Atlantic, only to crash atop a bank building!"
     },
     "Vault 111": {
-        "category": "Skyddsvalv / Ditt Ursprung",
-        "threat": "Låg",
+        "category": "Vault-Tec Cryo Facility / Player Origin",
+        "threat": "Low",
         "enemies": "Radroaches",
-        "lore": "Ditt eget hemvalv där invånarna från Sanctuary frystes ner i kryosömn 2077 under sken av en vanlig skyddsövning. Du är den enda överlevande efter att Kellogg dödade din partner och kidnappade Shaun."
+        "lore": "Your home shelter where Sanctuary residents were placed into suspended animation under the pretense of a routine drill. You awaken as the Sole Survivor after Conrad Kellogg assassinates your spouse and kidnaps Shaun."
     },
     "Vault 81": {
-        "category": "Fungerande Skyddsvalv",
-        "threat": "Låg (Civiliserat samhälle)",
-        "enemies": "Sjukdomssmittade Molerats i hemliga sektionen",
-        "lore": "Ett av de ytterst få experimentvalv som inte förintades. Valvets förste tillsyningsman saboterade forskarnas plan att smitta invånarna med dödliga virus. Rymmer roboten Curie och en blomstrande förkrigskultur."
+        "category": "Operational Vault Society",
+        "threat": "Low (Civilized Society)",
+        "enemies": "Infected Molerats in secret wing",
+        "lore": "One of the few Vault-Tec facilities that succeeded without catastrophe. The first Overseer sabotaged the secret research wing to prevent residents from being infected with engineered pathogens. Home to Curie!"
     },
     "Vault 95": {
-        "category": "Experimentvalv",
-        "threat": "Mycket Hög",
+        "category": "Vault-Tec Social Experiment",
+        "threat": "Very High",
         "enemies": "Gunners",
-        "lore": "Ett socialt experimentvalv för drogberoende. Efter fem års framgångsrik rehabilitering öppnade en gömd Vault-Tec-mekanism ett lönnfack fyllt med tonvis av droger för att se hur gruppen reagerade. Det slutade i massaker."
+        "lore": "A rehabilitation vault for individuals struggling with chemical dependency. After five years of sobriety, an automated Vault-Tec mechanism unsealed a massive stockpile of chems to observe the relapse, ending in tragedy."
     },
     "Vault 114": {
-        "category": "Halvfärdigt Skyddsvalv",
-        "threat": "Måttlig",
+        "category": "Unfinished Vault Facility",
+        "threat": "Moderate",
         "enemies": "Trigermen (Skinny Malone)",
-        "lore": "Ett oavslutat valv gömt i Park Street tunnelbanestation. Konstruerat för att tvinga Bostons rikaste politiker att leva under ledning av en komplett inkompetent tillsyningsman. Det är här Nick Valentine hålls fången."
+        "lore": "An incomplete vault hidden inside Park Street subway station. Designed to force Boston's wealthiest political elites to live in squalor under a completely incompetent Overseer. Where detective Nick Valentine is held captive."
     },
     "Walden Pond": {
-        "category": "Naturreservat / Monument",
-        "threat": "Måttlig",
+        "category": "Nature Reserve / Historic Pond",
+        "threat": "Moderate",
         "enemies": "Raiders (Whiplash & Walter)",
-        "lore": "Den berömda tjärnen där filosofen Henry David Thoreau levde i enkelhet och skrev sin odödliga bok. I turistskjulet finns en holotape-guide, och i grottan under dammen gömmer sig raiders och den unika skiftnyckeln Big Jim."
+        "lore": "The famous pond where philosopher Henry David Thoreau lived and penned his masterpiece. The gift shop contains an audio tour holotape, while the drainage cave beneath conceals raiders and the unique wrench Big Jim."
     },
     "Warwick Homestead": {
-        "category": "Bosättning / Reningsverk",
-        "threat": "Låg",
-        "enemies": "Super Mutants i närheten",
-        "lore": "Ett gammalt avloppsreningsverk som gjorts om till en blomstrande gård tack vare den näringsrika jorden. Familjefadern Roger Warwick har i hemlighet ersatts av en Synth från The Institute för att utföra jordbruksexperiment."
+        "category": "Water Treatment Plant / Synth Farm",
+        "threat": "Low",
+        "enemies": "Super Mutants nearby",
+        "lore": "A pre-war sewage treatment plant converted into a fertile agricultural homestead. Family patriarch Roger Warwick was replaced by an Institute synth to conduct confidential bioscience crop experiments."
     },
     "Wicked Shipping Fleet Lockup": {
-        "category": "Logistikcenter / Depå",
-        "threat": "Måttlig",
+        "category": "Corporate Shipping Fleet Terminal",
+        "threat": "Moderate",
         "enemies": "Feral Ghouls",
-        "lore": "Huvuddepån för transportföretaget Wicked Shipping. Lastbilsnyckeln du hittar här kan användas för att öppna märkta lastbilar spridda över hela Commonwealth fyllda med vapen och ammunition."
+        "lore": "The primary operations depot for Wicked Shipping. The master cargo key found in the office opens locked Wicked Shipping trucks scattered across the entire Commonwealth, each containing arms and ammunition."
     },
     "Wreck of the USS Riptide": {
-        "category": "Förlist Skepp / Raider-bro",
-        "threat": "Måttlig",
+        "category": "Grounded Cargo Wreck / Bridge",
+        "threat": "Moderate",
         "enemies": "Raiders",
-        "lore": "Ett kraschat lastfartyg som kilats fast under en av broarna över Charles River. Raiders har byggt gångbroar över vraket och kontrollerar flodpassagen."
+        "lore": "A grounded cargo vessel wedged beneath a collapsed bridge over the Charles River. Raiders have constructed catwalks across the superstructure to control passage along the waterway."
     }
 }
 
 # Type mappings based on Creation Engine MapMarker types
 TYPE_DEFAULTS = {
-    0: ("Landmärke / Commonwealth", "Måttlig", "Överlevare & Vildmarksdjur", "En markerad plats i ödemarken som vittnar om förkrigstidens Boston och de spår katastrofen lämnat efter sig."),
-    1: ("Bosättning / Bebyggelse", "Låg", "Bofasta & Handlare", "En etablerad gemenskap eller stadsmiljö där människor försöker bygga upp civilisationen på nytt."),
-    2: ("Verkstad / Bosättningsplats", "Låg", "Nybyggare", "Ett strategiskt område med byggbar verkstad för att etablera försvar, odlingar och bostäder."),
-    3: ("Raider-läger / Utpost", "Måttlig", "Raiders", "Ett befäst läger upprättat av lokala plundrare för att överfalla handelskaravaner och resenärer."),
-    4: ("Naturlig Grotta / Slukhål", "Hög", "Mirelurks / Radscorpions", "En djup bergsformation eller underjordisk hålighet skapad av explosioner och erosion."),
-    5: ("Industri / Fabriksanläggning", "Hög", "Raiders & Försvarsrobotar", "En förkrigstida tillverkningsfabrik fylld med rostiga maskiner, farligt avfall och värdefullt skrot."),
-    6: ("Historiskt Monument", "Låg", "Överlevare", "Ett bevarat minnesmärke från det amerikanska frihetskriget eller Bostons rika kolonialhistoria."),
-    7: ("Militär Anläggning / Fort", "Hög", "Gunners & Sentry Bots", "En befäst militärbas eller radarstation byggd av USA:s försvarsmakt före atomkriget."),
-    8: ("Företagskontor / Skyskrapa", "Måttlig", "Ghouls & Raiders", "Tidigare kontorslokaler för Bostons finans- och affärsvärld, nu plundrade och förfallna."),
-    9: ("Stadsruin / Kvarter", "Måttlig", "Super Mutants & Raiders", "Ett bombat kvarter i centrala Boston där rasmassor blockerar gatorna och krypskyttar lurar."),
-    10: ("Tunnelbana / Avlopp", "Hög", "Feral Ghouls & Mirelurks", "Ett mörkt tunnelsystem under staden där radioaktivt slam samlats och odöda ghouls flockas."),
-    11: ("Bostadshus / Förort", "Låg", "Raiders & Insekter", "Resterna av ett förkrigstida villaområde eller flerfamiljshus."),
-    12: ("Vault-Tec Skyddsvalv", "Varierande", "Valvinvånare eller Monster", "Ett underjordiskt skyddsvalv byggt av Vault-Tec för att genomföra sociala experiment på befolkningen."),
-    13: ("Hamn / Skeppsvrak", "Måttlig", "Mirelurks & Plundrare", "Kustmiljö vid Massachusetts Bay med strandade lastfartyg och rostiga bryggor."),
-    14: ("Sjukhus / Medicinsk Klinik", "Hög", "Super Mutants & Ghouls", "En medicinsk vårdinrättning med förkrigsmediciner och provtagningar."),
-    15: ("Vault-anläggning", "Måttlig", "Säkerhetsrobotar", "Skyddat valvkomplex konstruerat av Vault-Tec."),
-    16: ("Polisstation", "Måttlig", "Raiders / Ghouls", "En lokal polisstation med arrestlokaler och vapenförråd."),
-    17: ("Kyrka / Begravningsplats", "Måttlig", "Feral Ghouls", "En helgad viloplats för Bostons invånare som nu hemsöks av strålningsmuterade ghouls."),
-    18: ("Flygplats / Hangar", "Hög", "Militära styrkor", "Flygfält med kraschade passagerarflygplan och militära Vertibirds."),
-    20: ("Kapell / Tempel", "Låg", "Religiösa sekter", "En stilla andlig plats för meditation eller sekterism mitt i ödemarken."),
-    26: ("Jordbruk / Gård", "Låg", "Bönder", "En odlingsmark där tato, mutfruit och corn odlas för att mätta Commonwealths befolkning."),
-    30: ("Kyrkogård / Gravplats", "Hög", "Feral Ghouls", "En gammal gravplats där marken rörts upp av nukleära tryckvågor."),
-    31: ("Radiomast / Relätorn", "Låg", "Sändarutrustning", "Ett radiotorn som kan fällas ut manuellt för att snappa upp nödmeddelanden och koordinater till hemliga bunkrar."),
-    33: ("Fabrikskomplex", "Hög", "Super Mutants", "En omfattande produktionsanläggning med höga skorstenar och tung maskinpark."),
-    42: ("Radiolänktorn (Relay Tower)", "Låg", "Nödsignaler", "Ett relätorn med nödströmsbrytare som öppnar förkrigstida radiosändningar på Pip-Boy-frekvensen."),
-    45: ("Strandat Fartygsvrak", "Måttlig", "Mirelurks & Raiders", "Ett havsgående skepp som spolats upp på land av tsunamin efter detonationerna 2077."),
-    54: ("Höghus / Skyskrapa", "Hög", "Gunners & Raiders", "Ett tornande landmärke i Bostons skyline med hisskorgar och takterrasser.")
+    0: ("Landmark / Commonwealth", "Moderate", "Wasteland Wildlife", "A notable Commonwealth landmark bearing historical significance from before the Great War."),
+    1: ("Settlement / Town", "Low", "Settlers & Merchants", "An established community where wastelanders trade, farm, and rebuild society."),
+    2: ("Workshop / Settlement Site", "Low", "Settlers", "A strategic territory equipped with an operational workshop for building fortifications, crops, and housing."),
+    3: ("Raider Camp / Outpost", "Moderate", "Raiders", "A fortified camp erected by raiders to ambush trade caravans and travelers."),
+    4: ("Natural Cave / Sinkhole", "High", "Mirelurks / Radscorpions", "A deep rock formation or subterranean cavern carved by blast waves and water erosion."),
+    5: ("Industrial / Manufacturing", "High", "Raiders & Security Robots", "A pre-war factory packed with heavy machinery, hazardous chemicals, and valuable industrial scrap."),
+    6: ("Historic Monument", "Low", "Travelers", "A preserved historical monument from the Revolutionary War or Boston's colonial heritage."),
+    7: ("Military Installation / Fort", "High", "Gunners & Sentry Bots", "A fortified military installation or radar outpost constructed by the US Armed Forces before the war."),
+    8: ("Corporate Office / Skyscraper", "Moderate", "Ghouls & Raiders", "Former commercial offices of Boston's financial district, now looted and decaying."),
+    9: ("Urban Ruins / District", "Moderate", "Super Mutants & Raiders", "A bombed city block in downtown Boston where rubble chokes the streets and snipers perch overhead."),
+    10: ("Subway / Underground Tunnel", "High", "Feral Ghouls & Mirelurks", "A dark transit tunnel system beneath the city where irradiated runoff collects and ghouls gather."),
+    11: ("Residential / Neighborhood", "Low", "Raiders & Insects", "The remnants of a pre-war suburban neighborhood or residential apartment block."),
+    12: ("Vault-Tec Fallout Shelter", "Variable", "Vault Dwellers or Mutants", "An underground fallout shelter engineered by Vault-Tec to conduct social experiments on its population."),
+    13: ("Harbor / Shipwreck", "Moderate", "Mirelurks & Scavengers", "A coastal marine area on Massachusetts Bay with grounded cargo vessels and rusted piers."),
+    14: ("Hospital / Medical Clinic", "High", "Super Mutants & Ghouls", "A healthcare facility containing pre-war medical supplies, chems, and research records."),
+    15: ("Vault Facility", "Moderate", "Security Robots", "A secured underground bunker complex built by Vault-Tec."),
+    16: ("Police Station", "Moderate", "Raiders / Ghouls", "A local precinct station equipped with holding cells and an evidence armory."),
+    17: ("Church / Graveyard", "Moderate", "Feral Ghouls", "A sacred cemetery where colonial vaults and crypts are prowled by irradiated ghouls."),
+    18: ("Airfield / Hangar", "High", "Military Forces", "An airfield containing wreckage of pre-war passenger jets and downed Vertibirds."),
+    20: ("Chapel / Shrine", "Low", "Religious Enclaves", "A quiet spiritual sanctuary or cult chapel amidst the wasteland."),
+    26: ("Farm / Plantation", "Low", "Farmers", "Agricultural fields where tato, mutfruit, and corn are cultivated to sustain Commonwealth survivors."),
+    30: ("Cemetery / Burial Ground", "High", "Feral Ghouls", "An ancient burial ground where graves have been disturbed by nuclear shockwaves."),
+    31: ("Radio Tower / Relay Mast", "Low", "Broadcast Systems", "A radio relay tower with manual breaker switches to extend antennae and triangulate distress frequencies."),
+    33: ("Industrial Complex", "High", "Super Mutants", "A heavy industrial production facility featuring smokestacks and warehouse bays."),
+    42: ("Relay Tower", "Low", "Distress Signals", "A signal repeater station capable of unlocking encrypted military and civilian distress beacons across the Pip-Boy radio."),
+    45: ("Stranded Shipwreck", "Moderate", "Mirelurks & Raiders", "A cargo vessel washed ashore by the devastating tsunami following the 2077 detonations."),
+    54: ("High-Rise / Skyscraper", "High", "Gunners & Raiders", "A towering landmark in the Boston skyline featuring operational express elevators and rooftop observation decks.")
 }
 
 def generate():
@@ -611,48 +611,48 @@ def generate():
             # Fall back to type defaults with contextual enrichment
             cat, threat, enemies, base_lore = TYPE_DEFAULTS.get(
                 m_type,
-                ("Landmärke / Intressepunkt", "Måttlig", "Ödemarksmonster", "En historisk plats i Commonwealth som rymmer hemligheter från tiden före kriget.")
+                ("Landmark / Point of Interest", "Moderate", "Wasteland Creatures", "A notable location in the Commonwealth containing pre-war secrets and salvage.")
             )
             category = cat
             
             # Enrich lore with name specifics
             if "Relay Tower" in name:
-                category = "Radio & Nödsignaler"
-                threat = "Låg"
-                enemies = "Okända varelser i närheten"
-                lore = f"{name} är ett förkrigstida militärt relätorn. Genom att aktivera tornets strömbrytare på plats kan du fälla ut antennen och fånga upp dolda nödsignaler på din Pip-Boy som guidar dig till gömda bunkrar och förråd."
+                category = "Radio & Distress Signals"
+                threat = "Low"
+                enemies = "Local wildlife nearby"
+                lore = f"{name} is a pre-war signal relay station. Flipping the circuit breaker on-site raises the antenna array, broadcasting encrypted radio distress signals to your Pip-Boy that guide you to hidden bunkers and emergency caches."
             elif "Church" in name or "Chapel" in name:
-                category = "Kyrka / Helgedom"
-                threat = "Måttlig"
+                category = "Church / Shrine"
+                threat = "Moderate"
                 enemies = "Feral Ghouls"
-                lore = f"{name} var en förkrigskyrka som erbjöd tröst åt Bostons troende. I dagens ödemark är bänkraderna krossade och kryptorna ofta översvämmade av strålningsskadade ghouls."
+                lore = f"{name} was a pre-war house of worship. In the post-war ruins, pews lie splintered and the crypts below are frequently infested with radioactive ghouls."
             elif "Hospital" in name or "Clinic" in name:
-                category = "Sjukvård / Sjukhus"
-                threat = "Hög"
+                category = "Healthcare / Hospital"
+                threat = "High"
                 enemies = "Super Mutants / Ghouls"
-                lore = f"{name} var ett modernt sjukhus före katastrofen. Vårdavdelningarna innehåller ofta värdefullt medicinskt material som stimpaks, RadAway och kirurgiskt stål."
+                lore = f"{name} provided emergency medical services before the war. The triage wards frequently contain valuable medical supplies such as Stimpaks, RadAway, and surgical steel."
             elif "Station" in name:
-                category = "Tåg- eller Tunnelbanestation"
-                threat = "Måttlig"
-                enemies = "Raiders eller Ghouls"
-                lore = f"{name} fungerade som en knutpunkt i Bostons kollektivtrafik. Tunnlarna under stationen kan användas för att undvika faror på markytan, men var beredd på lurande bakhåll i mörkret."
+                category = "Rail / Subway Station"
+                threat = "Moderate"
+                enemies = "Raiders or Ghouls"
+                lore = f"{name} served as a key transit hub in Boston's public transportation network. Underground platforms offer sheltered travel across the ruins, but beware of ambushes in the dark."
             elif "Camp" in name:
-                category = "Utpost / Läger"
-                threat = "Måttlig"
+                category = "Outpost / Camp"
+                threat = "Moderate"
                 enemies = "Raiders"
-                lore = f"{name} är ett provisoriskt läger etablerat av vandrare eller plundrare. Håll utkik efter vakttorn, snubbeltrådar och hemmagjorda larm."
+                lore = f"{name} is an improvised wasteland camp established by scavengers or raiders. Watch for watchtowers, tripwires, and makeshift alarms."
             elif "House" in name or "Apartments" in name:
-                category = "Bostadskvarter"
-                threat = "Låg till Måttlig"
-                enemies = "Insekter / Raiders"
-                lore = f"{name} ger en inblick i vardagslivet för vanliga medborgare strax före bomberna föll 2077. Skåp och kassaskrin kan rymma förkrigspengar och värdesaker."
+                category = "Residential Area"
+                threat = "Low to Moderate"
+                enemies = "Insects / Raiders"
+                lore = f"{name} provides a glimpse into the daily lives of Boston citizens right before the bombs fell in 2077. Dressers and wall safes often hold pre-war cash and valuables."
             elif "Pier" in name or "Marina" in name:
-                category = "Hamn / Kust"
-                threat = "Måttlig"
+                category = "Harbor / Coastal"
+                threat = "Moderate"
                 enemies = "Mirelurks"
-                lore = f"{name} ligger längs vattnet i Massachusetts Bay. Se upp för äggsamlingar och vuxna Mirelurks som gräver ner sig i dyn vid strandkanten."
+                lore = f"{name} borders the waters of Massachusetts Bay. Be vigilant for submerged egg clutches and adult Mirelurks burrowed in the mudflats along the waterline."
             else:
-                lore = f"{name} är en intressant plats i Commonwealth. {base_lore}"
+                lore = f"{name} is a notable point of interest in the Commonwealth. {base_lore}"
 
         poi_data[str(refr_fid)] = {
             "refr_fid": refr_fid,
@@ -671,4 +671,3 @@ def generate():
 
 if __name__ == "__main__":
     generate()
-

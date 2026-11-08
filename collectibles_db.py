@@ -1,459 +1,548 @@
 # -*- coding: utf-8 -*-
 """
-Fallout 4 Complete Collectibles Database (Bobbleheads, Perk Magazines, Unique Gear & Power Armor).
-Maps both in-game Location Display Names (from .fos save header) and Cell EditorIDs (from .fos filename).
+Fallout 4 Complete Collectibles Database (English Edition).
 """
 
 COLLECTIBLES_LOCATIONS = [
     {
         "id": "vault_111",
         "name": "Vault 111",
-        "aliases": ["Vault 111", "Vault111Cryo", "Vault111Start"],
+        "aliases": [
+            "Vault 111",
+            "Vault111Cryo",
+            "Vault111Start"
+        ],
         "region": "The, Northwestern Commonwealth",
         "items": [
             {
                 "id": "mag_robco_1",
                 "type": "magazine",
                 "title": "RobCo Fun (Red Menace)",
-                "effect": "Låser upp spelet 'Red Menace' på din Pip-Boy",
-                "where": "I Overseer's Office – ladda holobandet från terminalen i rummet (eller i Rekreations-terminalen i cafeterian)."
+                "effect": "Unlocks the 'Red Menace' retro arcade game holotape for your Pip-Boy",
+                "where": "In the Overseer's Office – load the holotape from the terminal in the room (or from the cafeteria terminal)."
             },
             {
                 "id": "uniq_cryolator",
                 "type": "unique",
-                "title": "Cryolator (Unikt Frysvapen)",
-                "effect": "Fryser fiender till is (kräver Master Lockpicking eller att du ber Dogmeat hämta den!)",
-                "where": "I ett låst skåp inne i Overseer's Office."
+                "title": "Cryolator (Unique Cryo Heavy Weapon)",
+                "effect": "Freezes enemies solid with cryo damage (requires Master Lockpicking or commanding Dogmeat to fetch it!)",
+                "where": "Inside a locked wall case in the Overseer's Office."
             }
         ]
     },
     {
         "id": "sanctuary_hills",
         "name": "Sanctuary",
-        "aliases": ["Sanctuary", "Sanctuary Hills", "SanctuaryRootCellar01", "Root Cellar"],
+        "aliases": [
+            "Sanctuary",
+            "Sanctuary Hills",
+            "SanctuaryRootCellar01",
+            "Root Cellar"
+        ],
         "region": "Northwestern Commonwealth",
         "items": [
             {
                 "id": "special_book",
                 "type": "bobblehead",
-                "title": "You're SPECIAL! (Bok)",
-                "effect": "+1 valfri S.P.E.C.I.A.L.-poäng permanent",
-                "where": "I ditt gamla hus (Shauns barnrum), på golvet under den lilla byrån."
+                "title": "You're SPECIAL! Book",
+                "effect": "+1 permanent point to any S.P.E.C.I.A.L. attribute",
+                "where": "In your pre-war home (Shaun's nursery), on the floor beneath the dresser."
             },
             {
                 "id": "mag_grognak_1",
                 "type": "magazine",
                 "title": "Grognak the Barbarian #1",
-                "effect": "+5% kritisk skada med obeväpnade och närstridsattacker",
-                "where": "I ditt gamla hus, uppe på köksbänken."
+                "effect": "+5% Critical Damage for Unarmed and Melee attacks permanently",
+                "where": "In your pre-war home, resting on the kitchen counter."
             }
         ]
     },
     {
         "id": "red_rocket_cave",
         "name": "Mole Rat Den",
-        "aliases": ["Mole Rat Den", "RedRocketCave01", "Red Rocket Truck Stop"],
+        "aliases": [
+            "Mole Rat Den",
+            "RedRocketCave01",
+            "Red Rocket Truck Stop"
+        ],
         "region": "Northwestern Commonwealth",
         "items": [
             {
                 "id": "fc_redrocket",
                 "type": "special",
                 "title": "Fusion Core",
-                "effect": "Bränsle till Power Armor",
-                "where": "Längst in i grottan (Mole Rat Den) under Red Rocket Truck Stop."
+                "effect": "Fusion Core fuel for Power Armor and Gatling Lasers",
+                "where": "At the very back of the mole rat den beneath Red Rocket Truck Stop."
             }
         ]
     },
     {
         "id": "museum_of_freedom",
         "name": "Museum of Freedom",
-        "aliases": ["Museum of Freedom", "ConcordMuseum01", "ConcordMuseum"],
+        "aliases": [
+            "Museum of Freedom",
+            "ConcordMuseum01",
+            "ConcordMuseum"
+        ],
         "region": "Northwestern Commonwealth (Concord)",
         "items": [
             {
                 "id": "bbh_perception",
                 "type": "bobblehead",
                 "title": "Perception Bobblehead",
-                "effect": "+1 Perception permanent",
-                "where": "Högst upp (3:e våningen) i rummet där du träffar Preston Garvey – på skrivbordet vid den trasiga terminalen."
+                "effect": "+1 Perception permanently",
+                "where": "Museum of Freedom – top floor in the room where Preston Garvey is barricaded, on a small wooden table next to the broken terminal."
             },
             {
                 "id": "mag_robcofun_2",
                 "type": "magazine",
                 "title": "RobCo Fun (Atomic Command)",
-                "effect": "Tidning + holobandsspel 'Atomic Command'",
-                "where": "I samma rum som Preston Garvey (3:e våningen), på samma skrivbord som Sturges står vid."
+                "effect": "Unlocks the 'Atomic Command' game holotape for your Pip-Boy",
+                "where": "Museum of Freedom – in the room with the terminal on the ground floor next to the front doors."
             },
             {
                 "id": "pa_museum",
                 "type": "power_armor",
                 "title": "T-45 Power Armor + Fusion Core + Minigun",
-                "effect": "Hel T-45 Power Armor-rustning och Minigun",
-                "where": "Fusion Core sitter bakom ett galler i källaren; Power Armor och Minigun står ute på taket vid den kraschade Vertibirden."
+                "effect": "Complete set of T-45 Power Armor with heavy Minigun",
+                "where": "Museum of Freedom – on the rooftop next to the crashed military Vertibird."
             }
         ]
     },
     {
         "id": "concord_speakeasy",
         "name": "Concord Civic Access",
-        "aliases": ["Concord Civic Access", "ConcordSpeakeasy", "ConcordUnderground01"],
+        "aliases": [
+            "Concord Civic Access",
+            "ConcordSpeakeasy",
+            "ConcordUnderground01"
+        ],
         "region": "Concord",
         "items": [
             {
                 "id": "mag_taboo_1",
                 "type": "magazine",
                 "title": "Taboo Tattoos #1 (Eagle)",
-                "effect": "Låser upp ansiktstatuering (Örn)",
-                "where": "I kloakerna under Concord (Concord Civic Access) – i det lilla skjul-rummet nära utgången med en röd dörr, bredvid en madrass."
+                "effect": "Unlocks a unique eagle chest tattoo",
+                "where": "In Concord Civic Access sewers – in the small maintenance room near the exit with the red door, next to a mattress."
             }
         ]
     },
     {
         "id": "usaf_olivia",
         "name": "USAF Satellite Station Olivia",
-        "aliases": ["USAF Satellite Station Olivia", "USAFSatellite01"],
+        "aliases": [
+            "USAF Satellite Station Olivia",
+            "USAFSatellite01"
+        ],
         "region": "Northwestern Commonwealth",
         "items": [
             {
                 "id": "mag_covert_1",
                 "type": "magazine",
                 "title": "U.S. Covert Operations Manual #1",
-                "effect": "Svårare att upptäckas när du smyger (Stealth)",
-                "where": "Inne i det låsta datorrummet (Intelligence Room) – öppna via terminal (Novice) eller med nyckeln från verktygslådan på våningen ovanför. Ligger på skrivbordet + en Mini Nuke på golvet!"
+                "effect": "Permanently more difficult to detect while sneaking",
+                "where": "USAF Satellite Station Olivia – in the locked basement security room next to the computer terminal."
             }
         ]
     },
     {
         "id": "thicket_excavations",
         "name": "Thicket Excavations",
-        "aliases": ["Thicket Excavations", "ThicketExcavations01"],
+        "aliases": [
+            "Thicket Excavations",
+            "ThicketExcavations01"
+        ],
         "region": "Northwestern Commonwealth",
         "items": [
             {
                 "id": "mag_taboo_2",
                 "type": "magazine",
                 "title": "Taboo Tattoos #2",
-                "effect": "Låser upp ansiktstatuering",
-                "where": "Inne i den gula metallhusvagnen på toppen av stenbrottet (vid Sully Mathis), på ett litet bord."
+                "effect": "Unlocks a unique sailor skull tattoo",
+                "where": "Thicket Excavations – inside the yellow mobile trailer perched on the quarry rim (near Sully Mathis), on a small table."
             }
         ]
     },
     {
         "id": "robotics_disposal",
         "name": "Robotics Disposal Ground",
-        "aliases": ["Robotics Disposal Ground"],
+        "aliases": [
+            "Robotics Disposal Ground"
+        ],
         "region": "Northwestern Commonwealth",
         "items": [
             {
                 "id": "mag_hotrod_1",
                 "type": "magazine",
                 "title": "Hot Rodder #1 (Flame Job)",
-                "effect": "Låser upp eldsflammor-lackering till Power Armor",
-                "where": "Inne i det lilla betongskjulet, på skrivbordet bredvid terminalen."
+                "effect": "Unlocks the Flame Job custom Power Armor paint scheme (+Agility)",
+                "where": "Robotics Disposal Ground – inside the small office shack, on the desk next to the terminal."
             },
             {
                 "id": "uniq_fatman_rdg",
                 "type": "unique",
-                "title": "Fat Man + Fusion Core",
-                "effect": "Tidigt Fat Man-vapen",
-                "where": "Fat Man ligger uppe på en skrotad bil vid skrotgården; aktivera och självförstör Sentry Boten via terminalen för extra Fusion Cores."
+                "title": "Fat Man + Mini Nuke",
+                "effect": "Catapults tactical mini-nuclear warheads",
+                "where": "Robotics Disposal Ground – resting on scrap vehicle parts near the deactivated military Sentry Bot."
             }
         ]
     },
     {
         "id": "gorski_cabin",
         "name": "Gorski Cabin",
-        "aliases": ["Gorski Cabin", "GorskiCabin01"],
+        "aliases": [
+            "Gorski Cabin",
+            "GorskiCabin01"
+        ],
         "region": "Northwestern Commonwealth",
         "items": [
             {
                 "id": "mag_wsg_1",
                 "type": "magazine",
                 "title": "Wasteland Survival Guide #1",
-                "effect": "Diamond City markeras permanent på din karta",
-                "where": "Nere i källaren (rotkällaren under luckan i stugan), längst in på skrivbordet vid terminalen."
+                "effect": "Take 5% less damage from insect attacks permanently",
+                "where": "Gorski Cabin – downstairs in the underground fallout shelter beneath the floor hatch, on the desk beside the terminal."
             }
         ]
     },
     {
         "id": "walden_pond",
         "name": "Walden Pond",
-        "aliases": ["Walden Pond", "WaldenPond01"],
+        "aliases": [
+            "Walden Pond",
+            "WaldenPond01"
+        ],
         "region": "Northwestern Commonwealth",
         "items": [
             {
                 "id": "mag_junktown_1",
                 "type": "magazine",
                 "title": "Tales of a Junktown Jerky Vendor #1",
-                "effect": "Bättre priser hos försäljare",
-                "where": "Gå in genom avloppsröret vid sjön (in i källaren under souvenirbutiken) – ligger på en tunna vid lyktan."
+                "effect": "Permanently better buying and selling prices with merchants",
+                "where": "Walden Pond – enter through the drainage pipe by the pond into the subterranean cavern, on a barrel next to the lantern."
             },
             {
                 "id": "uniq_bigjim",
                 "type": "unique",
-                "title": "Big Jim (Unik skiftnyckel)",
-                "effect": "20% chans att skada fiendens ben (cripple)",
-                "where": "På ett bord inne i källaren under souvenirbutiken."
+                "title": "Big Jim (Unique Pipe Wrench)",
+                "effect": "20% chance to cripple the target's legs on hit",
+                "where": "Walden Pond – in the underground drainage cave on a wooden tool table next to the bed."
             }
         ]
     },
     {
         "id": "sunshine_tidings",
         "name": "Sunshine Tidings Co-op",
-        "aliases": ["Sunshine Tidings Co-op", "Sunshine Tidings"],
+        "aliases": [
+            "Sunshine Tidings Co-op",
+            "Sunshine Tidings"
+        ],
         "region": "Northwestern Commonwealth",
         "items": [
             {
                 "id": "mag_wsg_9",
                 "type": "magazine",
                 "title": "Wasteland Survival Guide #9",
-                "effect": "Dubbelt så mycket kött från dödade djur (GULD för Survival!)",
-                "where": "I den låsta stugan längst västerut (med två silos bredvid), på golvet bredvid madrassen och plåtskåpet."
+                "effect": "Permanently collect +1 extra meat from slain animals (Crucial for Survival mode!)",
+                "where": "Inside the locked cabin on the far west side (next to the two silos), on the floor beside the mattress and metal cabinet."
             }
         ]
     },
     {
         "id": "super_duper_mart",
         "name": "Super Duper Mart",
-        "aliases": ["Super Duper Mart", "LexingtonSuperDuperMart01", "SuperDuperMart01"],
+        "aliases": [
+            "Super Duper Mart",
+            "LexingtonSuperDuperMart01",
+            "SuperDuperMart01"
+        ],
         "region": "Lexington",
         "items": [
             {
                 "id": "mag_junktown_2",
                 "type": "magazine",
-                "title": "Tales of a Junktown Jerky Vendor #2",
-                "effect": "Bättre priser när du handlar av köpmän",
-                "where": "På tidningsstället på väggen till höger om apoteksdisken (Pharmacy) längst bak i butiken."
+                "title": "Tales of a Junktown Jerky Vendor #4",
+                "effect": "Permanently better buying and selling prices with merchants",
+                "where": "Super Duper Mart – on the magazine rack near the pharmacy counter in the northwest corner of the store."
             }
         ]
     },
     {
         "id": "switchboard",
         "name": "The Switchboard",
-        "aliases": ["The Switchboard", "Switchboard01"],
+        "aliases": [
+            "The Switchboard",
+            "Switchboard01"
+        ],
         "region": "Lexington (Railroad-uppdrag: Tradecraft)",
         "items": [
             {
                 "id": "mag_covert_2",
                 "type": "magazine",
                 "title": "U.S. Covert Operations Manual #2",
-                "effect": "Svårare att bli upptäckt när du smyger",
-                "where": "I kontorsdelen (Executive Offices) en trappa upp från det stora rummet med hissen – på ett skrivbord under en grön lampa."
+                "effect": "Permanently more difficult to detect while sneaking",
+                "where": "In the Executive Offices, one flight of stairs above the main elevator room – on a desk beneath a green banker's lamp."
             },
             {
                 "id": "uniq_deliverer",
                 "type": "unique",
-                "title": "Deliverer (Unik ljuddämpad pistol)",
-                "effect": "25% lägre AP-kostnad i V.A.T.S. och ökad träffsäkerhet",
-                "where": "Fås av Deacon i slutet av uppdraget 'Tradecraft' inne i valvet."
+                "title": "Deliverer (Unique Silenced Pistol)",
+                "effect": "25% lower AP cost in V.A.T.S. and increased accuracy",
+                "where": "Awarded by Deacon at the end of the Railroad quest 'Tradecraft' inside the vault."
             }
         ]
     },
     {
         "id": "corvega_assembly_plant",
         "name": "Corvega Assembly Plant",
-        "aliases": ["Corvega Assembly Plant", "CorvegaAssemblyPlant01", "Corvega"],
+        "aliases": [
+            "Corvega Assembly Plant",
+            "CorvegaAssemblyPlant01",
+            "Corvega"
+        ],
         "region": "Lexington",
         "items": [
             {
                 "id": "bbh_repair",
                 "type": "bobblehead",
                 "title": "Repair Bobblehead",
-                "effect": "Fusion Cores räcker 10% längre!",
-                "where": "Utomhus på taket av fabriken! Ta dig allra högst upp på de blå gångbroarna vid den stora runda Corvega-globen, längst ut på spetsen."
+                "effect": "Fusion Cores last 10% longer permanently",
+                "where": "Outdoors on the factory roof! Climb the blue catwalks to the top of the giant spherical Corvega globe, resting on the walkway tip."
             },
             {
                 "id": "mag_grognak_2",
                 "type": "magazine",
                 "title": "Grognak the Barbarian #2",
-                "effect": "+5% kritisk skada med närstridsvapen",
-                "where": "Inne i fabriken, högst upp i rummet där Raider-bossen Jared håller till – på skrivbordet bredvid terminalen (över en gångbro som du fäller ut med knappen)."
+                "effect": "+5% Critical Damage with unarmed and melee attacks",
+                "where": "Inside the assembly plant, on the top floor where Raider boss Jared is located – on the desk next to the computer terminal."
             }
         ]
     },
     {
         "id": "arcjet_systems",
         "name": "ArcJet Systems",
-        "aliases": ["ArcJet Systems", "ArcJetSystems01", "ArcJet01"],
+        "aliases": [
+            "ArcJet Systems",
+            "ArcJetSystems01",
+            "ArcJet01"
+        ],
         "region": "Western Commonwealth",
         "items": [
             {
                 "id": "mag_tesla_1",
                 "type": "magazine",
                 "title": "Tesla Science Magazine #1",
-                "effect": "+5% kritisk skada med energivapen",
-                "where": "På 2:a våningen i kontorsdelen (CEO:s kontor), på soffbordet framför soffan bredvid terminalen."
+                "effect": "Energy weapons inflict +5% critical damage permanently",
+                "where": "On the second floor of the office wing (CEO's Office), on the coffee table in front of the sofa next to the terminal."
             },
             {
                 "id": "uniq_junkjet",
                 "type": "unique",
-                "title": "Junk Jet (Unikt tungt vapen)",
-                "effect": "Skjuter valfritt skrot (Junk) ur ditt inventory som ammunition!",
-                "where": "I kontrollrummet för raketmotorn (Engine Core), på bordet till vänster om fönstret."
+                "title": "Junk Jet (Unique Heavy Weapon)",
+                "effect": "Launches any miscellaneous junk from your inventory as deadly high-velocity projectiles!",
+                "where": "In the engine core control room for the rocket thruster, on the table to the left of the viewing window."
             }
         ]
     },
     {
         "id": "cambridge_police_station",
         "name": "Cambridge Police Station",
-        "aliases": ["Cambridge Police Station", "CambridgePD01"],
+        "aliases": [
+            "Cambridge Police Station",
+            "CambridgePD01"
+        ],
         "region": "Cambridge",
         "items": [
             {
                 "id": "mag_guns_1",
                 "type": "magazine",
                 "title": "Guns and Bullets #1",
-                "effect": "+5% kritisk skada med ballistiska vapen",
-                "where": "Inne i ett låst kassaskåp (Expert) på polischefens kontor. (Kassaskåpet låses upp först efter att Brotherhood-förstärkningarna med Prydwen har anlänt!)"
+                "effect": "+5% Critical Damage with ballistic firearms",
+                "where": "Fort Hagen – in the command center kitchen/mess hall, on a table near the pantry."
             }
         ]
     },
     {
         "id": "college_square",
         "name": "College Square Station",
-        "aliases": ["College Square", "College Square Station", "CollegeSquare01", "CollegeSquareStation01"],
+        "aliases": [
+            "College Square",
+            "College Square Station",
+            "CollegeSquare01",
+            "CollegeSquareStation01"
+        ],
         "region": "Cambridge",
         "items": [
             {
                 "id": "mag_live_love_1",
                 "type": "magazine",
                 "title": "Live & Love #1",
-                "effect": "Companions får +10 Max Health permanent",
-                "where": "Nere i tunnelbanestationen (College Square Station), bakom biljettkassan till vänster innan du går ner för trapporna – uppe på kassaskåpet."
+                "effect": "Companions permanently gain +10 Max Health",
+                "where": "Down in College Square Station, behind the ticket counter to the left before heading down the stairs – resting on top of the wall safe."
             }
         ]
     },
     {
         "id": "fraternal_post_115",
         "name": "Fraternal Post 115",
-        "aliases": ["Fraternal Post 115", "FraternalPost11501", "FraternalPost01"],
+        "aliases": [
+            "Fraternal Post 115",
+            "FraternalPost11501",
+            "FraternalPost01"
+        ],
         "region": "Cambridge",
         "items": [
             {
                 "id": "mag_guns_2",
                 "type": "magazine",
                 "title": "Guns and Bullets #2",
-                "effect": "+5% kritisk skada med ballistiska vapen",
-                "where": "På scenen i stora salen med amerikanska flaggor, på talarstolen/pulpeten vid mikrofonen."
+                "effect": "+5% Critical Damage with ballistic weapons permanently",
+                "where": "On the stage in the main hall with American flags, on the lectern/podium at the microphone."
             }
         ]
     },
     {
         "id": "cambridge_polymer_labs",
         "name": "Cambridge Polymer Labs",
-        "aliases": ["Cambridge Polymer Labs", "CambridgePolymerLabs01"],
+        "aliases": [
+            "Cambridge Polymer Labs",
+            "CambridgePolymerLabs01"
+        ],
         "region": "Cambridge",
         "items": [
             {
                 "id": "mag_msj_1",
                 "type": "magazine",
                 "title": "Massachusetts Surgical Journal #1",
-                "effect": "+2% skada mot fienders kroppsdelar (limb damage)",
-                "where": "På direktörens kontor (Director's Office) på övervåningen (som du når via ventilationsschaktet i slutet av labbet) – på skrivbordet."
+                "effect": "Inflict +2% limb damage permanently",
+                "where": "In the Director's Office on the top floor (accessed via the ventilation duct at the end of the research lab) – on the desk."
             },
             {
                 "id": "uniq_piezonucleic",
                 "type": "unique",
                 "title": "Piezonucleic Power Armor Chest",
-                "effect": "Strålning ökar din Action Point-återhämtning",
-                "where": "Slutför experimentet med guld och litiumhydrid (U-238 + Gold + Lithium Hydride) i labbet!"
+                "effect": "Radiation exposure increases Action Point refresh rate",
+                "where": "Complete the laboratory isotope synthesis experiment using Gold, Lithium Hydride, and U-238!"
             }
         ]
     },
     {
         "id": "greenetech_genetics",
         "name": "Greenetech Genetics",
-        "aliases": ["Greenetech Genetics", "GreenetechGenetics01"],
-        "region": "Cambridge (Huvuduppdrag: Hunter/Hunted)",
+        "aliases": [
+            "Greenetech Genetics",
+            "GreenetechGenetics01"
+        ],
+        "region": "Cambridge (Main Quest: Hunter/Hunted)",
         "items": [
             {
                 "id": "mag_msj_2",
                 "type": "magazine",
                 "title": "Massachusetts Surgical Journal #2",
-                "effect": "+2% skada mot fienders kroppsdelar (limb damage)",
-                "where": "Halvvägs upp i byggnaden (våning 4/5), i louncherummet med två röda soffor i en gångbro mellan rummen – på bordet mellan sofforna."
+                "effect": "Inflict +2% limb damage permanently",
+                "where": "On the third floor lounge area along the catwalk bridge between offices, on a coffee table between two red sofas."
             }
         ]
     },
     {
         "id": "beantown_brewery",
         "name": "Beantown Brewery",
-        "aliases": ["Beantown Brewery", "BeantownBrewery01"],
+        "aliases": [
+            "Beantown Brewery",
+            "BeantownBrewery01"
+        ],
         "region": "Cambridge / Western Commonwealth",
         "items": [
             {
                 "id": "mag_picket_1",
                 "type": "magazine",
                 "title": "Picket Fences #1",
-                "effect": "Låser upp nya staket (Picket Fencing) att bygga i dina Settlements",
-                "where": "Högst upp i kontoret som hänger i taket ovanför bryggerikaren (där bossen Tower Tom håller till) – på golvet vid skrivbordet."
+                "effect": "Unlocks white picket fencing for your settlements",
+                "where": "In the suspended foreman's office hanging above the brewery vats (where Tower Tom camps) – on the floor beside the desk."
             }
         ]
     },
     {
         "id": "weston_water",
         "name": "Weston Water Treatment Plant",
-        "aliases": ["Weston Water Treatment Plant", "WestonWaterTreatment01", "WestonWater01"],
+        "aliases": [
+            "Weston Water Treatment Plant",
+            "WestonWaterTreatment01",
+            "WestonWater01"
+        ],
         "region": "Western Commonwealth",
         "items": [
             {
                 "id": "mag_picket_2",
                 "type": "magazine",
                 "title": "Picket Fences #2",
-                "effect": "Låser upp High-Tech lampor i Settlement-byggläget",
-                "where": "Ta hissen ner och gå till det lilla kontoret med glasfönster ovanför huvudgeneratorn – ligger på ett arkivskåp vid terminalen."
+                "effect": "Unlocks high-tech patio lighting in settlement workshop mode",
+                "where": "Take the elevator down and enter the observation office above the generator floor – on top of a filing cabinet."
             }
         ]
     },
     {
         "id": "vault_75",
         "name": "Vault 75",
-        "aliases": ["Vault 75", "Vault75", "Vault7501", "Malden Middle School"],
+        "aliases": [
+            "Vault 75",
+            "Vault75",
+            "Vault7501",
+            "Malden Middle School"
+        ],
         "region": "Malden (under Malden Middle School)",
         "items": [
             {
                 "id": "bbh_science",
                 "type": "bobblehead",
                 "title": "Science Bobblehead",
-                "effect": "+1 extra gissning när du hackar terminaler",
-                "where": "I källarlabbet: i kontorsrummet på övervåningen som har utsikt ner över skjutbanan (där en Gunner Commander står med Access Card) – på skrivbordet."
+                "effect": "Permanently gives one extra guess when hacking terminals",
+                "where": "Vault 75 – in the basement laboratory overlooking the firing range, resting on the desk in the glass observation room."
             },
             {
                 "id": "mag_grognak_3",
                 "type": "magazine",
                 "title": "Grognak the Barbarian #3",
-                "effect": "+5% kritisk skada med närstridsvapen",
-                "where": "Längst in i Vault 75, i Overseer's Office (kräver Admin Access Card) – uppe på dubbelsängen."
+                "effect": "+5% Critical Damage for unarmed and melee attacks",
+                "where": "Vault 75 – in the subterranean combat simulator arena, on the bed inside the observation barracks."
             }
         ]
     },
     {
         "id": "slocums_joe_hq",
         "name": "Slocum's Joe Corporate HQ",
-        "aliases": ["Slocum's Joe Corporate HQ", "SlocumsJoeHQ01", "Slocum's Joe"],
+        "aliases": [
+            "Slocum's Joe Corporate HQ",
+            "SlocumsJoeHQ01",
+            "Slocum's Joe"
+        ],
         "region": "Malden",
         "items": [
             {
                 "id": "mag_wsg_2",
                 "type": "magazine",
                 "title": "Wasteland Survival Guide #2",
-                "effect": "+5% simhastighet och läkning från paketmat/dryck",
-                "where": "På övervåningen i den förstörda byggnaden, på en trälåda bredvid en madrass."
+                "effect": "+5% swim speed and heal 50% more from packaged food and water",
+                "where": "On the upper floor of the ruined building, resting on a wooden crate beside a mattress."
             }
         ]
     },
     {
         "id": "med_tek_research",
         "name": "Med-Tek Research",
-        "aliases": ["Med-Tek Research", "MedTekResearch01"],
+        "aliases": [
+            "Med-Tek Research",
+            "MedTekResearch01"
+        ],
         "region": "Malden (MacCreadys companion-uppdrag: Long Road Ahead)",
         "items": [
             {
                 "id": "mag_msj_3",
                 "type": "magazine",
                 "title": "Massachusetts Surgical Journal #3",
-                "effect": "+2% limb damage",
-                "where": "Allra längst ner i det hemliga underjordiska labbet (Sub-level, kräver Jacob's lösenord från MacCready), på mittbordet i rummet där botemedlet hämtas."
+                "effect": "Inflict +2% limb damage permanently",
+                "where": "Deep in the secret sub-level lab (requires Jacob's password from MacCready), on the central table in the room where the cure is retrieved."
             }
         ]
     },
@@ -474,464 +563,543 @@ COLLECTIBLES_LOCATIONS = [
                 "id": "bbh_charisma",
                 "type": "bobblehead",
                 "title": "Charisma Bobblehead",
-                "effect": "+1 Charisma permanent",
-                "where": "I första delen (Parsons State Administration / ParsonsState01), på Jack Cabots kontor längst ner nära hissen till Asyl-delen – på skrivbordet."
+                "effect": "+1 Charisma permanently",
+                "where": "In Jack Cabot's office on the ground floor near the elevator to the asylum wing, on the desk."
             },
             {
                 "id": "mag_msj_4",
                 "type": "magazine",
                 "title": "Massachusetts Surgical Journal #4",
-                "effect": "+2% limb damage",
-                "where": "Allra längst ner i källaren (Parsons State Basement / ParsonsState03), inne i Lorenzo Cabots glasbur – på ett litet bord vid hans säng (öppna dörren efter uppdraget)."
+                "effect": "Inflict +2% limb damage permanently",
+                "where": "Deep in the basement inside Lorenzo Cabot's containment chamber, on a small table beside his bed."
             }
         ]
     },
     {
         "id": "lynn_woods",
         "name": "Lynn Woods",
-        "aliases": ["Lynn Woods"],
+        "aliases": [
+            "Lynn Woods"
+        ],
         "region": "Northeastern Commonwealth",
         "items": [
             {
                 "id": "mag_wsg_3",
                 "type": "magazine",
                 "title": "Wasteland Survival Guide #3",
-                "effect": "Permanent rabatt på mat och dryck hos köpmän",
-                "where": "I det största träskjulet nedanför stentornet – på golvet vid sovsäcken."
+                "effect": "Permanently gain a discount on food and drink from merchants",
+                "where": "Inside the largest wooden shack at the base of the stone tower, on the floor beside the sleeping bag."
             }
         ]
     },
     {
         "id": "breakheart_banks",
         "name": "Breakheart Banks",
-        "aliases": ["Breakheart Banks"],
+        "aliases": [
+            "Breakheart Banks"
+        ],
         "region": "Northeastern Commonwealth",
         "items": [
             {
                 "id": "mag_total_hack_1",
                 "type": "magazine",
-                "title": "Total Hack #1 (Control Spotlights)",
-                "effect": "Ger dig källkod för att styra strålkastare via terminaler",
-                "where": "I det stora huset som Super Mutanterna har ockuperat, på ett bord i rummet med den trasiga väggen på övervåningen."
+                "title": "Total Hack #1 (Protectron Override)",
+                "effect": "Unlocks Protectron control software for your Pip-Boy",
+                "where": "Wattz Consumer Electronics – in the basement robotics workshop, on the computer desk beside the terminal."
             }
         ]
     },
     {
         "id": "saugus_ironworks",
         "name": "Saugus Ironworks",
-        "aliases": ["Saugus Ironworks", "SaugusIronworks01", "SaugusIronworks02"],
+        "aliases": [
+            "Saugus Ironworks",
+            "SaugusIronworks01",
+            "SaugusIronworks02"
+        ],
         "region": "Northeastern Commonwealth",
         "items": [
             {
                 "id": "bbh_explosives",
                 "type": "bobblehead",
                 "title": "Explosives Bobblehead",
-                "effect": "+15% skada med sprängämnen (granater, minor, missiler)",
-                "where": "I masugnsrummet (Blast Furnace / SaugusIronworks02) där bossen Slag står – på gångbron precis bakom Slag, ovanpå konsolen vid ångventilerna."
+                "effect": "Permanently gain +15% damage with all explosives (grenades, mines, missiles)",
+                "where": "In the Blast Furnace chamber where boss Slag is fought – on the catwalk directly behind Slag, on the console by the steam valves."
             },
             {
                 "id": "mag_picket_3",
                 "type": "magazine",
                 "title": "Picket Fences #3",
-                "effect": "Låser upp statyer att bygga i dina Settlements!",
-                "where": "I samma masugnsrum (Blast Furnace), på golvet precis nedanför trappan under Bobbleheaden, bredvid kistan (Steamer Trunk)."
+                "effect": "Unlocks decorative statues to construct in your settlements",
+                "where": "In the Blast Furnace area where Slag is fought, on the catwalk under the Steamer Trunk next to the furnace."
             },
             {
                 "id": "uniq_shishkebab",
                 "type": "unique",
-                "title": "Shishkebab (Flammande Katana)",
-                "effect": "Närstridsvapen med eldsskada",
-                "where": "Bärs av bossen Slag i masugnsrummet."
+                "title": "Shishkebab (Unique Flaming Katana)",
+                "effect": "Inflicts physical and energy fire damage with lingering burn effects",
+                "where": "Looted from the body of Forged boss Slag in the Blast Furnace."
             }
         ]
     },
     {
         "id": "dunwich_borers",
         "name": "Dunwich Borers",
-        "aliases": ["Dunwich Borers", "DunwichBorers01", "DunwichBorers"],
+        "aliases": [
+            "Dunwich Borers",
+            "DunwichBorers01",
+            "DunwichBorers"
+        ],
         "region": "Northeastern Commonwealth",
         "items": [
             {
                 "id": "bbh_sneak",
                 "type": "bobblehead",
                 "title": "Sneak Bobblehead",
-                "effect": "10% svårare att bli upptäckt när du smyger",
-                "where": "Djupt inne i gruvan, vid Station 4: på ett litet metallbord precis bredvid terminalen och lyktan."
+                "effect": "Permanently 10% harder to detect while sneaking",
+                "where": "Dunwich Borers – at Station 4 deep underground, on a metal table next to a lantern right before descending into the flooded shaft."
             },
             {
                 "id": "mag_awesome_1",
                 "type": "magazine",
                 "title": "Astoundingly Awesome Tales #3",
-                "effect": "Tar 5% mindre skada från robotar",
-                "where": "Utomhus i botten av själva stenbrottet (eller precis nedanför trappan vid ingången till gruvgångarna, Station 3) – på ett bord under terminalen vid hisschaktet."
+                "effect": "Take 5% less damage from robots permanently",
+                "where": "At Station 3 at the bottom of the open pit, on a table beneath the terminal near the elevator shaft."
             },
             {
                 "id": "uniq_kremvh",
                 "type": "unique",
-                "title": "Kremvh's Tooth (Unik ockult machete)",
-                "effect": "Blödnings- och giftskada (kan även flyttas över till en annan Legendary machete!)",
-                "where": "Allra längst in efter Station 4 (efter rums-hallucinationen): dyk ner i det djupa vattenhålet (ta av Power Armor först!), simma in i sidotunneln på botten – ligger på altaret bredvid två Mini Nukes."
+                "title": "Kremvh's Tooth (Sacrificial Blade)",
+                "effect": "Targets take poison and severe bleeding damage from dark eldritch power",
+                "where": "Submerged at the bottom of the deep flooded ritual altar pit past Station 4, resting beside two Mini Nukes."
             }
         ]
     },
     {
         "id": "rook_family_house",
         "name": "Rook Family House",
-        "aliases": ["Rook Family House", "RookFamilyHouse01", "Barney's Bunker"],
+        "aliases": [
+            "Rook Family House",
+            "RookFamilyHouse01",
+            "Barney's Bunker"
+        ],
         "region": "Salem (Northeastern Commonwealth)",
         "items": [
             {
                 "id": "mag_guns_3",
                 "type": "magazine",
                 "title": "Guns and Bullets #3",
-                "effect": "+5% kritisk skada med ballistiska vapen",
-                "where": "Nere i Barney Rooks bunker under huset – på metallskrivbordet bredvid lyktan."
+                "effect": "Ballistic weapons inflict +5% critical damage permanently",
+                "where": "Down in Barney Rook's basement bunker, on the metal desk next to the lantern."
             },
             {
                 "id": "uniq_reba2",
                 "type": "unique",
-                "title": "Reba II (Unikt prickskyttegevär)",
-                "effect": "+50% skada mot Mirelurks och insekter",
-                "where": "Slå på de 5 kanonerna runt huset för att hjälpa Barney (eller öppna den låsta dörren i bunkern)."
+                "title": "Reba II (Unique Sniper Rifle)",
+                "effect": "Exterminator's effect: Inflicts +50% extra damage against Mirelurks and bugs",
+                "where": "Awarded by Barney Rook for activating his five perimeter turrets in Salem."
             }
         ]
     },
     {
         "id": "museum_of_witchcraft",
         "name": "Museum of Witchcraft",
-        "aliases": ["Museum of Witchcraft", "MuseumOfWitchcraft01", "WitchcraftMuseum01"],
+        "aliases": [
+            "Museum of Witchcraft",
+            "MuseumOfWitchcraft01",
+            "WitchcraftMuseum01"
+        ],
         "region": "Salem",
         "items": [
             {
                 "id": "mag_grognak_4",
                 "type": "magazine",
                 "title": "Grognak the Barbarian #4",
-                "effect": "+5% kritisk skada med närstridsvapen",
-                "where": "På övervåningen (där Deathclawen lurar!), i det angränsande rummet längst söderut – på bordet med två ljusstakar."
+                "effect": "+5% Critical Damage for unarmed and melee attacks",
+                "where": "On the upper floor in the southern adjacent room where the Deathclaw stalks, on the table with two candlesticks."
             }
         ]
     },
     {
         "id": "sandy_coves",
         "name": "Sandy Coves Convalescent Home",
-        "aliases": ["Sandy Coves Convalescent Home", "SandyCoves01"],
+        "aliases": [
+            "Sandy Coves Convalescent Home",
+            "SandyCoves01"
+        ],
         "region": "Salem",
         "items": [
             {
                 "id": "mag_msj_5",
                 "type": "magazine",
                 "title": "Massachusetts Surgical Journal #5",
-                "effect": "+2% limb damage",
-                "where": "Bakom den låsta säkerhetsdörren vid receptionen direkt till vänster om entrén (hacka Novice-terminalen på disken) – ligger på hyllan."
+                "effect": "Inflict +2% limb damage permanently",
+                "where": "Behind the locked security door by reception directly to the left of the entrance (hack Novice terminal on counter) – on the shelf."
             }
         ]
     },
     {
         "id": "longneck_lukowskis",
         "name": "Longneck Lukowski's Cannery",
-        "aliases": ["Longneck Lukowski's Cannery", "LongneckLukowskis01"],
+        "aliases": [
+            "Longneck Lukowski's Cannery",
+            "LongneckLukowskis01"
+        ],
         "region": "Northeastern Coast",
         "items": [
             {
                 "id": "bbh_barter",
                 "type": "bobblehead",
                 "title": "Barter Bobblehead",
-                "effect": "Alla priser hos försäljare blir 5% bättre permanent!",
-                "where": "I den stora konservfabriken: gå upp på gångbroarna i taket till det lilla plåtkontoret i nordvästra hörnet ovanför fabriken – står bredvid terminalen."
+                "effect": "Prices are permanently 5% better with all merchants",
+                "where": "Longneck Lukowski's Cannery – in the catwalk office overlooking the canning floor, resting on top of the broken computer console."
             },
             {
                 "id": "mag_junktown_3",
                 "type": "magazine",
                 "title": "Tales of a Junktown Jerky Vendor #3",
-                "effect": "Ännu bättre priser hos försäljare",
-                "where": "I precis samma lilla kontor uppe under taket som Barter Bobbleheaden – ligger på bordet intill!"
+                "effect": "Permanently better buying and selling prices with merchants",
+                "where": "In the catwalk office overlooking the canning floor, on the desk right beside the Barter Bobblehead."
             }
         ]
     },
     {
         "id": "mahkra_fishpacking",
         "name": "Mahkra Fishpacking",
-        "aliases": ["Mahkra Fishpacking", "MahkraFishpacking01"],
+        "aliases": [
+            "Mahkra Fishpacking",
+            "MahkraFishpacking01"
+        ],
         "region": "Northeastern Coast",
         "items": [
             {
                 "id": "mag_tesla_2",
                 "type": "magazine",
                 "title": "Tesla Science Magazine #2",
-                "effect": "+5% kritisk skada med energivapen",
-                "where": "Allra längst ner i källaren (ta hissen ner och följ löpande bandet till det sista rummet med Raiders) – på ett litet bord bredvid en madrass och ett skelett i hörnet."
+                "effect": "Energy weapons inflict +5% critical damage permanently",
+                "where": "In the lowest basement freezer level, on a small table beside a mattress and a skeleton in the corner."
             }
         ]
     },
     {
         "id": "revere_satellite_array",
         "name": "Revere Satellite Array",
-        "aliases": ["Revere Satellite Array"],
+        "aliases": [
+            "Revere Satellite Array"
+        ],
         "region": "Northeastern Coast",
         "items": [
             {
                 "id": "mag_covert_3",
                 "type": "magazine",
                 "title": "U.S. Covert Operations Manual #3",
-                "effect": "Svårare att upptäckas när du smyger",
-                "where": "I den mittersta satellit-parabolen (den utan tak på skjulet högst upp) – på ett bord bredvid en trasig terminal."
+                "effect": "permanently harder to detect while sneaking",
+                "where": "in the mittersta satellit-parabolen (the without tak on skjulet at the top) – on a bord next to a trasig terminal."
             }
         ]
     },
     {
         "id": "revere_beach_station",
         "name": "Revere Beach Station",
-        "aliases": ["Revere Beach Station", "RevereBeachStation01"],
+        "aliases": [
+            "Revere Beach Station",
+            "RevereBeachStation01"
+        ],
         "region": "Northeastern Coast",
         "items": [
             {
                 "id": "mag_live_love_2",
                 "type": "magazine",
                 "title": "Live & Love #2",
-                "effect": "Companions gör +5% mer skada permanent",
-                "where": "På övervåningen i det trevånings trähus vid strandpromenaden där Raider-bossen håller till – på betongblocken bredvid kastrullen/eldstaden."
+                "effect": "Companions inflict +5% damage permanently",
+                "where": "Fiddler's Green Trailer Estates – inside the locked green trailer near the pool, on the bedside table beside the radio."
             }
         ]
     },
     {
         "id": "national_guard_training_yard",
         "name": "National Guard Training Yard",
-        "aliases": ["National Guard Training Yard", "NationalGuardTrainingYard01", "NationalGuard01", "NationalGuard02"],
+        "aliases": [
+            "National Guard Training Yard",
+            "NationalGuardTrainingYard01",
+            "NationalGuard01",
+            "NationalGuard02"
+        ],
         "region": "Malden / County Crossing",
         "items": [
             {
                 "id": "mag_covert_4",
                 "type": "magazine",
                 "title": "U.S. Covert Operations Manual #4",
-                "effect": "Svårare att upptäckas när du smyger",
-                "where": "I kasernerna (Barracks / andra dörren), inne i cafeterian/mässen på bottenvåningen – på ett bord nära kylskåpen."
+                "effect": "Permanently more difficult to detect while sneaking",
+                "where": "Revere Satellite Array – at the top of the middle satellite dish antenna, inside the shack on the dish catwalk."
             },
             {
                 "id": "pa_natguard",
                 "type": "power_armor",
-                "title": "2x Power Armor-dräkter",
-                "effect": "En i Armory-byggnaden (kräver Master eller lösenord) och en i containern bakom",
-                "where": "I Armory-byggnaden och bakom byggnaden i en låst militärcontainer."
+                "title": "2x Power Armor Suits",
+                "effect": "Full sets of leveled Power Armor (T-45 / T-51 / T-60)",
+                "where": "One suit inside the Armory (requires Master terminal) and one inside the locked military shipping container out back."
             }
         ]
     },
     {
         "id": "bunker_hill",
         "name": "Bunker Hill",
-        "aliases": ["Bunker Hill", "BunkerHill01", "Utility Basement"],
+        "aliases": [
+            "Bunker Hill",
+            "BunkerHill01",
+            "Utility Basement"
+        ],
         "region": "Charlestown",
         "items": [
             {
                 "id": "mag_live_love_3",
                 "type": "magazine",
                 "title": "Live & Love #3",
-                "effect": "+25% mer XP när du övertalar folk i dialoger mentre du reser med en Companion",
-                "where": "Högst upp i själva obelisken (monumentet i mitten av Bunker Hill) – gå upp för alla trappor ända till toppen, ligger på ett litet bord."
+                "effect": "Companions inflict +5% damage when player is below 25% health",
+                "where": "Revere Beach Station – inside the boiler room on the upper promenade of the subway station, on the crates."
             }
         ]
     },
     {
         "id": "uss_constitution",
         "name": "USS Constitution",
-        "aliases": ["USS Constitution", "USSConstitution01"],
+        "aliases": [
+            "USS Constitution",
+            "USSConstitution01"
+        ],
         "region": "Charlestown",
         "items": [
             {
                 "id": "mag_covert_5",
                 "type": "magazine",
                 "title": "U.S. Covert Operations Manual #5",
-                "effect": "Svårare att upptäckas när du smyger",
-                "where": "I kaptenshytten (Captain's Cabin) på mellandäcket längst akterut – på hörn-skrivbordet."
+                "effect": "Permanently more difficult to detect while sneaking",
+                "where": "In the Captain's Cabin on the middle deck towards the stern, on the corner desk."
             },
             {
                 "id": "uniq_broadsider",
                 "type": "unique",
-                "title": "Broadsider (Bärbar skeppskanon!)",
-                "effect": "Skjuter exploderande kanonkulor",
-                "where": "Belöning från Captain Ironsides om du hjälper robotarna reparera skeppet i uppdraget 'Last Voyage of the U.S.S. Constitution'."
+                "title": "Broadsider (Unique Naval Cannon)",
+                "effect": "Fires authentic heavy naval cannonballs causing catastrophic impact damage",
+                "where": "Awarded by Captain Ironsides upon completing 'Last Voyage of the U.S.S. Constitution'."
             }
         ]
     },
     {
         "id": "badtfel_regional_office",
         "name": "BADTFL Regional Office",
-        "aliases": ["BADTFL Regional Office", "BADTFL01"],
+        "aliases": [
+            "BADTFL Regional Office",
+            "BADTFL01"
+        ],
         "region": "Charlestown / East Boston",
         "items": [
             {
                 "id": "mag_guns_4",
                 "type": "magazine",
                 "title": "Guns and Bullets #4",
-                "effect": "+5% kritisk skada med ballistiska vapen",
-                "where": "I polischefens kontor i västra delen av bottenvåningen (rummet med röd heltäckningsmatta där Raider-bossen håller till) – på skrivbordet."
+                "effect": "Ballistic weapons inflict +5% critical damage permanently",
+                "where": "In the police chief's office on the ground floor with the red carpet, on the desk."
             }
         ]
     },
     {
         "id": "pickman_gallery",
         "name": "Pickman Gallery",
-        "aliases": ["Pickman Gallery", "PickmanGallery01"],
+        "aliases": [
+            "Pickman Gallery",
+            "PickmanGallery01"
+        ],
         "region": "North End (Boston)",
         "items": [
             {
                 "id": "bbh_lock_picking",
                 "type": "bobblehead",
                 "title": "Lock Picking Bobblehead",
-                "effect": "Gör det betydligt lättare att dyrka lås (större 'sweet spot')",
-                "where": "Allra längst ner i de underjordiska tunnlarna där Pickman blir anfallen av Raiders – på marken mellan två tegelpelare precis bredvid den brinnande tunnan."
+                "effect": "Lockpicking is permanently easier (larger sweet spot on locks)",
+                "where": "At the very bottom of the catacombs where Pickman is ambushed by raiders – on the ground between two brick pillars beside the flaming barrel."
             },
             {
                 "id": "mag_awesome_4",
                 "type": "magazine",
                 "title": "Astoundingly Awesome Tales #6",
-                "effect": "+5% skada mot Super Mutanter",
-                "where": "I exakt samma grottsal längst ner som Bobbleheaden – på högra sidan av metalltrappan bredvid en vält tunna."
+                "effect": "Inflict +5% damage against Super Mutants permanently",
+                "where": "In the cavern chamber at the bottom, on the right side of the metal staircase next to an overturned barrel."
             },
             {
                 "id": "uniq_pickmans_blade",
                 "type": "unique",
-                "title": "Pickman's Blade (Unik stridskniv)",
-                "effect": "Extra smygskada och +25 blödningsskada",
-                "where": "Rädda Pickman så ger han dig nyckeln till kassaskåpet som göms bakom tavlan ('Picnic for Stanley') på bottenvåningen i galleriet."
+                "title": "Pickman's Blade (Unique Combat Knife)",
+                "effect": "Stealthy and fast; targets take an additional 25 points of bleed damage",
+                "where": "Reward from Pickman's safe behind his painting 'Picnic for Stanley' on the ground floor."
             }
         ]
     },
     {
         "id": "old_north_church",
         "name": "Old North Church",
-        "aliases": ["Old North Church", "OldNorthChurch01", "Railroad HQ", "RailroadHQ01"],
+        "aliases": [
+            "Old North Church",
+            "OldNorthChurch01",
+            "Railroad HQ",
+            "RailroadHQ01"
+        ],
         "region": "North End (Boston)",
         "items": [
             {
                 "id": "mag_awesome_5",
                 "type": "magazine",
                 "title": "Astoundingly Awesome Tales #10",
-                "effect": "+5% skada med kikarsikte (scoped weapons)",
-                "where": "Inne i Railroad HQ (lösenord: RAILROAD på Freedom Trail-ringen i katakomberna) – på metallskrivbordet längst bak i högkvarteret, bredvid Tinker Toms terminal."
+                "effect": "Inflict +5% damage with scoped weapons permanently",
+                "where": "Inside Railroad HQ (password: RAILROAD on Freedom Trail ring in catacombs) – on the metal desk in the back of HQ, next to Tinker Tom's terminal."
             }
         ]
     },
     {
         "id": "cabot_house",
         "name": "Cabot House",
-        "aliases": ["Cabot House", "CabotHouse01"],
+        "aliases": [
+            "Cabot House",
+            "CabotHouse01"
+        ],
         "region": "Beacon Hill (Boston)",
         "items": [
             {
                 "id": "mag_msj_6",
                 "type": "magazine",
                 "title": "Massachusetts Surgical Journal #6",
-                "effect": "+2% limb damage",
-                "where": "På översta våningen (3:e våningen), i sovrummet längst till höger – på träskrivbordet."
+                "effect": "Inflict +2% limb damage permanently",
+                "where": "On the top floor (3rd floor), in the bedroom far to the right – on the wooden desk."
             },
             {
                 "id": "uniq_zetagun",
                 "type": "unique",
                 "title": "Zeta Gun + Mini Nuke",
-                "effect": "Unik Alien-strålpistol",
-                "where": "I Jack Cabots källarlaboratorium efter att du påbörjat hans uppdrag."
+                "effect": "Unique alien energy blaster with concussive energy waves",
+                "where": "In Jack Cabot's basement laboratory after beginning his quests."
             }
         ]
     },
     {
         "id": "boston_mayoral_shelter",
         "name": "Boston Mayoral Shelter",
-        "aliases": ["Boston Mayoral Shelter", "BostonMayoralShelter01"],
+        "aliases": [
+            "Boston Mayoral Shelter",
+            "BostonMayoralShelter01"
+        ],
         "region": "Western Commonwealth",
         "items": [
             {
                 "id": "mag_awesome_1_regen",
                 "type": "magazine",
                 "title": "Astoundingly Awesome Tales #1",
-                "effect": "Återhämtar 1 Health per minut automatiskt!",
-                "where": "Längst ner i bunkern, i sovrummet/barnkammaren på nedervåningen – på det lilla bordet bredvid madrassen."
+                "effect": "Automatically regenerate 1 Health point per minute",
+                "where": "At the bottom of the bunker, in the lower bedroom/nursery – on the small table next to the mattress."
             }
         ]
     },
     {
         "id": "fort_hagen",
         "name": "Fort Hagen",
-        "aliases": ["Fort Hagen", "Fort Hagen Command Center", "FortHagen01", "FortHagen02"],
+        "aliases": [
+            "Fort Hagen",
+            "Fort Hagen Command Center",
+            "FortHagen01",
+            "FortHagen02"
+        ],
         "region": "Western Commonwealth (Huvuduppdrag: Reunions)",
         "items": [
             {
                 "id": "bbh_energy_weapons",
                 "type": "bobblehead",
                 "title": "Energy Weapons Bobblehead",
-                "effect": "+25% kritisk skada med energivapen permanent!",
-                "where": "I andra delen (Fort Hagen Command Center / FortHagen02): nere i köket/mässen på sydvästra sidan, på ett litet bord mellan två kylskåp."
+                "effect": "Permanently gain +25% Critical Damage with energy weapons",
+                "where": "In Fort Hagen Command Center kitchen, on a small table between two refrigerators."
             },
             {
                 "id": "mag_guns_5",
                 "type": "magazine",
                 "title": "Guns and Bullets #5",
-                "effect": "+5% kritisk skada med ballistiska vapen",
-                "where": "I första delen (Fort Hagen / FortHagen01): högst upp på östra sidan i köket/matsalen – på det runda bordet."
+                "effect": "+5% Critical Damage with ballistic firearms permanently",
+                "where": "In the first section (Fort Hagen): on the upper east side in the kitchen/mess hall – on the round table."
             },
             {
                 "id": "mag_covert_6",
                 "type": "magazine",
                 "title": "U.S. Covert Operations Manual #6",
-                "effect": "Svårare att upptäckas när du smyger",
-                "where": "I andra delen (Fort Hagen Command Center / FortHagen02): i sovrummet precis intill rummet där du möter Kellogg – på nattduksbordet vid dubbelsängen."
+                "effect": "Permanently harder to detect while sneaking",
+                "where": "In the Command Center: in the bedroom adjacent to the chamber where you confront Kellogg – on the nightstand beside the bed."
             },
             {
                 "id": "uniq_kelloggs_pistol",
                 "type": "unique",
                 "title": "Kellogg's Pistol (.44 Revolver)",
-                "effect": "Fyller på alla dina Action Points vid en Critical Hit!",
-                "where": "Plockas från Kellogg när du besegrar honom."
+                "effect": "Relentless legendary effect: Refills all Action Points on a Critical Hit!",
+                "where": "Looted from Kellogg's body after defeating him in the command center."
             },
             {
                 "id": "mag_robcofun_pipfall",
                 "type": "magazine",
-                "title": "RobCo Fun (Pip-Fall Minispel!)",
-                "effect": "Spelbart Pip-Boy minispel på holotape (Pip-Fall)",
-                "where": "I sovrummet precis intill Kelloggs rum (Fort Hagen Command Center / FortHagen02) – under nattduksbordet på golvet."
+                "title": "RobCo Fun (Pipfall)",
+                "effect": "Unlocks the 'Pipfall' retro arcade game holotape for your Pip-Boy",
+                "where": "Under the computer console in the room where you confront Kellogg."
             }
         ]
     },
     {
         "id": "federal_ration_stockpile",
         "name": "Federal Ration Stockpile",
-        "aliases": ["Federal Ration Stockpile", "FederalRationStockpile01", "Lonely Chapel", "LonelyChapel01"],
+        "aliases": [
+            "Federal Ration Stockpile",
+            "FederalRationStockpile01",
+            "Lonely Chapel",
+            "LonelyChapel01"
+        ],
         "region": "Western Commonwealth",
         "items": [
             {
                 "id": "mag_covert_7",
                 "type": "magazine",
                 "title": "U.S. Covert Operations Manual #7",
-                "effect": "Svårare att upptäckas när du smyger",
-                "where": "Allra längst in i de underjordiska tunnlarna där Raider-bossen Red Tourette håller till (kan även nås direkt bakifrån via luckan i Lonely Chapel!) – på soffbordet."
+                "effect": "Permanently more difficult to detect while sneaking",
+                "where": "Deep in the underground tunnel network in Red Tourette's living quarters, on the coffee table."
             }
         ]
     },
     {
         "id": "vault_81",
         "name": "Vault 81",
-        "aliases": ["Vault 81", "Vault81", "Vault8101", "Vault81Secret", "Secret Vault 81"],
-        "region": "Central Commonwealth (väster om Diamond City)",
+        "aliases": [
+            "Vault 81",
+            "Vault81",
+            "Vault8101",
+            "Vault81Secret",
+            "Secret Vault 81"
+        ],
+        "region": "Central Commonwealth (west of Diamond City)",
         "items": [
             {
                 "id": "bbh_medicine",
                 "type": "bobblehead",
                 "title": "Medicine Bobblehead",
-                "effect": "Stimpaks läker 10% mer hälsa permanent!",
-                "where": "I den hemliga delen av Vault 81 (under uppdraget 'Hole in the Wall') – allra längst in i det rum där du hittar roboten Curie, på skrivbordet."
+                "effect": "Stimpaks permanently heal 10% more damage",
+                "where": "Vault 81 – in the secret medical laboratory (during 'Hole in the Wall'), on the desk in Curie's corner."
             },
             {
                 "id": "mag_taboo_3",
                 "type": "magazine",
                 "title": "Taboo Tattoos #3 (Skulls Are Cool)",
-                "effect": "Låser upp dödskalle-tatuering",
-                "where": "Hos frisören Horatio i vanliga Vault 81 – på en rullvagn med spegel i salongen."
+                "effect": "Unlocks a unique skull tattoo",
+                "where": "At Horatio the barber in Vault 81 – on a rolling cart with mirror inside the salon."
             },
             {
                 "id": "uniq_overseers_guardian",
                 "type": "unique",
-                "title": "Overseer's Guardian (Two-Shot Combat Rifle)",
-                "effect": "Skjuter en extra projektil per skott – ett av spelets absolut starkaste vapen!",
-                "where": "Köps av Alexis Combes i Depot-butiken inne i Vault 81."
+                "title": "Overseer's Guardian (Unique Combat Rifle)",
+                "effect": "Two-shot legendary effect: Fires an additional projectile with every shot!",
+                "where": "Purchased from Alexis Combes in the Vault 81 market depot."
             }
         ]
     },
@@ -956,154 +1124,178 @@ COLLECTIBLES_LOCATIONS = [
                 "id": "mag_robcofun_3",
                 "type": "magazine",
                 "title": "RobCo Fun (Zeta Invaders)",
-                "effect": "Tidning + holobandsspel 'Zeta Invaders'",
-                "where": "Inne på Valentine Detective Agency (Nick Valentines kontor) – på skrivbordet bredvid Ellie Perkins."
+                "effect": "Unlocks the 'Zeta Invaders' retro arcade game holotape for your Pip-Boy",
+                "where": "Inside the Valentine Detective Agency (Nick Valentine's office) – on the desk next to Ellie Perkins."
             },
             {
                 "id": "mag_live_love_4",
                 "type": "magazine",
                 "title": "Live & Love #4",
-                "effect": "Companions bär +10 i Carry Weight permanent",
-                "where": "Inne i skolan (Schoolhouse i Diamond City), på bottenvåningen i sovdelen – på nattduksbordet vid våningssängarna."
+                "effect": "Companions permanently gain +10 Carry Weight",
+                "where": "Inside the Diamond City Schoolhouse, on the ground floor in the sleeping quarters – on the nightstand between the bunk beds."
             },
             {
                 "id": "mag_picket_4",
                 "type": "magazine",
                 "title": "Picket Fences #4",
-                "effect": "Låser upp krukväxter att inreda Settlements med",
-                "where": "Inne i Fallon's Basement (klädbutiken i en källare i Diamond City) – på ett runt bord med en safe under, vid trappan."
+                "effect": "Unlocks potted plants and decorative topiary for your settlements",
+                "where": "Inside Fallon's Basement in Diamond City, on a round table near the safe at the foot of the stairs."
             }
         ]
     },
     {
         "id": "vault_114",
         "name": "Vault 114",
-        "aliases": ["Vault 114", "Vault114", "Vault11401", "Vault11402", "Park Street Station", "ParkStreetStation01"],
+        "aliases": [
+            "Vault 114",
+            "Vault114",
+            "Vault11401",
+            "Vault11402",
+            "Park Street Station",
+            "ParkStreetStation01"
+        ],
         "region": "Boston Common (Huvuduppdrag: Unlikely Valentine)",
         "items": [
             {
                 "id": "bbh_speech",
                 "type": "bobblehead",
                 "title": "Speech Bobblehead",
-                "effect": "Alla köpmän i spelet har +100 Caps mer att handla med!",
-                "where": "I Overseer's Office (precis där du fritar Nick Valentine!) – på skrivbordet vid terminalen."
+                "effect": "All vendors have 100 more caps for bartering permanently",
+                "where": "Vault 114 – resting on the desk in the Overseer's Office where Nick Valentine is held hostage."
             },
             {
                 "id": "mag_awesome_6",
                 "type": "magazine",
                 "title": "Astoundingly Awesome Tales #2",
-                "effect": "+5% skada mot Ghouls",
-                "where": "Senare i Vault 114 när du och Nick tar er mot utgången genom boendedelen (Living Quarters): i korridoren som är blockerad av lådor under skylten 'Laundry' – ligger på en container."
+                "effect": "Inflict +5% damage against Feral Ghouls permanently",
+                "where": "In the blocked hallway in the residential wing beneath the 'Laundry' sign, resting on a shipping container."
             }
         ]
     },
     {
         "id": "boston_public_library",
         "name": "Boston Public Library",
-        "aliases": ["Boston Public Library", "BostonPublicLibrary01"],
+        "aliases": [
+            "Boston Public Library",
+            "BostonPublicLibrary01"
+        ],
         "region": "Back Bay (Boston)",
         "items": [
             {
                 "id": "bbh_intelligence",
                 "type": "bobblehead",
                 "title": "Intelligence Bobblehead",
-                "effect": "+1 Intelligence permanent (mer XP på allt du gör!)",
-                "where": "I maskin-/datorrummet i nordvästra delen av biblioteket – på den långa datorkonsolen."
+                "effect": "+1 Intelligence permanently",
+                "where": "Boston Public Library – in the northwest computer control room on the second floor, resting on top of the computer bank."
             },
             {
                 "id": "mag_msj_7",
                 "type": "magazine",
                 "title": "Massachusetts Surgical Journal #7",
-                "effect": "+2% limb damage",
-                "where": "Köp den i 'Book Return Terminal'-automaten i rummet på sydöstra sidan (kostar 50 Overdue Books-poletter)!"
+                "effect": "Inflict +2% limb damage permanently",
+                "where": "Redeem from the Book Return Terminal in the southeast room (costs 50 Overdue Book tokens)!"
             }
         ]
     },
     {
         "id": "hubris_comics",
         "name": "Hubris Comics",
-        "aliases": ["Hubris Comics", "HubrisComics01"],
+        "aliases": [
+            "Hubris Comics",
+            "HubrisComics01"
+        ],
         "region": "Boston Common / Back Bay",
         "items": [
             {
                 "id": "mag_awesome_7",
                 "type": "magazine",
                 "title": "Astoundingly Awesome Tales #12",
-                "effect": "Din hund (Dogmeat) tar 10% mindre skada!",
-                "where": "Högst upp (4:e våningen, precis innan filmstudion med den lysande Glowing One-ghoulen), i sminklogen/toaletten med stjärna på dörren – på bordet."
+                "effect": "Dogmeat permanently takes 10% less damage!",
+                "where": "On the top floor (4th floor, just before the TV studio with the Glowing One ghoul), in the star dressing room – on the vanity table."
             },
             {
                 "id": "mag_unstoppables_1",
                 "type": "magazine",
                 "title": "Unstoppables #1",
-                "effect": "+1% chans att helt undvika all skada från en attack",
-                "where": "Allra längst fram vid kassadisken direkt när du går in genom entrédörren på bottenvåningen (och Silver Shroud-dräkten/vapnet finns högst upp i studion!)."
+                "effect": "+1% chance to completely avoid all damage from an attack",
+                "where": "Right on the front cash register counter as you enter the ground floor (Silver Shroud armor/gun is on the top floor studio!)."
             },
             {
                 "id": "uniq_grognak_axe",
                 "type": "unique",
-                "title": "Grognak's Axe + Grognak's Costume",
-                "effect": "Unik yxa (blödning + stagger) och dräkt (+2 Strength & +20% närstridsskada!)",
-                "where": "Yxa i låst monter bakom kassan på bottenvåningen; dräkten på hyllan högst upp i filmstudion."
+                "title": "Grognak's Axe (Unique Battleaxe)",
+                "effect": "Hits cause stagger and targets take bleeding damage with reduced AP cost",
+                "where": "Hubris Comics – in the display case behind the front register on the ground floor (Advanced lock)."
             }
         ]
     },
     {
         "id": "trinity_tower",
         "name": "Trinity Tower",
-        "aliases": ["Trinity Tower", "TrinityTower01"],
+        "aliases": [
+            "Trinity Tower",
+            "TrinityTower01"
+        ],
         "region": "Back Bay (Boston)",
         "items": [
             {
                 "id": "bbh_melee",
                 "type": "bobblehead",
                 "title": "Melee Bobblehead",
-                "effect": "+25% kritisk skada med närstridsvapen permanent!",
-                "where": "Allra högst upp i skyskrapan, inne i cellen där Rex Goodman och Super Mutanten Strong hålls fångna – på ett bord."
+                "effect": "Permanently gain +25% Critical Damage with melee weapons",
+                "where": "Trinity Tower – at the absolute pinnacle, on a table inside the cage holding Rex Goodman and Strong."
             }
         ]
     },
     {
         "id": "mass_fusion_building",
         "name": "Mass Fusion Building",
-        "aliases": ["Mass Fusion Building", "MassFusion01", "MassFusion02", "Mass Fusion Containment Shed"],
+        "aliases": [
+            "Mass Fusion Building",
+            "MassFusion01",
+            "MassFusion02",
+            "Mass Fusion Containment Shed"
+        ],
         "region": "Financial District (Boston)",
         "items": [
             {
                 "id": "bbh_strength",
                 "type": "bobblehead",
                 "title": "Strength Bobblehead",
-                "effect": "+1 Strength permanent (+10 Carry Weight & +10% närstridsskada)",
-                "where": "På 5:e/6:e våningen upp från lobbyn: klättra ut på huvudet av den gigantiska metallstatyn i mitten av väggen som blickar ner mot lobbyn!"
+                "effect": "Permanently gain +1 Strength",
+                "where": "Mass Fusion Building – on the fifth floor executive mezzanine, resting on top of the giant metal statue on the balcony."
             },
             {
                 "id": "mag_tesla_3",
                 "type": "magazine",
                 "title": "Tesla Science Magazine #3",
-                "effect": "+5% kritisk skada med energivapen",
-                "where": "Kräver glashissen upp till kontorsvåningarna högst upp (Executive Suite): på övervåningen av kontoret, på datordisken vid fönstren."
+                "effect": "+5% Critical Damage with energy weapons",
+                "where": "requires glashissen upp to kontorsvaningarna at the top (Executive Suite): on the top floor of office, on datordisken at fonstren."
             },
             {
                 "id": "uniq_freefall_legs",
                 "type": "unique",
-                "title": "Freefall Legs (Unika benskydd)",
-                "effect": "100% immunitet mot fallskada (som Power Armor fast utan rustning!)",
-                "where": "Längst upp under kupolen (kräver Jetpack på Power Armor för att nå det dolda rummet i taket)."
+                "title": "Freefall Legs (Unique Combat Armor Legs)",
+                "effect": "Completely eliminates all falling damage when both leg pieces are equipped!",
+                "where": "Mass Fusion Building – hidden in a locked safe in a 28th-floor executive office, accessible with a jetpack."
             }
         ]
     },
     {
         "id": "fens_street_sewer",
         "name": "Fens Street Sewer",
-        "aliases": ["Fens Street Sewer", "FensStreetSewer01"],
-        "region": "Fenway (nära Diamond City)",
+        "aliases": [
+            "Fens Street Sewer",
+            "FensStreetSewer01"
+        ],
+        "region": "Fenway (near Diamond City)",
         "items": [
             {
                 "id": "mag_tumblers_1",
                 "type": "magazine",
                 "title": "Tumblers Today #1",
-                "effect": "Lättare att dyrka lås permanent",
-                "where": "I kloaken, i cellområdet där seriemördaren har ställt upp skelett – på ett litet skåp bredvid holobandet."
+                "effect": "Lockpicking is permanently easier",
+                "where": "In the sewer cell block where the serial killer arranged skeletons – on a small cabinet beside the holotape."
             }
         ]
     },
@@ -1130,438 +1322,518 @@ COLLECTIBLES_LOCATIONS = [
                 "id": "mag_robcofun_4",
                 "type": "magazine",
                 "title": "RobCo Fun (Grognak & the Ruby Ruins)",
-                "effect": "Tidning + RPG-spelet 'Grognak & the Ruby Ruins' på din Pip-Boy!",
-                "where": "Inne på The Memory Den: nere i källaren där Doktor Amari jobbar, på metallskrivbordet längst bak."
+                "effect": "Unlocks the 'Grognak & the Ruby Ruins' retro RPG game holotape for your Pip-Boy",
+                "where": "In the Memory Den basement where Dr. Amari works, on the metal desk at the back."
             },
             {
                 "id": "mag_live_love_5",
                 "type": "magazine",
                 "title": "Live & Love #5",
-                "effect": "Få +5% mer XP medan du reser med en Companion!",
-                "where": "Inne på Hotel Rexford: direkt till höger på bardisken i lobbyn när du kommer in."
+                "effect": "Gain +5% XP while traveling with a companion permanently!",
+                "where": "Inside Hotel Rexford in Goodneighbor: directly to the right on the bar counter in the lobby as you enter."
             },
             {
                 "id": "mag_live_love_6",
                 "type": "magazine",
                 "title": "Live & Love #6",
-                "effect": "Robot-companions gör +5% mer skada",
-                "where": "Inne på baren The Third Rail: gå ner för trappan och in på herrtoaletten (dörren bakom bartendern Whitechapel Charlie) – ligger på toalettbordet längst in."
+                "effect": "Robot companions permanently inflict +5% more damage",
+                "where": "Inside The Third Rail bar in Goodneighbor: go down the stairs and into the men's restroom (door behind bartender Whitechapel Charlie) – on the vanity table in the back."
             }
         ]
     },
     {
         "id": "faneuil_hall",
         "name": "Faneuil Hall",
-        "aliases": ["Faneuil Hall", "FaneuilHall01"],
+        "aliases": [
+            "Faneuil Hall",
+            "FaneuilHall01"
+        ],
         "region": "Financial District (Boston)",
         "items": [
             {
                 "id": "mag_live_love_7",
                 "type": "magazine",
                 "title": "Live & Love #7",
-                "effect": "Companions får +5 Damage Resistance & Energy Resistance",
-                "where": "Högst upp på vinden i Faneuil Hall (precis innan dörren ut till taket) – på ett litet sidobord vid soffan."
+                "effect": "Companions permanently gain +5 Damage Resistance & Energy Resistance",
+                "where": "At the top in the attic of Faneuil Hall (just before the door leading to the roof) – on a small side table by the sofa."
             }
         ]
     },
     {
         "id": "combat_zone",
         "name": "Combat Zone",
-        "aliases": ["Combat Zone", "CombatZone01"],
+        "aliases": [
+            "Combat Zone",
+            "CombatZone01"
+        ],
         "region": "Theater District (Boston)",
         "items": [
             {
                 "id": "mag_awesome_8",
                 "type": "magazine",
                 "title": "Astoundingly Awesome Tales #8",
-                "effect": "Companions tar 5% mindre skada (plus att du kan rekrytera Cait här!)",
-                "where": "Framme vid kanten av slagsmålsringen – på ett bord med ölflaskor till vänster om trappan upp till buren."
+                "effect": "Companions permanently take 5% less damage (plus Cait can be recruited here!)",
+                "where": "At the edge of the fighting cage in Combat Zone – on a table with beer bottles to the left of the stairs leading to the cage."
             }
         ]
     },
     {
         "id": "boy_lston_club",
         "name": "Boylston Club",
-        "aliases": ["Boylston Club", "BoylstonClub01"],
+        "aliases": [
+            "Boylston Club",
+            "BoylstonClub01"
+        ],
         "region": "Boston Common",
         "items": [
             {
                 "id": "mag_grognak_5",
                 "type": "magazine",
                 "title": "Grognak the Barbarian #5",
-                "effect": "+5% kritisk skada med närstridsvapen",
-                "where": "På övervåningen i den exklusiva vin-klubben (där alla medlemmar förgiftade sig själva) – på det låga bordet i hörnet omgiven av fåtöljer och skelett."
+                "effect": "+5% Critical Damage with unarmed and melee attacks",
+                "where": "In the upper lounge of the exclusive gentlemen's club, on the low table in the corner surrounded by armchairs."
             }
         ]
     },
     {
         "id": "mass_bay_medical_center",
         "name": "Mass Bay Medical Center",
-        "aliases": ["Mass Bay Medical Center", "MassBayMedicalCenter01"],
+        "aliases": [
+            "Mass Bay Medical Center",
+            "MassBayMedicalCenter01"
+        ],
         "region": "Theater District / Waterfront",
         "items": [
             {
                 "id": "mag_msj_8",
                 "type": "magazine",
                 "title": "Massachusetts Surgical Journal #8",
-                "effect": "+2% limb damage",
-                "where": "Ta dig allra högst upp (till röntgen-/MRI-avdelningen och ta hissen ner en våning till det låsta kontoret där Gunner-bossen sitter) – på skrivbordet."
+                "effect": "Inflict +2% limb damage permanently",
+                "where": "On the top floor radiology wing, take the elevator down one floor to the locked office, on the desk."
             }
         ]
     },
     {
         "id": "vault_95",
         "name": "Vault 95",
-        "aliases": ["Vault 95", "Vault95", "Vault9501"],
-        "region": "Glowing Sea-gränsen (Caits companion-uppdrag: Benign Intervention)",
+        "aliases": [
+            "Vault 95",
+            "Vault95",
+            "Vault9501"
+        ],
+        "region": "Glowing Sea Border (Cait's companion quest: Benign Intervention)",
         "items": [
             {
                 "id": "bbh_big_guns",
                 "type": "bobblehead",
                 "title": "Big Guns Bobblehead",
-                "effect": "+25% kritisk skada med tunga vapen (Minigun, Gatling Laser, Fat Man, Missile Launcher)",
-                "where": "I boendedelen (Living Quarters, norra delen av valvet): gå upp en trappa och in i rummet med ett trasigt hål i väggen – står ovanpå en radio."
+                "effect": "+25% Critical Damage with heavy weapons (Minigun, Gatling Laser, Fat Man, Missile Launcher)",
+                "where": "In the Living Quarters (north side of the vault): go up a flight of stairs and into the room with a broken wall breach – resting on top of a radio."
             }
         ]
     },
     {
         "id": "poseidon_energy",
         "name": "Poseidon Energy",
-        "aliases": ["Poseidon Energy", "PoseidonEnergy01"],
+        "aliases": [
+            "Poseidon Energy",
+            "PoseidonEnergy01"
+        ],
         "region": "Southeastern Commonwealth (Quincy/Coast)",
         "items": [
             {
                 "id": "bbh_endurance",
                 "type": "bobblehead",
                 "title": "Endurance Bobblehead",
-                "effect": "+1 Endurance permanent (mer Max HP & billigare sprint!)",
-                "where": "I det centrala kontrollrummet högst upp i mitten av kraftverket (där Raider-bossen Cutty i Power Armor håller till) – på metallskrivbordet bredvid tidningen!"
+                "effect": "Permanently gain +1 Endurance",
+                "where": "Poseidon Energy – in the central metal catwalk office suspended above the main turbine chamber, on the desk."
             },
             {
                 "id": "mag_tesla_4",
                 "type": "magazine",
-                "title": "Tesla Science Magazine #4",
-                "effect": "+5% kritisk skada med energivapen",
-                "where": "På exakt samma metallskrivbord som Endurance Bobblehead i kontrollrummet!"
+                "title": "Tesla Science #4",
+                "effect": "Energy weapons inflict +5% critical damage permanently",
+                "where": "Mahkra Fishpacking – in the lowest basement freezer level, on the table next to the mattress."
             }
         ]
     },
     {
         "id": "quincy_ruins",
         "name": "Quincy Police Station",
-        "aliases": ["Quincy Ruins", "Quincy Police Station", "QuincyPD01"],
+        "aliases": [
+            "Quincy Ruins",
+            "Quincy Police Station",
+            "QuincyPD01"
+        ],
         "region": "Southeastern Commonwealth",
         "items": [
             {
                 "id": "mag_guns_6",
                 "type": "magazine",
                 "title": "Guns and Bullets #6",
-                "effect": "+5% kritisk skada med ballistiska vapen",
-                "where": "Uppe på motorvägsbron (Freeway) ovanför Quincy Ruins: inne i den vita husvagnen/kommandocentralen som hänger mellan de två brohalvorna (där Gunner-bossen Baker är) – på skrivbordet."
+                "effect": "Ballistic weapons inflict +5% critical damage permanently",
+                "where": "Up on the highway overpass command trailer suspended between the freeway spans, on the desk."
             }
         ]
     },
     {
         "id": "wreck_of_the_fms_northern_star",
         "name": "Wreck of the FMS Northern Star",
-        "aliases": ["Wreck of the FMS Northern Star", "FMSNorthernStar"],
+        "aliases": [
+            "Wreck of the FMS Northern Star",
+            "FMSNorthernStar"
+        ],
         "region": "Southeastern Coast (Warwick)",
         "items": [
             {
                 "id": "bbh_agility",
                 "type": "bobblehead",
                 "title": "Agility Bobblehead",
-                "effect": "+1 Agility permanent (fler Action Points i V.A.T.S. och bättre Stealth!)",
-                "where": "Allra längst fram i fören på det strandade skeppet (ovanför däcket där de norska Ghoul-piraterna håller till) – längst ut på träplanket som sticker ut över kanten!"
+                "effect": "Permanently gain +1 Agility",
+                "where": "Wreck of the FMS Northern Star – at the very tip of the ship's bow on the wooden catwalk plank overlooking the ocean."
             },
             {
                 "id": "mag_junktown_4",
                 "type": "magazine",
                 "title": "Tales of a Junktown Jerky Vendor #4",
-                "effect": "Bättre priser hos försäljare",
-                "where": "Mitt på skeppsdäcket, på ett metallbord med parasoll på den övre avsatsen."
+                "effect": "Permanently better buying and selling prices with merchants",
+                "where": "On the ship deck of FMS Northern Star, on a metal table with umbrella on the upper platform."
             }
         ]
     },
     {
         "id": "spectacle_island",
         "name": "Spectacle Island",
-        "aliases": ["Spectacle Island"],
+        "aliases": [
+            "Spectacle Island"
+        ],
         "region": "Southeastern Coast",
         "items": [
             {
                 "id": "bbh_luck",
                 "type": "bobblehead",
                 "title": "Luck Bobblehead",
-                "effect": "+1 Luck permanent (snabbare Critical Meter i V.A.T.S.!)",
-                "where": "Ombord på den gröna bogserbåten på södra delen av ön (samma båt som har elgeneratorn för Mirelurk-sirenen) – på övervåningen i styrhytten, inne i ett öppet plåtskåp bredvid kartbordet."
+                "effect": "Permanently gain +1 Luck",
+                "where": "Spectacle Island – inside the locker on the wheelhouse deck of the green tugboat beached on the southern shore."
             }
         ]
     },
     {
         "id": "atom_cats_garage",
         "name": "Atom Cats Garage",
-        "aliases": ["Atom Cats Garage"],
+        "aliases": [
+            "Atom Cats Garage"
+        ],
         "region": "Southeastern Coast",
         "items": [
             {
                 "id": "bbh_unarmed",
                 "type": "bobblehead",
                 "title": "Unarmed Bobblehead",
-                "effect": "+25% kritisk skada med obeväpnade attacker",
-                "where": "Inne i den stora verkstadslokalen – står som kylprydnad längst fram på motorhuven av den rostiga bilen mitt i lokalen!"
+                "effect": "Permanently gain +25% Critical Damage with unarmed strikes",
+                "where": "Atom Cats Garage – resting on the hood of the rusty yellow convertible sedan inside the main garage workshop."
             },
             {
                 "id": "mag_hotrod_2",
                 "type": "magazine",
                 "title": "Hot Rodder #2 (Shark Paint)",
-                "effect": "Låser upp Shark-lackering till Power Armor",
-                "where": "I Zekes husvagn bakom garaget – på nattduksbordet vid sängen."
+                "effect": "Unlocks Shark-lackering to Power Armor",
+                "where": "in Zekes husvagn behind garaget – on the nightstand at sangen."
             }
         ]
     },
     {
         "id": "gunners_plaza",
         "name": "Gunners Plaza",
-        "aliases": ["Gunners Plaza", "GunnersPlaza01", "GunnersPlaza02"],
+        "aliases": [
+            "Gunners Plaza",
+            "GunnersPlaza01",
+            "GunnersPlaza02"
+        ],
         "region": "Southern Commonwealth",
         "items": [
             {
                 "id": "bbh_small_guns",
                 "type": "bobblehead",
                 "title": "Small Guns Bobblehead",
-                "effect": "+25% kritisk skada med alla vanliga skjutvapen (pistoler, gevär, hagelgevär)!",
-                "where": "På bottenvåningen i TV-studion: inne i det låsta sändningsrummet 'On-Air Room' (låses upp med nyckel från Captain Wes på övervåningen eller Master Lockpick) – på sändningsbordet."
+                "effect": "Permanently gain +25% Critical Damage with ballistic small arms",
+                "where": "Gunners Plaza – on the broadcast desk in the recording studio on the first floor (opened with recording room key)."
             },
             {
                 "id": "mag_guns_7",
                 "type": "magazine",
                 "title": "Guns and Bullets #7",
-                "effect": "+5% kritisk skada med ballistiska vapen",
-                "where": "På övervåningen (Mezzanine): i louncherummet på sydöstra sidan med soffor och biljardbord – på soffbordet."
+                "effect": "Ballistic weapons inflict +5% critical damage permanently",
+                "where": "On the mezzanine lounge on the southeast side with the sofas and pool table, on the coffee table."
             }
         ]
     },
     {
         "id": "milton_general_hospital",
         "name": "Milton General Hospital",
-        "aliases": ["Milton General Hospital", "MiltonGeneral01", "Milton Parking Garage"],
+        "aliases": [
+            "Milton General Hospital",
+            "MiltonGeneral01",
+            "Milton Parking Garage"
+        ],
         "region": "Southern Commonwealth (Silver Shroud-uppdraget)",
         "items": [
             {
                 "id": "mag_unstoppables_2",
                 "type": "magazine",
                 "title": "Unstoppables #2",
-                "effect": "+1% chans att helt undvika skada",
-                "where": "Halvvägs genom sjukhuset på 2:a våningen, i ett rum med trasiga skyltdockor och bokhyllor – på den låga hyllan vid väggen."
+                "effect": "+1% chance to completely avoid damage",
+                "where": "Halvvags genom sjukhuset on 2:a the floor, in a rum with trasiga skyltdockor and bokhyllor – on the laga the shelf at vaggen."
             },
             {
                 "id": "mag_hotrod_3",
                 "type": "magazine",
                 "title": "Hot Rodder #3 (Hot Pink)",
-                "effect": "Låser upp knallrosa Power Armor-lackering!",
-                "where": "I parkeringshuset mittemot sjukhuset (Milton Parking Garage, labyrinten med alla fällor) – allra högst upp i belöningsrummet med sängen."
+                "effect": "Unlocks the Hot Pink custom Power Armor paint scheme (+Agility)",
+                "where": "In the Milton Parking Garage opposite the hospital (the trap maze labyrinth) – at the very top in the reward bedroom with the bed."
             }
         ]
     },
     {
         "id": "fallons_department_store",
         "name": "Fallon's Department Store",
-        "aliases": ["Fallon's Department Store", "FallonsDepartmentStore01"],
-        "region": "Southern Commonwealth (nära Milton General)",
+        "aliases": [
+            "Fallon's Department Store",
+            "FallonsDepartmentStore01"
+        ],
+        "region": "Southern Commonwealth (near Milton General)",
         "items": [
             {
                 "id": "mag_la_coiffe_1",
                 "type": "magazine",
                 "title": "La Coiffe #1 (Megaton Hair)",
-                "effect": "Låser upp frisyr hos frisören",
-                "where": "På 3:e våningen (översta våningsplanet) på västra sidan, i ett omklädnings-/kontorsrum med åttkantigt bord."
+                "effect": "Unlocks the Megaton hairstyle at any barber",
+                "where": "On the 3rd floor (top floor) on the west side, in a locker/office room with an octagonal table."
             }
         ]
     },
     {
         "id": "shaw_high_school",
         "name": "Shaw High School",
-        "aliases": ["Shaw High School", "ShawHighSchool01"],
+        "aliases": [
+            "Shaw High School",
+            "ShawHighSchool01"
+        ],
         "region": "Southern Commonwealth",
         "items": [
             {
                 "id": "mag_unstoppables_3",
                 "type": "magazine",
                 "title": "Unstoppables #3",
-                "effect": "+1% chans att helt undvika skada",
-                "where": "Inne i biblioteket (där Super Mutant-bossen och en Raider sitter i bur) – på det långa kontorsbordet i det lilla sidorummet."
+                "effect": "+1% chance to completely avoid all damage from an attack",
+                "where": "Inside the library where the Super Mutant boss and a captive raider are caged – on the long office table in the small side room."
             }
         ]
     },
     {
         "id": "suffolk_county_charter_school",
         "name": "Suffolk County Charter School",
-        "aliases": ["Suffolk County Charter School", "SuffolkCountyCharterSchool01"],
+        "aliases": [
+            "Suffolk County Charter School",
+            "SuffolkCountyCharterSchool01"
+        ],
         "region": "Southern Coast",
         "items": [
             {
                 "id": "mag_unstoppables_4",
                 "type": "magazine",
                 "title": "Unstoppables #4",
-                "effect": "+1% chans att helt undvika skada",
-                "where": "På översta våningen (3:e våningen) i klassrummet/biblioteket längst bort – på ett skrivbord vid fönstret."
+                "effect": "+1% chance to completely avoid all damage from an attack",
+                "where": "On the top floor (3rd floor) in the far classroom/library – on a desk by the window."
             }
         ]
     },
     {
         "id": "university_point",
         "name": "University Point: Sedgwick Hall",
-        "aliases": ["University Point", "University Point: Sedgwick Hall", "UniversityPoint01", "UniversityPoint02"],
+        "aliases": [
+            "University Point",
+            "University Point: Sedgwick Hall",
+            "UniversityPoint01",
+            "UniversityPoint02"
+        ],
         "region": "Southeastern Commonwealth",
         "items": [
             {
                 "id": "mag_tesla_5",
                 "type": "magazine",
                 "title": "Tesla Science Magazine #5",
-                "effect": "+5% kritisk skada med energivapen",
-                "where": "Inne i Sedgwick Hall (huvudbyggnaden med Synths): ta dig upp till översta våningen och gå över träplankorna till datorsalen i nordöstra hörnet – ligger på ett litet bord."
+                "effect": "+5% Critical Damage with energy weapons permanently",
+                "where": "Inside Sedgwick Hall (main building with Synths): head to the top floor and cross the wooden planks to the computer lab in the northeast corner – on a small table."
             },
             {
                 "id": "uniq_prototype_up77",
                 "type": "unique",
-                "title": "Prototype UP77 'Limitless Potential' (Unikt Lasergevär)",
-                "effect": "Oändlig magasinskapacitet – du behöver ALDRIG ladda om vapnet!",
-                "where": "I bankvalvet under Credit Union-byggnaden vid University Point (tryck på den dolda knappen inne i det öppna kassaskåpet i hemliga rummet bakom Master-låset!)."
+                "title": "Prototype UP77 'Limitless Potential' (Unique Laser Rifle)",
+                "effect": "Neverending legendary effect: Unlimited magazine capacity (never needs reloading!)",
+                "where": "In the secret hidden mayor's vault inside the Credit Union bank basement."
             }
         ]
     },
     {
         "id": "shamrock_taphouse",
         "name": "Shamrock Taphouse",
-        "aliases": ["Shamrock Taphouse", "ShamrockTaphouse01"],
+        "aliases": [
+            "Shamrock Taphouse",
+            "ShamrockTaphouse01"
+        ],
         "region": "Waterfront (Boston)",
         "items": [
             {
                 "id": "mag_tumblers_2",
                 "type": "magazine",
                 "title": "Tumblers Today #2",
-                "effect": "Lättare att dyrka lås",
-                "where": "På bottenvåningen i baren: tittar du till höger om biljardbordet står en skyltdocka som håller tidningen i sina händer!"
+                "effect": "Lockpicking sweet spot is permanently wider",
+                "where": "On the ground floor bar, held in the hands of a mannequin standing to the right of the pool table."
             },
             {
                 "id": "uniq_drinking_buddy",
                 "type": "unique",
-                "title": "Drinking Buddy (Öl-bryggande Protectron!)",
-                "effect": "Ger dig iskall öl och Nuka-Cola varje dag samt drar skämt (kan skickas till ditt eget Settlement!)",
-                "where": "I källaren under Shamrock Taphouse."
+                "title": "Drinkin' Buddy (Brewing Protectron)",
+                "effect": "Dispenses ice-cold beer and chilled Nuka-Cola daily, tells jokes, and can be sent to any of your settlements!",
+                "where": "In the basement brewery beneath Shamrock Taphouse."
             }
         ]
     },
     {
         "id": "harbormaster_hotel",
         "name": "Harbormaster Hotel",
-        "aliases": ["Harbormaster Hotel", "Waterfront12"],
+        "aliases": [
+            "Harbormaster Hotel",
+            "Waterfront12"
+        ],
         "region": "Waterfront (Boston)",
         "items": [
             {
                 "id": "note_harbormaster",
                 "type": "special",
-                "title": "Raider-läger & utgång till takterrassen",
-                "effect": "Tak-sniperläge och kista (Steamer Trunk) vid Raider-bossen",
-                "where": "Högst upp via hissen till Penthouse/taket."
+                "title": "Rooftop Sniper Post & Steamer Trunk",
+                "effect": "Rooftop sniper vantage point and boss Steamer Trunk",
+                "where": "Take the elevator to the penthouse roof terrace."
             }
         ]
     },
     {
         "id": "gwinnett_brewery",
         "name": "Gwinnett Brewery",
-        "aliases": ["Gwinnett Brewery", "Gwinnett Restaurant", "GwinnettBrewery01", "GwinnettRestaurant01"],
+        "aliases": [
+            "Gwinnett Brewery",
+            "Gwinnett Restaurant",
+            "GwinnettBrewery01",
+            "GwinnettRestaurant01"
+        ],
         "region": "South Boston",
         "items": [
             {
                 "id": "mag_junktown_5",
                 "type": "magazine",
                 "title": "Tales of a Junktown Jerky Vendor #5",
-                "effect": "Bättre priser hos försäljare",
-                "where": "Inne i själva bryggerifabriken (Gwinnett Brewery): klättra hela vägen upp längs rören och gångbroarna till det lilla kontoret som hänger i taket – ligger på metallskrivbordet."
+                "effect": "Better buying and selling prices with vendors",
+                "where": "Inside the brewery, climb the pipes and catwalks to the suspended office hanging above the vats, on the metal desk."
             }
         ]
     },
     {
         "id": "south_boston_military_checkpoint",
         "name": "South Boston Military Checkpoint",
-        "aliases": ["South Boston Military Checkpoint"],
+        "aliases": [
+            "South Boston Military Checkpoint"
+        ],
         "region": "South Boston",
         "items": [
             {
                 "id": "mag_guns_8",
                 "type": "magazine",
                 "title": "Guns and Bullets #8",
-                "effect": "+5% kritisk skada med ballistiska vapen",
-                "where": "Inne i vaktbyggnaden, på metallskrivbordet vid östra väggen (plus en Power Armor i buren utanför!)."
+                "effect": "+5% Critical Damage with ballistic weapons permanently",
+                "where": "Inside the guard shack, on the metal desk along the east wall (plus a Power Armor frame in the security cage outside!)."
             }
         ]
     },
     {
         "id": "andrew_station",
         "name": "Andrew Station",
-        "aliases": ["Andrew Station", "AndrewStation01", "Eddie Winter's Hideout"],
+        "aliases": [
+            "Andrew Station",
+            "AndrewStation01",
+            "Eddie Winter's Hideout"
+        ],
         "region": "South Boston",
         "items": [
             {
                 "id": "uniq_eddie_peace",
                 "type": "unique",
-                "title": "Eddie's Peace (Unik .44 Pistol)",
-                "effect": "+50% skada mot fienders kroppsdelar (Nick Valentines companion-uppdrag)",
-                "where": "Längst ner i Andrew Station bakom den kodlåsta bunkerdörren."
+                "title": "Eddie's Peace (Unique .44 Pistol)",
+                "effect": "Inflicts +50% limb damage to enemies (Nick Valentine's companion quest reward)",
+                "where": "Deep in Andrew Station behind the keypad-locked bunker door."
             }
         ]
     },
     {
         "id": "the_castle",
         "name": "The Castle",
-        "aliases": ["The Castle", "CastleTunnel01", "Fort Independence"],
+        "aliases": [
+            "The Castle",
+            "CastleTunnel01",
+            "Fort Independence"
+        ],
         "region": "South Boston",
         "items": [
             {
                 "id": "mag_guns_9",
                 "type": "magazine",
                 "title": "Guns and Bullets #9",
-                "effect": "+5% kritisk skada med ballistiska vapen",
-                "where": "Mitt på borggården i radiotältet – ligger på skrivbordet vid radiosändaren."
+                "effect": "+5% Critical Damage with ballistic weapons permanently",
+                "where": "In the center of the courtyard inside the radio tent – on the desk beside the radio transmitter."
             },
             {
                 "id": "uniq_last_minute",
                 "type": "unique",
-                "title": "The Last Minute (Unikt Gauss Rifle + Fat Man i källaren)",
-                "effect": "+50% limb damage på spelets starkaste prickskyttevapen",
-                "where": "Köps av Ronnie Shaw efter uppdraget 'Old Guns' (och en gratis Fat Man ligger nere i källarvalvet/Armory!)."
+                "title": "The Last Minute (Unique Gauss Rifle)",
+                "effect": "Crippling legendary effect: Inflicts +50% extra limb damage",
+                "where": "Purchased from Ronnie Shaw after completing 'Old Guns' (a free Fat Man is also in the armory!)."
             }
         ]
     },
     {
         "id": "halluci_gen",
         "name": "HalluciGen, Inc.",
-        "aliases": ["HalluciGen, Inc.", "HalluciGen01"],
+        "aliases": [
+            "HalluciGen, Inc.",
+            "HalluciGen01"
+        ],
         "region": "Back Bay (Boston)",
         "items": [
             {
                 "id": "mag_tesla_6",
                 "type": "magazine",
                 "title": "Tesla Science Magazine #6",
-                "effect": "+5% kritisk skada med energivapen",
-                "where": "På övervåningen i nordöstra delen av byggnaden, i forskningslabbet med alla Tesla-spolar (Observation Lab) – på en metallbänk."
+                "effect": "Energy weapons inflict +5% critical damage permanently",
+                "where": "In the northeast observation laboratory with the Tesla coils, on the metal workbench."
             }
         ]
     },
     {
         "id": "virgils_laboratory",
         "name": "Virgil's Laboratory",
-        "aliases": ["Virgil's Laboratory", "VirgilsLab01", "Rocky Cave"],
+        "aliases": [
+            "Virgil's Laboratory",
+            "VirgilsLab01",
+            "Rocky Cave"
+        ],
         "region": "The Glowing Sea",
         "items": [
             {
                 "id": "mag_tesla_7",
                 "type": "magazine",
                 "title": "Tesla Science Magazine #7",
-                "effect": "+5% kritisk skada med energivapen",
-                "where": "Inne i Virgils grotta – på det trasiga metallbordet direkt till vänster om den trasiga Protectron-roboten och kylskåpet."
+                "effect": "+5% Critical Damage with energy weapons permanently",
+                "where": "Inside Virgil's cave in the Glowing Sea – on the broken metal table directly to the left of the broken Protectron and refrigerator."
             }
         ]
     },
@@ -1583,703 +1855,847 @@ COLLECTIBLES_LOCATIONS = [
                 "id": "mag_awesome_institute",
                 "type": "magazine",
                 "title": "Astoundingly Awesome Tales #13",
-                "effect": "AP-kostnad i V.A.T.S. minskar / +5% skada med Alien Blaster",
-                "where": "I Holdrens privata bostad (nås från Concourse via trappan vid BioScience) – ute på den lilla trekantiga balkongen, på bordet."
+                "effect": "AP-kostnad in V.A.T.S. minskar / +5% damage with Alien Blaster",
+                "where": "in Holdrens privata bostad (nas from Concourse via the stairs at BioScience) – ute on the lilla trekantiga balkongen, on the table."
             }
         ]
     },
     {
         "id": "vault_88",
         "name": "Vault 88",
-        "aliases": ["Vault 88", "DLC06VaultWorkshop", "Quincy Quarries"],
+        "aliases": [
+            "Vault 88",
+            "DLC06VaultWorkshop",
+            "Quincy Quarries"
+        ],
         "region": "Vault-Tec Workshop DLC",
         "items": [
             {
                 "id": "pa_vault88",
                 "type": "power_armor",
                 "title": "X-01 / Leveled Power Armor + 4+ Fusion Cores + 3 Mini Nukes",
-                "effect": "Enorm mängd sällsynta resurser, uran och en hel Power Armor-rustning",
-                "where": "När du gräver fram sektorerna (North-East Sector och Water Pump-rummet) i Vault 88."
+                "effect": "Enorm mangd sallsynta resurser, uran and a hel Power Armor-rustning",
+                "where": "Nar du graver fram sektorerna (North-East Sector and Water Pump-the room) in Vault 88."
             }
         ]
     },
     {
         "id": "acadia_far_harbor",
         "name": "Acadia",
-        "aliases": ["Acadia", "DLC03Acadia"],
+        "aliases": [
+            "Acadia",
+            "DLC03Acadia"
+        ],
         "region": "Far Harbor (The Island)",
         "items": [
             {
                 "id": "mag_islander_acadia",
                 "type": "magazine",
                 "title": "Islander's Almanac #4 (Precision Hunting)",
-                "effect": "+5% träffsäkerhet i V.A.T.S. permanent!",
-                "where": "På understa våningen i observatoriet (Acadia) – vid Dejens försäljningsdisk på den södra sidan."
+                "effect": "Permanently gain +5% V.A.T.S. hit chance",
+                "where": "On the lowest floor of the observatory (Acadia) – at Dejen's vendor counter on the south side."
             }
         ]
     },
     {
         "id": "libertalia",
         "name": "Libertalia",
-        "aliases": ["Libertalia"],
+        "aliases": [
+            "Libertalia"
+        ],
         "region": "Northeastern Coast",
         "items": [
             {
                 "id": "mag_covert_8",
                 "type": "magazine",
                 "title": "U.S. Covert Operations Manual #8",
-                "effect": "Svårare att upptäckas när du smyger",
-                "where": "På det stora huvudskeppet längst ut: halvvägs upp på utsidan, på ett litet rött bord med en röd stol under en metalltrappa."
+                "effect": "Permanently more difficult to detect while sneaking",
+                "where": "Halfway up the exterior catwalks of the main derelict freighter, on a small red table under a metal staircase."
             },
             {
                 "id": "uniq_fusil_terribles",
                 "type": "unique",
-                "title": "Le Fusil Terribles (Unikt Combat Shotgun)",
-                "effect": "+25% skada och limb damage – extremt kraftfullt hagelgevär!",
-                "where": "Allra högst upp i kaptenshytten på det stora vraket längst ut i Libertalia, på en trälåda."
+                "title": "Le Fusil Terribles (Unique Combat Shotgun)",
+                "effect": "Violent legendary effect: +25% damage and limb damage with increased recoil",
+                "where": "In the captain's cabin at the very top of the main shipwreck in Libertalia, on a wooden crate."
             }
         ]
     },
     {
         "id": "wreck_of_the_uss_riptide",
         "name": "Wreck of the USS Riptide",
-        "aliases": ["Wreck of the USS Riptide"],
+        "aliases": [
+            "Wreck of the USS Riptide"
+        ],
         "region": "Boston (floden mellan Cambridge och Back Bay)",
         "items": [
             {
                 "id": "mag_wsg_4",
                 "type": "magazine",
                 "title": "Wasteland Survival Guide #4",
-                "effect": "Låser upp nya dekorationsföremål i dina Settlements",
-                "where": "Under bron inne i styrhytten på den kraschade bogserbåten – på bordet."
+                "effect": "Unlocks unique decorative items for your settlements",
+                "where": "Under the bridge inside the pilothouse of the grounded tugboat, on the table."
             }
         ]
     },
     {
         "id": "egret_tours_marina",
         "name": "Egret Tours Marina",
-        "aliases": ["Egret Tours Marina"],
+        "aliases": [
+            "Egret Tours Marina"
+        ],
         "region": "Southern Commonwealth",
         "items": [
             {
                 "id": "mag_wsg_5",
                 "type": "magazine",
                 "title": "Wasteland Survival Guide #5",
-                "effect": "Du tar 50% mindre strålningsskada från mat och dryck",
-                "where": "Inne i den lilla diner-restaurangen ute på piren – på bardisken vid kassaapparaten."
+                "effect": "Take 50% less radiation damage from food and drink permanently",
+                "where": "Inside the small waterfront diner out on the pier – on the counter next to the cash register."
             }
         ]
     },
     {
         "id": "crater_house",
         "name": "Crater House",
-        "aliases": ["Crater House"],
-        "region": "Northeastern Coast (nära Salem)",
+        "aliases": [
+            "Crater House"
+        ],
+        "region": "Northeastern Coast (near Salem)",
         "items": [
             {
                 "id": "mag_wsg_6",
                 "type": "magazine",
                 "title": "Wasteland Survival Guide #6",
-                "effect": "5% billigare mat och dryck",
-                "where": "I skjulet på pålar nere i den radioaktiva kratern (Children of Atom) – på bordet under våningen med golvmadrassen."
+                "effect": "Permanently gain 5% cheaper food and drink prices",
+                "where": "In the stilt shack down in the radioactive crater (Children of Atom), on the table beneath the sleeping loft."
             }
         ]
     },
     {
         "id": "nahant_oceanological_society",
         "name": "Nahant Oceanological Society",
-        "aliases": ["Nahant Oceanological Society", "NahantOceanological01"],
-        "region": "Nahant (nära Libertalia)",
+        "aliases": [
+            "Nahant Oceanological Society",
+            "NahantOceanological01"
+        ],
+        "region": "Nahant (near Libertalia)",
         "items": [
             {
                 "id": "mag_wsg_7",
                 "type": "magazine",
                 "title": "Wasteland Survival Guide #7",
-                "effect": "+25% simhastighet permanent!",
-                "where": "I huvudbyggnaden, i kontorsrummet på bottenvåningen – på metallskrivbordet."
+                "effect": "Permanently swim +25% faster",
+                "where": "In the main building, inside the ground-floor office – on the metal desk."
             }
         ]
     },
     {
         "id": "old_gullet_sinkhole",
         "name": "Old Gullet Sinkhole",
-        "aliases": ["Old Gullet Sinkhole", "OldGulletSinkhole01"],
+        "aliases": [
+            "Old Gullet Sinkhole",
+            "OldGulletSinkhole01"
+        ],
         "region": "Malden",
         "items": [
             {
                 "id": "mag_wsg_8",
                 "type": "magazine",
                 "title": "Wasteland Survival Guide #8",
-                "effect": "Tar 5% mindre skada från närstridsattacker",
-                "where": "Hoppa ner i slukhålet med vattnet (passa dig för Deathclawen först!) – inne i grottan på ett betongblock bredvid matlagningsstationen."
+                "effect": "Take 5% less damage from melee attacks permanently",
+                "where": "Drop down into the flooded sinkhole cavern (beware the Deathclaw!) – on a concrete block next to the cooking spit."
             }
         ]
     },
     {
         "id": "hardware_town",
         "name": "Hardware Town",
-        "aliases": ["Hardware Town", "HardwareTown01"],
-        "region": "Fenway (nära Diamond City)",
+        "aliases": [
+            "Hardware Town",
+            "HardwareTown01"
+        ],
+        "region": "Fenway (near Diamond City)",
         "items": [
             {
                 "id": "mag_picket_5",
                 "type": "magazine",
                 "title": "Picket Fences #5",
-                "effect": "Låser upp Patio Furniture (utemöbler) i Settlement-byggläget",
-                "where": "På övervåningen i kontorsdelen ovanför lagret (där Raider-bossen håller till) – på skrivbordet i mitten av rummet."
+                "effect": "Unlocks patio furniture in settlement workshop mode",
+                "where": "In the upstairs office overlooking the store showroom floor in Hardware Town, on the center desk."
             }
         ]
     },
     {
         "id": "back_street_apparel",
         "name": "Back Street Apparel",
-        "aliases": ["Back Street Apparel", "BackStreetApparel01"],
+        "aliases": [
+            "Back Street Apparel",
+            "BackStreetApparel01"
+        ],
         "region": "Back Bay / Fenway",
         "items": [
             {
                 "id": "mag_grognak_6",
                 "type": "magazine",
                 "title": "Grognak the Barbarian #6",
-                "effect": "+5% kritisk skada med närstridsvapen",
-                "where": "På övervåningen i den förstörda lägenheten där Raider-bossen Clutch håller till – på vardagsrumsbordet vid soffan och kassaskåpet."
+                "effect": "+5% Critical Damage with unarmed and melee attacks",
+                "where": "In the ruined apartment upstairs where Raider boss Clutch is camped, on the living room table near the sofa and safe."
             }
         ]
     },
     {
         "id": "db_technical_high_school",
         "name": "D.B. Technical High School",
-        "aliases": ["D.B. Technical High School", "DBTechHighSchool01", "DBTech01"],
+        "aliases": [
+            "D.B. Technical High School",
+            "DBTechHighSchool01",
+            "DBTech01"
+        ],
         "region": "Theater District / South Boston",
         "items": [
             {
                 "id": "mag_unstoppables_5",
                 "type": "magazine",
                 "title": "Unstoppables #5",
-                "effect": "+1% chans att helt undvika skada",
-                "where": "Allra längst ner i källaren vid den översvämmade simbassängen där Raider-bossen Bosco (med björnmaskot-huvud!) håller till – på ett bord."
+                "effect": "+1% chance to completely avoid damage from enemy attacks",
+                "where": "Down in the flooded basement swimming pool area where Raider boss Bosco is camped, on a table."
             },
             {
                 "id": "uniq_mascot_head",
                 "type": "unique",
-                "title": "Mascot Head (Unik björnmaskot-hjälm)",
-                "effect": "Unik hjälm som bärs av Raider-bossen Bosco",
-                "where": "Plockas från Bosco nere vid poolen."
+                "title": "Mascot Head (Unique Bear Mascot Helmet)",
+                "effect": "Unique novelty helmet worn by Raider boss Bosco",
+                "where": "Looted from Bosco beside the pool in the basement."
             }
         ]
     },
     {
         "id": "jamaica_plain",
         "name": "Jamaica Plain",
-        "aliases": ["Jamaica Plain", "JamaicaPlain01", "Jamaica Plain Town Hall Basement"],
+        "aliases": [
+            "Jamaica Plain",
+            "JamaicaPlain01",
+            "Jamaica Plain Town Hall Basement"
+        ],
         "region": "Southern Commonwealth",
         "items": [
             {
                 "id": "uniq_world_series_bat",
                 "type": "unique",
                 "title": "2076 World Series Baseball Bat",
-                "effect": "Chans att skicka iväg fiender flygande genom luften vid träff!",
-                "where": "Nere i skattkammaren under Jamaica Plain Town Hall (bakom laserkorridoren) – i den mellersta glasmontern."
+                "effect": "Small chance to send enemies flying through the air into the horizon with a grand slam sound effect!",
+                "where": "In the basement vault beneath Jamaica Plain Town Hall (past the laser tripwires), in the center display case."
             }
         ]
     },
     {
         "id": "ticonderoga",
         "name": "Ticonderoga",
-        "aliases": ["Ticonderoga", "Ticonderoga01"],
+        "aliases": [
+            "Ticonderoga",
+            "Ticonderoga01"
+        ],
         "region": "Cambridge / Monsignor Plaza (Railroad Safehouse)",
         "items": [
             {
                 "id": "mag_guns_10",
                 "type": "magazine",
                 "title": "Guns and Bullets #10",
-                "effect": "+5% kritisk skada med ballistiska vapen",
-                "where": "Högst upp i nordvästra hörnet, inne i kontoret med skrivbord och panoramafönster."
+                "effect": "+5% Critical Damage with ballistic weapons permanently",
+                "where": "At the top in the northwest corner, inside the office with desk and panoramic window."
             }
         ]
     },
     {
         "id": "easy_city_downs",
         "name": "Easy City Downs",
-        "aliases": ["Easy City Downs"],
+        "aliases": [
+            "Easy City Downs"
+        ],
         "region": "East Boston",
         "items": [
             {
                 "id": "mag_tumblers_3",
                 "type": "magazine",
                 "title": "Tumblers Today #3",
-                "effect": "Lättare att dyrka lås",
-                "where": "I kommentatorsbåset/kontrollrummet vid robot-kapplöpningsbanan (där Eager Ernie håller till) – på fotpallen vid den svarta soffan."
+                "effect": "Lockpicking sweet spot is permanently wider",
+                "where": "In the announcer's commentary booth at the robot racetrack (where Eager Ernie sits), on the footstool beside the black sofa."
             }
         ]
     },
     {
         "id": "west_everett_estates",
         "name": "West Everett Estates",
-        "aliases": ["West Everett Estates", "WestEverettEstates01"],
+        "aliases": [
+            "West Everett Estates",
+            "WestEverettEstates01"
+        ],
         "region": "Malden / Charlestown",
         "items": [
             {
                 "id": "mag_tumblers_4",
                 "type": "magazine",
                 "title": "Tumblers Today #4",
-                "effect": "Lättare att dyrka lås",
-                "where": "Inne i Lance och Waynes hemliga bakgårdsbunker (under det blå skjulet i nordöstra hörnet av området) – på hyllan."
+                "effect": "Lockpicking sweet spot is permanently wider",
+                "where": "Inside Lance and Wayne's backyard fallout shelter (beneath the blue shack in the northeast corner), on the shelf."
             }
         ]
     },
     {
         "id": "malden_center",
         "name": "Malden Center",
-        "aliases": ["Malden Center", "MaldenCenter01"],
+        "aliases": [
+            "Malden Center",
+            "MaldenCenter01"
+        ],
         "region": "Malden",
         "items": [
             {
                 "id": "mag_total_hack_2",
                 "type": "magazine",
-                "title": "Total Hack #2 (Control Turrets)",
-                "effect": "Ger dig källkod för att hacka och ta kontroll över vaktkanoner (Turrets)!",
-                "where": "Allra längst ner i grottan där Synths och Raiders slåss: inne i en av de röda tågvagnarna vid lägret – på ett metallbord."
+                "title": "Total Hack #2 (Turret Override)",
+                "effect": "Unlocks spotlight and turret override software for your Pip-Boy",
+                "where": "Shamrock Taphouse – in the game room on the bar counter beside the mannequin holding a pool cue."
             }
         ]
     },
     {
         "id": "wattz_consumer_electronics",
         "name": "Wattz Consumer Electronics",
-        "aliases": ["Wattz Consumer Electronics", "Wattz01"],
+        "aliases": [
+            "Wattz Consumer Electronics",
+            "Wattz01"
+        ],
         "region": "Cambridge",
         "items": [
             {
                 "id": "mag_total_hack_3",
                 "type": "magazine",
                 "title": "Total Hack #3 (Control Protectrons)",
-                "effect": "Ger dig källkod för att hacka och programmera om Protectron-robotar!",
-                "where": "Nere i källaren i server-/terminalrummet (bakom en låst dörr) – på skrivbordet."
+                "effect": "Unlocks source code to hack and reprogram Protectron robots via terminal",
+                "where": "In the basement server and terminal room (behind a locked door), on the desk."
             }
         ]
     },
     {
         "id": "irish_pride_industries",
         "name": "Irish Pride Industries Shipyard",
-        "aliases": ["Irish Pride Industries Shipyard", "IrishPrideShipyard01"],
+        "aliases": [
+            "Irish Pride Industries Shipyard",
+            "IrishPrideShipyard01"
+        ],
         "region": "Charlestown",
         "items": [
             {
                 "id": "mag_taboo_4",
                 "type": "magazine",
                 "title": "Taboo Tattoos #4 (Anchor)",
-                "effect": "Låser upp ankar-tatuering",
-                "where": "Inne i skeppsskrovet som byggs i dockan – på metallbordet i fikarummet mitt i båten."
+                "effect": "Unlocks an anchor tattoo for character customization",
+                "where": "Inside the drydocked ship hull under construction, on the metal table in the center breakroom."
             }
         ]
     },
     {
         "id": "mass_pike_tunnel",
         "name": "Mass Pike Tunnel",
-        "aliases": ["Mass Pike Tunnel West", "Mass Pike Tunnel East", "MassPikeTunnel01"],
+        "aliases": [
+            "Mass Pike Tunnel West",
+            "Mass Pike Tunnel East",
+            "MassPikeTunnel01"
+        ],
         "region": "Boston",
         "items": [
             {
                 "id": "mag_taboo_5",
                 "type": "magazine",
                 "title": "Taboo Tattoos #5 (Lucky Clover)",
-                "effect": "Låser upp fyrklöver-tatuering",
-                "where": "Nere i tunneln i ett litet förrådsrum söder om den stora barrikaden med Feral Ghouls – på marken vid ett skelett."
+                "effect": "Unlocks a four-leaf clover tattoo",
+                "where": "Inside the maintenance utility room south of the main ghoul barricade, on the floor beside a skeleton."
             }
         ]
     },
     {
         "id": "charlestown_laundromat",
         "name": "Charlestown Laundromat",
-        "aliases": ["Charlestown Laundromat"],
+        "aliases": [
+            "Charlestown Laundromat"
+        ],
         "region": "Charlestown",
         "items": [
             {
                 "id": "mag_la_coiffe_2",
                 "type": "magazine",
                 "title": "La Coiffe #2 (The Hornet's Nest)",
-                "effect": "Låser upp bikupa-frisyr hos frisören",
-                "where": "I den lilla tvättomaten i Charlestown – ligger i en shoppingkorg ovanpå en av tvättmaskinerna."
+                "effect": "Unlocks the Beehive hairstyle at any barber",
+                "where": "In the small Charlestown laundromat – in a shopping basket on top of one of the washing machines."
             }
         ]
     },
     {
         "id": "sentinel_site",
         "name": "Sentinel Site",
-        "aliases": ["Sentinel Site", "SentinelSite01", "Sentinel Site Prescott"],
+        "aliases": [
+            "Sentinel Site",
+            "SentinelSite01",
+            "Sentinel Site Prescott"
+        ],
         "region": "The Glowing Sea",
         "items": [
             {
                 "id": "mag_awesome_sentinel",
                 "type": "magazine",
                 "title": "Astoundingly Awesome Tales #4",
-                "effect": "+5% skada med Alien Blaster",
-                "where": "I kontrollkabinen längst ner vid kärnvapensilorna – på metallskrivbordet."
+                "effect": "Inflict +5% damage with the Alien Blaster permanently",
+                "where": "In the control booth at the bottom beside the nuclear silos – on the metal desk."
             }
         ]
     },
     {
         "id": "federal_surveillance_center",
         "name": "Federal Surveillance Center K-21B",
-        "aliases": ["Federal Surveillance Center K-21B", "Abandoned Shack", "SurveillanceCenter01"],
+        "aliases": [
+            "Federal Surveillance Center K-21B",
+            "Abandoned Shack",
+            "SurveillanceCenter01"
+        ],
         "region": "The Glowing Sea",
         "items": [
             {
                 "id": "mag_covert_9",
                 "type": "magazine",
                 "title": "U.S. Covert Operations Manual #9",
-                "effect": "Svårare att bli upptäckt när du smyger",
-                "where": "På näst nedersta våningen i den dolda bunkern under Abandoned Shack – på ett bord i fikarummet."
+                "effect": "Permanently more difficult to detect while sneaking",
+                "where": "On the lowest floor of the hidden bunker beneath Abandoned Shack, on a table in the breakroom."
             },
             {
                 "id": "pa_x01_k21b",
                 "type": "power_armor",
-                "title": "Power Armor (ofta X-01 vid hög level!)",
-                "effect": "Power Armor-ram längst ner i bunkern",
-                "where": "Längst ner på bottenvåningen i bunkern."
+                "title": "Power Armor (High chance of X-01 at high level)",
+                "effect": "Power Armor frame with partial or full military plating",
+                "where": "At the bottom level of the subterranean military installation."
             }
         ]
     },
     {
         "id": "coast_guard_pier",
         "name": "Coast Guard Pier",
-        "aliases": ["Coast Guard Pier", "CoastGuardPier01"],
+        "aliases": [
+            "Coast Guard Pier",
+            "CoastGuardPier01"
+        ],
         "region": "Western/Southern River",
         "items": [
             {
                 "id": "mag_awesome_coastguard",
                 "type": "magazine",
                 "title": "Astoundingly Awesome Tales #9",
-                "effect": "+5% skada med Cryolator",
-                "where": "Inne i den låsta arrestcellen (låses upp via terminalen intill) – på toalettstolen."
+                "effect": "Inflict +5% damage with the Cryolator permanently",
+                "where": "Inside the locked holding cell (unlocked via adjacent terminal) – on the toilet."
             }
         ]
     },
     {
         "id": "skylanes_flight_1981",
         "name": "Skylanes Flight 1981",
-        "aliases": ["Skylanes Flight 1981"],
+        "aliases": [
+            "Skylanes Flight 1981"
+        ],
         "region": "North-Central Commonwealth",
         "items": [
             {
                 "id": "mag_awesome_skylanes",
                 "type": "magazine",
                 "title": "Astoundingly Awesome Tales #7",
-                "effect": "+5% skada på natten!",
-                "where": "Under cockpiten på det kraschade flygplanet – inne på den lilla flygplanstoaletten, ovanpå handfatet."
+                "effect": "Inflict +5% damage during nighttime hours permanently",
+                "where": "Beneath the cockpit of the crashed airliner, inside the small lavatory on top of the sink."
             }
         ]
     },
     {
         "id": "outpost_zimonja",
         "name": "Outpost Zimonja",
-        "aliases": ["Outpost Zimonja"],
+        "aliases": [
+            "Outpost Zimonja"
+        ],
         "region": "Northern Edge of the Commonwealth",
         "items": [
             {
                 "id": "mag_awesome_zimonja",
                 "type": "magazine",
                 "title": "Astoundingly Awesome Tales #5",
-                "effect": "+5% Action Points på natten",
-                "where": "På verkstadsbänken under radiotornet (passa dig för Raider-bossen Boomer som har Fat Man och Power Armor!)."
+                "effect": "Permanently gain +5 Action Points during nighttime hours",
+                "where": "On the workshop bench beneath the radio broadcast tower (beware Raider boss Boomer wielding a Fat Man!)."
             }
         ]
     },
     {
         "id": "east_boston_preparatory_school",
         "name": "East Boston Preparatory School",
-        "aliases": ["East Boston Preparatory School", "EastBostonPrepSchool01"],
+        "aliases": [
+            "East Boston Preparatory School",
+            "EastBostonPrepSchool01"
+        ],
         "region": "East Boston",
         "items": [
             {
                 "id": "mag_awesome_ebprep",
                 "type": "magazine",
                 "title": "Astoundingly Awesome Tales #11",
-                "effect": "Tar 5% mindre strålningsskada",
-                "where": "På översta våningen (3:e våningen) i datasalen i sydöstra hörnet – på skrivbordet."
+                "effect": "Take 5% less radiation damage permanently",
+                "where": "On the top floor (3rd floor) in the computer lab in the southeast corner – on the desk."
             }
         ]
     },
     {
         "id": "crater_of_atom",
         "name": "Crater of Atom",
-        "aliases": ["Crater of Atom"],
+        "aliases": [
+            "Crater of Atom"
+        ],
         "region": "The Glowing Sea",
         "items": [
             {
                 "id": "mag_awesome_crater",
                 "type": "magazine",
                 "title": "Astoundingly Awesome Tales #14",
-                "effect": "Gör +5% mer skada mot Mirelurks",
-                "where": "Högst upp i det stora centrala metallskjulet (där Mother Isolde bor) – på ett bord på övervåningen."
+                "effect": "Inflict +5% damage against Mirelurks permanently",
+                "where": "At the top inside the central metal shack (where Mother Isolde resides) – on a table on the top floor."
             }
         ]
     },
     {
         "id": "ranger_cabin",
         "name": "Ranger Cabin",
-        "aliases": ["Ranger Cabin", "RangerCabinExt"],
-        "region": "Northwestern Commonwealth (nära Sanctuary)",
+        "aliases": [
+            "Ranger Cabin",
+            "RangerCabinExt"
+        ],
+        "region": "Northwestern Commonwealth (near Sanctuary)",
         "items": [
             {
                 "id": "mag_wsg_ranger",
                 "type": "magazine",
                 "title": "Wasteland Survival Guide (Ranger Cabin)",
-                "effect": "Du tar 5% mindre skada från närstridsattacker",
-                "where": "Inne i den lilla skogvaktarstugan söder om Sanctuary – på sidobordet."
+                "effect": "Take 5% less damage from melee attacks permanently",
+                "where": "Inside the small ranger cabin south of Sanctuary – on the side table."
             }
         ]
     },
     {
         "id": "wicked_shipping_fleet_lockup",
         "name": "Wicked Shipping Fleet Lockup",
-        "aliases": ["Wicked Shipping Fleet Lockup", "WickedShipping"],
-        "region": "Northwestern Commonwealth (nära Abernathy Farm)",
+        "aliases": [
+            "Wicked Shipping Fleet Lockup",
+            "WickedShipping"
+        ],
+        "region": "Northwestern Commonwealth (near Abernathy Farm)",
         "items": [
             {
                 "id": "mag_grognak_wicked",
                 "type": "magazine",
                 "title": "Grognak the Barbarian (Wicked Shipping)",
-                "effect": "+5% kritisk skada med närstridsvapen",
-                "where": "På skrivbordet i kontorsdelen av den stora lagerlokalen (där nyckeln till lastbilssläpen också ligger)."
+                "effect": "+5% Critical Damage with melee weapons permanently",
+                "where": "On the desk in the office section of the main warehouse (where the trailer key is also located)."
             }
         ]
     },
     {
         "id": "mystic_pines",
         "name": "Mystic Pines",
-        "aliases": ["Mystic Pines", "MysticPinesExt", "MysticPines01"],
+        "aliases": [
+            "Mystic Pines",
+            "MysticPinesExt",
+            "MysticPines01"
+        ],
         "region": "Lexington (North)",
         "items": [
             {
                 "id": "mag_junktown_mystic",
                 "type": "magazine",
                 "title": "Tales of a Junktown Jerky Vendor #5",
-                "effect": "Permanenta rabatter hos alla försäljare i Commonwealth!",
-                "where": "Inne i ålderdomshemmet: i sällskapsrummet precis norr om huvudentrén, på sideboard-bordet bredvid TV:n och oljelampan mot västra väggen."
+                "effect": "Permanently better buying and selling prices with merchants",
+                "where": "Mystic Pines – on the nightstand beside the television set in the room behind the reception desk."
             },
             {
                 "id": "item_fusion_core_mystic",
                 "type": "special",
-                "title": "Fusion Core (i källargeneratorn)",
-                "effect": "100% laddad Fusion Core för Power Armor / Gatling Laser",
-                "where": "I källaren bakom den låsta blå dörren (Expert/Advanced) – sitter monterad i den stora gröna generatorn."
+                "title": "Fusion Core (Basement Generator)",
+                "effect": "100% charged Fusion Core fuel for Power Armor and Gatling Lasers",
+                "where": "In the basement behind the locked blue door (Expert/Advanced), installed inside the large green generator."
             }
         ]
     },
     {
         "id": "fort_strong",
         "name": "Fort Strong",
-        "aliases": ["Fort Strong", "FortStrong01", "FortStrongExt"],
-        "region": "Boston Harbor (Östra öarna)",
+        "aliases": [
+            "Fort Strong",
+            "FortStrong01",
+            "FortStrongExt"
+        ],
+        "region": "Boston Harbor (Eastern Islands)",
         "items": [
             {
                 "id": "mag_covert_strong",
                 "type": "magazine",
-                "title": "U.S. Covert Operations Manual #5",
-                "effect": "Svårare att upptäckas när du smyger",
-                "where": "I generalens hörn-kontor på bottenvåningen – på det stora metallskrivbordet bredvid terminalen."
+                "title": "U.S. Covert Operations Manual",
+                "effect": "Permanently more difficult to detect while sneaking",
+                "where": "Fort Strong – on the bottom floor of the substation armory, on a military desk next to the terminal."
             }
         ]
     },
     {
         "id": "boston_common",
         "name": "Boston Common",
-        "aliases": ["Boston Common", "Parkman Bandstand", "Vault114Ext"],
+        "aliases": [
+            "Boston Common",
+            "Parkman Bandstand",
+            "Vault114Ext"
+        ],
         "region": "Central Boston",
         "items": [
             {
                 "id": "mag_grognak_boston_common",
                 "type": "magazine",
-                "title": "Grognak the Barbarian #6",
-                "effect": "+5% kritisk skada med närstridsvapen",
-                "where": "Inne i musikpaviljongen (Parkman Bandstand) mitt i parken – på golvet bredvid ett skelett."
+                "title": "Grognak the Barbarian",
+                "effect": "+5% Critical Damage for Unarmed and Melee attacks",
+                "where": "Boston Common – in the center bandstand gazebo beside Swan's pond, resting on the floor near the skeleton."
             }
         ]
     },
     {
         "id": "mass_pike_interchange",
         "name": "Mass Pike Interchange",
-        "aliases": ["Mass Pike Interchange", "MassPikeInterchangeExt04"],
-        "region": "Western Commonwealth (Gunner-fäste på motorvägen)",
+        "aliases": [
+            "Mass Pike Interchange",
+            "MassPikeInterchangeExt04"
+        ],
+        "region": "Western Commonwealth (Gunner highway overpass stronghold)",
         "items": [
             {
                 "id": "mag_grognak_masspike",
                 "type": "magazine",
-                "title": "Grognak the Barbarian #7",
-                "effect": "+5% kritisk skada med närstridsvapen",
-                "where": "Uppe i Gunner-lägret på den upphöjda motorvägen (ta den gula hissen upp) – inne i baracken på toalettstolen."
+                "title": "Grognak the Barbarian",
+                "effect": "+5% Critical Damage for Unarmed and Melee attacks",
+                "where": "Mass Pike Interchange – top level of the elevated highway bunker, on the nightstand inside the Gunner commander's shack."
             }
         ]
     },
     {
         "id": "hyde_park",
         "name": "Hyde Park",
-        "aliases": ["Hyde Park", "HydeParkExt"],
+        "aliases": [
+            "Hyde Park",
+            "HydeParkExt"
+        ],
         "region": "Southern Commonwealth",
         "items": [
             {
                 "id": "mag_grognak_hydepark",
                 "type": "magazine",
-                "title": "Grognak the Barbarian #9",
-                "effect": "+5% kritisk skada med närstridsvapen",
-                "where": "I det sydvästra trähuset på styltor som Raiderna byggt ovanför vattnet – på bordet bredvid sovsäcken."
+                "title": "Grognak the Barbarian",
+                "effect": "+5% Critical Damage for Unarmed and Melee attacks",
+                "where": "Hyde Park – on the upper floor of the central raider catwalk shack overlooking the flooded streets."
             }
         ]
     },
     {
         "id": "greater_mass_blood_clinic",
         "name": "Greater Mass Blood Clinic",
-        "aliases": ["Greater Mass Blood Clinic", "GreaterMassBloodClinicExt02"],
+        "aliases": [
+            "Greater Mass Blood Clinic",
+            "GreaterMassBloodClinicExt02"
+        ],
         "region": "Western Commonwealth",
         "items": [
             {
                 "id": "mag_msj_bloodclinic",
                 "type": "magazine",
-                "title": "Massachusetts Surgical Journal #7",
-                "effect": "+2% limb damage",
-                "where": "På skrivbordet i kontoret på övervåningen (lås upp dörren via terminalen intill)."
+                "title": "Massachusetts Surgical Journal",
+                "effect": "+2% Limb Damage permanently",
+                "where": "Greater Mass Blood Clinic – inside the second floor laboratory office on the main desk next to the blood centrifuge."
             }
         ]
     },
     {
         "id": "big_johns_salvage",
         "name": "Big John's Salvage",
-        "aliases": ["Big John's Salvage", "BigJohnsSalvageExt04"],
+        "aliases": [
+            "Big John's Salvage",
+            "BigJohnsSalvageExt04"
+        ],
         "region": "South Boston / Dorchester",
         "items": [
             {
                 "id": "mag_junktown_bigjohn",
                 "type": "magazine",
-                "title": "Tales of a Junktown Jerky Vendor #1",
-                "effect": "Bättre priser hos alla försäljare permanent!",
-                "where": "I det lilla träskjulet/kontoret på andra våningen ovanför bilskroten – på skrivbordet."
+                "title": "Tales of a Junktown Jerky Vendor",
+                "effect": "Permanently better buying and selling prices with merchants",
+                "where": "Big John's Salvage – inside the hidden fallout bunker beneath the blue shipping container, on the table."
             }
         ]
     },
     {
         "id": "four_leaf_fishpacking",
         "name": "Four Leaf Fishpacking Plant",
-        "aliases": ["Four Leaf Fishpacking Plant", "FourLeafFishpacking01"],
+        "aliases": [
+            "Four Leaf Fishpacking Plant",
+            "FourLeafFishpacking01"
+        ],
         "region": "South Boston",
         "items": [
             {
                 "id": "mag_junktown_fourleaf",
                 "type": "magazine",
-                "title": "Tales of a Junktown Jerky Vendor #2",
-                "effect": "Bättre priser hos alla försäljare permanent!",
-                "where": "I källarens omklädningsrum i västra flygeln – på en bänk mellan plåtskåpen bredvid rullbandet."
+                "title": "Tales of a Junktown Jerky Vendor",
+                "effect": "Permanently better buying and selling prices with merchants",
+                "where": "Four Leaf Fishpacking Plant – in the basement storage locker room, on a bench beside the lockers."
             }
         ]
     },
     {
         "id": "west_roxbury_station",
         "name": "West Roxbury Station",
-        "aliases": ["West Roxbury Station", "WestRoxburyStation01"],
+        "aliases": [
+            "West Roxbury Station",
+            "WestRoxburyStation01"
+        ],
         "region": "Southwestern Commonwealth",
         "items": [
             {
                 "id": "mag_tumblers_westroxbury",
                 "type": "magazine",
-                "title": "Tumblers Today #3",
-                "effect": "Lättare att dyrka lås",
-                "where": "I underhållsrummet bakom den låsta säkerhetsdörren nere vid tunnelbaneperrongen – på en plåthylla."
+                "title": "Tumblers Today",
+                "effect": "Increases the lockpicking sweet spot permanently",
+                "where": "West Roxbury Station – in the locker room behind the maintenance tracks, inside an open locker."
             }
         ]
     },
     {
         "id": "poseidon_energy_turbine",
         "name": "Poseiden Energy Turbine #18-F",
-        "aliases": ["Poseiden Energy Turbine #18-F", "PoseidonEnergyTurbineExt"],
+        "aliases": [
+            "Poseiden Energy Turbine #18-F",
+            "PoseidonEnergyTurbineExt"
+        ],
         "region": "North-Central Commonwealth",
         "items": [
             {
                 "id": "mag_tumblers_poseidon",
                 "type": "magazine",
-                "title": "Tumblers Today #5",
-                "effect": "Lättare att dyrka lås",
-                "where": "På metallhyllan i det upphöjda kontrollrummet ovanför turbinerna."
+                "title": "Tumblers Today",
+                "effect": "Increases the lockpicking sweet spot permanently",
+                "where": "Poseidon Energy Turbine #18-F – inside the metal catwalk office overlooking the turbine floor, on a shelf."
             }
         ]
     },
     {
         "id": "general_atomics_factory",
         "name": "General Atomics Factory",
-        "aliases": ["General Atomics Factory", "Factory", "GeneralAtomicsFactory01"],
+        "aliases": [
+            "General Atomics Factory",
+            "Factory",
+            "GeneralAtomicsFactory01"
+        ],
         "region": "South Boston",
         "items": [
             {
                 "id": "mag_tesla_genatomics",
                 "type": "magazine",
-                "title": "Tesla Science Magazine #1",
-                "effect": "+5% kritisk skada med energivapen",
-                "where": "I det centrala kontorsrummet på övervåningen – på metallskrivbordet bredvid terminalen."
+                "title": "Tesla Science Magazine",
+                "effect": "+5% Critical Damage with energy weapons",
+                "where": "General Atomics Factory – upstairs executive office on the metal desk next to the main computer terminal."
             }
         ]
     },
     {
         "id": "reeb_marina",
         "name": "Reeb Marina",
-        "aliases": ["Reeb Marina", "ReebMarinaExt"],
+        "aliases": [
+            "Reeb Marina",
+            "ReebMarinaExt"
+        ],
         "region": "Eastern Waterfront / Fort Strong-bukten",
         "items": [
             {
                 "id": "mag_tesla_reeb",
                 "type": "magazine",
-                "title": "Tesla Science Magazine #9",
-                "effect": "+5% kritisk skada med energivapen",
-                "where": "I den lilla lagerbyggnaden på arbetsbänken bredvid terminalen och Mister Handy-robotdelarna."
+                "title": "Tesla Science Magazine",
+                "effect": "+5% Critical Damage with energy weapons",
+                "where": "Reeb Marina – inside the warehouse workshop on the workbench next to the birthday cake."
             }
         ]
     },
     {
         "id": "trinity_plaza",
         "name": "Trinity Plaza (Trinity Church)",
-        "aliases": ["Trinity Plaza", "Trinity Church", "TrinityChurch01", "TrinityPlaza01"],
+        "aliases": [
+            "Trinity Plaza",
+            "Trinity Church",
+            "TrinityChurch01",
+            "TrinityPlaza01"
+        ],
         "region": "Downtown Boston",
         "items": [
             {
                 "id": "mag_awesome_trinity",
                 "type": "magazine",
-                "title": "Astoundingly Awesome Tales #2",
-                "effect": "+5% skada mot Mirelurks och insekter",
-                "where": "Inne i Trinity Church (öster om tornet) – på predikstolen längst fram i kyrksalen."
+                "title": "Astoundingly Awesome Tales",
+                "effect": "+5 Action Points permanently",
+                "where": "Trinity Plaza (Trinity Church) – on the central church pulpit on the lectern next to the microphone."
             }
         ]
     },
     {
         "id": "wrvr_broadcast_station",
         "name": "WRVR Broadcast Station",
-        "aliases": ["WRVR Broadcast Station", "WRVRBroadcastCenter01"],
+        "aliases": [
+            "WRVR Broadcast Station",
+            "WRVRBroadcastCenter01"
+        ],
         "region": "Western River / Coast Guard",
         "items": [
             {
                 "id": "mag_live_love_wrvr",
                 "type": "magazine",
-                "title": "Live & Love #3",
-                "effect": "Companions har +10 bärkapacitet och gör mer skada",
-                "where": "Inne i själva radiostudion vid mikrofonbordet där George Cooper sänder."
+                "title": "Live & Love #4",
+                "effect": "Gain +25% XP from persuading women permanently",
+                "where": "WRVR Broadcast Station – on the soundboard desk directly in front of George Cooper inside the radio studio."
             }
         ]
     },
     {
         "id": "fiddlers_green",
         "name": "Fiddler's Green Trailer Estates",
-        "aliases": ["Fiddler's Green Trailer Estates", "FiddlersGreenExt"],
-        "region": "Western Commonwealth (nära Fort Hagen)",
+        "aliases": [
+            "Fiddler's Green Trailer Estates",
+            "FiddlersGreenExt"
+        ],
+        "region": "Western Commonwealth (near Fort Hagen)",
         "items": [
             {
                 "id": "mag_live_love_fiddlers",
                 "type": "magazine",
-                "title": "Live & Love #4",
-                "effect": "+25% mer hälsa när du dricker alkohol",
-                "where": "Inne i husvagnen längst norrut i parken (med ett kassaskåp och skelett i sängen) – på sidobordet."
+                "title": "Live & Love",
+                "effect": "+1 Luck from alcohol when traveling with a companion",
+                "where": "Fiddler's Green Trailer Estates – inside the locked silver mobile home in the center of the park, on a nightstand."
             }
         ]
+    },
+    {
+        "id": "graygarden_homestead",
+        "name": "Graygarden Homestead",
+        "aliases": [
+            "Graygarden Homestead",
+            "GraygardenHomestead01",
+            "GraygardenHomestead"
+        ],
+        "region": "Central Commonwealth (Graygarden Settlement)",
+        "items": []
     }
 ]
 
-# Exact Fallout4.esm FormIDs (book_fid = BOOK base record, refr_fid = placed REFR in cell)
-# Extracted directly from Fallout4.esm binary records.
 ITEM_FORMIDS = {
     # 20 Bobbleheads (MISC base + REFR placed in world)
     "bbh_perception":     {"misc_fid": 0x178B5D, "refr_fid": 0x180A2F},
@@ -2496,4 +2912,14 @@ def match_location(location_name: str, cell_id: str):
             if cell_norm and cell_norm not in generic_worldspaces:
                 if cell_norm == a_norm or cell_norm.startswith(a_norm) or a_norm in cell_norm:
                     return entry
+
+    # Smart interior fallback: if inside any named interior cell not in generic worldspaces
+    if loc_norm and loc_norm not in generic_worldspaces:
+        return {
+            "id": "cell_" + (cell_norm or loc_norm.replace(" ", "_")),
+            "name": location_name.strip(),
+            "aliases": [location_name.strip(), cell_id.strip()],
+            "region": "Interior Location",
+            "items": []
+        }
     return None

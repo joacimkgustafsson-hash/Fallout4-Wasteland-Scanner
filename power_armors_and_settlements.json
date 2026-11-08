@@ -12,7 +12,7 @@
     {
       "refr_fid": 2164743,
       "furn_type": "LvlPowerArmorFurniture",
-      "suit_label": "Leveled Power Armor (Hel rustning, skalar med din Level — X-01 vid Lv 28+!)",
+      "suit_label": "Leveled Power Armor (Full Suit, scales with your level — X-01 at Lv 28+!)",
       "x": 29854.3,
       "y": -11186.9,
       "near_name": "35 Court",
@@ -21,7 +21,7 @@
     {
       "refr_fid": 1479719,
       "furn_type": "LvlPowerArmorFurniturePartialNoCore",
-      "suit_label": "Leveled Power Armor (Delvis rustning, skalar med din Level)",
+      "suit_label": "Leveled Power Armor (Partial Suit, scales with your level)",
       "x": -47479.8,
       "y": 96614.0,
       "near_name": "Robotics Disposal Ground",
@@ -39,7 +39,7 @@
     {
       "refr_fid": 1990542,
       "furn_type": "LvlPowerArmorFurniturePartialNoCore",
-      "suit_label": "Leveled Power Armor (Delvis rustning, skalar med din Level)",
+      "suit_label": "Leveled Power Armor (Partial Suit, scales with your level)",
       "x": 14511.9,
       "y": 32483.8,
       "near_name": "Poseiden Energy Turbine #18-F",
@@ -57,7 +57,7 @@
     {
       "refr_fid": 1389252,
       "furn_type": "LvlPowerArmorFurniture",
-      "suit_label": "Leveled Power Armor (Hel rustning, skalar med din Level — X-01 vid Lv 28+!)",
+      "suit_label": "Leveled Power Armor (Full Suit, scales with your level — X-01 at Lv 28+!)",
       "x": 33375.4,
       "y": 6710.3,
       "near_name": "Pizza Parlour",
@@ -66,7 +66,7 @@
     {
       "refr_fid": 1388849,
       "furn_type": "LvlPowerArmorFurniturePartial",
-      "suit_label": "Leveled Power Armor (Delvis rustning, skalar med din Level)",
+      "suit_label": "Leveled Power Armor (Partial Suit, scales with your level)",
       "x": 47513.7,
       "y": 47288.5,
       "near_name": "Finch Farm",
@@ -75,7 +75,7 @@
     {
       "refr_fid": 1387185,
       "furn_type": "LvlPowerArmorFurniture",
-      "suit_label": "Leveled Power Armor (Hel rustning, skalar med din Level — X-01 vid Lv 28+!)",
+      "suit_label": "Leveled Power Armor (Full Suit, scales with your level — X-01 at Lv 28+!)",
       "x": 35187.2,
       "y": 39760.5,
       "near_name": "National Guard Training Yard",
@@ -84,7 +84,7 @@
     {
       "refr_fid": 1388359,
       "furn_type": "LvlPowerArmorFurnitureNoCore",
-      "suit_label": "Leveled Power Armor (Hel rustning, skalar med din Level — X-01 vid Lv 28+!)",
+      "suit_label": "Leveled Power Armor (Full Suit, scales with your level — X-01 at Lv 28+!)",
       "x": 80481.6,
       "y": 36873.4,
       "near_name": "Nahant Sherrif's Department",
@@ -93,7 +93,7 @@
     {
       "refr_fid": 1435098,
       "furn_type": "LvlPowerArmorFurniturePartialNoCore",
-      "suit_label": "Leveled Power Armor (Delvis rustning, skalar med din Level)",
+      "suit_label": "Leveled Power Armor (Partial Suit, scales with your level)",
       "x": 17865.5,
       "y": -68349.7,
       "near_name": "Neponset Park",
@@ -102,7 +102,7 @@
     {
       "refr_fid": 1387208,
       "furn_type": "LvlPowerArmorFurniture",
-      "suit_label": "Leveled Power Armor (Hel rustning, skalar med din Level — X-01 vid Lv 28+!)",
+      "suit_label": "Leveled Power Armor (Full Suit, scales with your level — X-01 at Lv 28+!)",
       "x": 12715.2,
       "y": -46091.0,
       "near_name": "S. Boston Military Checkpoint",
@@ -111,7 +111,7 @@
     {
       "refr_fid": 1435140,
       "furn_type": "LvlPowerArmorFurniturePartialNoCore",
-      "suit_label": "Leveled Power Armor (Delvis rustning, skalar med din Level)",
+      "suit_label": "Leveled Power Armor (Partial Suit, scales with your level)",
       "x": 4012.4,
       "y": -55450.3,
       "near_name": "Jamaica Plain",
@@ -120,7 +120,7 @@
     {
       "refr_fid": 1387177,
       "furn_type": "LvlPowerArmorFurniturePartial",
-      "suit_label": "Leveled Power Armor (Delvis rustning, skalar med din Level)",
+      "suit_label": "Leveled Power Armor (Partial Suit, scales with your level)",
       "x": 72500.0,
       "y": -4797.1,
       "near_name": "Nordhagen Beach",
@@ -129,7 +129,7 @@
     {
       "refr_fid": 1387167,
       "furn_type": "LvlPowerArmorFurniturePartial",
-      "suit_label": "Leveled Power Armor (Delvis rustning, skalar med din Level)",
+      "suit_label": "Leveled Power Armor (Partial Suit, scales with your level)",
       "x": -83503.7,
       "y": 21693.5,
       "near_name": "Federal Ration Stockpile",
@@ -138,7 +138,7 @@
     {
       "refr_fid": 1901423,
       "furn_type": "LvlPowerArmorFurniturePartial",
-      "suit_label": "Leveled Power Armor (Delvis rustning, skalar med din Level)",
+      "suit_label": "Leveled Power Armor (Partial Suit, scales with your level)",
       "x": -75468.8,
       "y": 1025.1,
       "near_name": "Fiddler's Green Trailer Estates",
@@ -147,7 +147,7 @@
     {
       "refr_fid": 1373655,
       "furn_type": "LvlPowerArmorFurniture",
-      "suit_label": "Leveled Power Armor (Hel rustning, skalar med din Level — X-01 vid Lv 28+!)",
+      "suit_label": "Leveled Power Armor (Full Suit, scales with your level — X-01 at Lv 28+!)",
       "x": -37686.4,
       "y": 17057.8,
       "near_name": "College Square",
@@ -156,7 +156,7 @@
     {
       "refr_fid": 1435105,
       "furn_type": "LvlPowerArmorFurniturePartial",
-      "suit_label": "Leveled Power Armor (Delvis rustning, skalar med din Level)",
+      "suit_label": "Leveled Power Armor (Partial Suit, scales with your level)",
       "x": -49779.6,
       "y": 40975.7,
       "near_name": "Drumlin Diner",
@@ -165,7 +165,7 @@
     {
       "refr_fid": 1434683,
       "furn_type": "LvlPowerArmorFurniturePartial",
-      "suit_label": "Leveled Power Armor (Delvis rustning, skalar med din Level)",
+      "suit_label": "Leveled Power Armor (Partial Suit, scales with your level)",
       "x": -10343.0,
       "y": 28106.3,
       "near_name": "Wattz Consumer Electronics",
@@ -174,7 +174,7 @@
     {
       "refr_fid": 1373656,
       "furn_type": "LvlPowerArmorFurniturePartial",
-      "suit_label": "Leveled Power Armor (Delvis rustning, skalar med din Level)",
+      "suit_label": "Leveled Power Armor (Partial Suit, scales with your level)",
       "x": -16587.6,
       "y": 54209.3,
       "near_name": "Rotten Landfill",
@@ -183,7 +183,7 @@
     {
       "refr_fid": 1433927,
       "furn_type": "LvlPowerArmorFurniturePartial",
-      "suit_label": "Leveled Power Armor (Delvis rustning, skalar med din Level)",
+      "suit_label": "Leveled Power Armor (Partial Suit, scales with your level)",
       "x": -17143.5,
       "y": 90788.5,
       "near_name": "Tenpines Bluff",
@@ -201,7 +201,7 @@
     {
       "refr_fid": 1860832,
       "furn_type": "LvlPowerArmorFurniturePartial",
-      "suit_label": "Leveled Power Armor (Delvis rustning, skalar med din Level)",
+      "suit_label": "Leveled Power Armor (Partial Suit, scales with your level)",
       "x": -67721.1,
       "y": -36877.0,
       "near_name": "Mass Pike Interchange",
@@ -210,7 +210,7 @@
     {
       "refr_fid": 1479827,
       "furn_type": "LvlPowerArmorFurniturePartialNoCore",
-      "suit_label": "Leveled Power Armor (Delvis rustning, skalar med din Level)",
+      "suit_label": "Leveled Power Armor (Partial Suit, scales with your level)",
       "x": -85389.3,
       "y": -60036.7,
       "near_name": "Natick Police Department",
@@ -219,7 +219,7 @@
     {
       "refr_fid": 1388778,
       "furn_type": "LvlPowerArmorFurniturePartialNoCore",
-      "suit_label": "Leveled Power Armor (Delvis rustning, skalar med din Level)",
+      "suit_label": "Leveled Power Armor (Partial Suit, scales with your level)",
       "x": -88668.5,
       "y": -18443.7,
       "near_name": "Greater Mass Blood Clinic",
@@ -228,7 +228,7 @@
     {
       "refr_fid": 1479572,
       "furn_type": "LvlPowerArmorFurniturePartial",
-      "suit_label": "Leveled Power Armor (Delvis rustning, skalar med din Level)",
+      "suit_label": "Leveled Power Armor (Partial Suit, scales with your level)",
       "x": -77676.2,
       "y": -25562.1,
       "near_name": "Mass Pike Interchange",
@@ -237,7 +237,7 @@
     {
       "refr_fid": 1435139,
       "furn_type": "LvlPowerArmorFurniturePartialNoCore",
-      "suit_label": "Leveled Power Armor (Delvis rustning, skalar med din Level)",
+      "suit_label": "Leveled Power Armor (Partial Suit, scales with your level)",
       "x": -3466.1,
       "y": -95469.6,
       "near_name": "Murkwater Construction Site",
