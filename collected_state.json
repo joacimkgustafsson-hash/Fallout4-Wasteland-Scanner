@@ -23,7 +23,14 @@
       "mag_junktown_mystic",
       "mag_junktown_1",
       "mag_picket_2",
-      "mag_live_love_fiddlers"
+      "mag_live_love_fiddlers",
+      "bbh_big_guns",
+      "holotape_eddie_1",
+      "mag_tesla_1",
+      "holotape_eddie_0",
+      "holotape_eddie_9",
+      "holotape_eddie_7",
+      "uniq_junkjet"
     ]
   },
   "unlocked_by_char": {
@@ -57,7 +64,12 @@
       940541,
       941066,
       495143,
-      941360
+      941360,
+      226133,
+      2047139,
+      907081,
+      907083,
+      532477
     ]
   },
   "claimed_pa_by_char": {

@@ -355,11 +355,11 @@ COLLECTIBLES_LOCATIONS = [
         "region": "Cambridge",
         "items": [
             {
-                "id": "mag_guns_1",
+                "id": "mag_guns_cambridge",
                 "type": "magazine",
-                "title": "Guns and Bullets #1",
-                "effect": "+5% Critical Damage with ballistic firearms",
-                "where": "Fort Hagen – in the command center kitchen/mess hall, on a table near the pantry."
+                "title": "Guns and Bullets (\"Bear Proofing Your Campsite\")",
+                "effect": "+5% Critical Damage with ballistic firearms permanently",
+                "where": "Inside the station chief's office on the ground floor, locked inside the Expert Safe. (NOTE: The safe and magazine only spawn after the Brotherhood arrives on the Prydwen and reinforces the station!)"
             }
         ]
     },
@@ -902,6 +902,13 @@ COLLECTIBLES_LOCATIONS = [
                 "title": "Guns and Bullets #4",
                 "effect": "Ballistic weapons inflict +5% critical damage permanently",
                 "where": "In the police chief's office on the ground floor with the red carpet, on the desk."
+            },
+            {
+                "id": "holotape_eddie_0",
+                "type": "holotape",
+                "title": "Eddie Winter Holotape 0",
+                "effect": "Nick Valentine Case File - Keypad Code Part 0",
+                "where": "Down in the basement holding cells, on top of a filing cabinet in the corner near the cell block."
             }
         ]
     },
@@ -1126,6 +1133,13 @@ COLLECTIBLES_LOCATIONS = [
                 "title": "RobCo Fun (Zeta Invaders)",
                 "effect": "Unlocks the 'Zeta Invaders' retro arcade game holotape for your Pip-Boy",
                 "where": "Inside the Valentine Detective Agency (Nick Valentine's office) – on the desk next to Ellie Perkins."
+            },
+            {
+                "id": "holotape_eddie_1",
+                "type": "holotape",
+                "title": "Eddie Winter Holotape 1",
+                "effect": "Nick Valentine Case File - Keypad Code Part 1",
+                "where": "In the Valentine Detective Agency in Diamond City, on Nick Valentine's desk next to Ellie Perkins."
             },
             {
                 "id": "mag_live_love_4",
@@ -1473,6 +1487,13 @@ COLLECTIBLES_LOCATIONS = [
                 "title": "Guns and Bullets #6",
                 "effect": "Ballistic weapons inflict +5% critical damage permanently",
                 "where": "Up on the highway overpass command trailer suspended between the freeway spans, on the desk."
+            },
+            {
+                "id": "holotape_eddie_3",
+                "type": "holotape",
+                "title": "Eddie Winter Holotape 3",
+                "effect": "Nick Valentine Case File - Keypad Code Part 3",
+                "where": "Downstairs in the basement holding cells, inside a metal locker at the far end of the cell row."
             }
         ]
     },
@@ -2157,6 +2178,13 @@ COLLECTIBLES_LOCATIONS = [
                 "title": "Total Hack #2 (Turret Override)",
                 "effect": "Unlocks spotlight and turret override software for your Pip-Boy",
                 "where": "Shamrock Taphouse – in the game room on the bar counter beside the mannequin holding a pool cue."
+            },
+            {
+                "id": "holotape_eddie_2",
+                "type": "holotape",
+                "title": "Eddie Winter Holotape 2",
+                "effect": "Nick Valentine Case File - Keypad Code Part 2",
+                "where": "On the 2nd floor of the police department section, on a desk right beside a computer terminal."
             }
         ]
     },
@@ -2292,6 +2320,13 @@ COLLECTIBLES_LOCATIONS = [
                 "title": "Astoundingly Awesome Tales #9",
                 "effect": "Inflict +5% damage with the Cryolator permanently",
                 "where": "Inside the locked holding cell (unlocked via adjacent terminal) – on the toilet."
+            },
+            {
+                "id": "holotape_eddie_9",
+                "type": "holotape",
+                "title": "Eddie Winter Holotape 9",
+                "effect": "Nick Valentine Case File - Keypad Code Part 9",
+                "where": "On the 2nd floor, resting right on top of the Expert-locked safe."
             }
         ]
     },
@@ -2693,6 +2728,81 @@ COLLECTIBLES_LOCATIONS = [
         ],
         "region": "Central Commonwealth (Graygarden Settlement)",
         "items": []
+    },
+    {
+        "id": "natick_police_department",
+        "name": "Natick Police Department",
+        "aliases": ["Natick Police Department", "NatickPD", "NatickBanks01"],
+        "region": "Southwestern Commonwealth (Natick Banks)",
+        "items": [
+            {
+                "id": "holotape_eddie_4",
+                "type": "holotape",
+                "title": "Eddie Winter Holotape 4",
+                "effect": "Nick Valentine Case File - Keypad Code Part 4",
+                "where": "On the ground floor inside the damaged sunken section, inside a metal wall locker."
+            }
+        ]
+    },
+    {
+        "id": "nahant_sheriff_department",
+        "name": "Nahant Sheriff's Department",
+        "aliases": ["Nahant Sheriff's Department", "NahantSherrif'sDepartment", "NahantSheriff01", "NahantPD"],
+        "region": "Nahant Peninsula",
+        "items": [
+            {
+                "id": "holotape_eddie_5",
+                "type": "holotape",
+                "title": "Eddie Winter Holotape 5",
+                "effect": "Nick Valentine Case File - Keypad Code Part 5",
+                "where": "On the 2nd floor, sitting on top of a filing cabinet near the front room."
+            }
+        ]
+    },
+    {
+        "id": "east_boston_police_station",
+        "name": "East Boston Police Station",
+        "aliases": ["East Boston Police Station", "EastBostonPD01", "EastBostonPolice"],
+        "region": "East Boston",
+        "items": [
+            {
+                "id": "holotape_eddie_6",
+                "type": "holotape",
+                "title": "Eddie Winter Holotape 6",
+                "effect": "Nick Valentine Case File - Keypad Code Part 6",
+                "where": "On the 2nd floor, on the desk in the southeast corner office room."
+            }
+        ]
+    },
+    {
+        "id": "south_boston_police_department",
+        "name": "South Boston Police Department",
+        "aliases": ["South Boston Police Department", "SouthBostonPD01", "SouthBostonPolice"],
+        "region": "South Boston",
+        "items": [
+            {
+                "id": "holotape_eddie_7",
+                "type": "holotape",
+                "title": "Eddie Winter Holotape 7",
+                "effect": "Nick Valentine Case File - Keypad Code Part 7",
+                "where": "On the 2nd floor, resting on top of a desk in the corner."
+            }
+        ]
+    },
+    {
+        "id": "police_precinct_8",
+        "name": "Police Precinct 8",
+        "aliases": ["Police Precinct 8", "Precinct8", "Precinct08"],
+        "region": "Back Bay (near Diamond City)",
+        "items": [
+            {
+                "id": "holotape_eddie_8",
+                "type": "holotape",
+                "title": "Eddie Winter Holotape 8",
+                "effect": "Nick Valentine Case File - Keypad Code Part 8",
+                "where": "Inside the ground floor holding cells, in the jail cell on the far right."
+            }
+        ]
     }
 ]
 
@@ -2779,7 +2889,8 @@ ITEM_FORMIDS = {
     "mag_tesla_6":            {"book_fid": 0x092A7E, "refr_fid": 0x185CC6},  # HalluciGen, Inc.
     "mag_tesla_7":            {"book_fid": 0x092A7A, "refr_fid": 0x184DB4},  # Virgil's Laboratory
 
-    "mag_guns_1":             {"book_fid": 0x092A83, "refr_fid": 0x184D86},  # BADTFL / Cambridge PD
+    "mag_guns_cambridge":     {"book_fid": 0x092A8D, "refr_fid": None},       # Cambridge Police Station (in Expert Safe)
+    "mag_guns_1":             {"book_fid": 0x092A8D, "refr_fid": None},       # Cambridge Police Station alias
     "mag_guns_2":             {"book_fid": 0x092A88, "refr_fid": 0x184DB0},  # Fraternal Post 115
     "mag_guns_3":             {"book_fid": 0x092A8A, "refr_fid": 0x185CB6},  # Rook Family House (Barney's Bunker)
     "mag_guns_4":             {"book_fid": 0x092A83, "refr_fid": 0x184D86},  # BADTFL Regional Office
@@ -2881,6 +2992,18 @@ ITEM_FORMIDS = {
     "uniq_broadsider":        {"custom_name": b"Broadsider\x00"},
     "uniq_overseers_guardian":{"custom_name": b"Overseer's Guardian\x00"},
     "uniq_last_minute":       {"custom_name": b"The Last Minute\x00"},
+
+    # Eddie Winter Holotapes (Nick Valentine: "Long Time Coming")
+    "holotape_eddie_0":       {"misc_fid": 0x000EBE77},  # BADTFL Regional Office
+    "holotape_eddie_1":       {"misc_fid": 0x000EBE78},  # Valentine Detective Agency
+    "holotape_eddie_2":       {"misc_fid": 0x000EBE79},  # Malden Center
+    "holotape_eddie_3":       {"misc_fid": 0x000EBE7A},  # Quincy Police Station
+    "holotape_eddie_4":       {"misc_fid": 0x000EBE7B},  # Natick Police Department
+    "holotape_eddie_5":       {"misc_fid": 0x000EBE7C},  # Nahant Sheriff's Department
+    "holotape_eddie_6":       {"misc_fid": 0x000EBE7D},  # East Boston Police Station
+    "holotape_eddie_7":       {"misc_fid": 0x000EBE7E},  # South Boston Police Department
+    "holotape_eddie_8":       {"misc_fid": 0x000EBE7F},  # Police Precinct 8
+    "holotape_eddie_9":       {"misc_fid": 0x000D4D93},  # Coast Guard Pier
 }
 
 

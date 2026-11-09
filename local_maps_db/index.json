@@ -1,0 +1,20 @@
+{
+  "ArcjetSystems01": {
+    "cell_id": "ArcjetSystems01",
+    "location_name": "ArcJet Systems",
+    "tile_count": 13,
+    "updated_at": 1794167980.800266
+  },
+  "ArcjetSystems02": {
+    "cell_id": "ArcjetSystems02",
+    "location_name": "ArcJet Engine Core",
+    "tile_count": 43,
+    "updated_at": 1794168246.8444605
+  },
+  "Commonwealth": {
+    "cell_id": "Commonwealth",
+    "location_name": "Commonwealth Exterior",
+    "tile_count": 64,
+    "updated_at": 1794168985.3615127
+  }
+}

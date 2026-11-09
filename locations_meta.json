@@ -2914,5 +2914,40 @@
       "y": 16621.5
     },
     "locks": []
+  },
+  "natick_police_department": {
+    "coords": {
+      "x": -84458.1,
+      "y": -48120.3
+    },
+    "locks": []
+  },
+  "nahant_sheriff_department": {
+    "coords": {
+      "x": 83133.6,
+      "y": 28209.3
+    },
+    "locks": []
+  },
+  "east_boston_police_station": {
+    "coords": {
+      "x": 39165.0,
+      "y": 9458.0
+    },
+    "locks": []
+  },
+  "south_boston_police_department": {
+    "coords": {
+      "x": 26155.5,
+      "y": -42843.3
+    },
+    "locks": []
+  },
+  "police_precinct_8": {
+    "coords": {
+      "x": -7144.6,
+      "y": -23396.2
+    },
+    "locks": []
   }
 }

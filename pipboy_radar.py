@@ -24,6 +24,7 @@ from collectibles_db import COLLECTIBLES_LOCATIONS, ITEM_FORMIDS, match_location
 from faction_quests_db import FACTION_QUESTS, PEACE_ENDING_GUIDE
 from dungeon_advisor_db import evaluate_dungeon_decision
 from dungeon_floorplans_db import DUNGEON_FLOORPLANS
+from pipboy_companion import companion_client
 
 BASE_DIR = Path(__file__).resolve().parent
 STATE_FILE = BASE_DIR / "collected_state.json"
@@ -71,6 +72,129 @@ if PA_SETTLEMENTS_FILE.exists():
         PA_AND_SETTLEMENTS = json.loads(PA_SETTLEMENTS_FILE.read_text(encoding="utf-8"))
     except Exception:
         pass
+
+EDDIE_WINTER_TAPES = [
+    {
+        "id": "holotape_eddie_0",
+        "number": 0,
+        "title": "Eddie Winter Holotape 0",
+        "fid": 0x000EBE77,
+        "loc_id": "badtfel_regional_office",
+        "loc_name": "BADTFL Regional Office",
+        "where": "Down in the basement holding cells, on top of a filing cabinet in the corner near the cell block.",
+        "x": 10518.0,
+        "y": 19758.8,
+    },
+    {
+        "id": "holotape_eddie_1",
+        "number": 1,
+        "title": "Eddie Winter Holotape 1",
+        "fid": 0x000EBE78,
+        "loc_id": "diamond_city",
+        "loc_name": "Valentine Detective Agency (Diamond City)",
+        "where": "Inside the Valentine Detective Agency in Diamond City, on Nick Valentine's desk next to Ellie Perkins.",
+        "x": -13312.0,
+        "y": -21504.0,
+    },
+    {
+        "id": "holotape_eddie_2",
+        "number": 2,
+        "title": "Eddie Winter Holotape 2",
+        "fid": 0x000EBE79,
+        "loc_id": "malden_center",
+        "loc_name": "Malden Center (Police Department)",
+        "where": "On the 2nd floor of the police department section, on a desk right beside a computer terminal.",
+        "x": 14824.6,
+        "y": 58814.3,
+    },
+    {
+        "id": "holotape_eddie_3",
+        "number": 3,
+        "title": "Eddie Winter Holotape 3",
+        "fid": 0x000EBE7A,
+        "loc_id": "quincy_ruins",
+        "loc_name": "Quincy Police Station (Quincy Ruins)",
+        "where": "Downstairs in the basement holding cells, inside a metal locker at the far end of the cell row.",
+        "x": 29625.2,
+        "y": -89561.8,
+    },
+    {
+        "id": "holotape_eddie_4",
+        "number": 4,
+        "title": "Eddie Winter Holotape 4",
+        "fid": 0x000EBE7B,
+        "loc_id": "natick_police_department",
+        "loc_name": "Natick Police Department",
+        "where": "On the ground floor inside the damaged sunken section, inside a metal wall locker.",
+        "x": -84458.1,
+        "y": -48120.3,
+    },
+    {
+        "id": "holotape_eddie_5",
+        "number": 5,
+        "title": "Eddie Winter Holotape 5",
+        "fid": 0x000EBE7C,
+        "loc_id": "nahant_sheriff_department",
+        "loc_name": "Nahant Sheriff's Department",
+        "where": "On the 2nd floor, sitting on top of a filing cabinet near the front room.",
+        "x": 83133.6,
+        "y": 28209.3,
+    },
+    {
+        "id": "holotape_eddie_6",
+        "number": 6,
+        "title": "Eddie Winter Holotape 6",
+        "fid": 0x000EBE7D,
+        "loc_id": "east_boston_police_station",
+        "loc_name": "East Boston Police Station",
+        "where": "On the 2nd floor, on the desk in the southeast corner office room.",
+        "x": 39165.0,
+        "y": 9458.0,
+    },
+    {
+        "id": "holotape_eddie_7",
+        "number": 7,
+        "title": "Eddie Winter Holotape 7",
+        "fid": 0x000EBE7E,
+        "loc_id": "south_boston_police_department",
+        "loc_name": "South Boston Police Department",
+        "where": "On the 2nd floor, resting on top of a desk in the corner.",
+        "x": 26155.5,
+        "y": -42843.3,
+    },
+    {
+        "id": "holotape_eddie_8",
+        "number": 8,
+        "title": "Eddie Winter Holotape 8",
+        "fid": 0x000EBE7F,
+        "loc_id": "police_precinct_8",
+        "loc_name": "Police Precinct 8",
+        "where": "Inside the ground floor holding cells, in the jail cell on the far right.",
+        "x": -7144.6,
+        "y": -23396.2,
+    },
+    {
+        "id": "holotape_eddie_9",
+        "number": 9,
+        "title": "Eddie Winter Holotape 9",
+        "fid": 0x000D4D93,
+        "loc_id": "coast_guard_pier",
+        "loc_name": "Coast Guard Pier",
+        "where": "On the 2nd floor, resting right on top of the Expert-locked safe.",
+        "x": -33693.2,
+        "y": -51814.7,
+    },
+]
+
+EDDIE_WINTER_BUNKER = {
+    "name": "Eddie Winter's Bunker (Andrew Station)",
+    "loc_id": "andrew_station",
+    "x": 21952.0,
+    "y": -42976.0,
+    "where": "Sub-level of Andrew Station subway tunnels, behind the hidden doorway keypad.",
+    "reward_weapon": "Eddie's Peace (.44 Magnum Revolver, V.A.T.S. Enhanced: +25% hit chance, -25% AP cost)",
+    "reward_perk": "Close to Metal (Nick Valentine Companion Perk: +50% faster terminal lockout recovery, +1 guess)",
+}
 
 
 def get_lan_ip() -> str:
@@ -288,10 +412,11 @@ def scan_save_binary_state(fos_path: Path) -> tuple[set[str], set[int], set[int]
                     detected_items.add(item_id)
                     continue
 
-            if misc_fid and player_pl:
+            if misc_fid:
                 ref_val = 0x400000 | misc_fid
                 ref_be = bytes([(ref_val >> 16) & 0xFF, (ref_val >> 8) & 0xFF, ref_val & 0xFF])
-                if ref_be in player_pl:
+                ref_direct = bytes([(misc_fid >> 16) & 0xFF, (misc_fid >> 8) & 0xFF, misc_fid & 0xFF])
+                if (player_pl and (ref_be in player_pl or ref_direct in player_pl)) or (ref_direct in data):
                     detected_items.add(item_id)
                     continue
 
@@ -944,6 +1069,56 @@ class RadarState:
                 )
             )
 
+            # Build Eddie Winter Holotapes data
+            collected_tape_set = set(self.collected_by_char.get(char_name, []))
+            eddie_tapes_out = []
+            eddie_collected_count = 0
+            for tape in EDDIE_WINTER_TAPES:
+                dist_m = None
+                direction = None
+                if px is not None and py is not None:
+                    dx = tape["x"] - px
+                    dy = tape["y"] - py
+                    dist_m = int(round(math.hypot(dx, dy) / 70.0))
+                    direction = compass_direction(dx, dy)
+                is_col = (tape["id"] in collected_tape_set)
+                if is_col:
+                    eddie_collected_count += 1
+                eddie_tapes_out.append({
+                    **tape,
+                    "collected": is_col,
+                    "dist_m": dist_m,
+                    "direction": direction,
+                })
+
+            bunker_dist = None
+            bunker_dir = None
+            if px is not None and py is not None:
+                dx = EDDIE_WINTER_BUNKER["x"] - px
+                dy = EDDIE_WINTER_BUNKER["y"] - py
+                bunker_dist = int(round(math.hypot(dx, dy) / 70.0))
+                bunker_dir = compass_direction(dx, dy)
+
+            eddie_winter_out = {
+                "tapes": eddie_tapes_out,
+                "bunker": {
+                    **EDDIE_WINTER_BUNKER,
+                    "dist_m": bunker_dist,
+                    "direction": bunker_dir,
+                    "ready": (eddie_collected_count == len(EDDIE_WINTER_TAPES)),
+                },
+                "collected_count": eddie_collected_count,
+                "total_count": len(EDDIE_WINTER_TAPES),
+                "is_complete": (eddie_collected_count == len(EDDIE_WINTER_TAPES)),
+            }
+
+            if self.latest_save:
+                if self.latest_save.get("is_exterior"):
+                    companion_client.set_active_cell("Commonwealth", "Commonwealth Exterior")
+                else:
+                    cid = self.latest_save.get("cell_id") or self.latest_save.get("location_name")
+                    companion_client.set_active_cell(cid, self.latest_save.get("location_name", ""))
+
             return {
                 "lan_ip": get_lan_ip(),
                 "port": PORT,
@@ -966,7 +1141,9 @@ class RadarState:
                 "unmarked_secrets": unmarked_secrets_out,
                 "factions": factions_out,
                 "peace_guide": PEACE_ENDING_GUIDE,
+                "eddie_winter": eddie_winter_out,
                 "floorplans": DUNGEON_FLOORPLANS,
+                "companion": companion_client.get_status(),
             }
 
 
@@ -1381,6 +1558,118 @@ HTML_PAGE = r"""<!DOCTYPE html>
     height: auto;
   }
 
+  .map-mode-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+    padding: 6px 10px;
+    background: rgba(3, 16, 7, 0.75);
+    border: 1px solid var(--pip-green-dim);
+    border-radius: 5px;
+  }
+  .map-mode-btns {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .map-mode-btn {
+    padding: 6px 14px;
+    font-size: 0.82rem;
+    font-weight: bold;
+    cursor: pointer;
+    border: 1.5px solid var(--pip-green-dim);
+    background: rgba(0, 0, 0, 0.5);
+    color: var(--pip-green);
+    border-radius: 4px;
+    transition: all 0.15s ease;
+  }
+  .map-mode-btn.armed {
+    background: var(--pip-green);
+    color: #031005;
+    border-color: var(--pip-green);
+    box-shadow: 0 0 10px rgba(34, 255, 85, 0.4);
+  }
+  .companion-badge {
+    font-size: 0.76rem;
+    padding: 4px 10px;
+    border-radius: 4px;
+    background: rgba(0, 0, 0, 0.65);
+    border: 1px solid #444;
+    color: #aaa;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .companion-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #777;
+    transition: all 0.3s ease;
+  }
+  .companion-dot.online {
+    background: #22ff55;
+    box-shadow: 0 0 8px #22ff55;
+  }
+  .live-indicator-dot {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #22ff55;
+    box-shadow: 0 0 8px #22ff55;
+    animation: livePulse 1.4s infinite ease-in-out;
+  }
+  @keyframes livePulse {
+    0%, 100% { opacity: 0.4; transform: scale(0.9); }
+    50% { opacity: 1.0; transform: scale(1.15); }
+  }
+
+  /* Voice Alert Switch & Controls */
+  .voice-badge-btn {
+    padding: 6px 12px;
+    font-size: 0.80rem;
+    font-weight: bold;
+    border-radius: 4px;
+    cursor: pointer;
+    font-family: Consolas, monospace;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.15s ease;
+  }
+  .voice-badge-btn.on {
+    background: rgba(34, 255, 85, 0.22);
+    border: 1.5px solid var(--pip-green);
+    color: var(--pip-green);
+    box-shadow: 0 0 10px rgba(34, 255, 85, 0.35);
+  }
+  .voice-badge-btn.off {
+    background: rgba(45, 12, 12, 0.88);
+    border: 1.5px solid var(--pip-red);
+    color: #ff9494;
+    box-shadow: 0 0 8px rgba(255, 92, 92, 0.25);
+  }
+  .voice-control-card {
+    background: rgba(4, 18, 8, 0.85);
+    border: 1.5px solid var(--pip-green-dim);
+    border-radius: 6px;
+    padding: 10px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition: all 0.2s ease;
+  }
+  .voice-control-card.muted {
+    border-color: rgba(255, 92, 92, 0.45);
+    background: rgba(22, 6, 6, 0.85);
+  }
+
 </style>
 </head>
 <body>
@@ -1393,17 +1682,37 @@ HTML_PAGE = r"""<!DOCTYPE html>
       <div id="charStatus" style="font-size:0.8rem; color:#9effb5;">Connecting to Commonwealth...</div>
     </div>
   </div>
-  <div class="status-pill" id="saveStatus">Waiting for save file...</div>
+  <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+    <button id="headerVoiceToggle" class="voice-badge-btn off" onclick="toggleVoiceAlerts()" title="Click to Toggle Dungeon Voice Alerts On/Off">
+      <span id="headerVoiceIcon">🔇</span>
+      <span id="headerVoiceText">Voice: MUTED</span>
+    </button>
+    <div class="status-pill" id="saveStatus">Waiting for save file...</div>
+  </div>
 </header>
 
 <div class="container">
 
   <div class="radar-controls">
-    <button id="btnArmAudio" onclick="enableTabletAudio()">
-      🔇 Tap here to enable Audio & Voice Alerts
-    </button>
+    <div id="voiceControlCard" class="voice-control-card muted">
+      <button id="btnVoiceToggle" class="voice-badge-btn off" onclick="toggleVoiceAlerts()" style="width:100%; justify-content:center; padding:9px 12px; font-size:0.85rem;">
+        <span id="btnVoiceIcon">🔇</span>
+        <span id="btnVoiceText">Dungeon Voice: MUTED (Silent)</span>
+      </button>
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; font-size:0.76rem; color:#88e89e; flex-wrap:wrap;">
+        <label style="display:flex; align-items:center; gap:5px;" title="Set speech volume">
+          <span>Vol:</span>
+          <input type="range" id="voiceVolSlider" min="0.05" max="1.0" step="0.05" value="0.30" style="width:70px; accent-color:var(--pip-green); cursor:pointer;" oninput="updateVoiceVolume(this.value)">
+          <span id="voiceVolDisplay" style="color:#ffffff; font-weight:bold; min-width:30px;">30%</span>
+        </label>
+        <label style="display:flex; align-items:center; gap:5px; cursor:pointer;" title="Play only the subtle Pip-Boy electronic chime when entering locations, without speech">
+          <input type="checkbox" id="chkChimeOnly" onchange="toggleChimeOnly(this.checked)">
+          <span>Beep/Chime Only (No Speech)</span>
+        </label>
+      </div>
+    </div>
     <button class="amber" onclick="simulateAlert()">
-      ⚡ Test Audio Chime & Speech (Demo)
+      ⚡ Test Dungeon Alert
     </button>
     <button id="btnFactionToggle" class="amber" style="font-weight:bold; border-color:#e5b8ff; color:#f0d4ff;" onclick="toggleFactionGuide()">
       ⚔️ Faction Quests & Cutoffs
@@ -1465,21 +1774,41 @@ HTML_PAGE = r"""<!DOCTYPE html>
     </div>
   </div>
 
-  <!-- Interactive Pip-Boy Commonwealth Map & Radar -->
+  <!-- Interactive Pip-Boy Commonwealth & Local Map -->
   <div class="panel">
     <div class="panel-title">
-      <span>🗺️ COMMONWEALTH PIP-BOY MAP & LIVE RADAR</span>
-      <div style="display:flex; gap:6px; flex-wrap:wrap;">
+      <span id="mapMainTitle">🗺️ COMMONWEALTH PIP-BOY MAP &amp; LIVE RADAR</span>
+      <div id="worldMapControls" style="display:flex; gap:6px; flex-wrap:wrap;">
         <button style="padding:5px 10px; font-size:0.78rem;" onclick="centerOnPlayer(3.2)">🎯 Center on You</button>
         <button style="padding:5px 10px; font-size:0.78rem;" onclick="zoomMap(1.35)">➕ Zoom In</button>
         <button style="padding:5px 10px; font-size:0.78rem;" onclick="zoomMap(0.74)">➖ Zoom Out</button>
         <button style="padding:5px 10px; font-size:0.78rem;" onclick="resetMapView()">🗺️ Full Map</button>
         <button id="btnPAMarkers" class="armed" style="padding:5px 10px; font-size:0.78rem;" onclick="togglePAMapMarkers()">🛡️ Power Armors: ON</button>
         <button id="btnUnmarkedSecrets" class="armed" style="padding:5px 10px; font-size:0.78rem; border-color:#00e5ff; color:#b3f7ff;" onclick="toggleUnmarkedSecrets()">👁️ Unmarked Secrets (15): ON</button>
+        <button id="btnLocalOverlays" class="armed" style="padding:5px 10px; font-size:0.78rem; border-color:#22ff55; color:#ffffff; background:rgba(34,255,85,0.18);" onclick="toggleLocalMapOverlays()">🔍 Local Automap Overlays: ON</button>
         <button id="btnAllMarkers" class="armed" style="padding:5px 10px; font-size:0.78rem;" onclick="toggleAllMapMarkers()">⚪ All 314 Locations: ON</button>
       </div>
+      <div id="localMapControls" style="display:none; gap:6px; flex-wrap:wrap;">
+        <button style="padding:5px 10px; font-size:0.78rem; border-color:#22ff55; color:#ffffff; background:rgba(34,255,85,0.22); cursor:pointer;" onclick="requestLiveLocalMap()">📸 Request Game Snapshot</button>
+        <button style="padding:5px 10px; font-size:0.78rem; border-color:#ffb82b; color:#ffb82b; cursor:pointer;" onclick="exitToWorldMap()">🚪 Exit to Commonwealth Exterior</button>
+      </div>
     </div>
-    <div style="font-size:0.8rem; color:#9effb5; margin-bottom:8px; display:flex; flex-wrap:wrap; gap:12px;">
+
+    <!-- Unified Seamless Map Mode Bar -->
+    <div class="map-mode-bar">
+      <div class="map-mode-btns">
+        <button id="btnModeWorld" class="map-mode-btn armed" onclick="setMapMode('world')">🗺️ Commonwealth (Exterior)</button>
+        <button id="btnModeLocal" class="map-mode-btn" onclick="setMapMode('local')">🏢 Local Map &amp; Blueprint (Interior)</button>
+        <button id="btnAutoSwitch" class="map-mode-btn armed" style="border-color:#ffb82b; color:#ffb82b;" onclick="toggleAutoSwitch()">🔄 Auto-Door Switch: ON</button>
+      </div>
+      <div class="companion-badge" id="companionBadge">
+        <span class="companion-dot" id="companionDot"></span>
+        <span id="companionText">Pip-Boy Protocol: Listening for Fallout 4 (port 27000)...</span>
+      </div>
+    </div>
+
+    <!-- Subtitle legend for World Map -->
+    <div id="worldMapLegend" style="font-size:0.8rem; color:#9effb5; margin-bottom:8px; display:flex; flex-wrap:wrap; gap:12px;">
       <span>🔵 <b>YOU (with 100m / 300m radar)</b></span>
       <span>🟡 <b>Bobblehead uncollected</b></span>
       <span>🟢 <b>Magazine / Unique uncollected</b></span>
@@ -1489,8 +1818,56 @@ HTML_PAGE = r"""<!DOCTYPE html>
       <span>🔴 <b>Locked Safe / Terminal</b></span>
       <span><i>(Drag to pan • <b>Pinch with two fingers to zoom</b> • Tap any marker for field guide!)</i></span>
     </div>
-    <div style="position:relative; width:100%; height:480px; border:1.5px solid var(--pip-green); border-radius:6px; overflow:hidden; background:#030b04; touch-action:none;">
+
+    <!-- World Map Container -->
+    <div id="worldMapWrap" style="position:relative; width:100%; height:480px; border:1.5px solid var(--pip-green); border-radius:6px; overflow:hidden; background:#030b04; touch-action:none;">
       <canvas id="pipboyMapCanvas" style="width:100%; height:100%; display:block; cursor:grab;"></canvas>
+    </div>
+
+    <!-- Local Interior Map Container -->
+    <div id="localMapWrap" style="display:none; position:relative; width:100%; border:1.5px solid var(--pip-green); border-radius:6px; background:#041206; padding:14px; box-sizing:border-box;">
+      <!-- Stitched Interactive Pan & Zoom Automap -->
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; flex-wrap:wrap; gap:8px;">
+        <div style="font-weight:bold; color:var(--pip-green); font-size:0.95rem; display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <span class="live-indicator-dot"></span>
+          <span>COMPOSITE ENGINE AUTOMAP &amp; STITCHED ARCHITECTURAL RADAR</span>
+          <select id="automapFacilitySelect" onchange="switchAutomapFacility(this.value)" style="display:none; padding:3px 7px; background:#041407; border:1px solid #22ff55; color:#22ff55; font-family:inherit; font-size:0.75rem; border-radius:3px; cursor:pointer;"></select>
+        </div>
+        <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+          <button style="padding:5px 10px; font-size:0.76rem; border-color:#22ff55; color:#ffffff; background:rgba(34,255,85,0.22); cursor:pointer;" onclick="requestLiveLocalMap()">📸 Capture Fresh Snapshot</button>
+          <button style="padding:5px 10px; font-size:0.76rem; border-color:#ff5c5c; color:#ff9999; background:rgba(25,5,5,0.7); cursor:pointer;" onclick="clearAutomapTiles()">🧹 Clear Stitched Tiles</button>
+          <button style="padding:5px 10px; font-size:0.76rem; border-color:#ffb82b; color:#ffe8b3; background:rgba(255,184,43,0.18); cursor:pointer;" onclick="exportAutomapComposite()">💾 Export High-Res PNG</button>
+          <button style="padding:5px 10px; font-size:0.76rem; border-color:var(--pip-green-dim); color:var(--pip-green); cursor:pointer;" onclick="toggleAutomapFullscreen()">⛶ Fullscreen</button>
+        </div>
+      </div>
+
+      <div id="localAutomapCanvasWrap" style="position:relative; width:100%; height:520px; border:1.5px solid rgba(34,255,85,0.45); border-radius:6px; overflow:hidden; background:#020a03; touch-action:none; margin-bottom:14px;">
+        <canvas id="localAutomapCanvas" style="width:100%; height:100%; display:block; cursor:grab;"></canvas>
+
+        <!-- Floating HUD On-Canvas Controls (Top Right) -->
+        <div style="position:absolute; top:10px; right:10px; display:flex; gap:6px; flex-wrap:wrap; z-index:10;">
+          <button style="padding:5px 10px; font-size:0.78rem; background:rgba(2,16,7,0.85); border:1px solid #22ff55; color:#ffffff; cursor:pointer;" onclick="zoomAutomap(1.35)">➕ Zoom In</button>
+          <button style="padding:5px 10px; font-size:0.78rem; background:rgba(2,16,7,0.85); border:1px solid #22ff55; color:#ffffff; cursor:pointer;" onclick="zoomAutomap(0.74)">➖ Zoom Out</button>
+          <button style="padding:5px 10px; font-size:0.78rem; background:rgba(2,16,7,0.85); border:1px solid #22ff55; color:#ffffff; cursor:pointer;" onclick="fitAllAutomapTiles()">🔄 Fit All Sections</button>
+        </div>
+
+        <!-- Floating HUD Status (Top Left) -->
+        <div id="automapStatsPill" style="position:absolute; top:10px; left:10px; background:rgba(2,16,7,0.88); border:1px solid var(--pip-green); border-radius:4px; padding:6px 12px; font-size:0.78rem; color:#9effb5; pointer-events:none; z-index:10; box-shadow:0 0 8px rgba(34,255,85,0.2);">
+          <span>🗺️ Stitched Sections: <b id="automapTileCount" style="color:#ffffff;">0</b></span> • <span id="automapAreaSpan" style="color:#22ff55;">Waiting for engine stream...</span>
+        </div>
+
+        <!-- Floating Pan/Zoom Instruction Hint (Bottom Center) -->
+        <div style="position:absolute; bottom:10px; right:10px; background:rgba(2,16,7,0.75); border:1px solid rgba(34,255,85,0.3); border-radius:3px; padding:4px 10px; font-size:0.72rem; color:#88d89e; pointer-events:none; z-index:10;">
+          <span>🖱️ Drag to pan • Scroll wheel / pinch to zoom</span>
+        </div>
+
+        <!-- Scale Bar (Bottom Left) -->
+        <div id="automapScaleBar" style="position:absolute; bottom:10px; left:10px; background:rgba(2,16,7,0.78); border:1px solid rgba(34,255,85,0.4); border-radius:3px; padding:4px 10px; font-size:0.72rem; color:#88d89e; pointer-events:none; z-index:10;">
+          <span id="automapScaleText">Scale: ~10 m</span>
+        </div>
+      </div>
+
+      <div id="localInteriorContent"></div>
     </div>
   </div>
 
@@ -1527,6 +1904,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
       <button id="tabPoiLore" onclick="setFilter('poi_lore')">📜 Field Guide (314 POIs)</button>
       <button id="tabLocks" onclick="setFilter('locks')">🔐 Has Locked Safes / Terminals</button>
       <button id="tabBobble" onclick="setFilter('bobblehead')">🎯 Bobbleheads (20)</button>
+      <button id="tabEddieWinter" style="border-color:#ffb82b; color:#ffe8b3; background:rgba(255,184,43,0.15); font-weight:bold;" onclick="setFilter('eddie_winter')">📼 Eddie Winter Tapes (<span id="eddieTabCount">1/10</span>)</button>
       <button id="tabAll" onclick="setFilter('all')">🗺️ All Locations with Loot</button>
     </div>
 
@@ -1568,9 +1946,28 @@ HTML_PAGE = r"""<!DOCTYPE html>
 </div>
 
 <script>
-let audioArmed = false;
+let voiceAlertsEnabled = false; // Muted by default so no unexpected screaming!
+let chimeOnlyEnabled = false;
+let voiceVolume = 0.30; // 30% volume default (gentle, not loud/screechy)
 let audioCtx = null;
 let lastSeenEventId = null;
+
+try {
+  const savedVoice = localStorage.getItem('pipboy_voice_alerts');
+  if (savedVoice !== null) {
+    voiceAlertsEnabled = (savedVoice === '1');
+  }
+  const savedChimeOnly = localStorage.getItem('pipboy_chime_only');
+  if (savedChimeOnly !== null) {
+    chimeOnlyEnabled = (savedChimeOnly === '1');
+  }
+  const savedVol = localStorage.getItem('pipboy_voice_volume');
+  if (savedVol !== null) {
+    voiceVolume = parseFloat(savedVol) || 0.30;
+  }
+} catch (e) {}
+
+let audioArmed = voiceAlertsEnabled;
 let appData = null;
 let currentFilter = 'uncollected';
 let wakeLock = null;
@@ -1597,12 +1994,47 @@ function toggleUnmarkedSecrets() {
   drawPipboyMap();
 }
 let showAllSettlements = false;
+let showLocalMapOverlays = true;
+let outdoorMapTiles = new Map();
+
+function toggleLocalMapOverlays() {
+  showLocalMapOverlays = !showLocalMapOverlays;
+  const btn = document.getElementById('btnLocalOverlays');
+  if (btn) {
+    btn.className = showLocalMapOverlays ? 'armed' : '';
+    btn.innerText = `🔍 Local Automap Overlays: ${showLocalMapOverlays ? 'ON' : 'OFF'}`;
+  }
+  drawPipboyMap();
+}
+
+function loadCommonwealthOutdoorTiles() {
+  fetch('/api/local_map/tiles/Commonwealth')
+    .then(r => r.json())
+    .then(d => {
+      if (d && d.tiles) {
+        for (const t of d.tiles) {
+          if (!outdoorMapTiles.has(t.id)) {
+            const img = new Image();
+            img.onload = () => { drawPipboyMap(); };
+            img.src = '/api/local_map/tile/' + t.id;
+            outdoorMapTiles.set(t.id, { ...t, img });
+          }
+        }
+      }
+    }).catch(() => {});
+}
+loadCommonwealthOutdoorTiles();
 fetch('/api/markers').then(r => r.json()).then(d => { allMarkersData = d.markers || []; drawPipboyMap(); }).catch(() => {});
 
 // Creation Engine WRLD Commonwealth MNAM bounds (-33..28 cells X, -36..25 cells Y -> 62x62 cells = 253952 units)
 const WORLD_MIN_X = -135168.0;
 const WORLD_MAX_Y = 106496.0;
 const WORLD_SPAN = 253952.0;
+
+let currentMapMode = 'world'; // 'world' or 'local'
+let autoDoorSwitch = true;
+let userManuallySelectedLocal = false;
+let activeFloorplanLevel = 0;
 
 let mapZoom = 2.6;
 let mapCenterU = 0.35;
@@ -1611,6 +2043,581 @@ let hasCenteredInitially = false;
 let isDraggingMap = false;
 let dragStartX = 0, dragStartY = 0;
 let dragMoved = false;
+
+function setMapMode(mode) {
+  currentMapMode = mode;
+  const isWorld = (mode === 'world');
+  const btnWorld = document.getElementById('btnModeWorld');
+  const btnLocal = document.getElementById('btnModeLocal');
+  if (btnWorld) btnWorld.className = isWorld ? 'map-mode-btn armed' : 'map-mode-btn';
+  if (btnLocal) btnLocal.className = !isWorld ? 'map-mode-btn armed' : 'map-mode-btn';
+  const wrapWorld = document.getElementById('worldMapWrap');
+  const wrapLocal = document.getElementById('localMapWrap');
+  if (wrapWorld) wrapWorld.style.display = isWorld ? 'block' : 'none';
+  if (wrapLocal) wrapLocal.style.display = !isWorld ? 'block' : 'none';
+  const leg = document.getElementById('worldMapLegend');
+  if (leg) leg.style.display = isWorld ? 'flex' : 'none';
+  const wc = document.getElementById('worldMapControls');
+  if (wc) wc.style.display = isWorld ? 'flex' : 'none';
+  const lc = document.getElementById('localMapControls');
+  if (lc) lc.style.display = !isWorld ? 'flex' : 'none';
+  const title = document.getElementById('mapMainTitle');
+  if (title) title.innerText = isWorld ? '🗺️ COMMONWEALTH PIP-BOY MAP & LIVE RADAR' : '🏢 LOCAL MAP & ARCHITECTURAL BLUEPRINT';
+
+  if (isWorld) {
+    userManuallySelectedLocal = false;
+    drawPipboyMap();
+  } else {
+    renderLocalInteriorMap();
+  }
+}
+
+function toggleAutoSwitch() {
+  autoDoorSwitch = !autoDoorSwitch;
+  const btn = document.getElementById('btnAutoSwitch');
+  if (btn) {
+    btn.className = autoDoorSwitch ? 'map-mode-btn armed' : 'map-mode-btn';
+    btn.innerText = `🔄 Auto-Door Switch: ${autoDoorSwitch ? 'ON' : 'OFF'}`;
+  }
+}
+
+function enterInteriorFromWorld(locId) {
+  if (locId) {
+    selectedMapLocId = locId;
+  }
+  userManuallySelectedLocal = true;
+  setMapMode('local');
+  const wrap = document.getElementById('localMapWrap');
+  if (wrap) wrap.scrollIntoView({behavior: 'smooth', block: 'center'});
+}
+
+function exitToWorldMap(locId) {
+  const targetId = locId || selectedMapLocId;
+  userManuallySelectedLocal = false;
+  setMapMode('world');
+
+  let targetLoc = null;
+  if (targetId) {
+    if (appData?.locations) targetLoc = appData.locations.find(l => l.id === targetId);
+    if (!targetLoc && appData?.all_pois) targetLoc = appData.all_pois.find(p => p.id === targetId || `poi_${p.refr_fid}` === targetId);
+    if (!targetLoc && appData?.floorplans && appData.floorplans[targetId]) {
+      const fp = appData.floorplans[targetId];
+      if (appData?.locations) targetLoc = appData.locations.find(l => l.name.toLowerCase() === fp.name.toLowerCase());
+    }
+  }
+
+  if (targetLoc && targetLoc.coords) {
+    centerOnCoords(targetLoc.coords.x, targetLoc.coords.y, 3.4);
+    selectedMapLocId = targetLoc.id;
+  } else {
+    centerOnPlayer(3.2);
+  }
+}
+
+async function requestLiveLocalMap() {
+  try {
+    const res = await fetch('/api/request_local_map', {method: 'POST'});
+    const data = await res.json();
+    if (data.ok) {
+      setTimeout(fetchStatus, 350);
+    }
+  } catch (e) {}
+}
+
+let automapZoom = 0.22;
+let automapCenterWx = 0, automapCenterWy = 0;
+let automapTiles = new Map();
+let automapInitialFitted = false;
+let isDraggingAutomap = false;
+let automapDragStartX = 0, automapDragStartY = 0;
+let automapPinchDist = 0;
+let automapEventsInitialized = false;
+
+function initAutomapEvents() {
+  if (automapEventsInitialized) return;
+  const canvas = document.getElementById('localAutomapCanvas');
+  if (!canvas) return;
+  automapEventsInitialized = true;
+
+  canvas.addEventListener('mousedown', e => {
+    isDraggingAutomap = true;
+    automapDragStartX = e.clientX;
+    automapDragStartY = e.clientY;
+    canvas.style.cursor = 'grabbing';
+  });
+
+  window.addEventListener('mousemove', e => {
+    if (!isDraggingAutomap) return;
+    const dx = e.clientX - automapDragStartX;
+    const dy = e.clientY - automapDragStartY;
+    automapDragStartX = e.clientX;
+    automapDragStartY = e.clientY;
+
+    automapCenterWx -= dx / automapZoom;
+    automapCenterWy += dy / automapZoom;
+    drawAutomapCanvas();
+  });
+
+  window.addEventListener('mouseup', () => {
+    if (isDraggingAutomap) {
+      isDraggingAutomap = false;
+      const c = document.getElementById('localAutomapCanvas');
+      if (c) c.style.cursor = 'grab';
+    }
+  });
+
+  canvas.addEventListener('wheel', e => {
+    e.preventDefault();
+    const rect = canvas.getBoundingClientRect();
+    const mouseSx = e.clientX - rect.left;
+    const mouseSy = e.clientY - rect.top;
+
+    const cursorWx = automapCenterWx + (mouseSx - canvas.width / 2) / automapZoom;
+    const cursorWy = automapCenterWy - (mouseSy - canvas.height / 2) / automapZoom;
+
+    const factor = e.deltaY < 0 ? 1.25 : 0.8;
+    automapZoom = Math.max(0.01, Math.min(8.0, automapZoom * factor));
+
+    automapCenterWx = cursorWx - (mouseSx - canvas.width / 2) / automapZoom;
+    automapCenterWy = cursorWy + (mouseSy - canvas.height / 2) / automapZoom;
+    drawAutomapCanvas();
+  }, { passive: false });
+
+  canvas.addEventListener('touchstart', e => {
+    if (e.touches.length === 1) {
+      isDraggingAutomap = true;
+      automapDragStartX = e.touches[0].clientX;
+      automapDragStartY = e.touches[0].clientY;
+    } else if (e.touches.length === 2) {
+      isDraggingAutomap = false;
+      const dx = e.touches[0].clientX - e.touches[1].clientX;
+      const dy = e.touches[0].clientY - e.touches[1].clientY;
+      automapPinchDist = Math.hypot(dx, dy);
+    }
+  }, { passive: true });
+
+  canvas.addEventListener('touchmove', e => {
+    if (e.touches.length === 1 && isDraggingAutomap) {
+      e.preventDefault();
+      const dx = e.touches[0].clientX - automapDragStartX;
+      const dy = e.touches[0].clientY - automapDragStartY;
+      automapDragStartX = e.touches[0].clientX;
+      automapDragStartY = e.touches[0].clientY;
+
+      automapCenterWx -= dx / automapZoom;
+      automapCenterWy += dy / automapZoom;
+      drawAutomapCanvas();
+    } else if (e.touches.length === 2) {
+      e.preventDefault();
+      const dx = e.touches[0].clientX - e.touches[1].clientX;
+      const dy = e.touches[0].clientY - e.touches[1].clientY;
+      const newDist = Math.hypot(dx, dy);
+      if (automapPinchDist > 5) {
+        const factor = newDist / automapPinchDist;
+        automapZoom = Math.max(0.01, Math.min(8.0, automapZoom * factor));
+        drawAutomapCanvas();
+      }
+      automapPinchDist = newDist;
+    }
+  }, { passive: false });
+
+  canvas.addEventListener('touchend', () => {
+    isDraggingAutomap = false;
+    automapPinchDist = 0;
+  });
+
+  window.addEventListener('resize', () => {
+    drawAutomapCanvas();
+  });
+}
+
+function zoomAutomap(factor) {
+  automapZoom = Math.max(0.01, Math.min(8.0, automapZoom * factor));
+  drawAutomapCanvas();
+}
+
+function fitAllAutomapTiles() {
+  const canvas = document.getElementById('localAutomapCanvas');
+  if (!canvas || automapTiles.size === 0) return;
+
+  let minX = Infinity, maxX = -Infinity;
+  let minY = Infinity, maxY = -Infinity;
+
+  for (const t of automapTiles.values()) {
+    if (t.min_x < minX) minX = t.min_x;
+    if (t.max_x > maxX) maxX = t.max_x;
+    if (t.min_y < minY) minY = t.min_y;
+    if (t.max_y > maxY) maxY = t.max_y;
+  }
+
+  if (minX === Infinity) return;
+
+  automapCenterWx = (minX + maxX) / 2;
+  automapCenterWy = (minY + maxY) / 2;
+
+  const spanX = maxX - minX;
+  const spanY = maxY - minY;
+  const rect = canvas.getBoundingClientRect();
+  const W = rect.width || canvas.width || 600;
+  const H = rect.height || canvas.height || 400;
+
+  const fitZoomX = (W * 0.88) / Math.max(100, spanX);
+  const fitZoomY = (H * 0.88) / Math.max(100, spanY);
+  automapZoom = Math.max(0.02, Math.min(1.2, Math.min(fitZoomX, fitZoomY)));
+
+  automapInitialFitted = true;
+  drawAutomapCanvas();
+}
+
+async function clearAutomapTiles() {
+  if (!confirm('Clear all stitched automap sections for this facility?')) return;
+  await fetch('/api/local_map/clear', { method: 'POST' });
+  automapTiles.clear();
+  automapInitialFitted = false;
+  drawAutomapCanvas();
+  const tc = document.getElementById('automapTileCount');
+  if (tc) tc.innerText = '0';
+  const as = document.getElementById('automapAreaSpan');
+  if (as) as.innerText = 'Cleared. Awaiting new section...';
+}
+
+async function switchAutomapFacility(cellId) {
+  if (!cellId) return;
+  await fetch('/api/local_map/switch', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({cell_id: cellId})
+  });
+  automapTiles.clear();
+  automapInitialFitted = false;
+  await fetchStatus();
+  setTimeout(fitAllAutomapTiles, 100);
+}
+
+function exportAutomapComposite() {
+  if (automapTiles.size === 0) {
+    alert('No automap tiles collected yet to export!');
+    return;
+  }
+
+  let minX = Infinity, maxX = -Infinity;
+  let minY = Infinity, maxY = -Infinity;
+
+  for (const t of automapTiles.values()) {
+    if (t.min_x < minX) minX = t.min_x;
+    if (t.max_x > maxX) maxX = t.max_x;
+    if (t.min_y < minY) minY = t.min_y;
+    if (t.max_y > maxY) maxY = t.max_y;
+  }
+
+  const spanX = maxX - minX;
+  const spanY = maxY - minY;
+
+  let exportScale = 0.5;
+  if (spanX * exportScale > 4096 || spanY * exportScale > 4096) {
+    exportScale = 4096 / Math.max(spanX, spanY);
+  }
+
+  const outW = Math.max(300, Math.floor(spanX * exportScale));
+  const outH = Math.max(300, Math.floor(spanY * exportScale));
+
+  const offCanvas = document.createElement('canvas');
+  offCanvas.width = outW;
+  offCanvas.height = outH;
+  const offCtx = offCanvas.getContext('2d');
+
+  offCtx.fillStyle = '#020904';
+  offCtx.fillRect(0, 0, outW, outH);
+
+  for (const t of automapTiles.values()) {
+    if (t.img && t.img.complete && t.img.naturalWidth > 0) {
+      const tsx = (t.min_x - minX) * exportScale;
+      const tsy = (maxY - t.max_y) * exportScale;
+      const tsw = t.span_x * exportScale;
+      const tsh = t.span_y * exportScale;
+      offCtx.drawImage(t.img, tsx, tsy, tsw, tsh);
+    }
+  }
+
+  const link = document.createElement('a');
+  link.download = `Fallout4_Stitched_Map_${Date.now()}.png`;
+  link.href = offCanvas.toDataURL('image/png');
+  link.click();
+}
+
+function toggleAutomapFullscreen() {
+  const wrap = document.getElementById('localAutomapCanvasWrap');
+  if (!wrap) return;
+  if (!document.fullscreenElement) {
+    wrap.requestFullscreen().catch(() => {});
+  } else {
+    document.exitFullscreen().catch(() => {});
+  }
+}
+
+function drawAutomapCanvas() {
+  const canvas = document.getElementById('localAutomapCanvas');
+  if (!canvas) return;
+  initAutomapEvents();
+
+  const rect = canvas.getBoundingClientRect();
+  if (canvas.width !== Math.floor(rect.width) || canvas.height !== Math.floor(rect.height)) {
+    canvas.width = Math.floor(rect.width);
+    canvas.height = Math.floor(rect.height);
+  }
+
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+
+  // Background
+  ctx.fillStyle = '#020904';
+  ctx.fillRect(0, 0, W, H);
+
+  // 1. Subtle architectural grid lines (every 500 game units = ~7.1 meters)
+  const gridSize = 500 * automapZoom;
+  if (gridSize > 12) {
+    ctx.strokeStyle = 'rgba(34, 255, 85, 0.07)';
+    ctx.lineWidth = 1;
+    const startX = ((W / 2 - automapCenterWx * automapZoom) % gridSize + gridSize) % gridSize;
+    const startY = ((H / 2 + automapCenterWy * automapZoom) % gridSize + gridSize) % gridSize;
+
+    ctx.beginPath();
+    for (let x = startX; x < W; x += gridSize) {
+      ctx.moveTo(x, 0); ctx.lineTo(x, H);
+    }
+    for (let y = startY; y < H; y += gridSize) {
+      ctx.moveTo(0, y); ctx.lineTo(W, y);
+    }
+    ctx.stroke();
+  }
+
+  // 2. Draw all stitched tiles
+  let loadedCount = 0;
+  let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+
+  for (const tile of automapTiles.values()) {
+    if (tile.min_x < minX) minX = tile.min_x;
+    if (tile.max_x > maxX) maxX = tile.max_x;
+    if (tile.min_y < minY) minY = tile.min_y;
+    if (tile.max_y > maxY) maxY = tile.max_y;
+
+    if (tile.img && tile.img.complete && tile.img.naturalWidth > 0) {
+      loadedCount++;
+      const tsx = W / 2 + (tile.min_x - automapCenterWx) * automapZoom;
+      const tsy = H / 2 - (tile.max_y - automapCenterWy) * automapZoom;
+      const tsw = tile.span_x * automapZoom;
+      const tsh = tile.span_y * automapZoom;
+
+      if (tsx + tsw < -50 || tsx > W + 50 || tsy + tsh < -50 || tsy > H + 50) continue;
+
+      ctx.drawImage(tile.img, tsx, tsy, tsw, tsh);
+
+      // Section boundary dashed frame
+      ctx.strokeStyle = 'rgba(34, 255, 85, 0.22)';
+      ctx.setLineDash([4, 6]);
+      ctx.lineWidth = 1;
+      ctx.strokeRect(tsx, tsy, tsw, tsh);
+      ctx.setLineDash([]);
+    }
+  }
+
+  // 3. If no tiles loaded yet, show waiting banner
+  if (loadedCount === 0) {
+    ctx.fillStyle = '#22ff55';
+    ctx.font = '14px Consolas, monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText('📡 AWAITING LOCAL MAP SNAPSHOT FROM FALLOUT 4...', W / 2, H / 2 - 10);
+    ctx.fillStyle = '#88d89e';
+    ctx.font = '12px Consolas, monospace';
+    ctx.fillText('Connected over TCP Port 27000. Snapshots will stitch automatically as you explore!', W / 2, H / 2 + 15);
+    ctx.textAlign = 'left';
+  }
+
+  // 4. Update HUD pill & Scale bar
+  const tc = document.getElementById('automapTileCount');
+  if (tc) tc.innerText = `${loadedCount} ${loadedCount === 1 ? 'section' : 'sections'}`;
+
+  const as = document.getElementById('automapAreaSpan');
+  if (as && minX !== Infinity) {
+    const wm = Math.round((maxX - minX) / 70.0);
+    const hm = Math.round((maxY - minY) / 70.0);
+    as.innerText = `Area: ${wm}m × ${hm}m • Live Stream ACTIVE`;
+  }
+
+  const sb = document.getElementById('automapScaleText');
+  if (sb) {
+    const px10m = Math.round(700 * automapZoom);
+    sb.innerText = `Scale: [ ${px10m} px = 10 meters ]`;
+  }
+}
+
+function setFloorLevel(idx) {
+  activeFloorplanLevel = idx;
+  renderLocalInteriorMap();
+}
+
+function renderLocalInteriorMap() {
+  const container = document.getElementById('localInteriorContent');
+  if (!container) return;
+
+  let loc = null;
+  if (selectedMapLocId) {
+    if (appData?.locations) loc = appData.locations.find(l => l.id === selectedMapLocId);
+    if (!loc && appData?.all_pois) loc = appData.all_pois.find(p => p.id === selectedMapLocId || `poi_${p.refr_fid}` === selectedMapLocId);
+    if (!loc && appData?.floorplans && appData.floorplans[selectedMapLocId]) {
+      const fp = appData.floorplans[selectedMapLocId];
+      loc = { id: selectedMapLocId, name: fp.name, cell_id: fp.cell_id, lore: fp.summary, threat: 'High', enemies: 'Hostiles present', items: [] };
+    }
+  }
+  if (!loc) {
+    loc = appData?.active_location;
+  }
+
+  const comp = appData?.companion || { connected: false, has_local_map: false };
+  const hasLiveMap = comp.connected && comp.has_local_map && comp.local_map;
+
+  let fp = null;
+  if (loc) {
+    if (appData?.floorplans) {
+      fp = appData.floorplans[loc.id] || Object.values(appData.floorplans).find(f => f.cell_id === loc.id || (loc.cell_id && f.cell_id === loc.cell_id) || f.name.toLowerCase() === (loc.name || '').toLowerCase());
+    }
+  }
+
+  if (!loc && !fp && !hasLiveMap) {
+    container.innerHTML = `
+      <div style="text-align:center; padding:50px 20px; color:#9effb5;">
+        <div style="font-size:2rem; margin-bottom:12px;">🏢</div>
+        <div style="font-size:1.1rem; font-weight:bold; margin-bottom:8px;">NO INTERIOR SELECTED</div>
+        <div style="font-size:0.86rem; color:#88d89e; max-width:540px; margin:0 auto 16px auto; line-height:1.5;">
+          Step through any dungeon door in-game (Auto-Door Switch is ON) or tap any building marker on the Commonwealth Map to enter its interior floorplan and local map!
+        </div>
+        <button class="map-mode-btn armed" onclick="setMapMode('world')">🗺️ Return to Commonwealth Map</button>
+      </div>
+    `;
+    return;
+  }
+
+  const facilityName = fp?.name || loc?.name || (hasLiveMap ? 'INTERIOR CELL' : 'UNKNOWN FACILITY');
+  const cellId = fp?.cell_id || loc?.cell_id || loc?.id || 'Interior';
+
+  let liveMapHtml = '';
+  if (!hasLiveMap) {
+    liveMapHtml = `
+      <div style="margin-bottom:14px; padding:9px 12px; background:rgba(255,184,43,0.08); border:1px solid rgba(255,184,43,0.35); border-radius:5px; font-size:0.8rem; color:#ffb82b; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+        <span>📡 <b>Pip-Boy Protocol Stream:</b> Set <i>Gameplay &gt; Pip-Boy App Enabled: ON</i> in Fallout 4 settings to enable real-time engine local map streaming!</span>
+        <button style="padding:3px 9px; font-size:0.74rem; cursor:pointer;" onclick="requestLiveLocalMap()">Probe Connection</button>
+      </div>
+    `;
+  }
+
+  let blueprintHtml = '';
+  if (fp) {
+    let levelBtns = '';
+    if (fp.levels && fp.levels.length > 1) {
+      levelBtns = `
+        <div style="display:flex; gap:6px; margin-bottom:10px; flex-wrap:wrap;">
+          <span style="font-size:0.82rem; color:#9effb5; align-self:center; margin-right:4px;">Floor Levels:</span>
+          ${fp.levels.map((lvl, idx) => `
+            <button style="padding:4px 10px; font-size:0.78rem; font-weight:bold; cursor:pointer; border:1.5px solid ${idx === activeFloorplanLevel ? '#22ff55' : 'var(--pip-green-dim)'}; background:${idx === activeFloorplanLevel ? 'var(--pip-green)' : 'rgba(0,0,0,0.4)'}; color:${idx === activeFloorplanLevel ? '#031005' : 'var(--pip-green)'};" onclick="setFloorLevel(${idx})">
+              ${lvl.level_name}
+            </button>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    const curLevel = fp.levels[activeFloorplanLevel] || fp.levels[0];
+    const levelSvg = curLevel ? `
+      <div class="floorplan-svg-wrap">
+        <svg viewBox="${curLevel.svg_viewbox}" xmlns="http://www.w3.org/2000/svg">
+          ${curLevel.svg_content}
+        </svg>
+      </div>
+    ` : '';
+
+    let stepsHtml = '';
+    if (fp.walkthrough_steps && fp.walkthrough_steps.length > 0) {
+      stepsHtml = `
+        <div style="margin-top:14px;">
+          <div style="font-weight:bold; color:var(--pip-amber); font-size:0.92rem; margin-bottom:10px; display:flex; align-items:center; gap:6px;">
+            <span>🚶 STEP-BY-STEP CLEARANCE WALKTHROUGH</span>
+          </div>
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:10px;">
+            ${fp.walkthrough_steps.map(s => `
+              <div style="background:rgba(6,24,12,0.85); border:1px solid var(--pip-green-dim); border-left:3.5px solid #22ff55; border-radius:5px; padding:10px 12px;">
+                <div style="font-weight:bold; color:#22ff55; font-size:0.86rem; margin-bottom:4px;">
+                  ${s.step}. ${s.title}
+                </div>
+                <div style="color:#d8ffd9; font-size:0.82rem; line-height:1.45;">
+                  ${s.desc}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    blueprintHtml = `
+      <div style="margin-top:10px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <div style="font-weight:bold; color:#22ff55; font-size:0.92rem;">📐 ARCHITECTURAL BLUEPRINT &amp; ROOM SCHEMATICS</div>
+        </div>
+        ${levelBtns}
+        ${levelSvg}
+        ${stepsHtml}
+      </div>
+    `;
+  } else {
+    let itemsHtml = '';
+    if (loc?.items && loc.items.length > 0) {
+      itemsHtml = loc.items.map(renderItemCard).join('');
+    } else {
+      itemsHtml = `<div style="padding:10px; color:#8cd89e; font-size:0.84rem;">ℹ️ Scavenge this interior cell for ammunition, crafting components, and safe pre-war loot!</div>`;
+    }
+    const locksHtml = renderLocksBar(loc?.locks);
+
+    blueprintHtml = `
+      <div style="margin-top:10px;">
+        <div style="margin-bottom:10px; padding:10px 12px; background:rgba(34,255,85,0.06); border-left:3px solid var(--pip-green); font-size:0.86rem; color:#d8ffd9;">
+          📜 <b>Interior Field Notes:</b> ${loc?.lore || 'Interior cell. Connects back to the Commonwealth surface.'}
+        </div>
+        ${locksHtml}
+        <div style="margin-top:10px;">
+          <div style="font-weight:bold; color:var(--pip-amber); font-size:0.88rem; margin-bottom:6px;">🏆 Collectibles &amp; Valuables in this Interior:</div>
+          ${itemsHtml}
+        </div>
+      </div>
+    `;
+  }
+
+  container.innerHTML = `
+    <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1.5px solid var(--pip-green); padding-bottom:8px; margin-bottom:12px; flex-wrap:wrap; gap:8px;">
+      <div>
+        <div style="font-size:1.15rem; font-weight:bold; color:#ffffff; display:flex; align-items:center; gap:8px;">
+          <span>📍 ${facilityName.toUpperCase()}</span>
+          <span class="badge" style="background:rgba(34,255,85,0.18); border:1px solid #22ff55; color:#22ff55; font-size:0.75rem;">${cellId}</span>
+        </div>
+        <div style="font-size:0.8rem; color:#9effb5; margin-top:2px;">
+          ${loc?.threat ? `⚠️ Threat: ${loc.threat} • ` : ''}${loc?.enemies ? `💀 Enemies: ${loc.enemies}` : ''}
+        </div>
+      </div>
+      <button class="map-mode-btn" style="border-color:#ffb82b; color:#ffb82b;" onclick="exitToWorldMap('${loc?.id || ''}')">
+        🚪 Walk Out Door to Commonwealth
+      </button>
+    </div>
+
+    ${liveMapHtml}
+    ${blueprintHtml}
+  `;
+
+  setTimeout(() => {
+    drawAutomapCanvas();
+    if (!automapInitialFitted && automapTiles.size > 0) {
+      fitAllAutomapTiles();
+    }
+  }, 20);
+}
 
 function worldToUV(wx, wy) {
   return {
@@ -1729,6 +2736,32 @@ function drawPipboyMap() {
 
   if (mapLoaded) {
     ctx.drawImage(mapImg, originX, originY, side, side);
+  }
+
+  // 0. Draw Stitched Commonwealth Local Map Overlays (Explored high-res phosphor engine chunks)
+  if (showLocalMapOverlays && outdoorMapTiles.size > 0) {
+    for (const tile of outdoorMapTiles.values()) {
+      if (tile.img && tile.img.complete && tile.img.naturalWidth > 0) {
+        const uv_tl = worldToUV(tile.min_x, tile.max_y);
+        const uv_br = worldToUV(tile.max_x, tile.min_y);
+        const tsx = originX + uv_tl.u * side;
+        const tsy = originY + uv_tl.v * side;
+        const tsw = (uv_br.u - uv_tl.u) * side;
+        const tsh = (uv_br.v - uv_tl.v) * side;
+
+        if (tsx + tsw < -50 || tsx > W + 50 || tsy + tsh < -50 || tsy > H + 50) continue;
+
+        ctx.drawImage(tile.img, tsx, tsy, tsw, tsh);
+
+        if (mapZoom >= 2.2) {
+          ctx.strokeStyle = 'rgba(34, 255, 85, 0.4)';
+          ctx.setLineDash([3, 4]);
+          ctx.lineWidth = 1.0;
+          ctx.strokeRect(tsx, tsy, tsw, tsh);
+          ctx.setLineDash([]);
+        }
+      }
+    }
   }
 
   const labelCandidates = [];
@@ -1966,6 +2999,75 @@ function drawPipboyMap() {
     }
   }
 
+  // 5b. Highlight all 10 Eddie Winter Tapes & Andrew Station bunker when Eddie Winter tab is selected
+  if (currentFilter === 'eddie_winter' && appData?.eddie_winter) {
+    const ew = appData.eddie_winter;
+    for (const tape of ew.tapes) {
+      const uv = worldToUV(tape.x, tape.y);
+      const sx = originX + uv.u * side;
+      const sy = originY + uv.v * side;
+      if (sx < -40 || sx > W + 40 || sy < -40 || sy > H + 40) continue;
+
+      const isCol = tape.collected;
+      const r = isCol ? 6 : 8;
+
+      ctx.strokeStyle = isCol ? '#22ff55' : '#ffb82b';
+      ctx.lineWidth = isCol ? 1.5 : 2.5;
+      ctx.beginPath();
+      ctx.arc(sx, sy, r + 3, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.fillStyle = isCol ? 'rgba(34, 255, 85, 0.45)' : '#ffb82b';
+      ctx.beginPath();
+      ctx.arc(sx, sy, r, 0, Math.PI * 2);
+      ctx.fill();
+
+      labelCandidates.push({
+        id: tape.id,
+        name: tape.title,
+        displayTitle: `${isCol ? '✓ ' : '📼 '}Tape #${tape.number}: ${tape.loc_name}`,
+        sx: sx,
+        sy: sy,
+        color: isCol ? '#a8ffbe' : '#ffe8b3',
+        isSelected: false,
+        priority: 95,
+        kind: 'eddie_tape',
+        raw: tape
+      });
+    }
+
+    if (ew.bunker) {
+      const buv = worldToUV(ew.bunker.x, ew.bunker.y);
+      const bsx = originX + buv.u * side;
+      const bsy = originY + buv.v * side;
+      if (bsx >= -40 && bsx <= W + 40 && bsy >= -40 && bsy <= H + 40) {
+        ctx.strokeStyle = ew.ready ? '#22ff55' : '#ff9500';
+        ctx.lineWidth = 3.0;
+        ctx.beginPath();
+        ctx.arc(bsx, bsy, 12, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.fillStyle = ew.ready ? '#22ff55' : '#ff9500';
+        ctx.beginPath();
+        ctx.arc(bsx, bsy, 7, 0, Math.PI * 2);
+        ctx.fill();
+
+        labelCandidates.push({
+          id: 'eddie_bunker',
+          name: ew.bunker.name,
+          displayTitle: `${ew.ready ? '🗝️ ' : '🔒 '}Eddie's Bunker (Andrew Station)`,
+          sx: bsx,
+          sy: bsy,
+          color: ew.ready ? '#ffffff' : '#ffd599',
+          isSelected: true,
+          priority: 98,
+          kind: 'eddie_bunker',
+          raw: ew.bunker
+        });
+      }
+    }
+  }
+
   // 6. Draw Player position + Radar distance rings (100m, 300m)
   if (appData?.player_coords && appData.player_coords.x !== null) {
     const puv = worldToUV(appData.player_coords.x, appData.player_coords.y);
@@ -2037,6 +3139,7 @@ function drawPipboyMap() {
 
   let anyHovered = false;
   let newActiveKey = null;
+  const isActivelyDragging = (isDraggingMap && dragMoved);
 
   for (const cluster of clusters) {
     const cx = cluster.reduce((sum, m) => sum + m.sx, 0) / cluster.length;
@@ -2054,10 +3157,10 @@ function drawPipboyMap() {
       const pillY = item.sy - 10;
       const pad = 5;
 
-      const isSingleHovered = (!isDraggingMap && mouseMapX !== null && mouseMapY !== null &&
+      const isSingleHovered = (!isActivelyDragging && mouseMapX !== null && mouseMapY !== null &&
         ((mouseMapX >= pillX - pad && mouseMapX <= pillX + pillW + pad &&
           mouseMapY >= pillY - pad && mouseMapY <= pillY + pillH + pad) ||
-         Math.hypot(mouseMapX - item.sx, mouseMapY - item.sy) < 14));
+         Math.hypot(mouseMapX - item.sx, mouseMapY - item.sy) < 16));
 
       if (isSingleHovered) anyHovered = true;
 
@@ -2085,20 +3188,70 @@ function drawPipboyMap() {
     } else {
       // Cluster with multiple markers (Spiderifier)
       const N = cluster.length;
-      const R = Math.max(58, 34 + N * 18);
+      const R = Math.max(62, 36 + N * 20);
       const distToCenter = (mouseMapX !== null && mouseMapY !== null) ? Math.hypot(mouseMapX - cx, mouseMapY - cy) : 999999;
 
+      // 1. Precalculate geometry of all fanned-out exploded pills
+      const pills = [];
+      for (let k = 0; k < N; k++) {
+        const item = cluster[k];
+        const angle = (k / N) * 2 * Math.PI - Math.PI / 2;
+        let fx = cx + Math.cos(angle) * R;
+        let fy = cy + Math.sin(angle) * R;
+
+        ctx.font = 'bold 11px Consolas, monospace';
+        const tw = ctx.measureText(item.displayTitle).width;
+        const pillW = tw + 18;
+        const pillH = 22;
+
+        fx = Math.max(pillW / 2 + 10, Math.min(W - pillW / 2 - 10, fx));
+        fy = Math.max(pillH / 2 + 10, Math.min(H - pillH / 2 - 10, fy));
+
+        const pillX = fx - pillW / 2;
+        const pillY = fy - pillH / 2;
+        pills.push({ item, angle, fx, fy, pillX, pillY, pillW, pillH });
+      }
+
+      // 2. Geometry of collapsed state (top item label + badge)
+      const topItem = cluster[0];
+      ctx.font = topItem.isSelected ? 'bold 12px Consolas, monospace' : '11px Consolas, monospace';
+      const topTw = ctx.measureText(topItem.displayTitle).width;
+      const topPillW = topTw + 12;
+      const topPillH = 18;
+      const topPillX = topItem.sx + 8;
+      const topPillY = topItem.sy - 9;
+      const badgeText = `+${cluster.length - 1} ✦`;
+      ctx.font = 'bold 10px Consolas, monospace';
+      const bw = ctx.measureText(badgeText).width + 10;
+      const bx = topPillX + topPillW + 4;
+      const by = topPillY;
+
+      // 3. Hover detection zones
+      const mouseNearCenter = (mouseMapX !== null && mouseMapY !== null) && (distToCenter < 52);
+      const mouseNearOrigin = (mouseMapX !== null && mouseMapY !== null) &&
+        cluster.some(m => Math.hypot(mouseMapX - m.sx, mouseMapY - m.sy) < 42);
+      const mouseOverCollapsed = (mouseMapX !== null && mouseMapY !== null) &&
+        (mouseMapX >= topPillX - 6 && mouseMapX <= bx + bw + 8 &&
+         mouseMapY >= topPillY - 6 && mouseMapY <= topPillY + topPillH + 6);
+
+      // Mouse is over or near ANY of the exploded pills (with a generous 28px safety halo!)
+      const mouseOverAnyPill = (mouseMapX !== null && mouseMapY !== null) &&
+        pills.some(p => mouseMapX >= p.pillX - 28 && mouseMapX <= p.pillX + p.pillW + 28 &&
+                        mouseMapY >= p.pillY - 28 && mouseMapY <= p.pillY + p.pillH + 28);
+
+      const mouseInsideClusterCircle = (mouseMapX !== null && mouseMapY !== null) && (distToCenter <= R + 55);
+
       let isExploded = false;
-      if (!isDraggingMap && mouseMapX !== null && mouseMapY !== null) {
+      if (!isActivelyDragging) {
         if (activeSpiderClusterKey === clusterKey) {
-          // Already exploded: keep open with generous radius covering center and all fanned-out pills
-          if (distToCenter <= R + 95) {
+          // Already exploded: KEEP OPEN as long as mouse is in the cluster circle, near origins, OR over/near ANY pill!
+          if (mouseInsideClusterCircle || mouseNearOrigin || mouseOverAnyPill) {
             isExploded = true;
             newActiveKey = clusterKey;
           }
         } else if (!newActiveKey) {
-          // Trigger explosion when hovering near the center or any marker in the cluster
-          if (distToCenter < 48 || cluster.some(m => Math.hypot(mouseMapX - m.sx, mouseMapY - m.sy) < 40)) {
+          // Explode when user moves toward center, any marker dot, or the collapsed label/badge
+          if (mouseNearCenter || mouseNearOrigin || mouseOverCollapsed) {
             isExploded = true;
             newActiveKey = clusterKey;
           }
@@ -2118,110 +3271,83 @@ function drawPipboyMap() {
         ctx.setLineDash([]);
         ctx.restore();
 
-        for (let k = 0; k < N; k++) {
-          const item = cluster[k];
-          const angle = (k / N) * 2 * Math.PI - Math.PI / 2;
-          let fx = cx + Math.cos(angle) * R;
-          let fy = cy + Math.sin(angle) * R;
-
-          ctx.font = 'bold 11px Consolas, monospace';
-          const tw = ctx.measureText(item.displayTitle).width;
-          const pillW = tw + 16;
-          const pillH = 22;
-
-          fx = Math.max(pillW / 2 + 10, Math.min(W - pillW / 2 - 10, fx));
-          fy = Math.max(pillH / 2 + 10, Math.min(H - pillH / 2 - 10, fy));
-
-          // Exploded pill position
-          const pillX = fx - pillW / 2;
-          const pillY = fy - pillH / 2;
+        for (const p of pills) {
           const pad = 5;
+          const isThisPillHovered = (!isActivelyDragging && mouseMapX !== null && mouseMapY !== null &&
+            mouseMapX >= p.pillX - pad && mouseMapX <= p.pillX + p.pillW + pad &&
+            mouseMapY >= p.pillY - pad && mouseMapY <= p.pillY + p.pillH + pad);
 
-          const isNodeHovered = (!isDraggingMap && mouseMapX !== null && mouseMapY !== null &&
-            mouseMapX >= pillX - pad && mouseMapX <= pillX + pillW + pad &&
-            mouseMapY >= pillY - pad && mouseMapY <= pillY + pillH + pad);
-
-          if (isNodeHovered) {
+          if (isThisPillHovered) {
             anyHovered = true;
-            newActiveKey = clusterKey; // Keep cluster alive unconditionally while hovering over any pill!
+            newActiveKey = clusterKey; // Unconditionally keep cluster alive while hovering on any pill!
           }
 
           // Spider connecting line
           ctx.save();
-          ctx.strokeStyle = isNodeHovered ? '#ffffff' : (item.color || '#22ff55');
-          ctx.lineWidth = isNodeHovered ? 2.4 : 1.4;
-          ctx.setLineDash(isNodeHovered ? [] : [3, 3]);
+          ctx.strokeStyle = isThisPillHovered ? '#ffffff' : (p.item.color || '#22ff55');
+          ctx.lineWidth = isThisPillHovered ? 2.5 : 1.4;
+          ctx.setLineDash(isThisPillHovered ? [] : [3, 3]);
           ctx.beginPath();
-          ctx.moveTo(item.sx, item.sy);
-          ctx.lineTo(fx, fy);
+          ctx.moveTo(p.item.sx, p.item.sy);
+          ctx.lineTo(p.fx, p.fy);
           ctx.stroke();
           ctx.restore();
 
           // Origin anchor dot
-          ctx.fillStyle = isNodeHovered ? '#ffffff' : item.color;
+          ctx.fillStyle = isThisPillHovered ? '#ffffff' : p.item.color;
           ctx.beginPath();
-          ctx.arc(item.sx, item.sy, isNodeHovered ? 4.5 : 3, 0, Math.PI * 2);
+          ctx.arc(p.item.sx, p.item.sy, isThisPillHovered ? 4.8 : 3.2, 0, Math.PI * 2);
           ctx.fill();
 
           // Draw the full text box (pill)
           drawPill(
             ctx,
-            pillX,
-            pillY,
-            pillW,
-            pillH,
-            isNodeHovered ? 'rgba(10, 48, 22, 0.98)' : 'rgba(3, 16, 7, 0.92)',
-            isNodeHovered ? '#ffffff' : (item.isSelected ? '#ffffff' : item.color),
-            isNodeHovered ? 2.4 : (item.isSelected ? 2 : 1.2)
+            p.pillX,
+            p.pillY,
+            p.pillW,
+            p.pillH,
+            isThisPillHovered ? 'rgba(10, 52, 24, 0.98)' : 'rgba(3, 16, 7, 0.92)',
+            isThisPillHovered ? '#ffffff' : (p.item.isSelected ? '#ffffff' : p.item.color),
+            isThisPillHovered ? 2.5 : (p.item.isSelected ? 2 : 1.2)
           );
 
-          ctx.fillStyle = isNodeHovered ? '#ffffff' : item.color;
-          ctx.fillText(item.displayTitle, pillX + 8, pillY + 15);
+          ctx.fillStyle = isThisPillHovered ? '#ffffff' : p.item.color;
+          ctx.fillText(p.item.displayTitle, p.pillX + 8, p.pillY + 15);
 
           hoveredSpiderItems.push({
-            item: item,
-            x: pillX,
-            y: pillY,
-            w: pillW,
-            h: pillH
+            item: p.item,
+            x: p.pillX,
+            y: p.pillY,
+            w: p.pillW,
+            h: p.pillH
           });
         }
 
       } else {
         // 💤 CROWDED BUT NOT HOVERED
-        const topItem = cluster[0];
-        ctx.font = topItem.isSelected ? 'bold 12px Consolas, monospace' : '11px Consolas, monospace';
-        const tw = ctx.measureText(topItem.displayTitle).width;
-        const pillW = tw + 12;
-        const pillH = 18;
-        const pillX = topItem.sx + 8;
-        const pillY = topItem.sy - 9;
+        if (mouseOverCollapsed) anyHovered = true;
 
-        drawPill(ctx, pillX, pillY, pillW, pillH, 'rgba(2, 14, 6, 0.90)', topItem.isSelected ? '#ffffff' : (topItem.color || 'rgba(34, 255, 85, 0.4)'), topItem.isSelected ? 2 : 1);
+        drawPill(ctx, topPillX, topPillY, topPillW, topPillH, 'rgba(2, 14, 6, 0.90)', topItem.isSelected ? '#ffffff' : (topItem.color || 'rgba(34, 255, 85, 0.4)'), topItem.isSelected ? 2 : 1);
         ctx.fillStyle = topItem.isSelected ? '#ffffff' : topItem.color;
-        ctx.fillText(topItem.displayTitle, pillX + 6, pillY + 13);
+        ctx.fillText(topItem.displayTitle, topPillX + 6, topPillY + 13);
 
-        const badgeText = `+${cluster.length - 1} ✦`;
-        ctx.font = 'bold 10px Consolas, monospace';
-        const bw = ctx.measureText(badgeText).width + 10;
-        const bx = pillX + pillW + 4;
-        const by = pillY;
-
-        const isBadgeHovered = (!isDraggingMap && mouseMapX !== null && mouseMapY !== null &&
-          mouseMapX >= bx - 3 && mouseMapX <= bx + bw + 3 &&
-          mouseMapY >= by - 3 && mouseMapY <= by + pillH + 3);
-
-        if (isBadgeHovered) anyHovered = true;
-
-        drawPill(ctx, bx, by, bw, pillH, isBadgeHovered ? 'rgba(255, 184, 43, 0.40)' : 'rgba(255, 184, 43, 0.20)', 'rgba(255, 184, 43, 0.85)', isBadgeHovered ? 2 : 1);
+        drawPill(ctx, bx, by, bw, topPillH, mouseOverCollapsed ? 'rgba(255, 184, 43, 0.40)' : 'rgba(255, 184, 43, 0.20)', 'rgba(255, 184, 43, 0.85)', mouseOverCollapsed ? 2 : 1);
         ctx.fillStyle = '#ffb82b';
         ctx.fillText(badgeText, bx + 5, by + 12);
+
+        hoveredSpiderItems.push({
+          item: topItem,
+          x: topPillX,
+          y: topPillY,
+          w: topPillW + 4 + bw,
+          h: topPillH
+        });
       }
     }
   }
 
   activeSpiderClusterKey = newActiveKey;
-  canvas.style.cursor = isDraggingMap ? 'grabbing' : (anyHovered ? 'pointer' : 'grab');
+  canvas.style.cursor = isActivelyDragging ? 'grabbing' : (anyHovered ? 'pointer' : 'grab');
 }
 
 function initMapInteractions() {
@@ -2232,18 +3358,38 @@ function initMapInteractions() {
   let startPinchDist = 0;
   let startPinchZoom = 1.0;
 
+  let clickedSpiderPill = null;
+
   function onPointerDown(x, y) {
     if (isPinching) return;
     isDraggingMap = true;
     dragMoved = false;
     dragStartX = x;
     dragStartY = y;
+
+    const rect = canvas.getBoundingClientRect();
+    const cx = (x - rect.left) * (canvas.width / rect.width);
+    const cy = (y - rect.top) * (canvas.height / rect.height);
+
+    clickedSpiderPill = null;
+    if (hoveredSpiderItems && hoveredSpiderItems.length > 0) {
+      for (const sp of hoveredSpiderItems) {
+        const pad = 6;
+        if (cx >= sp.x - pad && cx <= sp.x + sp.w + pad && cy >= sp.y - pad && cy <= sp.y + sp.h + pad) {
+          clickedSpiderPill = sp;
+          break;
+        }
+      }
+    }
   }
   function onPointerMove(x, y) {
     if (isPinching || !isDraggingMap) return;
     const dx = x - dragStartX;
     const dy = y - dragStartY;
-    if (Math.hypot(dx, dy) > 5) dragMoved = true;
+    if (Math.hypot(dx, dy) > 5) {
+      dragMoved = true;
+      clickedSpiderPill = null;
+    }
     const side = Math.min(canvas.width, canvas.height) * mapZoom;
     mapCenterU = Math.max(0.0, Math.min(1.0, mapCenterU - dx / side));
     mapCenterV = Math.max(0.0, Math.min(1.0, mapCenterV - dy / side));
@@ -2254,24 +3400,36 @@ function initMapInteractions() {
   function onPointerUp(x, y) {
     if (isPinching) return;
     if (!isDraggingMap) return;
+    const wasDragging = dragMoved;
     isDraggingMap = false;
-    if (!dragMoved && appData) {
+    dragMoved = false;
+
+    if (!wasDragging && appData) {
       const rect = canvas.getBoundingClientRect();
-      const cx = x - rect.left;
-      const cy = y - rect.top;
+      const cx = (x - rect.left) * (canvas.width / rect.width);
+      const cy = (y - rect.top) * (canvas.height / rect.height);
 
       // Check if user clicked on one of the exploded/spiderified items first!
-      if (hoveredSpiderItems && hoveredSpiderItems.length > 0) {
+      let targetItem = clickedSpiderPill ? clickedSpiderPill.item : null;
+      if (!targetItem && hoveredSpiderItems && hoveredSpiderItems.length > 0) {
         for (const sp of hoveredSpiderItems) {
-          const pad = 5;
+          const pad = 6;
           if (cx >= sp.x - pad && cx <= sp.x + sp.w + pad && cy >= sp.y - pad && cy <= sp.y + sp.h + pad) {
-            if (sp.item.id && sp.item.id !== 'player') {
-              selectedMapLocId = sp.item.id;
-              renderActiveDungeon();
-              drawPipboyMap();
-              return;
-            }
+            targetItem = sp.item;
+            break;
           }
+        }
+      }
+
+      if (targetItem) {
+        if (targetItem.id === 'player') {
+          centerOnPlayer(3.2);
+          return;
+        } else if (targetItem.id) {
+          selectedMapLocId = targetItem.id;
+          renderActiveDungeon();
+          drawPipboyMap();
+          return;
         }
       }
 
@@ -2312,6 +3470,21 @@ function initMapInteractions() {
         }
       }
 
+      // Check settlements
+      if (!bestLoc && appData.settlements) {
+        for (const st of appData.settlements) {
+          if (!st.owned && !showAllSettlements) continue;
+          const uv = worldToUV(st.x, st.y);
+          const sx = originX + uv.u * side;
+          const sy = originY + uv.v * side;
+          const d = Math.hypot(cx - sx, cy - sy);
+          if (d < bestDist) {
+            bestDist = d;
+            bestLoc = st;
+          }
+        }
+      }
+
       // 2. Check all 314 POIs
       if (!bestLoc && appData.all_pois) {
         for (const poi of appData.all_pois) {
@@ -2328,7 +3501,7 @@ function initMapInteractions() {
       }
 
       if (bestLoc) {
-        selectedMapLocId = bestLoc.id;
+        selectedMapLocId = bestLoc.id || bestLoc.name;
         renderActiveDungeon();
         drawPipboyMap();
       }
@@ -2338,9 +3511,9 @@ function initMapInteractions() {
   canvas.addEventListener('mousedown', e => onPointerDown(e.clientX, e.clientY));
   canvas.addEventListener('mousemove', e => {
     const rect = canvas.getBoundingClientRect();
-    mouseMapX = e.clientX - rect.left;
-    mouseMapY = e.clientY - rect.top;
-    if (!isDraggingMap) {
+    mouseMapX = (e.clientX - rect.left) * (canvas.width / rect.width);
+    mouseMapY = (e.clientY - rect.top) * (canvas.height / rect.height);
+    if (!isDraggingMap || !dragMoved) {
       drawPipboyMap();
     }
   });
@@ -2418,45 +3591,104 @@ function initMapInteractions() {
     zoomMap(e.deltaY < 0 ? 1.2 : 0.83);
   }, {passive: false});
 }
-window.addEventListener('DOMContentLoaded', initMapInteractions);
+window.addEventListener('DOMContentLoaded', () => {
+  initMapInteractions();
+  updateVoiceUI();
+});
 window.addEventListener('resize', drawPipboyMap);
 
-function enableTabletAudio() {
+function initAudioContextOnUserGesture() {
   try {
     const AudioContext = window.AudioContext || window.webkitAudioContext;
-    if (!audioCtx) {
-      audioCtx = new AudioContext();
-    }
-    if (audioCtx.state === 'suspended') {
-      audioCtx.resume();
-    }
-    const osc = audioCtx.createOscillator();
-    const gain = audioCtx.createGain();
-    gain.gain.value = 0.0001;
-    osc.connect(gain);
-    gain.connect(audioCtx.destination);
-    osc.start();
+    if (!audioCtx) audioCtx = new AudioContext();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+  } catch (e) {}
+}
 
-    if ('wakeLock' in navigator) {
-      navigator.wakeLock.request('screen').then(wl => { wakeLock = wl; }).catch(() => {});
-    }
-    if ('Notification' in window && Notification.permission === 'default') {
-      Notification.requestPermission();
-    }
+function updateVoiceUI() {
+  const isVoiceOn = voiceAlertsEnabled && !chimeOnlyEnabled;
 
-    audioArmed = true;
-    const btn = document.getElementById('btnArmAudio');
-    btn.className = 'armed';
-    btn.innerText = '🔊 Audio & Voice ACTIVE (Ready!)';
-
-    playPipBoyChime();
-    speakSwedish('Pip-Boy radar activated. Nearest locations are now displayed at the top.');
-  } catch (e) {
-    alert('Could not initialize audio: ' + e);
+  const hBtn = document.getElementById('headerVoiceToggle');
+  const hIcon = document.getElementById('headerVoiceIcon');
+  const hText = document.getElementById('headerVoiceText');
+  if (hBtn) {
+    hBtn.className = voiceAlertsEnabled ? 'voice-badge-btn on' : 'voice-badge-btn off';
   }
+  if (hIcon) hIcon.textContent = voiceAlertsEnabled ? (chimeOnlyEnabled ? '🔔' : '🔊') : '🔇';
+  if (hText) hText.textContent = voiceAlertsEnabled ? (chimeOnlyEnabled ? 'Chime Only' : 'Voice: ON') : 'Voice: MUTED';
+
+  const card = document.getElementById('voiceControlCard');
+  if (card) {
+    card.className = voiceAlertsEnabled ? 'voice-control-card' : 'voice-control-card muted';
+  }
+  const btn = document.getElementById('btnVoiceToggle');
+  const bIcon = document.getElementById('btnVoiceIcon');
+  const bText = document.getElementById('btnVoiceText');
+  if (btn) {
+    btn.className = voiceAlertsEnabled ? 'voice-badge-btn on' : 'voice-badge-btn off';
+  }
+  if (bIcon) bIcon.textContent = voiceAlertsEnabled ? (chimeOnlyEnabled ? '🔔' : '🔊') : '🔇';
+  if (bText) {
+    bText.textContent = voiceAlertsEnabled
+      ? (chimeOnlyEnabled ? 'Dungeon Alert: CHIME ONLY (Voice Muted)' : 'Dungeon Voice: ACTIVE / ON (Talking)')
+      : 'Dungeon Voice: MUTED / OFF (Silent)';
+  }
+
+  const slider = document.getElementById('voiceVolSlider');
+  if (slider) slider.value = voiceVolume;
+  const volDisp = document.getElementById('voiceVolDisplay');
+  if (volDisp) volDisp.textContent = Math.round(voiceVolume * 100) + '%';
+
+  const chkChime = document.getElementById('chkChimeOnly');
+  if (chkChime) chkChime.checked = chimeOnlyEnabled;
+}
+
+function toggleVoiceAlerts() {
+  initAudioContextOnUserGesture();
+  voiceAlertsEnabled = !voiceAlertsEnabled;
+  audioArmed = voiceAlertsEnabled;
+  try {
+    localStorage.setItem('pipboy_voice_alerts', voiceAlertsEnabled ? '1' : '0');
+  } catch (e) {}
+  if (!voiceAlertsEnabled) {
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+    }
+  } else {
+    playPipBoyChime();
+    if (!chimeOnlyEnabled) {
+      speakSwedish('Voice alerts enabled', true);
+    }
+  }
+  updateVoiceUI();
+}
+
+function toggleChimeOnly(val) {
+  chimeOnlyEnabled = !!val;
+  try {
+    localStorage.setItem('pipboy_chime_only', chimeOnlyEnabled ? '1' : '0');
+  } catch (e) {}
+  if (chimeOnlyEnabled && 'speechSynthesis' in window) {
+    window.speechSynthesis.cancel();
+  }
+  updateVoiceUI();
+}
+
+function updateVoiceVolume(val) {
+  voiceVolume = parseFloat(val) || 0.30;
+  try {
+    localStorage.setItem('pipboy_voice_volume', voiceVolume.toString());
+  } catch (e) {}
+  const volDisp = document.getElementById('voiceVolDisplay');
+  if (volDisp) volDisp.textContent = Math.round(voiceVolume * 100) + '%';
+}
+
+function enableTabletAudio() {
+  toggleVoiceAlerts();
 }
 
 function playPipBoyChime() {
+  initAudioContextOnUserGesture();
   if (!audioCtx) return;
   try {
     const now = audioCtx.currentTime;
@@ -2466,7 +3698,7 @@ function playPipBoyChime() {
       const gain = audioCtx.createGain();
       osc.type = 'triangle';
       osc.frequency.setValueAtTime(freq, now + idx * 0.11);
-      gain.gain.setValueAtTime(0.22, now + idx * 0.11);
+      gain.gain.setValueAtTime(0.18 * voiceVolume, now + idx * 0.11);
       gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.11 + 0.35);
       osc.connect(gain);
       gain.connect(audioCtx.destination);
@@ -2476,15 +3708,38 @@ function playPipBoyChime() {
   } catch (e) {}
 }
 
-function speakSwedish(text) {
+function speakSwedish(text, force = false) {
   if (!('speechSynthesis' in window)) return;
+  // If voice is muted or chime only is selected, silence immediately unless explicitly forced by button click
+  if (!force && (!voiceAlertsEnabled || chimeOnlyEnabled)) {
+    window.speechSynthesis.cancel();
+    return;
+  }
   try {
     window.speechSynthesis.cancel();
     const utter = new SpeechSynthesisUtterance(text);
     utter.lang = 'en-US';
-    utter.rate = 1.02;
+    utter.volume = Math.max(0.05, Math.min(1.0, voiceVolume));
+    utter.rate = 0.96; // Calmer, less frantic
+
+    const voices = window.speechSynthesis.getVoices();
+    if (voices && voices.length > 0) {
+      const preferred = voices.find(v => v.lang.startsWith('en') && (v.name.includes('Natural') || v.name.includes('Online') || v.name.includes('Google') || v.name.includes('David') || v.name.includes('George')));
+      if (preferred) utter.voice = preferred;
+    }
+
     window.speechSynthesis.speak(utter);
   } catch (e) {}
+}
+
+async function simulateAlert(locId) {
+  initAudioContextOnUserGesture();
+  await fetch('/api/simulate', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({loc_id: locId || null})
+  });
+  await fetchStatus();
 }
 
 function badgeForType(t) {
@@ -2492,6 +3747,7 @@ function badgeForType(t) {
   if (t === 'magazine') return '<span class="badge badge-magazine">Magazine</span>';
   if (t === 'unique') return '<span class="badge badge-unique">Unique Weapon/Gear</span>';
   if (t === 'power_armor') return '<span class="badge badge-power_armor">Power Armor</span>';
+  if (t === 'holotape') return '<span class="badge" style="background:#ffb82b22; border:1px solid #ffb82b; color:#ffb82b;">📼 Eddie Winter Holotape</span>';
   return '<span class="badge badge-special">Bonus</span>';
 }
 
@@ -2531,18 +3787,6 @@ async function toggleCollectible(itemId) {
   await fetchStatus();
 }
 
-async function simulateAlert(locId) {
-  if (!audioArmed) {
-    enableTabletAudio();
-  }
-  await fetch('/api/simulate', {
-    method: 'POST',
-    headers: {'Content-Type': 'application/json'},
-    body: JSON.stringify({loc_id: locId || null})
-  });
-  await fetchStatus();
-}
-
 async function saveSettings() {
   const ntfy_enabled = document.getElementById('chkNtfy').checked;
   const ntfy_topic = document.getElementById('txtNtfyTopic').value.trim();
@@ -2568,6 +3812,7 @@ function setFilter(f) {
     'poi_lore': 'tabPoiLore',
     'locks': 'tabLocks',
     'bobblehead': 'tabBobble',
+    'eddie_winter': 'tabEddieWinter',
     'all': 'tabAll'
   };
   Object.keys(tabs).forEach(k => {
@@ -2668,7 +3913,7 @@ function readPoiLore(locId) {
       parts.push(`There are ${uncol.length} valuable items to collect here.`);
     }
   }
-  speakSwedish(parts.join('. '));
+  speakSwedish(parts.join('. '), true);
 }
 
 function renderActiveDungeon() {
@@ -2712,13 +3957,13 @@ function renderActiveDungeon() {
 
   const hasFloorplan = (appData?.floorplans && (appData.floorplans[loc.id] || Object.values(appData.floorplans).find(f => f.cell_id === loc.id || f.name.toLowerCase() === (loc.name || '').toLowerCase()))) ? true : false;
   const fpTargetId = hasFloorplan ? (appData.floorplans[loc.id] ? loc.id : Object.keys(appData.floorplans).find(k => appData.floorplans[k].cell_id === loc.id || appData.floorplans[k].name.toLowerCase() === (loc.name || '').toLowerCase())) : null;
-  const fpBtn = hasFloorplan ? `<button style="padding:4px 10px; font-size:0.75rem; border-color:#22ff55; color:#ffffff; background:rgba(34,255,85,0.22); font-weight:bold; cursor:pointer;" onclick="openFloorplanModal('${fpTargetId}')">📐 View Blueprint</button>` : '';
+  const enterInteriorBtn = `<button style="padding:4px 10px; font-size:0.75rem; border-color:#00e5ff; color:#b3f7ff; background:rgba(0,229,255,0.18); font-weight:bold; cursor:pointer;" onclick="enterInteriorFromWorld('${fpTargetId || loc.id}')">🏢 Enter Interior Map &amp; Blueprint</button>`;
 
   regionEl.innerHTML = `
     <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
       ${catBadge} ${threatBadge} ${enemyBadge}
       <button style="padding:4px 9px; font-size:0.75rem; margin-left:4px;" onclick="readPoiLore('${loc.id}')">🔊 Read Field Guide</button>
-      ${fpBtn}
+      ${enterInteriorBtn}
     </div>
   `;
 
@@ -2800,10 +4045,157 @@ function renderActiveDungeon() {
   container.innerHTML = floorplanBanner + advHtml + loreHtml + itemsHtml + locksHtml;
 }
 
+function speakEddieTape(num) {
+  if (!appData || !appData.eddie_winter) return;
+  const t = appData.eddie_winter.tapes.find(x => x.number === num);
+  if (!t) return;
+  speakSwedish(`Eddie Winter Holotape ${t.number} at ${t.loc_name}. ${t.where}`, true);
+}
+
+function renderEddieWinterSection() {
+  if (!appData || !appData.eddie_winter) return;
+  const ew = appData.eddie_winter;
+  const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+  const listEl = document.getElementById('locationsList');
+
+  const progressPct = Math.round((ew.collected_count / ew.total_count) * 100);
+
+  const keypadSlots = ew.tapes.map(t => {
+    if (t.collected) {
+      return `
+        <div style="flex:1; min-width:48px; background:rgba(255,184,43,0.18); border:1.5px solid #ffb82b; border-radius:4px; padding:6px 2px; text-align:center;">
+          <div style="font-size:0.65rem; color:#ffe8b3;">TAPE ${t.number}</div>
+          <div style="font-size:1.05rem; font-weight:bold; color:#ffffff;">✓ CODE</div>
+          <div style="font-size:0.62rem; color:#a8ffbe;">DECIPHERED</div>
+        </div>
+      `;
+    } else {
+      return `
+        <div style="flex:1; min-width:48px; background:rgba(20,20,20,0.5); border:1px dashed #666; border-radius:4px; padding:6px 2px; text-align:center; opacity:0.65;">
+          <div style="font-size:0.65rem; color:#888;">TAPE ${t.number}</div>
+          <div style="font-size:1.05rem; font-weight:bold; color:#aaa;">🔒 [ ? ]</div>
+          <div style="font-size:0.62rem; color:#ff7777;">LOCKED</div>
+        </div>
+      `;
+    }
+  }).join('');
+
+  const bunker = ew.bunker;
+  const bunkerDistBadge = (bunker && bunker.dist_m !== null && bunker.dist_m !== undefined)
+    ? `<span class="dist-pill" style="border-color:${bunker.ready ? '#22ff55' : '#ff9500'}; color:#ffffff;">🧭 ${bunker.dist_m} m ${bunker.direction || ''}</span>`
+    : '';
+
+  const bunkerCard = `
+    <div style="border:2px solid ${bunker.ready ? '#22ff55' : '#ff9500'}; border-radius:8px; padding:14px; background:rgba(25,18,6,0.85); box-shadow:0 0 14px ${bunker.ready ? 'rgba(34,255,85,0.25)' : 'rgba(255,149,0,0.2)'}; margin-bottom:14px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <div>
+          <div style="font-size:1.15rem; font-weight:bold; color:${bunker.ready ? '#22ff55' : '#ffb82b'};">
+            ${bunker.ready ? '🗝️ READY TO BREACH: ' : '🔒 DESTINATION: '} ${bunker.name}
+          </div>
+          <div style="font-size:0.83rem; color:#ffe8b3; margin-top:3px;">
+            📍 Andrew Station (Subway Tunnels Sub-Level) • Target: Mob Boss <b>Eddie Winter</b>
+          </div>
+        </div>
+        <div style="display:flex; gap:8px; align-items:center;">
+          ${bunkerDistBadge}
+          <button style="padding:6px 12px; font-size:0.82rem; border-color:#ffb82b; color:#ffe8b3; background:rgba(255,184,43,0.18);" onclick="centerOnCoords(${bunker.x}, ${bunker.y}, 3.8)">🗺️ Center Andrew Station</button>
+        </div>
+      </div>
+      <div style="margin-top:10px; padding:9px 12px; background:rgba(0,0,0,0.35); border-left:3px solid ${bunker.ready ? '#22ff55' : '#ff9500'}; border-radius:4px; font-size:0.84rem; line-height:1.45; color:#f0f0f0;">
+        <b>Status:</b> ${bunker.ready ? '<span style="color:#22ff55; font-weight:bold;">All 10 holotapes acquired! The keypad cipher code is complete. You can now unlock the bunker blast door in Andrew Station and confront Eddie Winter!</span>' : `<span style="color:#ffb82b;">Bunker keypad locked. Requires all 10 holotapes (${ew.collected_count}/10 gathered, ${10 - ew.collected_count} remaining).</span>`}
+        <div style="margin-top:6px; color:#c6ffd0;">
+          🎁 <b>Mission Rewards:</b> Unique Weapon <b>Eddie\'s Peace</b> (.44 Revolver with +50% limb damage) &amp; Nick Valentine Companion Perk <b>Close to Metal</b> (+1 terminal guess, 50% faster lockout cooldown).
+        </div>
+      </div>
+    </div>
+  `;
+
+  const filteredTapes = ew.tapes.filter(t => {
+    if (!q) return true;
+    return (t.title + ' ' + t.loc_name + ' ' + t.where).toLowerCase().includes(q);
+  });
+
+  const tapesHtml = filteredTapes.map(t => {
+    const isCol = t.collected;
+    const colClass = isCol ? 'item-card collected' : 'item-card';
+    const checkMark = isCol ? '✓' : '';
+    const distBadge = (t.dist_m !== null && t.dist_m !== undefined)
+      ? `<span class="dist-pill" style="font-size:0.75rem; padding:2px 7px;">🧭 ${t.dist_m} m ${t.direction || ''}</span>`
+      : '';
+
+    return `
+      <div class="${colClass}" style="border:1.5px solid ${isCol ? 'var(--pip-green-dim)' : '#ffb82b'}; border-radius:6px; padding:12px; background:rgba(18,14,4,0.7); margin-bottom:8px; display:flex; gap:12px; align-items:flex-start; ${isCol ? 'opacity:0.6;' : ''}">
+        <div class="check-box" style="margin-top:4px; border-color:${isCol ? 'var(--pip-green)' : '#ffb82b'}; color:${isCol ? 'var(--pip-green)' : '#ffb82b'}; cursor:pointer;" onclick="toggleCollectible('${t.id}')">${checkMark}</div>
+        <div style="flex:1;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+            <div style="font-size:1.0rem; font-weight:bold; color:${isCol ? '#a8ffbe' : '#ffe8b3'};">
+              📼 ${t.title} <span style="font-size:0.80rem; font-weight:normal; color:#ffb82b; margin-left:6px;">[Digit Code #${t.number}]</span>
+            </div>
+            <div style="display:flex; gap:6px; align-items:center;">
+              ${distBadge}
+              <button style="padding:4px 9px; font-size:0.76rem; border-color:#ffb82b; color:#ffe8b3;" onclick="centerOnCoords(${t.x}, ${t.y}, 4.0)">🗺️ Show on Map</button>
+              <button style="padding:4px 9px; font-size:0.76rem;" onclick="speakEddieTape(${t.number})">🔊 Read Aloud</button>
+            </div>
+          </div>
+          <div style="font-size:0.86rem; color:#ffb82b; margin-top:3px; font-weight:bold;">
+            📍 Precinct / Station: ${t.loc_name}
+          </div>
+          <div style="font-size:0.82rem; color:#e0e0e0; margin-top:4px; line-height:1.4; padding:6px 8px; background:rgba(0,0,0,0.3); border-left:2px solid ${isCol ? 'var(--pip-green)' : '#ffb82b'}; border-radius:2px;">
+            🔍 <b>Exact Spot:</b> ${t.where}
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  listEl.innerHTML = `
+    <div style="border:2px solid #ffb82b; border-radius:8px; padding:14px; background:rgba(28,20,6,0.9); margin-bottom:14px; box-shadow:0 0 12px rgba(255,184,43,0.2);">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <div>
+          <div style="font-size:1.18rem; font-weight:bold; color:#ffb82b; letter-spacing:1px;">
+            📁 CASE FILE: OPERATION LONG TIME COMING (NICK VALENTINE)
+          </div>
+          <div style="font-size:0.83rem; color:#ffe8b3; margin-top:3px;">
+            Target: <b>Eddie Winter</b> • Pre-War Boston Mob Kingpin • Status: Hidden in Andrew Station Bunker
+          </div>
+        </div>
+        <div style="font-size:1.0rem; font-weight:bold; color:#ffe8b3; padding:4px 10px; background:rgba(255,184,43,0.18); border:1px solid #ffb82b; border-radius:4px;">
+          Tapes: ${ew.collected_count} / ${ew.total_count} (${progressPct}%)
+        </div>
+      </div>
+      <div style="margin-top:10px; font-size:0.84rem; line-height:1.45; color:#f5f0e1;">
+        Before the Great War, detective Nick Valentine (the human original) pursued notorious gangster Eddie Winter. Winter struck a deal, became a ghoul intentionally before the bombs fell, and sealed himself inside a subterranean concrete fallout shelter beneath Andrew Station. The Commonwealth police precincts confiscated 10 audio holotapes containing numerical cipher fragments for his bunker blast door keypad. Reconstruct all 10 code fragments to bring Eddie Winter to justice.
+      </div>
+
+      <div style="margin-top:12px;">
+        <div style="font-size:0.76rem; color:#ffe8b3; margin-bottom:5px; font-weight:bold; letter-spacing:0.5px;">
+          🔢 10-DIGIT BUNKER KEYPAD CODE CIPHER:
+        </div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          ${keypadSlots}
+        </div>
+      </div>
+    </div>
+
+    ${bunkerCard}
+
+    <div style="font-size:0.92rem; font-weight:bold; color:#ffb82b; margin:12px 0 8px 0; letter-spacing:0.5px;">
+      📼 POLICE PRECINCT EVIDENCE LOCKERS &amp; HOLOTAPE REPOSITORIES (10 LOCATIONS)
+    </div>
+    ${tapesHtml}
+  `;
+}
+
 function renderLocationsList() {
   if (!appData) return;
   const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
   const listEl = document.getElementById('locationsList');
+
+  // Special mode: Eddie Winter Case File tab
+  if (currentFilter === 'eddie_winter') {
+    renderEddieWinterSection();
+    return;
+  }
 
   // Special mode: Unmarked Secrets tab
   if (currentFilter === 'unmarked_secrets') {
@@ -2827,7 +4219,7 @@ function renderLocationsList() {
             <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
               ${distBadge}
               <button style="padding:5px 9px; font-size:0.76rem; border-color:#00e5ff; color:#a6f5ff;" onclick="centerOnCoords(${s.x}, ${s.y}, 3.5); selectedMapLocId='${s.id}'; renderActiveDungeon();">🗺️ Show on Map</button>
-              <button style="padding:5px 9px; font-size:0.76rem;" onclick="speakSwedish('${s.name.replace("'", "")}. ${s.secret_loot.replace("'", "")}')">🔊 Read Aloud</button>
+              <button style="padding:5px 9px; font-size:0.76rem;" onclick="speakSwedish('${s.name.replace("'", "")}. ${s.secret_loot.replace("'", "")}', true)">🔊 Read Aloud</button>
             </div>
           </div>
           <div style="margin-top:8px; padding:8px 10px; background:rgba(0,229,255,0.08); border-left:3px solid #00e5ff; border-radius:3px; font-size:0.83rem; line-height:1.4; color:#ffffff;">
@@ -3150,6 +4542,11 @@ async function fetchStatus() {
     document.getElementById('totalProgress').innerText =
       `Collected (${data.stats.character}): ${data.stats.total_collected} / ${data.stats.total_items}`;
 
+    if (data.eddie_winter) {
+      const ewEl = document.getElementById('eddieTabCount');
+      if (ewEl) ewEl.innerText = `${data.eddie_winter.collected_count}/${data.eddie_winter.total_count}`;
+    }
+
     if (!hasCenteredInitially && data.player_coords && data.player_coords.x !== null) {
       hasCenteredInitially = true;
       centerOnPlayer(2.8);
@@ -3164,10 +4561,109 @@ async function fetchStatus() {
       lastSeenEventId = data.event_counter;
       selectedMapLocId = null;
       const alertObj = data.last_alert;
-      playPipBoyChime();
-      speakSwedish(alertObj.speech_text);
+      if (voiceAlertsEnabled || chimeOnlyEnabled) {
+        playPipBoyChime();
+      }
+      if (voiceAlertsEnabled && !chimeOnlyEnabled) {
+        speakSwedish(alertObj.speech_text, false);
+      }
       if ('Notification' in window && Notification.permission === 'granted') {
         new Notification(`☢️ ${alertObj.location_name}`, { body: alertObj.speech_text });
+      }
+    }
+
+    if (data.companion) {
+      const comp = data.companion;
+      const dot = document.getElementById('companionDot');
+      const txt = document.getElementById('companionText');
+      if (dot && txt) {
+        if (comp.connected) {
+          dot.className = 'companion-dot online';
+          txt.innerHTML = `<b style="color:#22ff55;">LIVE PIP-BOY PROTOCOL ONLINE</b> • ${comp.has_local_map ? 'Local Map Streaming' : 'Port 27000 Connected'}`;
+        } else {
+          dot.className = 'companion-dot';
+          txt.innerText = 'Pip-Boy Protocol: Listening for Fallout 4 (port 27000)...';
+        }
+      }
+
+      if (comp.tiles_manifest && comp.tiles_manifest.length > 0) {
+        for (const m of comp.tiles_manifest) {
+          if (!automapTiles.has(m.id)) {
+            const img = new Image();
+            img.onload = () => {
+              if (currentMapMode === 'local') drawAutomapCanvas();
+              if (!automapInitialFitted && automapTiles.size > 0) {
+                fitAllAutomapTiles();
+              }
+            };
+            img.src = '/api/local_map/tile/' + m.id;
+            automapTiles.set(m.id, { ...m, img });
+          }
+        }
+        if (comp.active_cell_id === 'Commonwealth') {
+          for (const m of comp.tiles_manifest) {
+            if (!outdoorMapTiles.has(m.id)) {
+              const img = new Image();
+              img.onload = () => { if (currentMapMode === 'world') drawPipboyMap(); };
+              img.src = '/api/local_map/tile/' + m.id;
+              outdoorMapTiles.set(m.id, { ...m, img });
+            }
+          }
+        }
+      } else if (comp.local_map && comp.local_map.png_base64) {
+        const lm = comp.local_map;
+        const tid = 'initial_tile';
+        if (!automapTiles.has(tid)) {
+          const img = new Image();
+          img.onload = () => {
+            if (currentMapMode === 'local') drawAutomapCanvas();
+            if (!automapInitialFitted && automapTiles.size > 0) {
+              fitAllAutomapTiles();
+            }
+          };
+          img.src = lm.png_base64;
+          const min_x = Math.min(lm.nw.x, lm.sw.x);
+          const max_x = Math.max(lm.ne.x, lm.sw.x + (lm.ne.x - lm.nw.x));
+          const min_y = Math.min(lm.sw.y, lm.nw.y - (lm.ne.y - lm.sw.y));
+          const max_y = Math.max(lm.nw.y, lm.ne.y);
+          automapTiles.set(tid, {
+            id: tid,
+            width: lm.width,
+            height: lm.height,
+            nw: lm.nw,
+            ne: lm.ne,
+            sw: lm.sw,
+            min_x: min_x,
+            max_x: max_x,
+            min_y: min_y,
+            max_y: max_y,
+            span_x: Math.abs(max_x - min_x),
+            span_y: Math.abs(max_y - min_y),
+            img
+          });
+        }
+      }
+
+      if (comp.all_facilities && comp.all_facilities.length > 0) {
+        const sel = document.getElementById('automapFacilitySelect');
+        if (sel) {
+          sel.style.display = 'inline-block';
+          const curVal = comp.active_cell_id;
+          sel.innerHTML = comp.all_facilities.map(f => `
+            <option value="${f.cell_id}" ${f.cell_id === curVal ? 'selected' : ''}>
+              🏢 ${f.location_name || f.cell_id} (${f.tile_count} ${f.tile_count === 1 ? 'section' : 'sections'})
+            </option>
+          `).join('');
+        }
+      }
+    }
+
+    if (autoDoorSwitch && data.latest_save && !userManuallySelectedLocal) {
+      const isInterior = !data.latest_save.is_exterior;
+      if (isInterior && currentMapMode === 'world') {
+        setMapMode('local');
+      } else if (!isInterior && currentMapMode === 'local') {
+        setMapMode('world');
       }
     }
 
@@ -3175,7 +4671,12 @@ async function fetchStatus() {
     renderSettlementsList();
     renderFactionGuide();
     renderLocationsList();
-    drawPipboyMap();
+    if (currentMapMode === 'world') {
+      drawPipboyMap();
+    } else {
+      renderLocalInteriorMap();
+      drawAutomapCanvas();
+    }
   } catch (e) {}
 }
 
@@ -3282,6 +4783,35 @@ class RadarHTTPHandler(BaseHTTPRequestHandler):
             self._send_json(STATE.get_status_snapshot())
             return
 
+        if parsed.path == "/api/local_map":
+            self._send_json(companion_client.get_status())
+            return
+
+        if parsed.path.startswith("/api/local_map/tile/"):
+            tile_id = parsed.path[len("/api/local_map/tile/"):]
+            raw = companion_client.get_tile_bytes(tile_id)
+            if raw:
+                self.send_response(200)
+                self.send_header("Content-Type", "image/png")
+                self.send_header("Content-Length", str(len(raw)))
+                self.send_header("Cache-Control", "public, max-age=3600")
+                self.end_headers()
+                self.wfile.write(raw)
+                return
+            else:
+                self._send_json({"error": "Tile not found"}, status=404)
+                return
+
+        if parsed.path == "/api/local_map/facilities":
+            self._send_json({"facilities": companion_client.get_all_mapped_cells()})
+            return
+
+        if parsed.path.startswith("/api/local_map/tiles/"):
+            cell_id = parsed.path[len("/api/local_map/tiles/"):]
+            manifest = companion_client.get_cell_tiles_manifest(cell_id)
+            self._send_json({"cell_id": cell_id, "tiles": manifest})
+            return
+
         if parsed.path == "/api/markers":
             self._send_json({"markers": ALL_MAP_MARKERS})
             return
@@ -3311,6 +4841,22 @@ class RadarHTTPHandler(BaseHTTPRequestHandler):
             data = json.loads(body)
         except Exception:
             data = {}
+
+        if parsed.path == "/api/request_local_map":
+            ok = companion_client.request_local_map()
+            self._send_json({"ok": ok})
+            return
+
+        if parsed.path == "/api/local_map/clear":
+            companion_client.clear_tiles()
+            self._send_json({"ok": True})
+            return
+
+        if parsed.path == "/api/local_map/switch":
+            cid = data.get("cell_id", "")
+            companion_client.set_active_cell(cid)
+            self._send_json({"ok": True, "status": companion_client.get_status()})
+            return
 
         if parsed.path == "/api/toggle":
             char_name = data.get("character", "Daisy")
@@ -3348,6 +4894,7 @@ def watcher_loop():
 
 def main():
     lan_ip = get_lan_ip()
+    companion_client.start()
     t = threading.Thread(target=watcher_loop, daemon=True)
     t.start()
 
