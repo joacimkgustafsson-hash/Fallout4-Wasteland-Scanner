@@ -30,7 +30,13 @@
       "holotape_eddie_0",
       "holotape_eddie_9",
       "holotape_eddie_7",
-      "uniq_junkjet"
+      "uniq_junkjet",
+      "mag_covert_7",
+      "mag_wsg_9",
+      "bbh_melee",
+      "bbh_small_guns",
+      "bbh_barter",
+      "bbh_explosives"
     ]
   },
   "unlocked_by_char": {
@@ -69,7 +75,10 @@
       2047139,
       907081,
       907083,
-      532477
+      532477,
+      1721481,
+      144881,
+      1724026
     ]
   },
   "claimed_pa_by_char": {
@@ -81,6 +90,7 @@
   "settings": {
     "ntfy_enabled": false,
     "ntfy_topic": "jocke-fo4-pipboy-77",
-    "pc_beep_enabled": false
+    "pc_beep_enabled": false,
+    "target_host": "127.0.0.1"
   }
 }

@@ -1,0 +1,33 @@
+{
+  "cell_id": "FederalRationStockpile01",
+  "location_name": "Federal Ration Stockpile",
+  "updated_at": 1794255528.067228,
+  "tiles": [
+    {
+      "id": "composite",
+      "width": 2234,
+      "height": 1987,
+      "min_x": -6896.36669921875,
+      "max_x": 1547.1141357421875,
+      "min_y": -9834.84765625,
+      "max_y": -2325.44580078125,
+      "span_x": 8443.480834960938,
+      "span_y": 7509.40185546875,
+      "nw": {
+        "x": -6896.36669921875,
+        "y": -2325.44580078125
+      },
+      "ne": {
+        "x": 1547.1141357421875,
+        "y": -2325.44580078125
+      },
+      "sw": {
+        "x": -6896.36669921875,
+        "y": -9834.84765625
+      },
+      "timestamp": 1794255528.067224,
+      "original_sections": 100
+    }
+  ],
+  "is_consolidated": true
+}

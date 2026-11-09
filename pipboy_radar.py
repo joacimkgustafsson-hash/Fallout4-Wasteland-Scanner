@@ -19,6 +19,8 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 import requests
+import sys
+import webbrowser
 
 from collectibles_db import COLLECTIBLES_LOCATIONS, ITEM_FORMIDS, match_location
 from faction_quests_db import FACTION_QUESTS, PEACE_ENDING_GUIDE
@@ -26,15 +28,23 @@ from dungeon_advisor_db import evaluate_dungeon_decision
 from dungeon_floorplans_db import DUNGEON_FLOORPLANS
 from pipboy_companion import companion_client
 
-BASE_DIR = Path(__file__).resolve().parent
-STATE_FILE = BASE_DIR / "collected_state.json"
-META_FILE = BASE_DIR / "locations_meta.json"
-MARKERS_FILE = BASE_DIR / "all_map_markers.json"
-PA_SETTLEMENTS_FILE = BASE_DIR / "power_armors_and_settlements.json"
-POI_LORE_FILE = BASE_DIR / "all_poi_lore.json"
-UNMARKED_SECRETS_FILE = BASE_DIR / "unmarked_secrets.json"
-WORLDMAP_PNG = BASE_DIR / "worldmap.png"
+if getattr(sys, 'frozen', False):
+    BUNDLE_DIR = Path(sys._MEIPASS)
+    DATA_DIR = Path(sys.executable).resolve().parent
+else:
+    BUNDLE_DIR = Path(__file__).resolve().parent
+    DATA_DIR = BUNDLE_DIR
+
+BASE_DIR = BUNDLE_DIR
+STATE_FILE = DATA_DIR / "collected_state.json"
+META_FILE = BUNDLE_DIR / "locations_meta.json"
+MARKERS_FILE = BUNDLE_DIR / "all_map_markers.json"
+PA_SETTLEMENTS_FILE = BUNDLE_DIR / "power_armors_and_settlements.json"
+POI_LORE_FILE = BUNDLE_DIR / "all_poi_lore.json"
+UNMARKED_SECRETS_FILE = BUNDLE_DIR / "unmarked_secrets.json"
+WORLDMAP_PNG = BUNDLE_DIR / "worldmap.png"
 SAVES_DIR = Path(os.path.expanduser("~")) / "Documents" / "My Games" / "Fallout4" / "Saves"
+SERVER_START_TIME = time.time()
 PORT = 8080
 
 # Load coordinates and locks/terminals metadata extracted from Fallout4.esm
@@ -274,10 +284,9 @@ def parse_fos_header(fos_path: Path) -> dict | None:
                     # Bytes 15..18 is current worldspace/cell RefID (0x40003C = Commonwealth exterior)
                     ws2 = gpl[15:18]
                     px, py, _ = struct.unpack_from("<fff", gpl, 18)
-                    if ws2 == b"\x40\x00\x3c":
-                        player_x = round(px, 1)
-                        player_y = round(py, 1)
-                        is_exterior = True
+                    player_x = round(px, 1)
+                    player_y = round(py, 1)
+                    is_exterior = (ws2 == b"\x40\x00\x3c")
                     break
         except Exception:
             pass
@@ -292,6 +301,7 @@ def parse_fos_header(fos_path: Path) -> dict | None:
             "playtime": playtime,
             "player_x": player_x,
             "player_y": player_y,
+            "cell_coords": {"x": player_x, "y": player_y} if player_x is not None else None,
             "is_exterior": is_exterior,
             "mtime": mtime,
             "time_str": datetime.fromtimestamp(mtime).strftime("%Y-%m-%d %H:%M:%S"),
@@ -506,11 +516,13 @@ class RadarState:
             "ntfy_enabled": False,
             "ntfy_topic": "jocke-fo4-pipboy-77",
             "pc_beep_enabled": False,
+            "target_host": "127.0.0.1",
         }
         self.load_state()
 
         self.latest_save: dict | None = None
         self.last_player_coords: tuple[float, float] | None = None
+        self.last_interior_coords: dict | None = None
         self.latest_dungeon_save: dict | None = None
         self.latest_matched_location: dict | None = None
         self.recent_locations: list[dict] = []
@@ -528,6 +540,8 @@ class RadarState:
                 self.unlocked_by_char = data.get("unlocked_by_char", {})
                 self.claimed_pa_by_char = data.get("claimed_pa_by_char", {})
                 self.settings.update(data.get("settings", {}))
+                if companion_client and self.settings.get("target_host"):
+                    companion_client.set_host(self.settings["target_host"])
             except Exception:
                 pass
 
@@ -603,10 +617,23 @@ class RadarState:
                 self._seen_save_key = (info["filename"], info["mtime"])
                 self._sync_from_save(f, info)
 
-            if self.last_player_coords is None and info["player_x"] is not None:
-                self.last_player_coords = (info["player_x"], info["player_y"])
+            if info["player_x"] is not None:
+                if info.get("is_exterior"):
+                    if self.last_player_coords is None:
+                        self.last_player_coords = (info["player_x"], info["player_y"])
+                else:
+                    if self.last_interior_coords is None:
+                        self.last_interior_coords = {"x": info["player_x"], "y": info["player_y"], "cell_id": info.get("cell_id")}
 
             matched = match_location(info["location_name"], info["cell_id"])
+            if not matched and info.get("is_exterior") and info.get("player_x") is not None:
+                for loc in COLLECTIBLES_LOCATIONS:
+                    c = LOCATIONS_META.get(loc["id"], {}).get("coords")
+                    if c:
+                        dist = math.hypot(c["x"] - info["player_x"], c["y"] - info["player_y"]) / 70.0
+                        if dist <= 160.0:
+                            matched = loc
+                            break
             if matched and self.latest_matched_location is None:
                 self.latest_dungeon_save = info
                 self.latest_matched_location = matched
@@ -650,9 +677,20 @@ class RadarState:
                 self._sync_from_save(newest, info)
 
                 if info["player_x"] is not None:
-                    self.last_player_coords = (info["player_x"], info["player_y"])
+                    if info.get("is_exterior"):
+                        self.last_player_coords = (info["player_x"], info["player_y"])
+                    else:
+                        self.last_interior_coords = {"x": info["player_x"], "y": info["player_y"], "cell_id": info.get("cell_id")}
 
                 matched = match_location(info["location_name"], info["cell_id"])
+                if not matched and info.get("is_exterior") and info.get("player_x") is not None:
+                    for loc in COLLECTIBLES_LOCATIONS:
+                        c = LOCATIONS_META.get(loc["id"], {}).get("coords")
+                        if c:
+                            dist = math.hypot(c["x"] - info["player_x"], c["y"] - info["player_y"]) / 70.0
+                            if dist <= 160.0:
+                                matched = loc
+                                break
                 if matched:
                     c = LOCATIONS_META.get(matched["id"], {}).get("coords")
                     if c:
@@ -807,6 +845,10 @@ class RadarState:
             collected_ids = set(self.collected_by_char.get(char_name, []))
             user_quests = self.quests_by_char.get(char_name, set())
             px, py = self.last_player_coords if self.last_player_coords else (None, None)
+            if px is None and py is None and companion_client and companion_client.last_known_coords:
+                c = companion_client.last_known_coords
+                if c.get("is_exterior", True):
+                    px, py = c["x"], c["y"]
 
             enriched_locations = []
             total_items = 0
@@ -924,7 +966,16 @@ class RadarState:
             )
 
             active_loc = None
-            if self.latest_matched_location:
+            is_exterior = bool(self.latest_save and self.latest_save.get("is_exterior"))
+
+            # 1. If outdoors in Commonwealth, check if player is within 160m of any known location/settlement
+            if is_exterior and enriched_locations and enriched_locations[0].get("dist_m") is not None:
+                closest_el = enriched_locations[0]
+                if closest_el["dist_m"] <= 160:
+                    active_loc = closest_el
+
+            # 2. If interior or no close exterior location, use latest matched interior location
+            if not active_loc and self.latest_matched_location:
                 for el in enriched_locations:
                     if el["id"] == self.latest_matched_location["id"]:
                         active_loc = el
@@ -1112,18 +1163,13 @@ class RadarState:
                 "is_complete": (eddie_collected_count == len(EDDIE_WINTER_TAPES)),
             }
 
-            if self.latest_save:
-                if self.latest_save.get("is_exterior"):
-                    companion_client.set_active_cell("Commonwealth", "Commonwealth Exterior")
-                else:
-                    cid = self.latest_save.get("cell_id") or self.latest_save.get("location_name")
-                    companion_client.set_active_cell(cid, self.latest_save.get("location_name", ""))
-
             return {
+                "server_start_time": SERVER_START_TIME,
                 "lan_ip": get_lan_ip(),
                 "port": PORT,
                 "latest_save": self.latest_save,
                 "player_coords": {"x": px, "y": py} if px is not None else None,
+                "interior_coords": self.last_interior_coords,
                 "latest_dungeon_save": self.latest_dungeon_save,
                 "active_location": active_loc,
                 "event_counter": self.event_counter,
@@ -1222,9 +1268,21 @@ HTML_PAGE = r"""<!DOCTYPE html>
     white-space: nowrap;
   }
   .container {
-    max-width: 980px;
+    max-width: 96%;
+    width: 96%;
     margin: 0 auto;
-    padding: 14px;
+    padding: 14px 18px;
+    box-sizing: border-box;
+  }
+  @media (min-width: 1440px) {
+    .container {
+      max-width: 1560px;
+    }
+  }
+  @media (min-width: 1800px) {
+    .container {
+      max-width: 1760px;
+    }
   }
   .radar-controls {
     display: grid;
@@ -1784,7 +1842,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
         <button style="padding:5px 10px; font-size:0.78rem;" onclick="zoomMap(0.74)">➖ Zoom Out</button>
         <button style="padding:5px 10px; font-size:0.78rem;" onclick="resetMapView()">🗺️ Full Map</button>
         <button id="btnPAMarkers" class="armed" style="padding:5px 10px; font-size:0.78rem;" onclick="togglePAMapMarkers()">🛡️ Power Armors: ON</button>
-        <button id="btnUnmarkedSecrets" class="armed" style="padding:5px 10px; font-size:0.78rem; border-color:#00e5ff; color:#b3f7ff;" onclick="toggleUnmarkedSecrets()">👁️ Unmarked Secrets (15): ON</button>
+        <button id="btnUnmarkedSecrets" class="armed" style="padding:5px 10px; font-size:0.78rem; border-color:#00e5ff; color:#b3f7ff;" onclick="toggleUnmarkedSecrets()">👁️ Unmarked Secrets: ON</button>
         <button id="btnLocalOverlays" class="armed" style="padding:5px 10px; font-size:0.78rem; border-color:#22ff55; color:#ffffff; background:rgba(34,255,85,0.18);" onclick="toggleLocalMapOverlays()">🔍 Local Automap Overlays: ON</button>
         <button id="btnAllMarkers" class="armed" style="padding:5px 10px; font-size:0.78rem;" onclick="toggleAllMapMarkers()">⚪ All 314 Locations: ON</button>
       </div>
@@ -1834,36 +1892,39 @@ HTML_PAGE = r"""<!DOCTYPE html>
           <select id="automapFacilitySelect" onchange="switchAutomapFacility(this.value)" style="display:none; padding:3px 7px; background:#041407; border:1px solid #22ff55; color:#22ff55; font-family:inherit; font-size:0.75rem; border-radius:3px; cursor:pointer;"></select>
         </div>
         <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+          <button style="padding:5px 10px; font-size:0.76rem; border-color:#22ff55; color:#ffffff; background:rgba(34,255,85,0.22); cursor:pointer;" onclick="centerAutomapOnPlayer()">🎯 Center on You</button>
           <button style="padding:5px 10px; font-size:0.76rem; border-color:#22ff55; color:#ffffff; background:rgba(34,255,85,0.22); cursor:pointer;" onclick="requestLiveLocalMap()">📸 Capture Fresh Snapshot</button>
-          <button style="padding:5px 10px; font-size:0.76rem; border-color:#ff5c5c; color:#ff9999; background:rgba(25,5,5,0.7); cursor:pointer;" onclick="clearAutomapTiles()">🧹 Clear Stitched Tiles</button>
           <button style="padding:5px 10px; font-size:0.76rem; border-color:#ffb82b; color:#ffe8b3; background:rgba(255,184,43,0.18); cursor:pointer;" onclick="exportAutomapComposite()">💾 Export High-Res PNG</button>
+          <button style="padding:5px 10px; font-size:0.76rem; border-color:#22ff55; color:#22ff55; background:rgba(34,255,85,0.14); cursor:pointer;" onclick="consolidateCurrentAutomapCell()" title="Slår ihop alla sparade sektioner för denna zon till 1 enda master-karta och städar bort alla lösa filer från hårddisken">📦 Konsolidera till 1 fil</button>
           <button style="padding:5px 10px; font-size:0.76rem; border-color:var(--pip-green-dim); color:var(--pip-green); cursor:pointer;" onclick="toggleAutomapFullscreen()">⛶ Fullscreen</button>
+          <button style="padding:5px 9px; font-size:0.72rem; border-color:rgba(255,92,92,0.4); color:#ff9999; background:rgba(20,5,5,0.5); cursor:pointer; opacity:0.85;" onclick="clearAutomapTiles()" title="Nollställer sparade kartbitar från hårddisken för vald zon">🗑️ Nollställ Zon-minne</button>
         </div>
       </div>
 
-      <div id="localAutomapCanvasWrap" style="position:relative; width:100%; height:520px; border:1.5px solid rgba(34,255,85,0.45); border-radius:6px; overflow:hidden; background:#020a03; touch-action:none; margin-bottom:14px;">
+      <div id="localAutomapCanvasWrap" style="position:relative; width:100%; height:640px; border:1.5px solid rgba(34,255,85,0.45); border-radius:6px; overflow:hidden; background:#020a03; touch-action:none; margin-bottom:14px;">
         <canvas id="localAutomapCanvas" style="width:100%; height:100%; display:block; cursor:grab;"></canvas>
 
-        <!-- Floating HUD On-Canvas Controls (Top Right) -->
-        <div style="position:absolute; top:10px; right:10px; display:flex; gap:6px; flex-wrap:wrap; z-index:10;">
-          <button style="padding:5px 10px; font-size:0.78rem; background:rgba(2,16,7,0.85); border:1px solid #22ff55; color:#ffffff; cursor:pointer;" onclick="zoomAutomap(1.35)">➕ Zoom In</button>
-          <button style="padding:5px 10px; font-size:0.78rem; background:rgba(2,16,7,0.85); border:1px solid #22ff55; color:#ffffff; cursor:pointer;" onclick="zoomAutomap(0.74)">➖ Zoom Out</button>
-          <button style="padding:5px 10px; font-size:0.78rem; background:rgba(2,16,7,0.85); border:1px solid #22ff55; color:#ffffff; cursor:pointer;" onclick="fitAllAutomapTiles()">🔄 Fit All Sections</button>
-        </div>
-
-        <!-- Floating HUD Status (Top Left) -->
-        <div id="automapStatsPill" style="position:absolute; top:10px; left:10px; background:rgba(2,16,7,0.88); border:1px solid var(--pip-green); border-radius:4px; padding:6px 12px; font-size:0.78rem; color:#9effb5; pointer-events:none; z-index:10; box-shadow:0 0 8px rgba(34,255,85,0.2);">
+        <!-- Floating HUD Status (Top Left - Full Width Breathing Room!) -->
+        <div id="automapStatsPill" style="position:absolute; top:12px; left:12px; background:rgba(2,16,7,0.92); border:1px solid var(--pip-green); border-radius:4px; padding:6px 14px; font-size:0.78rem; color:#9effb5; pointer-events:none; z-index:10; box-shadow:0 0 10px rgba(34,255,85,0.25); max-width:calc(100% - 24px); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
           <span>🗺️ Stitched Sections: <b id="automapTileCount" style="color:#ffffff;">0</b></span> • <span id="automapAreaSpan" style="color:#22ff55;">Waiting for engine stream...</span>
         </div>
 
-        <!-- Floating Pan/Zoom Instruction Hint (Bottom Center) -->
-        <div style="position:absolute; bottom:10px; right:10px; background:rgba(2,16,7,0.75); border:1px solid rgba(34,255,85,0.3); border-radius:3px; padding:4px 10px; font-size:0.72rem; color:#88d89e; pointer-events:none; z-index:10;">
-          <span>🖱️ Drag to pan • Scroll wheel / pinch to zoom</span>
+        <!-- Floating Scale Bar & Hint (Bottom Left) -->
+        <div style="position:absolute; bottom:12px; left:12px; display:flex; gap:8px; align-items:center; z-index:10; pointer-events:none;">
+          <div id="automapScaleBar" style="background:rgba(2,16,7,0.85); border:1px solid rgba(34,255,85,0.4); border-radius:3px; padding:4px 10px; font-size:0.72rem; color:#88d89e;">
+            <span id="automapScaleText">Scale: ~10 m</span>
+          </div>
+          <div style="background:rgba(2,16,7,0.78); border:1px solid rgba(34,255,85,0.3); border-radius:3px; padding:4px 10px; font-size:0.72rem; color:#88d89e;">
+            <span>🖱️ Drag to pan • Scroll to zoom</span>
+          </div>
         </div>
 
-        <!-- Scale Bar (Bottom Left) -->
-        <div id="automapScaleBar" style="position:absolute; bottom:10px; left:10px; background:rgba(2,16,7,0.78); border:1px solid rgba(34,255,85,0.4); border-radius:3px; padding:4px 10px; font-size:0.72rem; color:#88d89e; pointer-events:none; z-index:10;">
-          <span id="automapScaleText">Scale: ~10 m</span>
+        <!-- Floating HUD On-Canvas Controls (Bottom Right - Completely Separated from Top Status!) -->
+        <div style="position:absolute; bottom:12px; right:12px; display:flex; gap:6px; align-items:center; flex-wrap:wrap; z-index:10;">
+          <button style="padding:6px 11px; font-size:0.78rem; background:rgba(2,16,7,0.92); border:1px solid #22ff55; color:#ffffff; cursor:pointer; box-shadow:0 0 8px rgba(34,255,85,0.25); border-radius:3px;" onclick="centerAutomapOnPlayer()" title="Centrera vyn på din position">🎯 Center</button>
+          <button style="padding:6px 11px; font-size:0.78rem; background:rgba(2,16,7,0.92); border:1px solid #22ff55; color:#ffffff; cursor:pointer; box-shadow:0 0 8px rgba(34,255,85,0.25); border-radius:3px;" onclick="zoomAutomap(1.35)" title="Zooma in">➕ Zoom In</button>
+          <button style="padding:6px 11px; font-size:0.78rem; background:rgba(2,16,7,0.92); border:1px solid #22ff55; color:#ffffff; cursor:pointer; box-shadow:0 0 8px rgba(34,255,85,0.25); border-radius:3px;" onclick="zoomAutomap(0.74)" title="Zooma ut">➖ Zoom Out</button>
+          <button style="padding:6px 11px; font-size:0.78rem; background:rgba(2,16,7,0.92); border:1px solid #22ff55; color:#ffffff; cursor:pointer; box-shadow:0 0 8px rgba(34,255,85,0.25); border-radius:3px;" onclick="fitAllAutomapTiles()" title="Passa in alla sektioner">🔄 Fit All</button>
         </div>
       </div>
 
@@ -1909,6 +1970,27 @@ HTML_PAGE = r"""<!DOCTYPE html>
     </div>
 
     <div id="locationsList" class="loc-grid"></div>
+  </div>
+
+  <!-- Console & LAN Connection (PlayStation / Xbox / PC) -->
+  <div class="panel">
+    <div class="panel-title">
+      <span>🎮 Game Connection (PlayStation / Xbox / PC)</span>
+      <span id="connStatusPill" class="badge" style="background:rgba(34,255,85,0.15); border:1px solid var(--pip-green); color:var(--pip-green);">Checking...</span>
+    </div>
+    <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center; padding:6px 0;">
+      <div style="display:flex; align-items:center; gap:6px;">
+        <span style="font-size:0.84rem; color:#9effb5;">Target IP:</span>
+        <input type="text" id="txtTargetHost" class="ntfy-input" style="width:145px; text-align:center; font-weight:bold;" placeholder="127.0.0.1" value="127.0.0.1">
+      </div>
+      <button style="padding:5px 12px; font-size:0.80rem; font-weight:bold; cursor:pointer; background:rgba(34,255,85,0.18); border-color:var(--pip-green); color:var(--pip-green);" onclick="connectTargetHost()">⚡ Connect</button>
+      <button style="padding:5px 12px; font-size:0.80rem; cursor:pointer; background:rgba(0,229,255,0.16); border-color:#00e5ff; color:#b3f7ff; font-weight:bold;" onclick="discoverConsoles()">📡 Auto-Discover (UDP)</button>
+      <button style="padding:5px 10px; font-size:0.75rem; cursor:pointer; opacity:0.8;" onclick="setHostPreset('127.0.0.1')">PC (Localhost)</button>
+      <span id="discoverResult" style="font-size:0.82rem; color:#ffe066;"></span>
+    </div>
+    <div style="font-size:0.78rem; color:#8cd89e; margin-top:4px; line-height:1.45; border-top:1px dashed rgba(34,255,85,0.25); padding-top:6px;">
+      💡 <b>För PlayStation / Xbox:</b> Gå till <i>Inställningar ➔ Gameplay ➔ Pip-Boy App Enabled: [ON]</i> på konsolen och starta om Fallout 4. Se till att konsolen och denna enhet är på samma Wi-Fi, ange konsolens IP ovan (eller klicka <b>Auto-Discover</b>) för realtidskarta &amp; GPS!
+    </div>
   </div>
 
   <!-- Android Background Push (ntfy) & PC Sound Settings -->
@@ -1988,8 +2070,9 @@ function toggleUnmarkedSecrets() {
   showUnmarkedSecrets = !showUnmarkedSecrets;
   const btn = document.getElementById('btnUnmarkedSecrets');
   if (btn) {
+    const count = appData?.unmarked_secrets ? appData.unmarked_secrets.length : 14;
     btn.className = showUnmarkedSecrets ? 'armed' : '';
-    btn.innerText = showUnmarkedSecrets ? '👁️ Unmarked Secrets (15): ON' : '👁️ Unmarked Secrets (15): OFF';
+    btn.innerText = showUnmarkedSecrets ? `👁️ Unmarked Secrets (${count}): ON` : `👁️ Unmarked Secrets (${count}): OFF`;
   }
   drawPipboyMap();
 }
@@ -2016,7 +2099,7 @@ function loadCommonwealthOutdoorTiles() {
           if (!outdoorMapTiles.has(t.id)) {
             const img = new Image();
             img.onload = () => { drawPipboyMap(); };
-            img.src = '/api/local_map/tile/' + t.id;
+            img.src = '/api/local_map/tile/Commonwealth/' + t.id;
             outdoorMapTiles.set(t.id, { ...t, img });
           }
         }
@@ -2069,6 +2152,8 @@ function setMapMode(mode) {
     drawPipboyMap();
   } else {
     renderLocalInteriorMap();
+    drawAutomapCanvas();
+    startAutomapAnimation();
   }
 }
 
@@ -2176,7 +2261,7 @@ function initAutomapEvents() {
     const cursorWy = automapCenterWy - (mouseSy - canvas.height / 2) / automapZoom;
 
     const factor = e.deltaY < 0 ? 1.25 : 0.8;
-    automapZoom = Math.max(0.01, Math.min(8.0, automapZoom * factor));
+    automapZoom = Math.max(0.01, Math.min(25.0, automapZoom * factor));
 
     automapCenterWx = cursorWx - (mouseSx - canvas.width / 2) / automapZoom;
     automapCenterWy = cursorWy + (mouseSy - canvas.height / 2) / automapZoom;
@@ -2214,7 +2299,7 @@ function initAutomapEvents() {
       const newDist = Math.hypot(dx, dy);
       if (automapPinchDist > 5) {
         const factor = newDist / automapPinchDist;
-        automapZoom = Math.max(0.01, Math.min(8.0, automapZoom * factor));
+        automapZoom = Math.max(0.01, Math.min(25.0, automapZoom * factor));
         drawAutomapCanvas();
       }
       automapPinchDist = newDist;
@@ -2232,8 +2317,100 @@ function initAutomapEvents() {
 }
 
 function zoomAutomap(factor) {
-  automapZoom = Math.max(0.01, Math.min(8.0, automapZoom * factor));
+  automapZoom = Math.max(0.01, Math.min(25.0, automapZoom * factor));
   drawAutomapCanvas();
+}
+
+let viewedAutomapCellId = 'auto';
+
+function getLocalPlayerPosition() {
+  const currentCell = (viewedAutomapCellId !== 'auto') ? viewedAutomapCellId : (appData?.companion?.active_cell_id || 'Commonwealth');
+
+  // If viewing an interior dungeon/facility
+  if (currentCell !== 'Commonwealth') {
+    if (appData?.interior_coords && (appData.interior_coords.cell_id === currentCell || !appData.interior_coords.cell_id)) {
+      return {
+        x: appData.interior_coords.x,
+        y: appData.interior_coords.y,
+        heading: 0,
+        source: 'save_interior',
+        cell_id: currentCell
+      };
+    }
+    const compMarker = appData?.companion?.player_marker;
+    if (compMarker && compMarker.cell_id === currentCell) {
+      return {
+        x: compMarker.x,
+        y: compMarker.y,
+        heading: typeof compMarker.heading === 'number' ? compMarker.heading : 0,
+        source: 'live_stream',
+        cell_id: currentCell
+      };
+    }
+    // If browsing an archived dungeon where player is not currently present, center of latest tile
+    if (automapTiles.size > 0) {
+      const tilesArr = Array.from(automapTiles.values());
+      const latestTile = tilesArr[tilesArr.length - 1];
+      if (latestTile && latestTile.nw && latestTile.ne && latestTile.sw) {
+        return {
+          x: (latestTile.nw.x + latestTile.ne.x) / 2,
+          y: (latestTile.nw.y + latestTile.sw.y) / 2,
+          heading: 0,
+          source: 'tile_center',
+          cell_id: currentCell
+        };
+      }
+    }
+    return null;
+  }
+
+  // Otherwise viewing Commonwealth exterior
+  const compMarker = appData?.companion?.player_marker;
+  if (compMarker && (compMarker.is_exterior || compMarker.cell_id === 'Commonwealth')) {
+    return {
+      x: compMarker.x,
+      y: compMarker.y,
+      heading: typeof compMarker.heading === 'number' ? compMarker.heading : 0,
+      source: 'live_stream',
+      cell_id: 'Commonwealth'
+    };
+  }
+
+  if (appData?.player_coords && typeof appData.player_coords.x === 'number') {
+    return {
+      x: appData.player_coords.x,
+      y: appData.player_coords.y,
+      heading: 0,
+      source: 'player_coords',
+      cell_id: 'Commonwealth'
+    };
+  }
+
+  return null;
+}
+
+function centerAutomapOnPlayer() {
+  const p = getLocalPlayerPosition();
+  if (p) {
+    automapCenterWx = p.x;
+    automapCenterWy = p.y;
+    drawAutomapCanvas();
+  } else {
+    fitAllAutomapTiles();
+  }
+}
+
+let automapAnimTimer = null;
+function startAutomapAnimation() {
+  if (automapAnimTimer) return;
+  automapAnimTimer = setInterval(() => {
+    if (currentMapMode === 'local') {
+      drawAutomapCanvas();
+    } else {
+      clearInterval(automapAnimTimer);
+      automapAnimTimer = null;
+    }
+  }, 120);
 }
 
 function fitAllAutomapTiles() {
@@ -2270,28 +2447,80 @@ function fitAllAutomapTiles() {
 }
 
 async function clearAutomapTiles() {
-  if (!confirm('Clear all stitched automap sections for this facility?')) return;
-  await fetch('/api/local_map/clear', { method: 'POST' });
+  const cellName = (viewedAutomapCellId && viewedAutomapCellId !== 'auto') ? viewedAutomapCellId : (appData?.companion?.active_cell_name || 'aktuell zon');
+  const ok = confirm(`⚠️ VARNING: Detta raderar ALLA sparade kartsektioner permanent från hårddisken för '${cellName}'.\n\nÄr du helt säker på att du vill nollställa kartan för denna zon?`);
+  if (!ok) return;
+  await fetch('/api/local_map/clear', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({cell_id: viewedAutomapCellId !== 'auto' ? viewedAutomapCellId : ''})
+  });
   automapTiles.clear();
   automapInitialFitted = false;
   drawAutomapCanvas();
   const tc = document.getElementById('automapTileCount');
   if (tc) tc.innerText = '0';
   const as = document.getElementById('automapAreaSpan');
-  if (as) as.innerText = 'Cleared. Awaiting new section...';
+  if (as) as.innerText = 'Zon-kartor rensade. Väntar på ny data...';
+}
+
+async function consolidateCurrentAutomapCell() {
+  const cellId = (viewedAutomapCellId && viewedAutomapCellId !== 'auto') ? viewedAutomapCellId : (appData?.companion?.active_cell_id || 'Commonwealth');
+  const cellName = (viewedAutomapCellId && viewedAutomapCellId !== 'auto') ? viewedAutomapCellId : (appData?.companion?.active_cell_name || 'aktuell zon');
+  const as = document.getElementById('automapAreaSpan');
+  if (as) as.innerHTML = '<span style="color:#ffcc00;">⏳ Konsoliderar och slår ihop sektioner till 1 master-fil...</span>';
+  try {
+    const res = await fetch('/api/local_map/consolidate', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({cell_id: cellId})
+    });
+    const d = await res.json();
+    if (d && d.ok) {
+      if (d.already_consolidated) {
+        alert(`Zonen '${cellName}' är redan konsoliderad till 1 master-fil.`);
+      } else {
+        alert(`✨ Konsolidering klar!\n\n${d.processed_tiles} kartsektioner slogs ihop till en enda master-karta (composite.png, ${d.composite_size_kb} KB).\n${d.deleted_files} lösa .png-filer städades bort från hårddisken!`);
+      }
+      await switchAutomapFacility(cellId);
+    } else {
+      alert("Kunde inte konsolidera: " + (d?.reason || "Okänt fel"));
+    }
+  } catch (e) {
+    alert("Nätverksfel vid konsolidering: " + e);
+  }
 }
 
 async function switchAutomapFacility(cellId) {
   if (!cellId) return;
-  await fetch('/api/local_map/switch', {
-    method: 'POST',
-    headers: {'Content-Type': 'application/json'},
-    body: JSON.stringify({cell_id: cellId})
-  });
+  viewedAutomapCellId = cellId;
   automapTiles.clear();
   automapInitialFitted = false;
-  await fetchStatus();
-  setTimeout(fitAllAutomapTiles, 100);
+
+  const targetCell = (cellId === 'auto') ? (appData?.companion?.active_cell_id || 'Commonwealth') : cellId;
+
+  try {
+    const res = await fetch('/api/local_map/tiles/' + encodeURIComponent(targetCell));
+    const data = await res.json();
+    if (data && data.tiles) {
+      for (const m of data.tiles) {
+        const img = new Image();
+        img.onload = () => {
+          if (currentMapMode === 'local' && (viewedAutomapCellId === cellId || (cellId === 'auto' && viewedAutomapCellId === 'auto'))) {
+            drawAutomapCanvas();
+          }
+          if (!automapInitialFitted && automapTiles.size > 0) {
+            fitAllAutomapTiles();
+          }
+        };
+        img.src = '/api/local_map/tile/' + encodeURIComponent(targetCell) + '/' + m.id;
+        automapTiles.set(m.id, { ...m, img });
+      }
+    }
+  } catch (e) {}
+
+  drawAutomapCanvas();
+  setTimeout(fitAllAutomapTiles, 150);
 }
 
 function exportAutomapComposite() {
@@ -2433,15 +2662,128 @@ function drawAutomapCanvas() {
     ctx.textAlign = 'left';
   }
 
+  // 3b. Draw Pip-Boy Local Map Player Arrow / Chevron Cursor
+  const pPos = getLocalPlayerPosition();
+  if (pPos) {
+    const psx = W / 2 + (pPos.x - automapCenterWx) * automapZoom;
+    const psy = H / 2 - (pPos.y - automapCenterWy) * automapZoom;
+
+    // Draw pulsating sonar wave rings centered on player
+    const nowTime = Date.now();
+    const pulse1 = (nowTime % 1800) / 1800;
+    const pulse2 = ((nowTime + 900) % 1800) / 1800;
+
+    ctx.save();
+
+    // Pulse rings
+    ctx.strokeStyle = `rgba(34, 255, 85, ${0.70 * (1 - pulse1)})`;
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.arc(psx, psy, 12 + pulse1 * 30, 0, Math.PI * 2);
+    ctx.stroke();
+
+    ctx.strokeStyle = `rgba(34, 255, 85, ${0.45 * (1 - pulse2)})`;
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.arc(psx, psy, 12 + pulse2 * 30, 0, Math.PI * 2);
+    ctx.stroke();
+
+    // Subtle distance ring (10 meters = ~700 units)
+    const r10m = 700 * automapZoom;
+    if (r10m > 20 && r10m < Math.max(W, H)) {
+      ctx.strokeStyle = 'rgba(34, 255, 85, 0.22)';
+      ctx.lineWidth = 1;
+      ctx.setLineDash([3, 5]);
+      ctx.beginPath();
+      ctx.arc(psx, psy, r10m, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.font = '9px Consolas, monospace';
+      ctx.fillStyle = 'rgba(34, 255, 85, 0.55)';
+      ctx.fillText('10m', psx + 4, psy - r10m + 10);
+    }
+
+    // Directional chevron orientation
+    ctx.translate(psx, psy);
+    const rotRad = ((pPos.heading || 0) * Math.PI) / 180;
+    ctx.rotate(rotRad);
+
+    // Forward vision cone / flashlight glow
+    const coneGrad = ctx.createRadialGradient(0, 0, 4, 0, -45, 65);
+    coneGrad.addColorStop(0, 'rgba(34, 255, 85, 0.45)');
+    coneGrad.addColorStop(0.5, 'rgba(34, 255, 85, 0.12)');
+    coneGrad.addColorStop(1, 'rgba(34, 255, 85, 0)');
+    ctx.fillStyle = coneGrad;
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.arc(0, 0, 65, -Math.PI / 2 - 0.45, -Math.PI / 2 + 0.45);
+    ctx.closePath();
+    ctx.fill();
+
+    // Authentic Pip-Boy Arrow / Chevron shape
+    ctx.beginPath();
+    ctx.moveTo(0, -18);      // Forward tip
+    ctx.lineTo(12, 12);      // Right fin
+    ctx.lineTo(0, 4);        // Inverted rear notch
+    ctx.lineTo(-12, 12);     // Left fin
+    ctx.closePath();
+
+    ctx.fillStyle = '#22ff55';
+    ctx.shadowColor = '#22ff55';
+    ctx.shadowBlur = 14;
+    ctx.fill();
+
+    ctx.strokeStyle = '#ffffff';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // Center core dot
+    ctx.beginPath();
+    ctx.arc(0, 0, 3, 0, Math.PI * 2);
+    ctx.fillStyle = '#ffffff';
+    ctx.fill();
+
+    ctx.restore();
+
+    // Player Name HUD Badge
+    const pName = appData?.latest_save?.player_name || 'Daisy';
+    ctx.font = 'bold 11px Consolas, monospace';
+    const tagText = `🎯 ${pName} (You)`;
+    const tw = ctx.measureText(tagText).width;
+    const badgeW = tw + 18;
+    const badgeH = 20;
+    const badgeX = psx - badgeW / 2;
+    const badgeY = psy - 32;
+
+    ctx.fillStyle = 'rgba(2, 14, 6, 0.90)';
+    ctx.fillRect(badgeX, badgeY, badgeW, badgeH);
+    ctx.strokeStyle = '#22ff55';
+    ctx.lineWidth = 1;
+    ctx.strokeRect(badgeX, badgeY, badgeW, badgeH);
+
+    ctx.fillStyle = '#ffffff';
+    ctx.textAlign = 'center';
+    ctx.fillText(tagText, psx, badgeY + 14);
+    ctx.textAlign = 'left';
+  }
+
   // 4. Update HUD pill & Scale bar
   const tc = document.getElementById('automapTileCount');
-  if (tc) tc.innerText = `${loadedCount} ${loadedCount === 1 ? 'section' : 'sections'}`;
+  const isConsolidated = automapTiles.has('composite');
+  if (tc) {
+    if (isConsolidated) {
+      const orig = automapTiles.get('composite')?.original_sections;
+      tc.innerText = orig ? `1 master-karta (${orig} sektioner)` : '1 sammanslagen master-karta';
+    } else {
+      tc.innerText = `${loadedCount} ${loadedCount === 1 ? 'sektion' : 'sektioner'}`;
+    }
+  }
 
   const as = document.getElementById('automapAreaSpan');
   if (as && minX !== Infinity) {
     const wm = Math.round((maxX - minX) / 70.0);
     const hm = Math.round((maxY - minY) / 70.0);
-    as.innerText = `Area: ${wm}m × ${hm}m • Live Stream ACTIVE`;
+    as.innerText = `Area: ${wm}m × ${hm}m • ${isConsolidated ? 'Konsoliderad till 1 fil' : 'Live Stream ACTIVE'}`;
   }
 
   const sb = document.getElementById('automapScaleText');
@@ -2646,7 +2988,7 @@ function centerOnCoords(wx, wy, z) {
 }
 
 function zoomMap(factor) {
-  mapZoom = Math.max(1.0, Math.min(12.0, mapZoom * factor));
+  mapZoom = Math.max(1.0, Math.min(45.0, mapZoom * factor));
   drawPipboyMap();
 }
 
@@ -3091,13 +3433,55 @@ function drawPipboyMap() {
       ctx.fillText('300m', px + 4, py - r300 + 11);
     }
 
-    ctx.fillStyle = '#48d1ff';
-    ctx.beginPath();
-    ctx.arc(px, py, 7, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.strokeStyle = '#ffffff';
-    ctx.lineWidth = 2;
-    ctx.stroke();
+    const compMarker = appData?.companion?.player_marker;
+    const heading = (compMarker && typeof compMarker.heading === 'number') ? compMarker.heading : null;
+
+    if (heading !== null && heading !== undefined) {
+      ctx.save();
+      ctx.translate(px, py);
+      ctx.rotate((heading * Math.PI) / 180);
+
+      // Vision cone
+      const coneGrad = ctx.createRadialGradient(0, 0, 3, 0, -35, 45);
+      coneGrad.addColorStop(0, 'rgba(72, 209, 255, 0.45)');
+      coneGrad.addColorStop(0.6, 'rgba(72, 209, 255, 0.12)');
+      coneGrad.addColorStop(1, 'rgba(72, 209, 255, 0)');
+      ctx.fillStyle = coneGrad;
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.arc(0, 0, 45, -Math.PI / 2 - 0.42, -Math.PI / 2 + 0.42);
+      ctx.closePath();
+      ctx.fill();
+
+      // Directional Pip-Boy Chevron
+      ctx.beginPath();
+      ctx.moveTo(0, -15);
+      ctx.lineTo(10, 10);
+      ctx.lineTo(0, 3);
+      ctx.lineTo(-10, 10);
+      ctx.closePath();
+      ctx.fillStyle = '#48d1ff';
+      ctx.shadowColor = '#48d1ff';
+      ctx.shadowBlur = 10;
+      ctx.fill();
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(0, 0, 2.5, 0, Math.PI * 2);
+      ctx.fillStyle = '#ffffff';
+      ctx.fill();
+      ctx.restore();
+    } else {
+      ctx.fillStyle = '#48d1ff';
+      ctx.beginPath();
+      ctx.arc(px, py, 7, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    }
 
     const pname = appData?.latest_save?.player_name || 'DU';
     labelCandidates.push({
@@ -3550,7 +3934,7 @@ function initMapInteractions() {
       if (startPinchDist > 5) {
         dragMoved = true;
         const scale = currentDist / startPinchDist;
-        const newZoom = Math.max(1.0, Math.min(12.0, startPinchZoom * scale));
+        const newZoom = Math.max(1.0, Math.min(45.0, startPinchZoom * scale));
 
         const rect = canvas.getBoundingClientRect();
         const midX = (t0.clientX + t1.clientX) / 2 - rect.left;
@@ -3588,7 +3972,25 @@ function initMapInteractions() {
 
   canvas.addEventListener('wheel', e => {
     e.preventDefault();
-    zoomMap(e.deltaY < 0 ? 1.2 : 0.83);
+    const factor = e.deltaY < 0 ? 1.25 : 0.8;
+    const newZoom = Math.max(1.0, Math.min(45.0, mapZoom * factor));
+    if (newZoom === mapZoom) return;
+
+    const rect = canvas.getBoundingClientRect();
+    const mouseSx = (e.clientX - rect.left) * (canvas.width / rect.width);
+    const mouseSy = (e.clientY - rect.top) * (canvas.height / rect.height);
+    const W = canvas.width, H = canvas.height;
+    const oldSide = Math.min(W, H) * mapZoom;
+    const newSide = Math.min(W, H) * newZoom;
+
+    const uAtMid = mapCenterU + (mouseSx - W / 2) / oldSide;
+    const vAtMid = mapCenterV + (mouseSy - H / 2) / oldSide;
+
+    mapZoom = newZoom;
+    mapCenterU = Math.max(0.0, Math.min(1.0, uAtMid - (mouseSx - W / 2) / newSide));
+    mapCenterV = Math.max(0.0, Math.min(1.0, vAtMid - (mouseSy - H / 2) / newSide));
+
+    drawPipboyMap();
   }, {passive: false});
 }
 window.addEventListener('DOMContentLoaded', () => {
@@ -3791,11 +4193,58 @@ async function saveSettings() {
   const ntfy_enabled = document.getElementById('chkNtfy').checked;
   const ntfy_topic = document.getElementById('txtNtfyTopic').value.trim();
   const pc_beep_enabled = document.getElementById('chkPcBeep').checked;
+  const target_host = document.getElementById('txtTargetHost') ? document.getElementById('txtTargetHost').value.trim() : '127.0.0.1';
   await fetch('/api/settings', {
     method: 'POST',
     headers: {'Content-Type': 'application/json'},
-    body: JSON.stringify({ntfy_enabled, ntfy_topic, pc_beep_enabled})
+    body: JSON.stringify({ntfy_enabled, ntfy_topic, pc_beep_enabled, target_host})
   });
+}
+
+async function connectTargetHost() {
+  const host = document.getElementById('txtTargetHost').value.trim();
+  if (!host) return;
+  const pill = document.getElementById('connStatusPill');
+  if (pill) {
+    pill.innerText = `Connecting to ${host}...`;
+    pill.style.color = '#ffb82b';
+    pill.style.borderColor = '#ffb82b';
+    pill.style.background = 'rgba(255,184,43,0.12)';
+  }
+  await fetch('/api/companion/connect', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({host})
+  });
+  await fetchStatus();
+}
+
+function setHostPreset(ip) {
+  const input = document.getElementById('txtTargetHost');
+  if (input) {
+    input.value = ip;
+    connectTargetHost();
+  }
+}
+
+async function discoverConsoles() {
+  const resEl = document.getElementById('discoverResult');
+  if (resEl) resEl.innerText = 'Searching LAN for Fallout 4 games (UDP 28000)...';
+  try {
+    const res = await fetch('/api/companion/discover', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({timeout: 2.5})});
+    const data = await res.json();
+    if (data.consoles && data.consoles.length > 0) {
+      const c = data.consoles[0];
+      const foundIp = c.ip;
+      const mName = c.machine_type || c.machine_name || 'Console';
+      if (resEl) resEl.innerText = `✨ Found ${mName} at ${foundIp}! Connecting...`;
+      setHostPreset(foundIp);
+    } else {
+      if (resEl) resEl.innerText = '⚪ No console found via UDP. Enter PlayStation IP manually!';
+    }
+  } catch (err) {
+    if (resEl) resEl.innerText = 'Discovery error: ' + err.message;
+  }
 }
 
 function setFilter(f) {
@@ -4525,10 +4974,23 @@ function renderFactionGuide() {
   }).join('');
 }
 
+let clientObservedServerStartTime = null;
+
 async function fetchStatus() {
   try {
     const res = await fetch('/api/status');
     const data = await res.json();
+
+    if (data.server_start_time) {
+      if (clientObservedServerStartTime === null) {
+        clientObservedServerStartTime = data.server_start_time;
+      } else if (clientObservedServerStartTime !== data.server_start_time) {
+        console.log("Server update/restart detected! Auto-reloading page...");
+        location.reload();
+        return;
+      }
+    }
+
     appData = data;
 
     if (data.latest_save) {
@@ -4537,6 +4999,11 @@ async function fetchStatus() {
         `Character: ${s.player_name} (Level ${s.level}) • Current Zone: ${s.location_name}`;
       document.getElementById('saveStatus').innerText =
         `Last save: ${s.time_str.split(' ')[1]}`;
+    } else {
+      const charEl = document.getElementById('charStatus');
+      const saveEl = document.getElementById('saveStatus');
+      if (charEl) charEl.innerText = `Console / Network Mode • ${data.companion?.connected ? 'Online' : 'Awaiting Connection'}`;
+      if (saveEl) saveEl.innerText = data.player_coords ? `GPS: X:${Math.round(data.player_coords.x)}, Y:${Math.round(data.player_coords.y)}` : 'Pip-Boy Companion Streaming Active';
     }
 
     document.getElementById('totalProgress').innerText =
@@ -4556,6 +5023,9 @@ async function fetchStatus() {
       document.getElementById('chkNtfy').checked = !!data.settings.ntfy_enabled;
       document.getElementById('txtNtfyTopic').value = data.settings.ntfy_topic || '';
       document.getElementById('chkPcBeep').checked = !!data.settings.pc_beep_enabled;
+      if (document.getElementById('txtTargetHost') && data.settings.target_host) {
+        document.getElementById('txtTargetHost').value = data.settings.target_host;
+      }
       lastSeenEventId = data.event_counter;
     } else if (data.event_counter > lastSeenEventId && data.last_alert) {
       lastSeenEventId = data.event_counter;
@@ -4576,28 +5046,48 @@ async function fetchStatus() {
       const comp = data.companion;
       const dot = document.getElementById('companionDot');
       const txt = document.getElementById('companionText');
+      const pill = document.getElementById('connStatusPill');
+      if (pill) {
+        if (comp.connected) {
+          pill.innerText = `Connected: ${comp.host}:${comp.port}`;
+          pill.style.color = 'var(--pip-green)';
+          pill.style.borderColor = 'var(--pip-green)';
+          pill.style.background = 'rgba(34,255,85,0.18)';
+        } else {
+          pill.innerText = `Disconnected (Probing ${comp.host}:${comp.port})`;
+          pill.style.color = '#ffaa00';
+          pill.style.borderColor = '#ffaa00';
+          pill.style.background = 'rgba(255,170,0,0.12)';
+        }
+      }
       if (dot && txt) {
         if (comp.connected) {
           dot.className = 'companion-dot online';
-          txt.innerHTML = `<b style="color:#22ff55;">LIVE PIP-BOY PROTOCOL ONLINE</b> • ${comp.has_local_map ? 'Local Map Streaming' : 'Port 27000 Connected'}`;
+          txt.innerHTML = `<b style="color:#22ff55;">LIVE PIP-BOY PROTOCOL ONLINE</b> • ${comp.host}:${comp.port} (${comp.has_local_map ? 'Local Map Streaming' : 'Connected'})`;
         } else {
           dot.className = 'companion-dot';
-          txt.innerText = 'Pip-Boy Protocol: Listening for Fallout 4 (port 27000)...';
+          txt.innerText = `Pip-Boy Protocol: Probing ${comp.host || '127.0.0.1'}:${comp.port || 27000}...`;
         }
       }
 
+      const isViewingLive = (viewedAutomapCellId === 'auto' || viewedAutomapCellId === comp.active_cell_id);
+
       if (comp.tiles_manifest && comp.tiles_manifest.length > 0) {
-        for (const m of comp.tiles_manifest) {
-          if (!automapTiles.has(m.id)) {
-            const img = new Image();
-            img.onload = () => {
-              if (currentMapMode === 'local') drawAutomapCanvas();
-              if (!automapInitialFitted && automapTiles.size > 0) {
-                fitAllAutomapTiles();
-              }
-            };
-            img.src = '/api/local_map/tile/' + m.id;
-            automapTiles.set(m.id, { ...m, img });
+        if (isViewingLive) {
+          for (const m of comp.tiles_manifest) {
+            if (!automapTiles.has(m.id)) {
+              const img = new Image();
+              img.onload = () => {
+                if (currentMapMode === 'local' && (viewedAutomapCellId === 'auto' || viewedAutomapCellId === comp.active_cell_id)) {
+                  drawAutomapCanvas();
+                }
+                if (!automapInitialFitted && automapTiles.size > 0) {
+                  fitAllAutomapTiles();
+                }
+              };
+              img.src = '/api/local_map/tile/' + encodeURIComponent(comp.active_cell_id || 'Commonwealth') + '/' + m.id;
+              automapTiles.set(m.id, { ...m, img });
+            }
           }
         }
         if (comp.active_cell_id === 'Commonwealth') {
@@ -4605,18 +5095,20 @@ async function fetchStatus() {
             if (!outdoorMapTiles.has(m.id)) {
               const img = new Image();
               img.onload = () => { if (currentMapMode === 'world') drawPipboyMap(); };
-              img.src = '/api/local_map/tile/' + m.id;
+              img.src = '/api/local_map/tile/Commonwealth/' + m.id;
               outdoorMapTiles.set(m.id, { ...m, img });
             }
           }
         }
-      } else if (comp.local_map && comp.local_map.png_base64) {
+      } else if (comp.local_map && comp.local_map.png_base64 && isViewingLive) {
         const lm = comp.local_map;
         const tid = 'initial_tile';
         if (!automapTiles.has(tid)) {
           const img = new Image();
           img.onload = () => {
-            if (currentMapMode === 'local') drawAutomapCanvas();
+            if (currentMapMode === 'local' && (viewedAutomapCellId === 'auto' || viewedAutomapCellId === comp.active_cell_id)) {
+              drawAutomapCanvas();
+            }
             if (!automapInitialFitted && automapTiles.size > 0) {
               fitAllAutomapTiles();
             }
@@ -4648,12 +5140,19 @@ async function fetchStatus() {
         const sel = document.getElementById('automapFacilitySelect');
         if (sel) {
           sel.style.display = 'inline-block';
-          const curVal = comp.active_cell_id;
-          sel.innerHTML = comp.all_facilities.map(f => `
-            <option value="${f.cell_id}" ${f.cell_id === curVal ? 'selected' : ''}>
-              🏢 ${f.location_name || f.cell_id} (${f.tile_count} ${f.tile_count === 1 ? 'section' : 'sections'})
-            </option>
-          `).join('');
+          const currentChosen = (viewedAutomapCellId === 'auto') ? 'auto' : viewedAutomapCellId;
+          const liveName = comp.active_cell_name || comp.active_cell_id || 'Live';
+          const signature = currentChosen + '|' + comp.active_cell_id + '|' + comp.all_facilities.map(f => f.cell_id + ':' + f.tile_count).join(',');
+          if (sel.dataset.lastSig !== signature) {
+            sel.dataset.lastSig = signature;
+            let opts = `<option value="auto" ${currentChosen === 'auto' ? 'selected' : ''}>🟢 Live Stream (${liveName})</option>`;
+            opts += comp.all_facilities.map(f => {
+              const isLive = (f.cell_id === comp.active_cell_id);
+              const isSel = (currentChosen === f.cell_id);
+              return `<option value="${f.cell_id}" ${isSel ? 'selected' : ''}>🏢 ${f.location_name || f.cell_id} (${f.tile_count} ${f.tile_count === 1 ? 'sektion' : 'sektioner'})${isLive ? ' • Nuvarande' : ''}</option>`;
+            }).join('');
+            sel.innerHTML = opts;
+          }
         }
       }
     }
@@ -4788,8 +5287,14 @@ class RadarHTTPHandler(BaseHTTPRequestHandler):
             return
 
         if parsed.path.startswith("/api/local_map/tile/"):
-            tile_id = parsed.path[len("/api/local_map/tile/"):]
-            raw = companion_client.get_tile_bytes(tile_id)
+            rest = parsed.path[len("/api/local_map/tile/"):].strip("/")
+            parts = rest.split("/")
+            if len(parts) >= 2:
+                cell_id, tile_id = parts[0], parts[1]
+                raw = companion_client.get_tile_bytes(tile_id, cell_id=cell_id)
+            else:
+                tile_id = parts[0]
+                raw = companion_client.get_tile_bytes(tile_id)
             if raw:
                 self.send_response(200)
                 self.send_header("Content-Type", "image/png")
@@ -4848,7 +5353,8 @@ class RadarHTTPHandler(BaseHTTPRequestHandler):
             return
 
         if parsed.path == "/api/local_map/clear":
-            companion_client.clear_tiles()
+            cid = data.get("cell_id")
+            companion_client.clear_tiles(cid if cid else None)
             self._send_json({"ok": True})
             return
 
@@ -4856,6 +5362,19 @@ class RadarHTTPHandler(BaseHTTPRequestHandler):
             cid = data.get("cell_id", "")
             companion_client.set_active_cell(cid)
             self._send_json({"ok": True, "status": companion_client.get_status()})
+            return
+
+        if parsed.path == "/api/local_map/consolidate":
+            cid = data.get("cell_id")
+            if not cid and companion_client:
+                cid = companion_client.active_cell_id
+            res = companion_client.consolidate_cell(cid) if companion_client else {"ok": False}
+            self._send_json(res)
+            return
+
+        if parsed.path == "/api/local_map/consolidate_all":
+            res = companion_client.consolidate_all_cells() if companion_client else []
+            self._send_json({"ok": True, "results": res})
             return
 
         if parsed.path == "/api/toggle":
@@ -4871,6 +5390,24 @@ class RadarHTTPHandler(BaseHTTPRequestHandler):
             self._send_json({"ok": True})
             return
 
+        if parsed.path == "/api/companion/connect":
+            host = str(data.get("host", "127.0.0.1")).strip()
+            if host:
+                with STATE.lock:
+                    STATE.settings["target_host"] = host
+                    STATE.save_state()
+                if companion_client:
+                    companion_client.set_host(host)
+            st = companion_client.get_status() if companion_client else {}
+            self._send_json({"ok": True, "status": st})
+            return
+
+        if parsed.path == "/api/companion/discover":
+            timeout = float(data.get("timeout", 2.0))
+            discovered = companion_client.discover_consoles(timeout=timeout) if companion_client else []
+            self._send_json({"ok": True, "consoles": discovered})
+            return
+
         if parsed.path == "/api/settings":
             with STATE.lock:
                 if "ntfy_enabled" in data:
@@ -4879,6 +5416,12 @@ class RadarHTTPHandler(BaseHTTPRequestHandler):
                     STATE.settings["ntfy_topic"] = str(data["ntfy_topic"]).strip()
                 if "pc_beep_enabled" in data:
                     STATE.settings["pc_beep_enabled"] = bool(data["pc_beep_enabled"])
+                if "target_host" in data:
+                    th = str(data["target_host"]).strip()
+                    if th:
+                        STATE.settings["target_host"] = th
+                        if companion_client:
+                            companion_client.set_host(th)
                 STATE.save_state()
             self._send_json({"ok": True, "settings": STATE.settings})
             return
@@ -4892,11 +5435,47 @@ def watcher_loop():
         time.sleep(1.0)
 
 
+def kill_competing_radar_instances():
+    """Ensure no stale instance holds port 8080 before starting."""
+    current_pid = os.getpid()
+    if sys.platform == "win32":
+        try:
+            import subprocess
+            out = subprocess.check_output("netstat -ano", shell=True, text=True, stderr=subprocess.DEVNULL)
+            pids = set()
+            for line in out.splitlines():
+                if f":{PORT}" in line and "LISTENING" in line:
+                    parts = line.strip().split()
+                    if parts and parts[-1].isdigit():
+                        p = int(parts[-1])
+                        if p != current_pid and p > 0:
+                            pids.add(p)
+            for p in pids:
+                try:
+                    subprocess.run(f"taskkill /F /PID {p}", shell=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                except Exception:
+                    pass
+            if pids:
+                time.sleep(0.4)
+        except Exception:
+            pass
+
+
 def main():
+    kill_competing_radar_instances()
     lan_ip = get_lan_ip()
     companion_client.start()
     t = threading.Thread(target=watcher_loop, daemon=True)
     t.start()
+
+    # Automatically open web browser when launched
+    def _open_browser():
+        time.sleep(1.0)
+        try:
+            webbrowser.open(f"http://localhost:{PORT}")
+        except Exception:
+            pass
+    threading.Thread(target=_open_browser, daemon=True).start()
 
     server = ThreadingHTTPServer(("0.0.0.0", PORT), RadarHTTPHandler)
     print("=" * 64)
