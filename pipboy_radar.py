@@ -283,9 +283,10 @@ def parse_fos_header(fos_path: Path) -> dict | None:
                 if gtype == 1 and len(gpl) >= 30:
                     # Bytes 15..18 is current worldspace/cell RefID (0x40003C = Commonwealth exterior)
                     ws2 = gpl[15:18]
-                    px, py, _ = struct.unpack_from("<fff", gpl, 18)
+                    px, py, pz = struct.unpack_from("<fff", gpl, 18)
                     player_x = round(px, 1)
                     player_y = round(py, 1)
+                    player_z = round(pz, 1)
                     is_exterior = (ws2 == b"\x40\x00\x3c")
                     break
         except Exception:
@@ -301,7 +302,8 @@ def parse_fos_header(fos_path: Path) -> dict | None:
             "playtime": playtime,
             "player_x": player_x,
             "player_y": player_y,
-            "cell_coords": {"x": player_x, "y": player_y} if player_x is not None else None,
+            "player_z": player_z,
+            "cell_coords": {"x": player_x, "y": player_y, "z": player_z} if player_x is not None else None,
             "is_exterior": is_exterior,
             "mtime": mtime,
             "time_str": datetime.fromtimestamp(mtime).strftime("%Y-%m-%d %H:%M:%S"),
@@ -616,6 +618,12 @@ class RadarState:
                 self.latest_save = info
                 self._seen_save_key = (info["filename"], info["mtime"])
                 self._sync_from_save(f, info)
+                if companion_client:
+                    if info.get("is_exterior"):
+                        companion_client.set_active_cell("Commonwealth", "Commonwealth Exterior")
+                    elif info.get("cell_id"):
+                        loc_name = info.get("location_name") or info["cell_id"]
+                        companion_client.set_active_cell(info["cell_id"], loc_name)
 
             if info["player_x"] is not None:
                 if info.get("is_exterior"):
@@ -623,7 +631,9 @@ class RadarState:
                         self.last_player_coords = (info["player_x"], info["player_y"])
                 else:
                     if self.last_interior_coords is None:
-                        self.last_interior_coords = {"x": info["player_x"], "y": info["player_y"], "cell_id": info.get("cell_id")}
+                        self.last_interior_coords = {"x": info["player_x"], "y": info["player_y"], "z": info.get("player_z", 0.0), "cell_id": info.get("cell_id")}
+                    if info.get("player_z") is not None:
+                        companion_client.set_player_z(info["player_z"])
 
             matched = match_location(info["location_name"], info["cell_id"])
             if not matched and info.get("is_exterior") and info.get("player_x") is not None:
@@ -676,11 +686,20 @@ class RadarState:
                 self.latest_save = info
                 self._sync_from_save(newest, info)
 
+                if companion_client:
+                    if info.get("is_exterior"):
+                        companion_client.set_active_cell("Commonwealth", "Commonwealth Exterior")
+                    elif info.get("cell_id"):
+                        loc_name = info.get("location_name") or info["cell_id"]
+                        companion_client.set_active_cell(info["cell_id"], loc_name)
+
                 if info["player_x"] is not None:
                     if info.get("is_exterior"):
                         self.last_player_coords = (info["player_x"], info["player_y"])
                     else:
-                        self.last_interior_coords = {"x": info["player_x"], "y": info["player_y"], "cell_id": info.get("cell_id")}
+                        self.last_interior_coords = {"x": info["player_x"], "y": info["player_y"], "z": info.get("player_z", 0.0), "cell_id": info.get("cell_id")}
+                        if info.get("player_z") is not None:
+                            companion_client.set_player_z(info["player_z"])
 
                 matched = match_location(info["location_name"], info["cell_id"])
                 if not matched and info.get("is_exterior") and info.get("player_x") is not None:
@@ -844,11 +863,19 @@ class RadarState:
             char_name = self.latest_save["player_name"] if self.latest_save else "Daisy"
             collected_ids = set(self.collected_by_char.get(char_name, []))
             user_quests = self.quests_by_char.get(char_name, set())
-            px, py = self.last_player_coords if self.last_player_coords else (None, None)
+            px, py = None, None
+            if companion_client and companion_client.player_marker:
+                pm = companion_client.player_marker
+                if pm.get("is_exterior", True) or pm.get("cell_id") == "Commonwealth":
+                    px, py = pm.get("x"), pm.get("y")
+                    self.last_player_coords = (px, py)
             if px is None and py is None and companion_client and companion_client.last_known_coords:
                 c = companion_client.last_known_coords
                 if c.get("is_exterior", True):
-                    px, py = c["x"], c["y"]
+                    px, py = c.get("x"), c.get("y")
+                    self.last_player_coords = (px, py)
+            if px is None and py is None and self.last_player_coords:
+                px, py = self.last_player_coords
 
             enriched_locations = []
             total_items = 0
@@ -1902,11 +1929,21 @@ HTML_PAGE = r"""<!DOCTYPE html>
       </div>
 
       <div id="localAutomapCanvasWrap" style="position:relative; width:100%; height:640px; border:1.5px solid rgba(34,255,85,0.45); border-radius:6px; overflow:hidden; background:#020a03; touch-action:none; margin-bottom:14px;">
-        <canvas id="localAutomapCanvas" style="width:100%; height:100%; display:block; cursor:grab;"></canvas>
+        <canvas id="localAutomapCanvas" style="width:100%; height:100%; display:block; cursor:grab; image-rendering:pixelated; image-rendering:crisp-edges;"></canvas>
 
-        <!-- Floating HUD Status (Top Left - Full Width Breathing Room!) -->
-        <div id="automapStatsPill" style="position:absolute; top:12px; left:12px; background:rgba(2,16,7,0.92); border:1px solid var(--pip-green); border-radius:4px; padding:6px 14px; font-size:0.78rem; color:#9effb5; pointer-events:none; z-index:10; box-shadow:0 0 10px rgba(34,255,85,0.25); max-width:calc(100% - 24px); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+        <!-- Floating HUD Status (Top Left) -->
+        <div id="automapStatsPill" style="position:absolute; top:12px; left:12px; background:rgba(2,16,7,0.92); border:1px solid var(--pip-green); border-radius:4px; padding:6px 14px; font-size:0.78rem; color:#9effb5; pointer-events:none; z-index:10; box-shadow:0 0 10px rgba(34,255,85,0.25); max-width:calc(65% - 24px); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
           <span>🗺️ Stitched Sections: <b id="automapTileCount" style="color:#ffffff;">0</b></span> • <span id="automapAreaSpan" style="color:#22ff55;">Waiting for engine stream...</span>
+        </div>
+
+        <!-- Floating Multi-Level Floor / Elevation Selector (Top Right) -->
+        <div style="position:absolute; top:12px; right:12px; display:flex; gap:5px; align-items:center; z-index:10; background:rgba(2,16,7,0.94); border:1px solid rgba(34,255,85,0.45); border-radius:4px; padding:4px 8px; box-shadow:0 0 12px rgba(34,255,85,0.22);">
+          <span style="font-size:0.72rem; color:#88d89e; font-weight:bold;">🛗 PLAN:</span>
+          <button style="padding:3px 7px; font-size:0.70rem; background:rgba(20,5,5,0.7); border:1px solid #22ff55; color:#ffffff; cursor:pointer; border-radius:3px;" onclick="stepAutomapFloor(1)" title="Stega upp (eller Ctrl + Scroll upp)">▲</button>
+          <span id="automapFloorBadge" style="font-family:Consolas,monospace; font-weight:bold; color:#22ff55; font-size:0.75rem; padding:2px 7px; border:1px solid #22ff55; background:rgba(34,255,85,0.15); border-radius:3px;">● AUTO</span>
+          <button style="padding:3px 7px; font-size:0.70rem; background:rgba(20,5,5,0.7); border:1px solid #22ff55; color:#ffffff; cursor:pointer; border-radius:3px;" onclick="stepAutomapFloor(-1)" title="Stega ner (eller Ctrl + Scroll ner)">▼</button>
+          <button id="btnFloorAuto" style="padding:3px 7px; font-size:0.70rem; background:rgba(34,255,85,0.25); border:1px solid #22ff55; color:#22ff55; cursor:pointer; border-radius:3px;" onclick="setAutomapFloor('auto')" title="Följ spelarens aktiva våningsplan automatiskt">AUTO</button>
+          <button id="btnFloorAll" style="padding:3px 7px; font-size:0.70rem; background:rgba(20,5,5,0.7); border:1px solid rgba(34,255,85,0.4); color:#88d89e; cursor:pointer; border-radius:3px;" onclick="setAutomapFloor('all')" title="Visa alla våningsplan samtidigt">ALLA</button>
         </div>
 
         <!-- Floating Scale Bar & Hint (Bottom Left) -->
@@ -1915,13 +1952,14 @@ HTML_PAGE = r"""<!DOCTYPE html>
             <span id="automapScaleText">Scale: ~10 m</span>
           </div>
           <div style="background:rgba(2,16,7,0.78); border:1px solid rgba(34,255,85,0.3); border-radius:3px; padding:4px 10px; font-size:0.72rem; color:#88d89e;">
-            <span>🖱️ Drag to pan • Scroll to zoom</span>
+            <span>🖱️ Drag: panora • Scroll: zooma • <b>Ctrl+Scroll: byt våning</b></span>
           </div>
         </div>
 
         <!-- Floating HUD On-Canvas Controls (Bottom Right - Completely Separated from Top Status!) -->
         <div style="position:absolute; bottom:12px; right:12px; display:flex; gap:6px; align-items:center; flex-wrap:wrap; z-index:10;">
           <button style="padding:6px 11px; font-size:0.78rem; background:rgba(2,16,7,0.92); border:1px solid #22ff55; color:#ffffff; cursor:pointer; box-shadow:0 0 8px rgba(34,255,85,0.25); border-radius:3px;" onclick="centerAutomapOnPlayer()" title="Centrera vyn på din position">🎯 Center</button>
+          <button style="padding:6px 11px; font-size:0.78rem; background:rgba(2,16,7,0.92); border:1px solid #22ff55; color:#ffffff; cursor:pointer; box-shadow:0 0 8px rgba(34,255,85,0.25); border-radius:3px;" onclick="toggleAutomapCrispMode()" id="automapCrispBtn" title="Växla mellan knivskarp pixelgrafik (CRT) och mjuk filtrering">🔍 Skarp CRT: PÅ</button>
           <button style="padding:6px 11px; font-size:0.78rem; background:rgba(2,16,7,0.92); border:1px solid #22ff55; color:#ffffff; cursor:pointer; box-shadow:0 0 8px rgba(34,255,85,0.25); border-radius:3px;" onclick="zoomAutomap(1.35)" title="Zooma in">➕ Zoom In</button>
           <button style="padding:6px 11px; font-size:0.78rem; background:rgba(2,16,7,0.92); border:1px solid #22ff55; color:#ffffff; cursor:pointer; box-shadow:0 0 8px rgba(34,255,85,0.25); border-radius:3px;" onclick="zoomAutomap(0.74)" title="Zooma ut">➖ Zoom Out</button>
           <button style="padding:6px 11px; font-size:0.78rem; background:rgba(2,16,7,0.92); border:1px solid #22ff55; color:#ffffff; cursor:pointer; box-shadow:0 0 8px rgba(34,255,85,0.25); border-radius:3px;" onclick="fitAllAutomapTiles()" title="Passa in alla sektioner">🔄 Fit All</button>
@@ -2152,8 +2190,19 @@ function setMapMode(mode) {
     drawPipboyMap();
   } else {
     renderLocalInteriorMap();
-    drawAutomapCanvas();
-    startAutomapAnimation();
+    setTimeout(() => {
+      if (automapTiles.size > 0 && (!automapInitialFitted || (automapCenterWx === 0 && automapCenterWy === 0))) {
+        fitAllAutomapTiles();
+      } else {
+        const p = getLocalPlayerPosition();
+        if (p && (!automapCenterWx && !automapCenterWy)) {
+          automapCenterWx = p.x;
+          automapCenterWy = p.y;
+        }
+      }
+      drawAutomapCanvas();
+      startAutomapAnimation();
+    }, 40);
   }
 }
 
@@ -2213,10 +2262,79 @@ let automapZoom = 0.22;
 let automapCenterWx = 0, automapCenterWy = 0;
 let automapTiles = new Map();
 let automapInitialFitted = false;
+let lastLiveAutomapCellId = null;
 let isDraggingAutomap = false;
 let automapDragStartX = 0, automapDragStartY = 0;
 let automapPinchDist = 0;
 let automapEventsInitialized = false;
+let automapCrispMode = true;
+let automapSelectedFloor = 'auto'; // 'auto', 'all', or integer floor index (-2, -1, 0, 1...)
+let automapPlayerFloor = 0;
+
+function setAutomapFloor(fl) {
+  automapSelectedFloor = fl;
+  updateFloorControlsUI();
+  drawAutomapCanvas();
+}
+
+function stepAutomapFloor(delta) {
+  const floors = getAvailableAutomapFloors();
+  if (floors.length === 0) return;
+  
+  let current = (automapSelectedFloor === 'auto' || automapSelectedFloor === 'all') ? automapPlayerFloor : automapSelectedFloor;
+  let idx = floors.indexOf(current);
+  if (idx === -1) idx = 0;
+  
+  let nextIdx = idx + delta;
+  if (nextIdx < 0) nextIdx = 0;
+  if (nextIdx >= floors.length) nextIdx = floors.length - 1;
+  
+  setAutomapFloor(floors[nextIdx]);
+}
+
+function getAvailableAutomapFloors() {
+  const set = new Set([0]);
+  for (const t of automapTiles.values()) {
+    set.add((typeof t.floor === 'number') ? t.floor : 0);
+  }
+  return Array.from(set).sort((a, b) => b - a); // Highest floor first
+}
+
+function updateFloorControlsUI() {
+  const badge = document.getElementById('automapFloorBadge');
+  const btnAuto = document.getElementById('btnFloorAuto');
+  const btnAll = document.getElementById('btnFloorAll');
+  if (btnAuto) {
+    btnAuto.style.background = (automapSelectedFloor === 'auto') ? 'rgba(34,255,85,0.3)' : 'rgba(20,5,5,0.6)';
+    btnAuto.style.color = (automapSelectedFloor === 'auto') ? '#ffffff' : '#88d89e';
+  }
+  if (btnAll) {
+    btnAll.style.background = (automapSelectedFloor === 'all') ? 'rgba(255,184,43,0.3)' : 'rgba(20,5,5,0.6)';
+    btnAll.style.color = (automapSelectedFloor === 'all') ? '#ffb82b' : '#88d89e';
+  }
+  if (badge) {
+    if (automapSelectedFloor === 'all') {
+      badge.innerText = '👁️ ALLA';
+      badge.style.color = '#ffb82b';
+      badge.style.borderColor = '#ffb82b';
+    } else if (automapSelectedFloor === 'auto') {
+      badge.innerText = `● AUTO (${automapPlayerFloor})`;
+      badge.style.color = '#22ff55';
+      badge.style.borderColor = '#22ff55';
+    } else {
+      badge.innerText = `🛗 PLAN ${automapSelectedFloor}`;
+      badge.style.color = '#00ffff';
+      badge.style.borderColor = '#00ffff';
+    }
+  }
+}
+
+function toggleAutomapCrispMode() {
+  automapCrispMode = !automapCrispMode;
+  const btn = document.getElementById('automapCrispBtn');
+  if (btn) btn.innerText = automapCrispMode ? '🔍 Skarp CRT: PÅ' : '💧 Mjuk bild: PÅ';
+  drawAutomapCanvas();
+}
 
 function initAutomapEvents() {
   if (automapEventsInitialized) return;
@@ -2253,6 +2371,14 @@ function initAutomapEvents() {
 
   canvas.addEventListener('wheel', e => {
     e.preventDefault();
+    if (e.ctrlKey) {
+      if (e.deltaY < 0) {
+        stepAutomapFloor(1); // Ctrl + Scroll Up -> Floor Up
+      } else if (e.deltaY > 0) {
+        stepAutomapFloor(-1); // Ctrl + Scroll Down -> Floor Down
+      }
+      return;
+    }
     const rect = canvas.getBoundingClientRect();
     const mouseSx = e.clientX - rect.left;
     const mouseSy = e.clientY - rect.top;
@@ -2328,22 +2454,28 @@ function getLocalPlayerPosition() {
 
   // If viewing an interior dungeon/facility
   if (currentCell !== 'Commonwealth') {
+    // 1. Live companion protocol stream (HIGHEST PRIORITY - Real-time moving coordinates & heading!)
+    const compMarker = appData?.companion?.player_marker;
+    if (compMarker && (compMarker.cell_id === currentCell || !compMarker.cell_id)) {
+      return {
+        x: compMarker.x,
+        y: compMarker.y,
+        z: compMarker.z || 0,
+        floor: (typeof compMarker.floor === 'number') ? compMarker.floor : 0,
+        heading: typeof compMarker.heading === 'number' ? compMarker.heading : 0,
+        source: 'live_stream',
+        cell_id: currentCell
+      };
+    }
+    // 2. Save file interior coords (Fallback if companion not connected)
     if (appData?.interior_coords && (appData.interior_coords.cell_id === currentCell || !appData.interior_coords.cell_id)) {
       return {
         x: appData.interior_coords.x,
         y: appData.interior_coords.y,
+        z: appData.interior_coords.z || 0,
+        floor: 0,
         heading: 0,
         source: 'save_interior',
-        cell_id: currentCell
-      };
-    }
-    const compMarker = appData?.companion?.player_marker;
-    if (compMarker && compMarker.cell_id === currentCell) {
-      return {
-        x: compMarker.x,
-        y: compMarker.y,
-        heading: typeof compMarker.heading === 'number' ? compMarker.heading : 0,
-        source: 'live_stream',
         cell_id: currentCell
       };
     }
@@ -2389,6 +2521,24 @@ function getLocalPlayerPosition() {
   return null;
 }
 
+function computeTileBounds(nw, ne, sw) {
+  if (!nw || !ne || !sw) return null;
+  const c4_x = sw.x + (ne.x - nw.x);
+  const c4_y = sw.y + (ne.y - nw.y);
+  const min_x = Math.min(nw.x, ne.x, sw.x, c4_x);
+  const max_x = Math.max(nw.x, ne.x, sw.x, c4_x);
+  const min_y = Math.min(nw.y, ne.y, sw.y, c4_y);
+  const max_y = Math.max(nw.y, ne.y, sw.y, c4_y);
+  return {
+    min_x,
+    max_x,
+    min_y,
+    max_y,
+    span_x: max_x - min_x,
+    span_y: max_y - min_y
+  };
+}
+
 function centerAutomapOnPlayer() {
   const p = getLocalPlayerPosition();
   if (p) {
@@ -2417,6 +2567,12 @@ function fitAllAutomapTiles() {
   const canvas = document.getElementById('localAutomapCanvas');
   if (!canvas || automapTiles.size === 0) return;
 
+  const rect = canvas.getBoundingClientRect();
+  if (rect.width < 10 || rect.height < 10) {
+    // Canvas is hidden or not laid out yet (e.g. world map mode). Defer fitting!
+    return;
+  }
+
   let minX = Infinity, maxX = -Infinity;
   let minY = Infinity, maxY = -Infinity;
 
@@ -2434,9 +2590,8 @@ function fitAllAutomapTiles() {
 
   const spanX = maxX - minX;
   const spanY = maxY - minY;
-  const rect = canvas.getBoundingClientRect();
-  const W = rect.width || canvas.width || 600;
-  const H = rect.height || canvas.height || 400;
+  const W = rect.width;
+  const H = rect.height;
 
   const fitZoomX = (W * 0.88) / Math.max(100, spanX);
   const fitZoomY = (H * 0.88) / Math.max(100, spanY);
@@ -2514,7 +2669,8 @@ async function switchAutomapFacility(cellId) {
           }
         };
         img.src = '/api/local_map/tile/' + encodeURIComponent(targetCell) + '/' + m.id;
-        automapTiles.set(m.id, { ...m, img });
+        const b = (m.nw && m.ne && m.sw) ? computeTileBounds(m.nw, m.ne, m.sw) : null;
+        automapTiles.set(m.id, { ...m, ...(b || {}), img });
       }
     }
   } catch (e) {}
@@ -2560,11 +2716,32 @@ function exportAutomapComposite() {
 
   for (const t of automapTiles.values()) {
     if (t.img && t.img.complete && t.img.naturalWidth > 0) {
-      const tsx = (t.min_x - minX) * exportScale;
-      const tsy = (maxY - t.max_y) * exportScale;
-      const tsw = t.span_x * exportScale;
-      const tsh = t.span_y * exportScale;
-      offCtx.drawImage(t.img, tsx, tsy, tsw, tsh);
+      if (t.nw && t.ne && t.sw) {
+        const nw_ox = (t.nw.x - minX) * exportScale;
+        const nw_oy = (maxY - t.nw.y) * exportScale;
+        const u_x = (t.ne.x - t.nw.x) * exportScale;
+        const u_y = -(t.ne.y - t.nw.y) * exportScale;
+        const v_x = (t.sw.x - t.nw.x) * exportScale;
+        const v_y = -(t.sw.y - t.nw.y) * exportScale;
+        offCtx.save();
+        offCtx.translate(nw_ox, nw_oy);
+        offCtx.transform(
+          u_x / t.width,
+          u_y / t.width,
+          v_x / t.height,
+          v_y / t.height,
+          0,
+          0
+        );
+        offCtx.drawImage(t.img, 0, 0);
+        offCtx.restore();
+      } else {
+        const tsx = (t.min_x - minX) * exportScale;
+        const tsy = (maxY - t.max_y) * exportScale;
+        const tsw = t.span_x * exportScale;
+        const tsh = t.span_y * exportScale;
+        offCtx.drawImage(t.img, tsx, tsy, tsw, tsh);
+      }
     }
   }
 
@@ -2590,17 +2767,29 @@ function drawAutomapCanvas() {
   initAutomapEvents();
 
   const rect = canvas.getBoundingClientRect();
-  if (canvas.width !== Math.floor(rect.width) || canvas.height !== Math.floor(rect.height)) {
-    canvas.width = Math.floor(rect.width);
-    canvas.height = Math.floor(rect.height);
+  const dpr = window.devicePixelRatio || 1;
+  const targetW = Math.max(10, Math.floor(rect.width * dpr));
+  const targetH = Math.max(10, Math.floor(rect.height * dpr));
+  if (canvas.width !== targetW || canvas.height !== targetH) {
+    canvas.width = targetW;
+    canvas.height = targetH;
   }
 
   const ctx = canvas.getContext('2d');
-  const W = canvas.width, H = canvas.height;
+  ctx.save();
+  ctx.scale(dpr, dpr);
+  ctx.imageSmoothingEnabled = !automapCrispMode;
+
+  const W = rect.width, H = rect.height;
 
   // Background
   ctx.fillStyle = '#020904';
   ctx.fillRect(0, 0, W, H);
+
+  // Auto-fit if coordinates are uninitialized
+  if (automapTiles.size > 0 && automapCenterWx === 0 && automapCenterWy === 0) {
+    fitAllAutomapTiles();
+  }
 
   // 1. Subtle architectural grid lines (every 500 game units = ~7.1 meters)
   const gridSize = 500 * automapZoom;
@@ -2620,33 +2809,94 @@ function drawAutomapCanvas() {
     ctx.stroke();
   }
 
-  // 2. Draw all stitched tiles
+  // 2. Draw all stitched tiles (Two-pass Z-Floor rendering: Pass 1 ghost blueprints, Pass 2 active floor)
   let loadedCount = 0;
   let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+  const effectiveFloor = (automapSelectedFloor === 'auto') ? automapPlayerFloor : automapSelectedFloor;
 
-  for (const tile of automapTiles.values()) {
-    if (tile.min_x < minX) minX = tile.min_x;
-    if (tile.max_x > maxX) maxX = tile.max_x;
-    if (tile.min_y < minY) minY = tile.min_y;
-    if (tile.max_y > maxY) maxY = tile.max_y;
+  for (let pass = 1; pass <= 2; pass++) {
+    for (const tile of automapTiles.values()) {
+      if (pass === 1) {
+        if (tile.min_x < minX) minX = tile.min_x;
+        if (tile.max_x > maxX) maxX = tile.max_x;
+        if (tile.min_y < minY) minY = tile.min_y;
+        if (tile.max_y > maxY) maxY = tile.max_y;
+      }
 
-    if (tile.img && tile.img.complete && tile.img.naturalWidth > 0) {
-      loadedCount++;
-      const tsx = W / 2 + (tile.min_x - automapCenterWx) * automapZoom;
-      const tsy = H / 2 - (tile.max_y - automapCenterWy) * automapZoom;
-      const tsw = tile.span_x * automapZoom;
-      const tsh = tile.span_y * automapZoom;
+      if (tile.img && tile.img.complete && tile.img.naturalWidth > 0) {
+        if (pass === 1) loadedCount++;
 
-      if (tsx + tsw < -50 || tsx > W + 50 || tsy + tsh < -50 || tsy > H + 50) continue;
+        let nw_sx, nw_sy, u_sx, u_sy, v_sx, v_sy;
+        if (tile.nw && tile.ne && tile.sw) {
+          nw_sx = W / 2 + (tile.nw.x - automapCenterWx) * automapZoom;
+          nw_sy = H / 2 - (tile.nw.y - automapCenterWy) * automapZoom;
+          u_sx = (tile.ne.x - tile.nw.x) * automapZoom;
+          u_sy = -(tile.ne.y - tile.nw.y) * automapZoom;
+          v_sx = (tile.sw.x - tile.nw.x) * automapZoom;
+          v_sy = -(tile.sw.y - tile.nw.y) * automapZoom;
+        } else {
+          nw_sx = W / 2 + (tile.min_x - automapCenterWx) * automapZoom;
+          nw_sy = H / 2 - (tile.max_y - automapCenterWy) * automapZoom;
+          u_sx = tile.span_x * automapZoom;
+          u_sy = 0;
+          v_sx = 0;
+          v_sy = tile.span_y * automapZoom;
+        }
 
-      ctx.drawImage(tile.img, tsx, tsy, tsw, tsh);
+        const min_sx = Math.min(nw_sx, nw_sx + u_sx, nw_sx + v_sx, nw_sx + u_sx + v_sx);
+        const max_sx = Math.max(nw_sx, nw_sx + u_sx, nw_sx + v_sx, nw_sx + u_sx + v_sx);
+        const min_sy = Math.min(nw_sy, nw_sy + u_sy, nw_sy + v_sy, nw_sy + u_sy + v_sy);
+        const max_sy = Math.max(nw_sy, nw_sy + u_sy, nw_sy + v_sy, nw_sy + u_sy + v_sy);
 
-      // Section boundary dashed frame
-      ctx.strokeStyle = 'rgba(34, 255, 85, 0.22)';
-      ctx.setLineDash([4, 6]);
-      ctx.lineWidth = 1;
-      ctx.strokeRect(tsx, tsy, tsw, tsh);
-      ctx.setLineDash([]);
+        if (max_sx < -50 || min_sx > W + 50 || max_sy < -50 || min_sy > H + 50) continue;
+
+        const tileFloor = (typeof tile.floor === 'number') ? tile.floor : 0;
+        const isFloorActive = (automapSelectedFloor === 'all') || (tileFloor === effectiveFloor);
+
+        // Pass 1 draws inactive floors (or everything if 'all'); Pass 2 draws active floor on top
+        if (pass === 1 && isFloorActive && automapSelectedFloor !== 'all') continue;
+        if (pass === 2 && !isFloorActive) continue;
+
+        ctx.save();
+        if (isFloorActive) {
+          ctx.globalAlpha = 1.0;
+        } else {
+          // Super diffuse, transparent ghost blueprint (14% opacity)
+          ctx.globalAlpha = 0.14;
+        }
+
+        ctx.save();
+        ctx.translate(nw_sx, nw_sy);
+        ctx.transform(
+          u_sx / tile.width,
+          u_sy / tile.width,
+          v_sx / tile.height,
+          v_sy / tile.height,
+          0,
+          0
+        );
+        ctx.drawImage(tile.img, 0, 0);
+        ctx.restore();
+
+        // Section boundary dashed frame in screen space
+        if (isFloorActive) {
+          ctx.strokeStyle = 'rgba(34, 255, 85, 0.25)';
+          ctx.setLineDash([4, 6]);
+        } else {
+          ctx.strokeStyle = 'rgba(34, 255, 85, 0.05)';
+          ctx.setLineDash([2, 8]);
+        }
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(nw_sx, nw_sy);
+        ctx.lineTo(nw_sx + u_sx, nw_sy + u_sy);
+        ctx.lineTo(nw_sx + u_sx + v_sx, nw_sy + u_sy + v_sy);
+        ctx.lineTo(nw_sx + v_sx, nw_sy + v_sy);
+        ctx.closePath();
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.restore();
+      }
     }
   }
 
@@ -2791,6 +3041,7 @@ function drawAutomapCanvas() {
     const px10m = Math.round(700 * automapZoom);
     sb.innerText = `Scale: [ ${px10m} px = 10 meters ]`;
   }
+  ctx.restore();
 }
 
 function setFloorLevel(idx) {
@@ -2970,8 +3221,17 @@ function worldToUV(wx, wy) {
 
 function centerOnPlayer(z) {
   if (z) mapZoom = z;
-  if (appData?.player_coords && appData.player_coords.x !== null) {
-    const uv = worldToUV(appData.player_coords.x, appData.player_coords.y);
+  let pWx = null, pWy = null;
+  const compMarker = appData?.companion?.player_marker;
+  if (compMarker && (compMarker.is_exterior || compMarker.cell_id === 'Commonwealth')) {
+    pWx = compMarker.x;
+    pWy = compMarker.y;
+  } else if (appData?.player_coords && appData.player_coords.x !== null) {
+    pWx = appData.player_coords.x;
+    pWy = appData.player_coords.y;
+  }
+  if (pWx !== null && pWy !== null) {
+    const uv = worldToUV(pWx, pWy);
     mapCenterU = uv.u;
     mapCenterV = uv.v;
   }
@@ -3411,8 +3671,18 @@ function drawPipboyMap() {
   }
 
   // 6. Draw Player position + Radar distance rings (100m, 300m)
-  if (appData?.player_coords && appData.player_coords.x !== null) {
-    const puv = worldToUV(appData.player_coords.x, appData.player_coords.y);
+  const compMarker = appData?.companion?.player_marker;
+  let pWx = null, pWy = null;
+  if (compMarker && (compMarker.is_exterior || compMarker.cell_id === 'Commonwealth')) {
+    pWx = compMarker.x;
+    pWy = compMarker.y;
+  } else if (appData?.player_coords && appData.player_coords.x !== null) {
+    pWx = appData.player_coords.x;
+    pWy = appData.player_coords.y;
+  }
+
+  if (pWx !== null && pWy !== null) {
+    const puv = worldToUV(pWx, pWy);
     const px = originX + puv.u * side;
     const py = originY + puv.v * side;
 
@@ -3433,7 +3703,6 @@ function drawPipboyMap() {
       ctx.fillText('300m', px + 4, py - r300 + 11);
     }
 
-    const compMarker = appData?.companion?.player_marker;
     const heading = (compMarker && typeof compMarker.heading === 'number') ? compMarker.heading : null;
 
     if (heading !== null && heading !== undefined) {
@@ -4993,6 +5262,12 @@ async function fetchStatus() {
 
     appData = data;
 
+    const liveLocalPos = getLocalPlayerPosition();
+    if (liveLocalPos && typeof liveLocalPos.floor === 'number') {
+      automapPlayerFloor = liveLocalPos.floor;
+    }
+    updateFloorControlsUI();
+
     if (data.latest_save) {
       const s = data.latest_save;
       document.getElementById('charStatus').innerText =
@@ -5042,8 +5317,8 @@ async function fetchStatus() {
       }
     }
 
-    if (data.companion) {
-      const comp = data.companion;
+    const comp = data.companion || null;
+    if (comp) {
       const dot = document.getElementById('companionDot');
       const txt = document.getElementById('companionText');
       const pill = document.getElementById('connStatusPill');
@@ -5070,6 +5345,15 @@ async function fetchStatus() {
         }
       }
 
+      // CRITICAL: When live cell switches, reset automap tiles and re-fit camera!
+      if (lastLiveAutomapCellId !== comp.active_cell_id) {
+        lastLiveAutomapCellId = comp.active_cell_id;
+        if (viewedAutomapCellId === 'auto') {
+          automapTiles.clear();
+          automapInitialFitted = false;
+        }
+      }
+
       const isViewingLive = (viewedAutomapCellId === 'auto' || viewedAutomapCellId === comp.active_cell_id);
 
       if (comp.tiles_manifest && comp.tiles_manifest.length > 0) {
@@ -5079,14 +5363,16 @@ async function fetchStatus() {
               const img = new Image();
               img.onload = () => {
                 if (currentMapMode === 'local' && (viewedAutomapCellId === 'auto' || viewedAutomapCellId === comp.active_cell_id)) {
-                  drawAutomapCanvas();
-                }
-                if (!automapInitialFitted && automapTiles.size > 0) {
-                  fitAllAutomapTiles();
+                  if (!automapInitialFitted || (automapCenterWx === 0 && automapCenterWy === 0)) {
+                    fitAllAutomapTiles();
+                  } else {
+                    drawAutomapCanvas();
+                  }
                 }
               };
               img.src = '/api/local_map/tile/' + encodeURIComponent(comp.active_cell_id || 'Commonwealth') + '/' + m.id;
-              automapTiles.set(m.id, { ...m, img });
+              const b = (m.nw && m.ne && m.sw) ? computeTileBounds(m.nw, m.ne, m.sw) : null;
+              automapTiles.set(m.id, { ...m, ...(b || {}), img });
             }
           }
         }
@@ -5096,7 +5382,8 @@ async function fetchStatus() {
               const img = new Image();
               img.onload = () => { if (currentMapMode === 'world') drawPipboyMap(); };
               img.src = '/api/local_map/tile/Commonwealth/' + m.id;
-              outdoorMapTiles.set(m.id, { ...m, img });
+              const b = (m.nw && m.ne && m.sw) ? computeTileBounds(m.nw, m.ne, m.sw) : null;
+              outdoorMapTiles.set(m.id, { ...m, ...(b || {}), img });
             }
           }
         }
@@ -5114,15 +5401,17 @@ async function fetchStatus() {
             }
           };
           img.src = lm.png_base64;
-          const min_x = Math.min(lm.nw.x, lm.sw.x);
-          const max_x = Math.max(lm.ne.x, lm.sw.x + (lm.ne.x - lm.nw.x));
-          const min_y = Math.min(lm.sw.y, lm.nw.y - (lm.ne.y - lm.sw.y));
-          const max_y = Math.max(lm.nw.y, lm.ne.y);
+          const b = computeTileBounds(lm.nw, lm.ne, lm.sw) || { min_x: 0, max_x: 0, min_y: 0, max_y: 0, span_x: 0, span_y: 0 };
           automapTiles.set(tid, {
             id: tid,
             width: lm.width,
             height: lm.height,
             nw: lm.nw,
+            ne: lm.ne,
+            sw: lm.sw,
+            ...b,
+            img
+          });
             ne: lm.ne,
             sw: lm.sw,
             min_x: min_x,
@@ -5157,8 +5446,13 @@ async function fetchStatus() {
       }
     }
 
-    if (autoDoorSwitch && data.latest_save && !userManuallySelectedLocal) {
-      const isInterior = !data.latest_save.is_exterior;
+    if (autoDoorSwitch && !userManuallySelectedLocal) {
+      let isInterior = false;
+      if (comp && comp.connected && comp.active_cell_id && comp.active_cell_id !== 'Commonwealth') {
+        isInterior = true;
+      } else if (data.latest_save) {
+        isInterior = !data.latest_save.is_exterior;
+      }
       if (isInterior && currentMapMode === 'world') {
         setMapMode('local');
       } else if (!isInterior && currentMapMode === 'local') {
@@ -5176,7 +5470,9 @@ async function fetchStatus() {
       renderLocalInteriorMap();
       drawAutomapCanvas();
     }
-  } catch (e) {}
+  } catch (e) {
+    console.error("fetchStatus error:", e);
+  }
 }
 
 function openFloorplanModal(locId) {

@@ -1,0 +1,24 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Python virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Build artifacts & standalone executables
+build/
+dist/
+*.exe
+*.zip
+
+# Local automap database (scanned tiles and composites generated live from Pip-Boy protocol)
+local_maps_db/
+
+# Logs and scratch files
+*.log
+.DS_Store
+Thumbs.db

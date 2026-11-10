@@ -36,7 +36,8 @@
       "bbh_melee",
       "bbh_small_guns",
       "bbh_barter",
-      "bbh_explosives"
+      "bbh_explosives",
+      "mag_live_love_1"
     ]
   },
   "unlocked_by_char": {
@@ -78,7 +79,9 @@
       532477,
       1721481,
       144881,
-      1724026
+      1724026,
+      399391,
+      399520
     ]
   },
   "claimed_pa_by_char": {

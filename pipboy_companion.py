@@ -84,6 +84,24 @@ def decode_png_rgba(png_bytes: bytes) -> tuple[int, int, bytes]:
         return 0, 0, b''
 
 
+def compute_tile_bounds(nw: dict, ne: dict, sw: dict) -> dict:
+    """Computes mathematically correct bounding box and spans regardless of camera rotation or flipped axes."""
+    c4_x = sw["x"] + (ne["x"] - nw["x"])
+    c4_y = sw["y"] + (ne["y"] - nw["y"])
+    min_x = min(nw["x"], ne["x"], sw["x"], c4_x)
+    max_x = max(nw["x"], ne["x"], sw["x"], c4_x)
+    min_y = min(nw["y"], ne["y"], sw["y"], c4_y)
+    max_y = max(nw["y"], ne["y"], sw["y"], c4_y)
+    return {
+        "min_x": min_x,
+        "max_x": max_x,
+        "min_y": min_y,
+        "max_y": max_y,
+        "span_x": max_x - min_x,
+        "span_y": max_y - min_y,
+    }
+
+
 class PipBoyCompanionClient:
     def __init__(self, host='127.0.0.1', port=FALLOUT_TCP_PORT):
         self.host = host
@@ -96,20 +114,49 @@ class PipBoyCompanionClient:
         
         self.latest_handshake = None
         self.latest_local_map = None
-        self.active_cell_id = "ArcjetSystems01"
-        self.active_cell_name = "ArcJet Systems"
+        self.active_cell_id = "FederalRationStockpile01"
+        self.active_cell_name = "Federal Ration Stockpile"
         self.local_map_tiles = []
         self.tile_counter = 0
         self.tile_version = 0
         self.latest_tile_id = None
         self.last_known_coords = None
         self.player_marker = None
+        self.current_player_z = None
+        self.base_z = None
         self.last_map_request_time = 0
         self.last_heartbeat_time = 0
+        self.last_cell_switch_time = 0
         self.lock = threading.Lock()
         
         # Load any existing persistent tiles from disk
         self._load_cell_from_disk(self.active_cell_id)
+
+    def set_player_z(self, z: float):
+        """Set current player Z (elevation) to map vertical dungeon floors."""
+        with self.lock:
+            self.current_player_z = z
+            if self.base_z is None:
+                self.base_z = z
+            if self.player_marker:
+                self.player_marker["z"] = round(z, 1)
+                self.player_marker["floor"] = int(round((z - self.base_z) / 350.0))
+
+    def _estimate_floor_from_overlap(self, cx: float, cy: float) -> int:
+        """If a new tile center heavily overlaps (<700 units) with an existing tile in this cell,
+        assign it to a distinct floor level (e.g. Floor -1 or -2) so it doesn't cause ghosting."""
+        floors_used = set()
+        for t in self.local_map_tiles:
+            tcx = (t["nw"]["x"] + t["ne"]["x"]) / 2.0
+            tcy = (t["nw"]["y"] + t["sw"]["y"]) / 2.0
+            if math.hypot(cx - tcx, cy - tcy) < 700.0:
+                floors_used.add(t.get("floor", 0))
+        if not floors_used:
+            return 0
+        cand = 0
+        while cand in floors_used:
+            cand -= 1
+        return cand
 
     def set_host(self, host: str, port: int = FALLOUT_TCP_PORT) -> bool:
         """Change target Fallout 4 host (PC, PlayStation, or Xbox LAN IP) and reconnect."""
@@ -240,6 +287,7 @@ class PipBoyCompanionClient:
 
         # Convert 8-bit phosphor luminance into Pip-Boy Green RGBA
         rgba = bytearray(width * height * 4)
+        non_zero_count = 0
         for i, val in enumerate(raw_pixels):
             idx = i * 4
             if val == 0:
@@ -248,11 +296,16 @@ class PipBoyCompanionClient:
                 rgba[idx + 2] = 0
                 rgba[idx + 3] = 0
             else:
+                non_zero_count += 1
                 # Pip-Boy green (#22ff55 glow)
                 rgba[idx] = int(val * 0.13)                     # Red
                 rgba[idx + 1] = int(val * 1.0)                  # Green
                 rgba[idx + 2] = int(val * 0.33)                 # Blue
                 rgba[idx + 3] = int(min(255, 30 + val * 0.88)) # Alpha
+
+        # Discard blank placeholder frames (sent by Fallout 4 when map is closed/idle)
+        if non_zero_count < 100:
+            return None
 
         png_bytes = encode_png_rgba(width, height, bytes(rgba))
         b64 = base64.b64encode(png_bytes).decode('ascii')
@@ -265,6 +318,7 @@ class PipBoyCompanionClient:
             "sw": {"x": sw_x, "y": sw_y},
             "png_bytes": png_bytes,
             "png_base64": f"data:image/png;base64,{b64}",
+            "non_zero_count": non_zero_count,
             "timestamp": time.time()
         }
 
@@ -294,11 +348,12 @@ class PipBoyCompanionClient:
             for t in raw_tiles:
                 tid = t["id"]
                 png_path = cell_dir / f"{tid}.png"
-                png_bytes = b""
-                b64_str = ""
-                if png_path.exists():
-                    png_bytes = png_path.read_bytes()
-                    b64_str = f"data:image/png;base64,{base64.b64encode(png_bytes).decode('ascii')}"
+                if not png_path.exists():
+                    continue
+                png_bytes = png_path.read_bytes()
+                b64_str = f"data:image/png;base64,{base64.b64encode(png_bytes).decode('ascii')}"
+                if "nw" in t and "ne" in t and "sw" in t:
+                    t.update(compute_tile_bounds(t["nw"], t["ne"], t["sw"]))
                 loaded_tiles.append({
                     **t,
                     "png_bytes": png_bytes,
@@ -311,8 +366,9 @@ class PipBoyCompanionClient:
                 self.latest_tile_id = loaded_tiles[-1]["id"]
                 last_t = loaded_tiles[-1]
                 if "nw" in last_t and "ne" in last_t and "sw" in last_t:
-                    cx = (last_t["nw"]["x"] + last_t["ne"]["x"]) / 2.0
-                    cy = (last_t["nw"]["y"] + last_t["sw"]["y"]) / 2.0
+                    b = compute_tile_bounds(last_t["nw"], last_t["ne"], last_t["sw"])
+                    cx = (b["min_x"] + b["max_x"]) / 2.0
+                    cy = (b["min_y"] + b["max_y"]) / 2.0
                     self.player_marker = {
                         "x": round(cx, 1),
                         "y": round(cy, 1),
@@ -350,6 +406,8 @@ class PipBoyCompanionClient:
                         "max_y": t["max_y"],
                         "span_x": t["span_x"],
                         "span_y": t["span_y"],
+                        "floor": t.get("floor", 0),
+                        "z": t.get("z", 0.0),
                         "timestamp": t["timestamp"],
                     }
                     for t in self.local_map_tiles
@@ -410,6 +468,8 @@ class PipBoyCompanionClient:
                         "max_y": t["max_y"],
                         "span_x": t["span_x"],
                         "span_y": t["span_y"],
+                        "floor": t.get("floor", 0),
+                        "z": t.get("z", 0.0),
                         "timestamp": t["timestamp"],
                     }
                     for t in self.local_map_tiles
@@ -429,6 +489,8 @@ class PipBoyCompanionClient:
         """
         Consolidates all individual tiles in a cell into a single master composite.png,
         removes individual tile_*.png files from disk, and updates manifest.json.
+        Uses Voronoi center-distance weighting to eliminate perspective parallax while
+        preserving 100% of wireframe walls, catwalks, stairs, and doors.
         """
         safe_id = self._sanitize_cell_id(cell_id)
         cell_dir = self._get_cell_dir(safe_id)
@@ -452,6 +514,23 @@ class PipBoyCompanionClient:
 
         logger.info(f"📦 Starting map consolidation for '{safe_id}' ({len(tiles)} sections)...")
 
+        # Spatial keyframe filtering: keep tiles spaced at least 600 units apart (~10m)
+        selected_tiles = []
+        for t in tiles:
+            tcx = (t["min_x"] + t["max_x"]) / 2.0
+            tcy = (t["min_y"] + t["max_y"]) / 2.0
+            too_close = False
+            for s in selected_tiles:
+                scx = (s["min_x"] + s["max_x"]) / 2.0
+                scy = (s["min_y"] + s["max_y"]) / 2.0
+                if math.hypot(tcx - scx, tcy - scy) < 600.0:
+                    too_close = True
+                    break
+            if not too_close:
+                selected_tiles.append(t)
+        if not selected_tiles:
+            selected_tiles = tiles
+
         total_min_x = min(t["min_x"] for t in tiles)
         total_max_x = max(t["max_x"] for t in tiles)
         total_min_y = min(t["min_y"] for t in tiles)
@@ -462,29 +541,34 @@ class PipBoyCompanionClient:
         if span_x <= 0 or span_y <= 0:
             return {"ok": False, "reason": "Invalid bounds"}
 
-        # Native tile resolution scale
-        t0_span = tiles[0].get("span_x", 3870)
+        # Native tile resolution scale (calculate independent X and Y scales to preserve exact 1:1 pixels)
+        t0_span_x = tiles[0].get("span_x", 3870)
         t0_w = tiles[0].get("width", 1024)
-        scale = (t0_w / t0_span) if t0_span > 0 else 0.25
+        t0_span_y = tiles[0].get("span_y", 2177)
+        t0_h = tiles[0].get("height", 540)
+        scale_x = (t0_w / t0_span_x) if t0_span_x > 0 else 0.2645
+        scale_y = (t0_h / t0_span_y) if t0_span_y > 0 else 0.2480
 
-        out_w = int(round(span_x * scale))
-        out_h = int(round(span_y * scale))
+        out_w = int(round(span_x * scale_x))
+        out_h = int(round(span_y * scale_y))
 
         # Cap max dimensions to 4096 px for huge exterior spans
         MAX_DIM = 4096
         if out_w > MAX_DIM or out_h > MAX_DIM:
             downscale = MAX_DIM / max(out_w, out_h)
-            scale *= downscale
-            out_w = int(round(span_x * scale))
-            out_h = int(round(span_y * scale))
+            scale_x *= downscale
+            scale_y *= downscale
+            out_w = int(round(span_x * scale_x))
+            out_h = int(round(span_y * scale_y))
 
         out_w = max(100, out_w)
         out_h = max(100, out_h)
 
         canvas = bytearray(out_w * out_h * 4)
+        dist_buffer = [1e12] * (out_w * out_h)
 
         processed_count = 0
-        for t in tiles:
+        for t in selected_tiles:
             tile_p = cell_dir / f"{t['id']}.png"
             if not tile_p.exists():
                 continue
@@ -492,12 +576,15 @@ class PipBoyCompanionClient:
             if tw == 0 or th == 0:
                 continue
 
-            dx_start = int(round((t["min_x"] - total_min_x) * scale))
-            dy_start = int(round((total_max_y - t["max_y"]) * scale))
+            dx_start = int(round((t["min_x"] - total_min_x) * scale_x))
+            dy_start = int(round((total_max_y - t["max_y"]) * scale_y))
             t_span_x = t["max_x"] - t["min_x"]
             t_span_y = t["max_y"] - t["min_y"]
-            dw = int(round(t_span_x * scale))
-            dh = int(round(t_span_y * scale))
+            dw = int(round(t_span_x * scale_x))
+            dh = int(round(t_span_y * scale_y))
+
+            half_tw = tw / 2.0
+            half_th = th / 2.0
 
             for y in range(th):
                 cy = dy_start + (y if dh == th else int(y * dh / th))
@@ -508,6 +595,8 @@ class PipBoyCompanionClient:
                 if not any(row_slice):
                     continue
                 dst_row = cy * out_w * 4
+                row_idx_offset = cy * out_w
+                dy_sq = (y - half_th) ** 2
 
                 if dw == tw:
                     for x in range(tw):
@@ -515,10 +604,12 @@ class PipBoyCompanionClient:
                         if 0 <= cx < out_w:
                             s_idx = src_row + x * 4
                             sa = trgba[s_idx + 3]
-                            if sa > 0:
-                                d_idx = dst_row + cx * 4
-                                da = canvas[d_idx + 3]
-                                if da == 0 or sa > da:
+                            if sa >= 60 and trgba[s_idx + 1] >= 30:
+                                p_dist = (x - half_tw) ** 2 + dy_sq
+                                pix_idx = row_idx_offset + cx
+                                if p_dist < dist_buffer[pix_idx]:
+                                    dist_buffer[pix_idx] = p_dist
+                                    d_idx = dst_row + cx * 4
                                     canvas[d_idx : d_idx + 4] = trgba[s_idx : s_idx + 4]
                 else:
                     for x in range(dw):
@@ -527,10 +618,12 @@ class PipBoyCompanionClient:
                             sx = int(x * tw / dw)
                             s_idx = src_row + sx * 4
                             sa = trgba[s_idx + 3]
-                            if sa > 0:
-                                d_idx = dst_row + cx * 4
-                                da = canvas[d_idx + 3]
-                                if da == 0 or sa > da:
+                            if sa >= 60 and trgba[s_idx + 1] >= 30:
+                                p_dist = (sx - half_tw) ** 2 + dy_sq
+                                pix_idx = row_idx_offset + cx
+                                if p_dist < dist_buffer[pix_idx]:
+                                    dist_buffer[pix_idx] = p_dist
+                                    d_idx = dst_row + cx * 4
                                     canvas[d_idx : d_idx + 4] = trgba[s_idx : s_idx + 4]
             processed_count += 1
 
@@ -619,6 +712,7 @@ class PipBoyCompanionClient:
     def set_active_cell(self, cell_id: str, location_name: str = ""):
         safe_id = self._sanitize_cell_id(cell_id)
         prev_cell_id = None
+        self.last_cell_switch_time = time.time()
         with self.lock:
             if safe_id != self.active_cell_id:
                 prev_cell_id = self.active_cell_id
@@ -643,19 +737,22 @@ class PipBoyCompanionClient:
         png_bytes = parsed_map["png_bytes"]
         png_base64 = parsed_map["png_base64"]
 
-        min_x = min(nw["x"], sw["x"])
-        max_x = max(ne["x"], sw["x"] + (ne["x"] - nw["x"]))
-        min_y = min(sw["y"], nw["y"] - (ne["y"] - sw["y"]))
-        max_y = max(nw["y"], ne["y"])
+        bounds = compute_tile_bounds(nw, ne, sw)
+        min_x = bounds["min_x"]
+        max_x = bounds["max_x"]
+        min_y = bounds["min_y"]
+        max_y = bounds["max_y"]
+        span_x = bounds["span_x"]
+        span_y = bounds["span_y"]
 
         # Auto-switch between exterior Commonwealth and interior dungeons based on worldspace coordinates
-        is_exterior_coords = (abs(min_x) > 15000 or abs(min_y) > 15000)
+        is_exterior_coords = (abs(min_x) > 15000 or abs(min_y) > 15000 or abs(max_x) > 15000 or abs(max_y) > 15000)
         if is_exterior_coords and self.active_cell_id != "Commonwealth":
             logger.info(f"🌍 Detected exterior coordinates (X:{int(min_x)}, Y:{int(min_y)}) - auto-switching active cell to 'Commonwealth'.")
             self.set_active_cell("Commonwealth", "Commonwealth Exterior")
 
-        center_x = (nw["x"] + ne["x"]) / 2.0
-        center_y = (nw["y"] + sw["y"]) / 2.0
+        center_x = (min_x + max_x) / 2.0
+        center_y = (min_y + max_y) / 2.0
         self.last_known_coords = {"x": center_x, "y": center_y, "is_exterior": is_exterior_coords}
 
         saved_tile = None
@@ -665,36 +762,66 @@ class PipBoyCompanionClient:
             if self.player_marker:
                 dx = center_x - self.player_marker["x"]
                 dy = center_y - self.player_marker["y"]
-                if math.hypot(dx, dy) >= 15.0:
+                if math.hypot(dx, dy) >= 8.0:
                     heading = (math.degrees(math.atan2(dx, dy)) + 360.0) % 360.0
                 else:
                     heading = self.player_marker.get("heading", 0.0)
 
+            cur_z = self.current_player_z
+            floor_level = 0
+            if cur_z is not None:
+                if self.base_z is None:
+                    self.base_z = cur_z
+                floor_level = int(round((cur_z - self.base_z) / 350.0))
+            else:
+                floor_level = self._estimate_floor_from_overlap(center_x, center_y)
+
             self.player_marker = {
                 "x": round(center_x, 1),
                 "y": round(center_y, 1),
+                "z": round(cur_z, 1) if cur_z is not None else 0.0,
+                "floor": floor_level,
                 "heading": round(heading, 1),
                 "updated_at": time.time(),
                 "cell_id": self.active_cell_id,
                 "is_exterior": is_exterior_coords,
             }
 
-            # Check if this matches an existing tile's bounding box
-            match_tile = None
-            for t in reversed(self.local_map_tiles):
-                if (abs(t["nw"]["x"] - nw["x"]) < 40.0 and abs(t["nw"]["y"] - nw["y"]) < 40.0 and
-                    abs(t["ne"]["x"] - ne["x"]) < 40.0 and abs(t["ne"]["y"] - ne["y"]) < 40.0):
-                    match_tile = t
-                    break
+            # SMART KEYFRAME DECISION ENGINE
+            # Each snapshot spans ~3800x2200 units (~60x34 meters).
+            # 15 meters (960 units) prevents perspective wall overlap inside the same hall/chamber
+            # while cleanly capturing progress between sectors!
+            KEYFRAME_MIN_DIST = 960.0  # units (~15 meters)
+            closest_tile = None
+            closest_dist = float('inf')
+            for t in self.local_map_tiles:
+                tcx = (t["min_x"] + t["max_x"]) / 2.0
+                tcy = (t["min_y"] + t["max_y"]) / 2.0
+                d = math.hypot(center_x - tcx, center_y - tcy)
+                if d < closest_dist:
+                    closest_dist = d
+                    closest_tile = t
 
-            if match_tile:
-                # Update existing tile with newer explored pixel data
-                match_tile["png_bytes"] = png_bytes
-                match_tile["png_base64"] = png_base64
-                match_tile["timestamp"] = time.time()
-                self.latest_tile_id = match_tile["id"]
+            if closest_tile is not None and closest_dist < KEYFRAME_MIN_DIST:
+                # Update existing keyframe with freshest exploration from this area
+                closest_tile["png_bytes"] = png_bytes
+                closest_tile["png_base64"] = png_base64
+                closest_tile["non_zero_count"] = parsed_map.get("non_zero_count", 0)
+                closest_tile["timestamp"] = time.time()
+                closest_tile["nw"] = nw
+                closest_tile["ne"] = ne
+                closest_tile["sw"] = sw
+                closest_tile["min_x"] = min_x
+                closest_tile["max_x"] = max_x
+                closest_tile["min_y"] = min_y
+                closest_tile["max_y"] = max_y
+                closest_tile["span_x"] = abs(max_x - min_x)
+                closest_tile["span_y"] = abs(max_y - min_y)
+                closest_tile["floor"] = floor_level
+                closest_tile["z"] = cur_z or 0.0
+                self.latest_tile_id = closest_tile["id"]
                 self.tile_version += 1
-                saved_tile = match_tile
+                saved_tile = closest_tile
             else:
                 self.tile_counter += 1
                 tile_id = f"tile_{self.tile_counter}_{int(nw['x'])}_{int(nw['y'])}"
@@ -713,14 +840,18 @@ class PipBoyCompanionClient:
                     "span_y": abs(max_y - min_y),
                     "png_bytes": png_bytes,
                     "png_base64": png_base64,
+                    "non_zero_count": parsed_map.get("non_zero_count", 0),
                     "timestamp": time.time(),
+                    "floor": floor_level,
+                    "z": cur_z or 0.0,
                 }
                 self.local_map_tiles.append(new_tile)
-                if len(self.local_map_tiles) > 100:
+                if len(self.local_map_tiles) > 150:
                     self.local_map_tiles.pop(0)
                 self.latest_tile_id = tile_id
                 self.tile_version += 1
                 saved_tile = new_tile
+                logger.info(f"📸 Captured new local map keyframe #{self.tile_counter} at ({int(center_x)}, {int(center_y)}) [total in {self.active_cell_id}: {len(self.local_map_tiles)}]")
 
         # Persist tile immediately to disk
         if saved_tile:
@@ -786,12 +917,13 @@ class PipBoyCompanionClient:
 
             # Connected loop
             try:
-                # Send periodic heartbeat every 1.5s and map requests only AFTER handshake is established
                 now = time.time()
-                if self.latest_handshake and (now - self.last_heartbeat_time >= 1.5):
+                # Fast 3.0s heartbeat keeps Bethesda socket connection alive without dropping
+                if self.latest_handshake and (now - self.last_heartbeat_time >= 3.0):
                     self._send_heartbeat()
 
-                if self.latest_handshake and (now - self.last_map_request_time >= 2.5):
+                # Safe gentle auto-poll every 8 seconds, pausing 6s after loading screens/cell transitions
+                if self.latest_handshake and (now - self.last_map_request_time >= 8.0) and (now - self.last_cell_switch_time >= 6.0):
                     self.request_local_map()
 
                 # Read 5-byte message header: <I length, <B channel
@@ -861,6 +993,8 @@ class PipBoyCompanionClient:
                     "max_y": t["max_y"],
                     "span_x": t["span_x"],
                     "span_y": t["span_y"],
+                    "floor": t.get("floor", 0),
+                    "z": t.get("z", 0.0),
                     "timestamp": t["timestamp"],
                 }
                 for t in self.local_map_tiles
