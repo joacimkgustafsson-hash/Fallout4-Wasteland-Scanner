@@ -25,10 +25,7 @@
       "mag_picket_2",
       "mag_live_love_fiddlers",
       "bbh_big_guns",
-      "holotape_eddie_1",
       "mag_tesla_1",
-      "holotape_eddie_0",
-      "holotape_eddie_9",
       "holotape_eddie_7",
       "uniq_junkjet",
       "mag_covert_7",
@@ -37,7 +34,10 @@
       "bbh_small_guns",
       "bbh_barter",
       "bbh_explosives",
-      "mag_live_love_1"
+      "mag_live_love_1",
+      "bbh_lock_picking",
+      "mag_guns_2",
+      "holotape_eddie_0"
     ]
   },
   "unlocked_by_char": {

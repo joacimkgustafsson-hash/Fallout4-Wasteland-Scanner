@@ -206,6 +206,191 @@ EDDIE_WINTER_BUNKER = {
     "reward_perk": "Close to Metal (Nick Valentine Companion Perk: +50% faster terminal lockout recovery, +1 guess)",
 }
 
+COMPANION_PERKS = [
+    {
+        "id": "comp_preston",
+        "companion": "Preston Garvey",
+        "perk_name": "United We Stand",
+        "effect": "+20% damage och +20 Damage Resistance när du strider mot 3 eller fler fiender samtidigt.",
+        "likes": "Hjälpa settlements, bygga/modifiera vapen, snälla & hjälpsamma svar, Minutemen.",
+        "dislikes": "Stjäla, mörda oskyldiga, själviska krav på mer caps, Brotherhood/Raiders.",
+        "location": "Museum of Freedom (Concord) / Sanctuary Hills",
+        "quest_note": None,
+        "dlc": None,
+        "achr_fids": [0x0001A4D7],
+        "perk_fid": 0x00084298,
+    },
+    {
+        "id": "comp_piper",
+        "companion": "Piper Wright",
+        "perk_name": "Gift of Gab",
+        "effect": "Dubbel XP (+100%) när du lyckas med övertalningar (Speech Checks) och när du upptäcker nya platser.",
+        "likes": "Dyrka upp olåsta/ägda lås (ej röda stulna), vara ärlig, hjälpa folk, donera prylar.",
+        "dislikes": "Stjäla, äta lik (Cannibal), hjälpa Brotherhood/Institute, grymma val.",
+        "location": "Publick Occurrences (Diamond City Gate)",
+        "quest_note": None,
+        "dlc": None,
+        "achr_fids": [0x00002F1F],
+        "perk_fid": 0x00178D54,
+    },
+    {
+        "id": "comp_nick",
+        "companion": "Nick Valentine",
+        "perk_name": "Close to Metal",
+        "effect": "+1 extra gissning vid terminal-hackning och 50% snabbare cooldown om du blir utelåst.",
+        "likes": "Hacka terminaler, hjälpa synths/oskyldiga, vara snäll mot ghouls, lösa mysterier.",
+        "dislikes": "Stjäla, döda oskyldiga, Brotherhood-extremism, sarkasm mot offer.",
+        "location": "Vault 114 -> Valentine Detective Agency (Diamond City)",
+        "quest_note": "Kräver questen 'Long Time Coming' (alla 10 Eddie Winter-band) vid 750+ affinity.",
+        "dlc": None,
+        "achr_fids": [0x00002F25],
+        "perk_fid": 0x001E67BD,
+    },
+    {
+        "id": "comp_codsworth",
+        "companion": "Codsworth",
+        "perk_name": "Robot Sympathy",
+        "effect": "+10 Damage Resistance mot energiattacker från robotar.",
+        "likes": "Modifiera vapen och Power Armor, vara artig, hjälpa settlements.",
+        "dislikes": "Droger (chems), stjäla, dyrka privata lås, mord.",
+        "location": "Sanctuary Hills",
+        "quest_note": None,
+        "dlc": None,
+        "achr_fids": [0x0001CA7D],
+        "perk_fid": 0x001EB99B,
+    },
+    {
+        "id": "comp_cait",
+        "companion": "Cait",
+        "perk_name": "Trigger Rush",
+        "effect": "Action Points (AP) återhämtas 25% snabbare när du har under 25% HP.",
+        "likes": "Dyrka lås, dricka alkohol, springa naken (fast travel utan kläder), kräva mer caps.",
+        "dislikes": "Droger efter hennes quest, ge bort grejer gratis, snälla Minutemen-val.",
+        "location": "Combat Zone (Central Boston)",
+        "quest_note": "Kräver questen 'Benign Intervention' (Vault 95) innan 1000 affinity kan nås.",
+        "dlc": None,
+        "achr_fids": [0x00079305],
+        "perk_fid": 0x001F4187,
+    },
+    {
+        "id": "comp_maccready",
+        "companion": "Robert MacCready",
+        "perk_name": "Killshot",
+        "effect": "+20% träffchans på huvudskott (Headshots) i V.A.T.S.",
+        "likes": "Dyrka röda/ägda lås, stjäla, be om mer betalning/caps, legosoldat-attityd.",
+        "dislikes": "Droger, mord på oskyldiga, hjälpa folk gratis, ge bort prylar.",
+        "location": "The Third Rail (Goodneighbor)",
+        "quest_note": "Kräver questen 'Long Road Ahead' (Med-Tek Research) vid 750+ affinity.",
+        "dlc": None,
+        "achr_fids": [0x0002A8A7],
+        "perk_fid": 0x00178D50,
+    },
+    {
+        "id": "comp_hancock",
+        "companion": "John Hancock",
+        "perk_name": "Isodoped",
+        "effect": "Critical hits i V.A.T.S. fylls på 20% snabbare när du har 250+ Rads.",
+        "likes": "Ta chems (droger), hjälpa utsatta, sarkastiska/rebelliska svar, frihet.",
+        "dislikes": "Stjäla från fattiga, mörda oskyldiga, Brotherhood-fascism, gå runt naken.",
+        "location": "Goodneighbor (Old State House)",
+        "quest_note": None,
+        "dlc": None,
+        "achr_fids": [0x00022615],
+        "perk_fid": 0x00178D57,
+    },
+    {
+        "id": "comp_danse",
+        "companion": "Paladin Danse",
+        "perk_name": "Know Your Enemy",
+        "effect": "+20% damage mot Feral Ghouls, Super Mutants och Synths.",
+        "likes": "Hoppa in i Power Armor, modifiera vapen/armor, stödja Brotherhood of Steel.",
+        "dislikes": "Droger, stjäla, mord, hjälpa Synths/Ghouls/Railroad.",
+        "location": "Cambridge Police Station / The Prydwen",
+        "quest_note": "Kräver att du slutför Brotherhood-questen 'Blind Betrayal' innan 1000 affinity kan nås.",
+        "dlc": None,
+        "achr_fids": [0x0005DE4D],
+        "perk_fid": 0x0008428D,
+    },
+    {
+        "id": "comp_curie",
+        "companion": "Curie",
+        "perk_name": "Combat Medic",
+        "effect": "Helar automatiskt 100 HP en gång per dygn när din hälsa faller under 10%.",
+        "likes": "Fredliga lösningar, hjälpa sjuka/utsatta, medicin & vetenskap, snällhet.",
+        "dislikes": "Droger, stjäla, mord, själviskhet och våld i onödan.",
+        "location": "Vault 81 (Secret Vault 81)",
+        "quest_note": "Kräver questen 'Emergent Behavior' innan 1000 affinity kan nås.",
+        "dlc": None,
+        "achr_fids": [0x00102249, 0x001647C6],
+        "perk_fid": 0x001E67BC,
+    },
+    {
+        "id": "comp_strong",
+        "companion": "Strong",
+        "perk_name": "Berserk",
+        "effect": "+20% närstridsskada (Melee damage) när din HP är under 25%.",
+        "likes": "Närstridsstrid, äta lik (Cannibal), slåss och hjälpa andra/dela byte.",
+        "dislikes": "Dyrka lås, hacka terminaler, gå in i Power Armor, vertibirds.",
+        "location": "Trinity Tower",
+        "quest_note": None,
+        "dlc": None,
+        "achr_fids": [0x0003F2BB],
+        "perk_fid": 0x00084290,
+    },
+    {
+        "id": "comp_deacon",
+        "companion": "Deacon",
+        "perk_name": "Cloak & Dagger",
+        "effect": "+20% Sneak Attack-skada och Stealth Boys varar 40% längre.",
+        "likes": "Dyrka lås, hacka terminaler, hjälpa synths & Railroad, snälla val.",
+        "dislikes": "Droger, Cannibal, mord på oskyldiga, Brotherhood/Institute.",
+        "location": "Old North Church (Railroad HQ)",
+        "quest_note": None,
+        "dlc": None,
+        "achr_fids": [0x00050976],
+        "perk_fid": 0x0008530E,
+    },
+    {
+        "id": "comp_x6_88",
+        "companion": "X6-88",
+        "perk_name": "Shield Harmonics",
+        "effect": "+20 Energy Resistance permanent.",
+        "likes": "Modifiera vapen/Power Armor, hoppa in i Power Armor, stödja Institute.",
+        "dislikes": "Droger, ta av dig Power Armor, hjälpa Railroad/Minutemen, ge bort prylar.",
+        "location": "The Institute (SRB)",
+        "quest_note": None,
+        "dlc": None,
+        "achr_fids": [0x000E210A],
+        "perk_fid": 0x000842A0,
+    },
+    {
+        "id": "comp_longfellow",
+        "companion": "Old Longfellow",
+        "perk_name": "Hunter's Wisdom",
+        "effect": "Alla djur och havsvarelser får sin Damage Resistance och Energy Resistance sänkt med 25% mot dina attacker.",
+        "likes": "Dricka alkohol, jaga/döda varelser, hjälpa Far Harbor, praktiska svar.",
+        "dislikes": "Droger, stjäla, mord, hjälpa Children of Atom.",
+        "location": "The Last Plank (Far Harbor)",
+        "quest_note": "Far Harbor DLC – Affinity & perk spåras via quest/manuell status.",
+        "dlc": "Far Harbor",
+        "achr_fids": [],
+        "perk_fid": None,
+    },
+    {
+        "id": "comp_gage",
+        "companion": "Porter Gage",
+        "perk_name": "Lessons in Blood",
+        "effect": "+5% XP per kill och +10 Damage Resistance permanent.",
+        "likes": "Dyrka lås, modifiera vapen, stjäla, kräva mer caps, raider-beslut.",
+        "dislikes": "Droger/alkohol (han ogillar missbruk!), snälla altruistiska val.",
+        "location": "Fizztop Grille (Nuka-World)",
+        "quest_note": "Nuka-World DLC – Affinity & perk spåras via quest/manuell status.",
+        "dlc": "Nuka-World",
+        "achr_fids": [],
+        "perk_fid": None,
+    },
+]
+
 
 def get_lan_ip() -> str:
     try:
@@ -336,10 +521,11 @@ def scan_save_binary_state(fos_path: Path) -> tuple[set[str], set[int], set[int]
     claimed_pa_refrs: set[int] = set()
     settlements_live: dict[int, dict] = {}
     active_quests: set[int] = set()
+    companions_live: dict[str, dict] = {}
     try:
         data = fos_path.read_bytes()
         if len(data) < 256 or not data.startswith(b"FO4_SAVEGAME"):
-            return detected_items, unlocked_refrs, claimed_pa_refrs, settlements_live, active_quests
+            return detected_items, unlocked_refrs, claimed_pa_refrs, settlements_live, active_quests, companions_live
 
         hsize = struct.unpack_from("<I", data, 12)[0]
         wh_pos = 16 + hsize - 8
@@ -501,9 +687,31 @@ def scan_save_binary_state(fos_path: Path) -> tuple[set[str], set[int], set[int]
                 "warnings": warnings,
             }
 
+        # 5. Check Companion Affinity (CA_Affinity 0x000A1B80) & Perk unlocks in player_pl
+        for comp in COMPANION_PERKS:
+            cid = comp["id"]
+            unlocked = False
+            pfid = comp.get("perk_fid")
+            if pfid and player_pl:
+                b3 = bytes([0x40 | ((pfid >> 16) & 0x3F), (pfid >> 8) & 0xFF, pfid & 0xFF])
+                if b3 in player_pl:
+                    unlocked = True
+            aff = None
+            for afid in comp.get("achr_fids", []):
+                if afid in cf_map:
+                    val = _read_av_float(cf_map[afid][2], 0x000A1B80, None)
+                    if val is not None:
+                        aff = val if aff is None else max(aff, val)
+            if aff is None:
+                aff = 1000.0 if unlocked else 0.0
+            companions_live[cid] = {
+                "affinity": max(0.0, min(1000.0, aff)),
+                "unlocked": unlocked,
+            }
+
     except Exception:
         pass
-    return detected_items, unlocked_refrs, claimed_pa_refrs, settlements_live, active_quests
+    return detected_items, unlocked_refrs, claimed_pa_refrs, settlements_live, active_quests, companions_live
 
 
 class RadarState:
@@ -514,6 +722,7 @@ class RadarState:
         self.claimed_pa_by_char: dict[str, list[int]] = {}
         self.settlements_by_char: dict[str, dict] = {}
         self.quests_by_char: dict[str, set[int]] = {}
+        self.companions_by_char: dict[str, dict] = {}
         self.settings = {
             "ntfy_enabled": False,
             "ntfy_topic": "jocke-fo4-pipboy-77",
@@ -578,8 +787,9 @@ class RadarState:
 
     def _sync_from_save(self, fos_path: Path, info: dict):
         char_key = (info.get("player_name") or "Default").strip()
-        auto_items, auto_locks, auto_pa, live_settlements, live_quests = scan_save_binary_state(fos_path)
+        auto_items, auto_locks, auto_pa, live_settlements, live_quests, live_companions = scan_save_binary_state(fos_path)
         self.quests_by_char[char_key] = live_quests
+        self.companions_by_char[char_key] = live_companions
 
         lst = self.collected_by_char.setdefault(char_key, [])
         ulst = self.unlocked_by_char.setdefault(char_key, [])
@@ -1190,6 +1400,52 @@ class RadarState:
                 "is_complete": (eddie_collected_count == len(EDDIE_WINTER_TAPES)),
             }
 
+            live_comps = self.companions_by_char.get(char_name, {})
+            companions_items = []
+            comp_unlocked_count = 0
+            for comp in COMPANION_PERKS:
+                cid = comp["id"]
+                c_live = live_comps.get(cid, {})
+                manual_unlocked = (cid in collected_ids)
+                unlocked = bool(c_live.get("unlocked", False)) or manual_unlocked
+                aff = float(c_live.get("affinity", 0.0))
+                if unlocked and aff < 1000.0:
+                    aff = 1000.0
+                if unlocked:
+                    comp_unlocked_count += 1
+                if unlocked or aff >= 1000.0:
+                    tier = "Maxed (Perk Unlocked)" if unlocked else "Maxed (Prata med följeslagaren!)"
+                elif aff >= 750.0:
+                    tier = "Idolized"
+                elif aff >= 500.0:
+                    tier = "Admired"
+                elif aff >= 250.0:
+                    tier = "Liked"
+                else:
+                    tier = "Neutral"
+                companions_items.append({
+                    "id": cid,
+                    "companion": comp["companion"],
+                    "perk_name": comp["perk_name"],
+                    "effect": comp["effect"],
+                    "likes": comp["likes"],
+                    "dislikes": comp["dislikes"],
+                    "location": comp["location"],
+                    "quest_note": comp.get("quest_note"),
+                    "dlc": comp.get("dlc"),
+                    "affinity": round(aff, 1),
+                    "percent": int(round(min(100.0, (aff / 1000.0) * 100.0))),
+                    "tier": tier,
+                    "unlocked": unlocked,
+                    "auto_tracked": (comp.get("perk_fid") is not None),
+                })
+
+            companions_out = {
+                "items": companions_items,
+                "unlocked_count": comp_unlocked_count,
+                "total_count": len(COMPANION_PERKS),
+            }
+
             return {
                 "server_start_time": SERVER_START_TIME,
                 "lan_ip": get_lan_ip(),
@@ -1215,6 +1471,7 @@ class RadarState:
                 "factions": factions_out,
                 "peace_guide": PEACE_ENDING_GUIDE,
                 "eddie_winter": eddie_winter_out,
+                "companions": companions_out,
                 "floorplans": DUNGEON_FLOORPLANS,
                 "companion": companion_client.get_status(),
             }
@@ -2003,7 +2260,8 @@ HTML_PAGE = r"""<!DOCTYPE html>
       <button id="tabPoiLore" onclick="setFilter('poi_lore')">📜 Field Guide (314 POIs)</button>
       <button id="tabLocks" onclick="setFilter('locks')">🔐 Has Locked Safes / Terminals</button>
       <button id="tabBobble" onclick="setFilter('bobblehead')">🎯 Bobbleheads (20)</button>
-      <button id="tabEddieWinter" style="border-color:#ffb82b; color:#ffe8b3; background:rgba(255,184,43,0.15); font-weight:bold;" onclick="setFilter('eddie_winter')">📼 Eddie Winter Tapes (<span id="eddieTabCount">1/10</span>)</button>
+      <button id="tabEddieWinter" style="border-color:#ffb82b; color:#ffe8b3; background:rgba(255,184,43,0.15); font-weight:bold;" onclick="setFilter('eddie_winter')">📼 Eddie Winter Tapes (<span id="eddieTabCount">0/10</span>)</button>
+      <button id="tabCompanions" style="border-color:#ff79c6; color:#ffd6ee; background:rgba(255,121,198,0.13); font-weight:bold;" onclick="setFilter('companions')">🤝 Companion Perks (<span id="compTabCount">0/14</span>)</button>
       <button id="tabAll" onclick="setFilter('all')">🗺️ All Locations with Loot</button>
     </div>
 
@@ -2147,10 +2405,13 @@ function loadCommonwealthOutdoorTiles() {
 loadCommonwealthOutdoorTiles();
 fetch('/api/markers').then(r => r.json()).then(d => { allMarkersData = d.markers || []; drawPipboyMap(); }).catch(() => {});
 
-// Creation Engine WRLD Commonwealth MNAM bounds (-33..28 cells X, -36..25 cells Y -> 62x62 cells = 253952 units)
-const WORLD_MIN_X = -135168.0;
-const WORLD_MAX_Y = 106496.0;
-const WORLD_SPAN = 253952.0;
+// Calibrated Commonwealth World Map projection for worldmap.png (2048x2048 px)
+// Grounded against live game engine landmarks: Sanctuary, Concord, Natick Banks, Boston Common, Bunker Hill, Castle
+const WORLD_MIN_X = -142628.0;
+const WORLD_MAX_Y = 110125.0;
+const WORLD_SPAN_X = 253618.0;
+const WORLD_SPAN_Y = 247993.0;
+const WORLD_SPAN = 253618.0;
 
 let currentMapMode = 'world'; // 'world' or 'local'
 let autoDoorSwitch = true;
@@ -3214,8 +3475,8 @@ function renderLocalInteriorMap() {
 
 function worldToUV(wx, wy) {
   return {
-    u: (wx - WORLD_MIN_X) / WORLD_SPAN,
-    v: (WORLD_MAX_Y - wy) / WORLD_SPAN
+    u: (wx - WORLD_MIN_X) / WORLD_SPAN_X,
+    v: (WORLD_MAX_Y - wy) / WORLD_SPAN_Y
   };
 }
 
@@ -3686,8 +3947,8 @@ function drawPipboyMap() {
     const px = originX + puv.u * side;
     const py = originY + puv.v * side;
 
-    const r100 = (7000.0 / WORLD_SPAN) * side;
-    const r300 = (21000.0 / WORLD_SPAN) * side;
+    const r100 = (7000.0 / WORLD_SPAN_X) * side;
+    const r300 = (21000.0 / WORLD_SPAN_X) * side;
 
     ctx.strokeStyle = 'rgba(72, 209, 255, 0.35)';
     ctx.lineWidth = 1;
@@ -4531,6 +4792,7 @@ function setFilter(f) {
     'locks': 'tabLocks',
     'bobblehead': 'tabBobble',
     'eddie_winter': 'tabEddieWinter',
+    'companions': 'tabCompanions',
     'all': 'tabAll'
   };
   Object.keys(tabs).forEach(k => {
@@ -4904,6 +5166,104 @@ function renderEddieWinterSection() {
   `;
 }
 
+function renderCompanionsSection() {
+  if (!appData || !appData.companions) return;
+  const compData = appData.companions;
+  const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+  const listEl = document.getElementById('locationsList');
+
+  const progressPct = Math.round((compData.unlocked_count / compData.total_count) * 100);
+  const items = compData.items
+    .filter(c => {
+      if (!q) return true;
+      return (c.companion + ' ' + c.perk_name + ' ' + c.effect + ' ' + c.likes + ' ' + c.location + ' ' + (c.dlc || '')).toLowerCase().includes(q);
+    })
+    .slice()
+    .sort((a, b) => {
+      if (a.unlocked !== b.unlocked) return a.unlocked ? 1 : -1; // ej upplåsta först så man ser nästa mål
+      return b.affinity - a.affinity;
+    });
+
+  const headerHtml = `
+    <div style="border:2px solid #ff79c6; border-radius:8px; padding:14px; background:rgba(36, 12, 28, 0.86); margin-bottom:12px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <div style="font-size:1.1rem; font-weight:bold; color:#ff9ed5;">🤝 COMPANION PERKS &amp; AFFINITY TRACKER</div>
+        <span class="badge" style="background:rgba(255,121,198,0.2); border:1px solid #ff79c6; color:#ffd6ee; font-size:0.86rem;">
+          ${compData.unlocked_count} / ${compData.total_count} Upplåsta (${progressPct}%)
+        </span>
+      </div>
+      <div style="background:#071209; border:1px solid rgba(255,121,198,0.5); border-radius:4px; height:12px; margin:10px 0; overflow:hidden;">
+        <div style="background:linear-gradient(90deg, #ff79c6, #22ff55); height:100%; width:${progressPct}%; transition:width 0.3s;"></div>
+      </div>
+      <div style="font-size:0.82rem; color:#ffe6f4; line-height:1.45;">
+        <b>Affinity-steg i Fallout 4:</b> 0–249 <b>Neutral</b> &bull; 250 <b>Liked</b> &bull; 500 <b>Admired</b> &bull; 750 <b>Idolized</b> &bull; 1000 <b>Max (Perk Unlocked!)</b>.<br>
+        <span style="color:#a8ffbe;">⚡ Base-game följeslagare läses live direkt från din senaste <code>.fos</code>-sparfil (både Affinity och om Perken redan är upplåst).</span>
+        <span style="color:#ffd180;">💡 Obs: Dogmeat &amp; Ada har ingen Affinity-perk (Dogmeat använder istället vanliga <i>Attack Dog</i>-perken).</span>
+      </div>
+    </div>
+  `;
+
+  if (items.length === 0) {
+    listEl.innerHTML = headerHtml + '<div style="padding:12px; color:#ffd6ee;">Inga companions matchade din sökning.</div>';
+    return;
+  }
+
+  const cardsHtml = items.map(c => {
+    const isUnlocked = c.unlocked;
+    const borderCol = isUnlocked ? '#22ff55' : (c.affinity >= 500 ? '#ffb82b' : 'rgba(255,121,198,0.45)');
+    const bgCol = isUnlocked ? 'rgba(14, 34, 18, 0.72)' : 'rgba(18, 12, 20, 0.78)';
+    const dlcBadge = c.dlc
+      ? `<span class="badge" style="background:rgba(160,120,255,0.18); border:1px solid #a078ff; color:#dfd1ff; font-size:0.72rem;">📦 ${c.dlc}</span>`
+      : '';
+    const statusBadge = isUnlocked
+      ? `<span class="badge" style="background:rgba(34,255,85,0.2); border:1px solid #22ff55; color:#a8ffbe;">✅ PERK UPPLÅST</span>`
+      : `<span class="badge" style="background:rgba(255,184,43,0.16); border:1px solid #ffb82b; color:#ffe08a;">📊 ${c.tier} (${Math.round(c.affinity)} / 1000)</span>`;
+    const toggleBtn = !c.auto_tracked
+      ? `<button style="padding:4px 9px; font-size:0.74rem;" onclick="toggleItem('${c.id}')">${isUnlocked ? '✓ Upplåst (Ångra)' : 'Markera upplåst'}</button>`
+      : '';
+    const barFill = isUnlocked ? 'linear-gradient(90deg, #22ff55, #69ff94)' : 'linear-gradient(90deg, #ff79c6, #ffb82b)';
+
+    return `
+      <div style="border:1px solid ${borderCol}; border-radius:7px; padding:12px; background:${bgCol}; margin-bottom:8px;">
+        <div class="loc-header" style="align-items:flex-start;">
+          <div>
+            <div style="font-size:1.0rem; font-weight:bold; color:#ffffff;">
+              👤 ${c.companion} <span style="color:#ff9ed5;">➔ 🏆 ${c.perk_name}</span> ${dlcBadge}
+            </div>
+            <div style="font-size:0.78rem; color:#9effb5; margin-top:2px;">📍 Hittas: ${c.location}</div>
+          </div>
+          <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+            ${statusBadge}
+            ${toggleBtn}
+          </div>
+        </div>
+
+        <div style="margin:8px 0; padding:8px 10px; background:rgba(0,0,0,0.32); border-left:3px solid ${borderCol}; border-radius:3px; font-size:0.86rem; color:#eaffef;">
+          <b>Effekt:</b> ${c.effect}
+        </div>
+
+        <div style="margin:8px 0 6px 0;">
+          <div style="display:flex; justify-content:space-between; font-size:0.75rem; color:#ffd6ee; margin-bottom:3px;">
+            <span>Affinity Progress</span>
+            <span><b>${c.percent}%</b> (${Math.round(c.affinity)} / 1000)</span>
+          </div>
+          <div style="background:#071209; border:1px solid rgba(255,121,198,0.35); border-radius:4px; height:9px; overflow:hidden;">
+            <div style="background:${barFill}; height:100%; width:${c.percent}%; transition:width 0.3s;"></div>
+          </div>
+        </div>
+
+        <div style="font-size:0.78rem; line-height:1.45; color:#c8ffd4; margin-top:6px;">
+          <span style="color:#69ff94;">👍 <b>Gillar:</b></span> ${c.likes}<br>
+          <span style="color:#ff8f8f;">👎 <b>Ogillar:</b></span> ${c.dislikes}
+          ${c.quest_note ? `<br><span style="color:#ffd180;">⚠️ <b>Krav:</b> ${c.quest_note}</span>` : ''}
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  listEl.innerHTML = headerHtml + cardsHtml;
+}
+
 function renderLocationsList() {
   if (!appData) return;
   const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
@@ -4912,6 +5272,12 @@ function renderLocationsList() {
   // Special mode: Eddie Winter Case File tab
   if (currentFilter === 'eddie_winter') {
     renderEddieWinterSection();
+    return;
+  }
+
+  // Special mode: Companion Perks tab
+  if (currentFilter === 'companions') {
+    renderCompanionsSection();
     return;
   }
 
@@ -5288,6 +5654,10 @@ async function fetchStatus() {
       const ewEl = document.getElementById('eddieTabCount');
       if (ewEl) ewEl.innerText = `${data.eddie_winter.collected_count}/${data.eddie_winter.total_count}`;
     }
+    if (data.companions) {
+      const compEl = document.getElementById('compTabCount');
+      if (compEl) compEl.innerText = `${data.companions.unlocked_count}/${data.companions.total_count}`;
+    }
 
     if (!hasCenteredInitially && data.player_coords && data.player_coords.x !== null) {
       hasCenteredInitially = true;
@@ -5410,16 +5780,6 @@ async function fetchStatus() {
             ne: lm.ne,
             sw: lm.sw,
             ...b,
-            img
-          });
-            ne: lm.ne,
-            sw: lm.sw,
-            min_x: min_x,
-            max_x: max_x,
-            min_y: min_y,
-            max_y: max_y,
-            span_x: Math.abs(max_x - min_x),
-            span_y: Math.abs(max_y - min_y),
             img
           });
         }
