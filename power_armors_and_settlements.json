@@ -12,7 +12,7 @@
     {
       "refr_fid": 2164743,
       "furn_type": "LvlPowerArmorFurniture",
-      "suit_label": "Leveled Power Armor (Full Suit, scales with your level — X-01 at Lv 28+!)",
+      "suit_label": "Leveled Power Armor (Full Suit, scales with your level \u2014 X-01 at Lv 28+!)",
       "x": 29854.3,
       "y": -11186.9,
       "near_name": "35 Court",
@@ -57,7 +57,7 @@
     {
       "refr_fid": 1389252,
       "furn_type": "LvlPowerArmorFurniture",
-      "suit_label": "Leveled Power Armor (Full Suit, scales with your level — X-01 at Lv 28+!)",
+      "suit_label": "Leveled Power Armor (Full Suit, scales with your level \u2014 X-01 at Lv 28+!)",
       "x": 33375.4,
       "y": 6710.3,
       "near_name": "Pizza Parlour",
@@ -75,7 +75,7 @@
     {
       "refr_fid": 1387185,
       "furn_type": "LvlPowerArmorFurniture",
-      "suit_label": "Leveled Power Armor (Full Suit, scales with your level — X-01 at Lv 28+!)",
+      "suit_label": "Leveled Power Armor (Full Suit, scales with your level \u2014 X-01 at Lv 28+!)",
       "x": 35187.2,
       "y": 39760.5,
       "near_name": "National Guard Training Yard",
@@ -84,7 +84,7 @@
     {
       "refr_fid": 1388359,
       "furn_type": "LvlPowerArmorFurnitureNoCore",
-      "suit_label": "Leveled Power Armor (Full Suit, scales with your level — X-01 at Lv 28+!)",
+      "suit_label": "Leveled Power Armor (Full Suit, scales with your level \u2014 X-01 at Lv 28+!)",
       "x": 80481.6,
       "y": 36873.4,
       "near_name": "Nahant Sherrif's Department",
@@ -102,7 +102,7 @@
     {
       "refr_fid": 1387208,
       "furn_type": "LvlPowerArmorFurniture",
-      "suit_label": "Leveled Power Armor (Full Suit, scales with your level — X-01 at Lv 28+!)",
+      "suit_label": "Leveled Power Armor (Full Suit, scales with your level \u2014 X-01 at Lv 28+!)",
       "x": 12715.2,
       "y": -46091.0,
       "near_name": "S. Boston Military Checkpoint",
@@ -147,7 +147,7 @@
     {
       "refr_fid": 1373655,
       "furn_type": "LvlPowerArmorFurniture",
-      "suit_label": "Leveled Power Armor (Full Suit, scales with your level — X-01 at Lv 28+!)",
+      "suit_label": "Leveled Power Armor (Full Suit, scales with your level \u2014 X-01 at Lv 28+!)",
       "x": -37686.4,
       "y": 17057.8,
       "near_name": "College Square",
@@ -250,196 +250,532 @@
       "edid": "FensRaiderCampWorkshopRef",
       "x": -20706.6,
       "y": -18532.1,
-      "name": "Hangman's Alley"
+      "name": "Hangman's Alley",
+      "vanilla_stations": [
+        {
+          "refr_fid": 1805488,
+          "kind": "cooking",
+          "label": "Cooking Station",
+          "x": -21346.1,
+          "y": -18063.9
+        },
+        {
+          "refr_fid": 1161464,
+          "kind": "cooking",
+          "label": "Cooking Station",
+          "x": -18398.6,
+          "y": -18487.9
+        },
+        {
+          "refr_fid": 1805581,
+          "kind": "weapons",
+          "label": "Weapons Workbench",
+          "x": -20639.5,
+          "y": -17376.7
+        }
+      ]
     },
     {
       "refr_fid": 1999338,
       "edid": "Farm05WorkshopRef",
       "x": -35732.8,
       "y": -91515.2,
-      "name": "Somerville Place"
+      "name": "Somerville Place",
+      "vanilla_stations": []
     },
     {
       "refr_fid": 119010,
       "edid": "StarlightDriveinWorkshopRef",
       "x": -40650.2,
       "y": 60418.4,
-      "name": "Starlight Drive In"
+      "name": "Starlight Drive In",
+      "vanilla_stations": [
+        {
+          "refr_fid": 1439658,
+          "kind": "cooking",
+          "label": "Cooking Station",
+          "x": -41001.0,
+          "y": 55143.8
+        }
+      ]
     },
     {
       "refr_fid": 1495694,
       "edid": "MurkwaterConstructionSiteWorkshopREF",
       "x": 5143.5,
       "y": -95302.8,
-      "name": "Murkwater Construction Site"
+      "name": "Murkwater Construction Site",
+      "vanilla_stations": []
     },
     {
       "refr_fid": 1463509,
       "edid": "SunshineTidingsWorkshopREF",
       "x": -85924.7,
       "y": 38877.2,
-      "name": "Sunshine Tidings Co-op"
+      "name": "Sunshine Tidings Co-op",
+      "vanilla_stations": [
+        {
+          "refr_fid": 2284539,
+          "kind": "chem",
+          "label": "Chemistry Station",
+          "x": -85835.4,
+          "y": 38499.6
+        },
+        {
+          "refr_fid": 1443148,
+          "kind": "cooking",
+          "label": "Cooking Station",
+          "x": -85415.1,
+          "y": 40525.3
+        }
+      ]
     },
     {
       "refr_fid": 1463503,
       "edid": "JamaicaPlainWorkshopREF",
       "x": 8712.4,
       "y": -65830.3,
-      "name": "Jamaica Plain"
+      "name": "Jamaica Plain",
+      "vanilla_stations": [
+        {
+          "refr_fid": 1663886,
+          "kind": "power_armor",
+          "label": "Power Armor Station",
+          "x": 8990.5,
+          "y": -65832.5
+        },
+        {
+          "refr_fid": 1135976,
+          "kind": "cooking",
+          "label": "Cooking Station",
+          "x": 12255.7,
+          "y": -66156.4
+        }
+      ]
     },
     {
       "refr_fid": 1463485,
       "edid": "CroupManorWorkshopREF",
       "x": 90857.6,
       "y": 37769.9,
-      "name": "Croup Manor"
+      "name": "Croup Manor",
+      "vanilla_stations": []
     },
     {
       "refr_fid": 1463480,
       "edid": "KingsportLighthouseWorkshopREF",
       "x": 90560.9,
       "y": 60331.7,
-      "name": "Kingsport Lighthouse"
+      "name": "Kingsport Lighthouse",
+      "vanilla_stations": [
+        {
+          "refr_fid": 1751053,
+          "kind": "weapons",
+          "label": "Weapons Workbench",
+          "x": 90441.8,
+          "y": 60393.8
+        }
+      ]
     },
     {
       "refr_fid": 1458977,
       "edid": "EgretToursMarinaWorkshopREF",
       "x": -30583.1,
       "y": -64083.1,
-      "name": "Egret Tours Marina"
+      "name": "Egret Tours Marina",
+      "vanilla_stations": [
+        {
+          "refr_fid": 1439586,
+          "kind": "cooking",
+          "label": "Cooking Station",
+          "x": -31102.3,
+          "y": -63841.4
+        },
+        {
+          "refr_fid": 1751158,
+          "kind": "weapons",
+          "label": "Weapons Workbench",
+          "x": -30715.9,
+          "y": -64078.8
+        }
+      ]
     },
     {
       "refr_fid": 1449803,
       "edid": "SpectacleIslandWorkshopRef",
       "x": 76494.5,
       "y": -64030.7,
-      "name": "Spectacle Island"
+      "name": "Spectacle Island",
+      "vanilla_stations": []
     },
     {
       "refr_fid": 1268368,
       "edid": "TaffingtonBoatHouseWorkshopREF",
       "x": 6170.0,
       "y": 46319.4,
-      "name": "Taffington Boathouse"
+      "name": "Taffington Boathouse",
+      "vanilla_stations": [
+        {
+          "refr_fid": 1439655,
+          "kind": "cooking",
+          "label": "Cooking Station",
+          "x": 6314.8,
+          "y": 45670.1
+        }
+      ]
     },
     {
       "refr_fid": 918789,
       "edid": "CovenantWorkshopRef",
       "x": -6392.3,
       "y": 46395.6,
-      "name": "Covenant"
+      "name": "Covenant",
+      "vanilla_stations": []
     },
     {
       "refr_fid": 104790,
       "edid": "BunkerHillWorkshop",
       "x": 17321.8,
       "y": 13151.2,
-      "name": "Bunker Hill"
+      "name": "Bunker Hill",
+      "vanilla_stations": [
+        {
+          "refr_fid": 1883353,
+          "kind": "armor",
+          "label": "Armor Workbench",
+          "x": 15746.7,
+          "y": 9673.3
+        }
+      ]
     },
     {
       "refr_fid": 456133,
       "edid": "AbernathyFarmWorkshop",
       "x": -76967.4,
       "y": 67777.9,
-      "name": "Abernathy Farm"
+      "name": "Abernathy Farm",
+      "vanilla_stations": [
+        {
+          "refr_fid": 1545208,
+          "kind": "cooking",
+          "label": "Cooking Station",
+          "x": -76546.5,
+          "y": 68676.2
+        },
+        {
+          "refr_fid": 1750728,
+          "kind": "chem",
+          "label": "Chemistry Station",
+          "x": -77215.3,
+          "y": 68942.4
+        }
+      ]
     },
     {
       "refr_fid": 421558,
       "edid": "CastleWorkshopRef",
       "x": 49563.1,
       "y": -46795.1,
-      "name": "The Castle"
+      "name": "The Castle",
+      "vanilla_stations": [
+        {
+          "refr_fid": 412931,
+          "kind": "cooking",
+          "label": "Cooking Stove",
+          "x": 47794.4,
+          "y": -43972.1
+        },
+        {
+          "refr_fid": 1750688,
+          "kind": "chem",
+          "label": "Chemistry Station",
+          "x": 50031.5,
+          "y": -47394.8
+        },
+        {
+          "refr_fid": 1732741,
+          "kind": "weapons",
+          "label": "Weapons Workbench",
+          "x": 45351.2,
+          "y": -45972.9
+        },
+        {
+          "refr_fid": 1707166,
+          "kind": "armor",
+          "label": "Armor Workbench",
+          "x": 45524.3,
+          "y": -46216.0
+        }
+      ]
     },
     {
       "refr_fid": 347054,
       "edid": "RedRocketWorkshopREF",
       "x": -70384.3,
       "y": 79520.0,
-      "name": "Red Rocket Truck Stop"
+      "name": "Red Rocket Truck Stop",
+      "vanilla_stations": [
+        {
+          "refr_fid": 1750718,
+          "kind": "chem",
+          "label": "Chemistry Station",
+          "x": -69572.5,
+          "y": 79016.1
+        },
+        {
+          "refr_fid": 1732747,
+          "kind": "weapons",
+          "label": "Weapons Workbench",
+          "x": -70140.4,
+          "y": 79937.1
+        },
+        {
+          "refr_fid": 1571934,
+          "kind": "power_armor",
+          "label": "Power Armor Station",
+          "x": -70136.0,
+          "y": 79674.2
+        },
+        {
+          "refr_fid": 1543583,
+          "kind": "armor",
+          "label": "Armor Workbench",
+          "x": -70429.2,
+          "y": 79394.2
+        },
+        {
+          "refr_fid": 1543581,
+          "kind": "cooking",
+          "label": "Cooking Station",
+          "x": -70789.6,
+          "y": 79304.1
+        }
+      ]
     },
     {
       "refr_fid": 150054,
       "edid": "RelayTowerZimonjaWorkshopREFDUPLICATE000",
       "x": -10832.6,
       "y": 100275.7,
-      "name": "Outpost Zimonja"
+      "name": "Outpost Zimonja",
+      "vanilla_stations": [
+        {
+          "refr_fid": 469087,
+          "kind": "cooking",
+          "label": "Cooking Station",
+          "x": -10210.2,
+          "y": 99964.6
+        }
+      ]
     },
     {
       "refr_fid": 151806,
       "edid": "SanctuaryWorkshopREF",
       "x": -79047.5,
       "y": 89586.5,
-      "name": "Sanctuary"
+      "name": "Sanctuary",
+      "vanilla_stations": [
+        {
+          "refr_fid": 1543589,
+          "kind": "cooking",
+          "label": "Cooking Station",
+          "x": -79368.8,
+          "y": 86057.1
+        },
+        {
+          "refr_fid": 1751108,
+          "kind": "weapons",
+          "label": "Weapons Workbench",
+          "x": -78801.4,
+          "y": 89602.3
+        },
+        {
+          "refr_fid": 1707181,
+          "kind": "armor",
+          "label": "Armor Workbench",
+          "x": -78050.2,
+          "y": 89619.7
+        },
+        {
+          "refr_fid": 132998,
+          "kind": "power_armor",
+          "label": "Power Armor Station",
+          "x": -78282.2,
+          "y": 89537.3
+        },
+        {
+          "refr_fid": 1750713,
+          "kind": "chem",
+          "label": "Chemistry Station",
+          "x": -82570.5,
+          "y": 85143.5
+        }
+      ]
     },
     {
       "refr_fid": 635279,
       "edid": "GraygardenWorkshopRef",
       "x": -47565.0,
       "y": 16621.5,
-      "name": "Graygarden"
+      "name": "Graygarden",
+      "vanilla_stations": []
     },
     {
       "refr_fid": 635287,
       "edid": "SlogWorkshopRef",
       "x": 50747.3,
       "y": 70409.8,
-      "name": "The Slog"
+      "name": "The Slog",
+      "vanilla_stations": [
+        {
+          "refr_fid": 1707126,
+          "kind": "armor",
+          "label": "Armor Workbench",
+          "x": 53200.6,
+          "y": 69508.5
+        },
+        {
+          "refr_fid": 1571920,
+          "kind": "cooking",
+          "label": "Cooking Station",
+          "x": 52901.6,
+          "y": 69044.2
+        }
+      ]
     },
     {
       "refr_fid": 635293,
       "edid": "FinchFarmWorkshopRef",
       "x": 55392.0,
       "y": 47605.3,
-      "name": "Finch Farm"
+      "name": "Finch Farm",
+      "vanilla_stations": [
+        {
+          "refr_fid": 1571919,
+          "kind": "cooking",
+          "label": "Cooking Station",
+          "x": 54355.4,
+          "y": 48365.7
+        }
+      ]
     },
     {
       "refr_fid": 635301,
       "edid": "WarwickHomesteadWorkshopRef",
       "x": 56641.0,
       "y": -76524.3,
-      "name": "Warwick Homestead"
+      "name": "Warwick Homestead",
+      "vanilla_stations": [
+        {
+          "refr_fid": 1571922,
+          "kind": "cooking",
+          "label": "Cooking Station",
+          "x": 58016.2,
+          "y": -76776.8
+        }
+      ]
     },
     {
       "refr_fid": 635308,
       "edid": "Farm01WorkshopRef",
       "x": -22190.0,
       "y": 89346.0,
-      "name": "Tenpines Bluff"
+      "name": "Tenpines Bluff",
+      "vanilla_stations": [
+        {
+          "refr_fid": 1571924,
+          "kind": "cooking",
+          "label": "Cooking Station",
+          "x": -22311.5,
+          "y": 88586.3
+        }
+      ]
     },
     {
       "refr_fid": 635326,
       "edid": "Farm02WorkshopRef",
       "x": 64136.3,
       "y": 3531.7,
-      "name": "Nordhagen Beach"
+      "name": "Nordhagen Beach",
+      "vanilla_stations": [
+        {
+          "refr_fid": 1571925,
+          "kind": "cooking",
+          "label": "Cooking Station",
+          "x": 64381.7,
+          "y": 2777.2
+        },
+        {
+          "refr_fid": 1750638,
+          "kind": "chem",
+          "label": "Chemistry Station",
+          "x": 64521.2,
+          "y": 3476.0
+        }
+      ]
     },
     {
       "refr_fid": 635345,
       "edid": "Farm03WorkshopRef",
       "x": -45666.4,
       "y": -4482.4,
-      "name": "Oberland Station"
+      "name": "Oberland Station",
+      "vanilla_stations": [
+        {
+          "refr_fid": 1571927,
+          "kind": "cooking",
+          "label": "Cooking Station",
+          "x": -45705.9,
+          "y": -4907.6
+        }
+      ]
     },
     {
       "refr_fid": 635355,
       "edid": "Farm04WorkshopRef",
       "x": 38521.2,
       "y": 31611.4,
-      "name": "County Crossing"
+      "name": "County Crossing",
+      "vanilla_stations": [
+        {
+          "refr_fid": 1571928,
+          "kind": "cooking",
+          "label": "Cooking Station",
+          "x": 39112.9,
+          "y": 30965.9
+        }
+      ]
     },
     {
       "refr_fid": 635377,
       "edid": "Farm06WorkshopRef",
       "x": 29790.3,
       "y": 66834.8,
-      "name": "Greentop Nursery"
+      "name": "Greentop Nursery",
+      "vanilla_stations": [
+        {
+          "refr_fid": 1571932,
+          "kind": "cooking",
+          "label": "Cooking Station",
+          "x": 30235.9,
+          "y": 67311.5
+        },
+        {
+          "refr_fid": 1750633,
+          "kind": "chem",
+          "label": "Chemistry Station",
+          "x": 30279.9,
+          "y": 66903.3
+        }
+      ]
     },
     {
       "refr_fid": 1476933,
       "edid": "POICoastalCottageWorkshopRef",
       "x": 69546.2,
       "y": 88423.6,
-      "name": "Coastal Cottage"
+      "name": "Coastal Cottage",
+      "vanilla_stations": []
     }
   ]
 }

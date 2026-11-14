@@ -1,12 +1,37 @@
 # -*- mode: python ; coding: utf-8 -*-
-
+# PyInstaller specification for building the standalone Windows executable:
+#   Fallout4_PipBoy_Radar.exe
+#
+# IMPORTANT: Intentionally excludes `local_maps_db/` and `collected_state.json`
+# so each player starts with a clean map & playthrough state.
 
 a = Analysis(
     ['pipboy_radar.py'],
-    pathex=[],
+    pathex=['.'],
     binaries=[],
-    datas=[('data', 'data'), ('local_maps_db', 'local_maps_db')],
-    hiddenimports=[],
+    datas=[
+        ('locations_meta.json', '.'),
+        ('all_map_markers.json', '.'),
+        ('all_poi_lore.json', '.'),
+        ('power_armors_and_settlements.json', '.'),
+        ('unmarked_secrets.json', '.'),
+        ('worldmap.png', '.'),
+        ('README.md', '.'),
+        ('DISCLAIMER.md', '.'),
+        ('EULA.md', '.'),
+        ('PRIVACY_AND_TELEMETRY.md', '.'),
+        ('THIRD_PARTY_NOTICES.md', '.'),
+    ],
+    hiddenimports=[
+        'collectibles_db',
+        'faction_quests_db',
+        'quests_db',
+        'dungeon_advisor_db',
+        'dungeon_floorplans_db',
+        'overdue_books_db',
+        'pipboy_companion',
+        'interior_markers_db',
+    ],
     hookspath=[],
     hooksconfig={},
     runtime_hooks=[],

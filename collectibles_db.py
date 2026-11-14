@@ -1,6 +1,14 @@
 # -*- coding: utf-8 -*-
 """
 Fallout 4 Complete Collectibles Database (English Edition).
+=========================================================
+Exports:
+  - ``COLLECTIBLES_LOCATIONS``: Curated list of Fallout 4 locations containing Bobbleheads,
+    Skill Magazines, Unique Weapons/Armor, and special Vault/bunker collectibles.
+  - ``ITEM_FORMIDS``: Verified Fallout4.esm FormIDs (and Misc item IDs) used for automatic
+    binary detection from PC ``.fos`` saves AND PlayStation/Xbox Channel 3 inventory streams.
+  - ``match_location(location_name, cell_id)``: Helper that maps save/protocol cell names
+    to entries in ``COLLECTIBLES_LOCATIONS``.
 """
 
 COLLECTIBLES_LOCATIONS = [
@@ -12,7 +20,7 @@ COLLECTIBLES_LOCATIONS = [
             "Vault111Cryo",
             "Vault111Start"
         ],
-        "region": "The, Northwestern Commonwealth",
+        "region": "Northwestern Commonwealth",
         "items": [
             {
                 "id": "mag_robco_1",
@@ -275,7 +283,7 @@ COLLECTIBLES_LOCATIONS = [
             "The Switchboard",
             "Switchboard01"
         ],
-        "region": "Lexington (Railroad-uppdrag: Tradecraft)",
+        "region": "Lexington (Railroad Quest: Tradecraft)",
         "items": [
             {
                 "id": "mag_covert_2",
@@ -516,7 +524,7 @@ COLLECTIBLES_LOCATIONS = [
             "Med-Tek Research",
             "MedTekResearch01"
         ],
-        "region": "Malden (MacCreadys companion-uppdrag: Long Road Ahead)",
+        "region": "Malden (MacCready's Companion Quest: Long Road Ahead)",
         "items": [
             {
                 "id": "mag_msj_3",
@@ -538,7 +546,7 @@ COLLECTIBLES_LOCATIONS = [
             "ParsonsState02",
             "ParsonsState03"
         ],
-        "region": "Northeastern Commonwealth (Cabot House-uppdraget)",
+        "region": "Northeastern Commonwealth (The Secret of Cabot House)",
         "items": [
             {
                 "id": "bbh_charisma",
@@ -980,7 +988,7 @@ COLLECTIBLES_LOCATIONS = [
             "FortHagen01",
             "FortHagen02"
         ],
-        "region": "Western Commonwealth (Huvuduppdrag: Reunions)",
+        "region": "Western Commonwealth (Main Quest: Reunions)",
         "items": [
             {
                 "id": "bbh_energy_weapons",
@@ -1125,7 +1133,7 @@ COLLECTIBLES_LOCATIONS = [
             "Park Street Station",
             "ParkStreetStation01"
         ],
-        "region": "Boston Common (Huvuduppdrag: Unlikely Valentine)",
+        "region": "Boston Common (Main Quest: Unlikely Valentine)",
         "items": [
             {
                 "id": "bbh_speech",
@@ -1223,9 +1231,9 @@ COLLECTIBLES_LOCATIONS = [
         "name": "Mass Fusion Building",
         "aliases": [
             "Mass Fusion Building",
+            "Mass Fusion Executive Suite",
             "MassFusion01",
-            "MassFusion02",
-            "Mass Fusion Containment Shed"
+            "MassFusion02"
         ],
         "region": "Financial District (Boston)",
         "items": [
@@ -1234,14 +1242,14 @@ COLLECTIBLES_LOCATIONS = [
                 "type": "bobblehead",
                 "title": "Strength Bobblehead",
                 "effect": "Permanently gain +1 Strength",
-                "where": "Mass Fusion Building – on the fifth floor executive mezzanine, resting on top of the giant metal statue on the balcony."
+                "where": "Mass Fusion Building – on the fifth-floor executive mezzanine, resting atop the giant metal statue overlooking the atrium."
             },
             {
                 "id": "mag_tesla_3",
                 "type": "magazine",
                 "title": "Tesla Science Magazine #3",
                 "effect": "+5% Critical Damage with energy weapons",
-                "where": "requires glashissen upp to kontorsvaningarna at the top (Executive Suite): on the top floor of office, on datordisken at fonstren."
+                "where": "Take the glass atrium lift to the upper Executive Suite; on the top office floor, resting on the computer desk beside the floor-to-ceiling windows."
             },
             {
                 "id": "uniq_freefall_legs",
@@ -1658,6 +1666,7 @@ COLLECTIBLES_LOCATIONS = [
         "name": "Shamrock Taphouse",
         "aliases": [
             "Shamrock Taphouse",
+            "The Shamrock Taphouse",
             "ShamrockTaphouse01"
         ],
         "region": "Waterfront (Boston)",
@@ -1702,6 +1711,7 @@ COLLECTIBLES_LOCATIONS = [
         "aliases": [
             "Gwinnett Brewery",
             "Gwinnett Restaurant",
+            "The Gwinnett Restaurant",
             "GwinnettBrewery01",
             "GwinnettRestaurant01"
         ],
@@ -1833,8 +1843,8 @@ COLLECTIBLES_LOCATIONS = [
                 "id": "mag_awesome_institute",
                 "type": "magazine",
                 "title": "Astoundingly Awesome Tales #13",
-                "effect": "AP-kostnad in V.A.T.S. minskar / +5% damage with Alien Blaster",
-                "where": "in Holdrens privata bostad (nas from Concourse via the stairs at BioScience) – ute on the lilla trekantiga balkongen, on the table."
+                "effect": "Reduced V.A.T.S. AP cost / +5% damage with the Alien Blaster",
+                "where": "In Madison Holdren's private quarters (reached from the Concourse via the stairs above BioScience) – out on the small triangular balcony, resting on the table."
             }
         ]
     },
@@ -1852,8 +1862,8 @@ COLLECTIBLES_LOCATIONS = [
                 "id": "pa_vault88",
                 "type": "power_armor",
                 "title": "X-01 / Leveled Power Armor + 4+ Fusion Cores + 3 Mini Nukes",
-                "effect": "Enorm mangd sallsynta resurser, uran and a hel Power Armor-rustning",
-                "where": "Nar du graver fram sektorerna (North-East Sector and Water Pump-the room) in Vault 88."
+                "effect": "Abundant rare settlement resources, uranium ore, and a complete set of leveled Power Armor",
+                "where": "Uncovered while excavating the sealed tunnel sectors (the North-East Sector and the Water Pump Chamber) within Vault 88."
             }
         ]
     },
@@ -1905,7 +1915,7 @@ COLLECTIBLES_LOCATIONS = [
         "aliases": [
             "Wreck of the USS Riptide"
         ],
-        "region": "Boston (floden mellan Cambridge och Back Bay)",
+        "region": "Boston (Charles River, between Cambridge and Back Bay)",
         "items": [
             {
                 "id": "mag_wsg_4",
@@ -2587,7 +2597,6 @@ COLLECTIBLES_LOCATIONS = [
         "name": "General Atomics Factory",
         "aliases": [
             "General Atomics Factory",
-            "Factory",
             "GeneralAtomicsFactory01"
         ],
         "region": "South Boston",
@@ -2608,7 +2617,7 @@ COLLECTIBLES_LOCATIONS = [
             "Reeb Marina",
             "ReebMarinaExt"
         ],
-        "region": "Eastern Waterfront / Fort Strong-bukten",
+        "region": "Eastern Waterfront (Fort Strong Bay)",
         "items": [
             {
                 "id": "mag_tesla_reeb",
@@ -2704,7 +2713,7 @@ COLLECTIBLES_LOCATIONS = [
     {
         "id": "nahant_sheriff_department",
         "name": "Nahant Sheriff's Department",
-        "aliases": ["Nahant Sheriff's Department", "NahantSherrif'sDepartment", "NahantSheriff01", "NahantPD"],
+        "aliases": ["Nahant Sheriff's Department", "Nahant Sherrif's Department", "NahantSherrif'sDepartment", "NahantSheriff01", "NahantPD"],
         "region": "Nahant Peninsula",
         "items": [
             {
@@ -3134,16 +3143,26 @@ def match_location(location_name: str, cell_id: str):
         "dlc03farharbor",
     }
 
+    # Pass 1: exact location name or cell EditorID match across all aliases
     for entry in COLLECTIBLES_LOCATIONS:
         for alias in entry["aliases"]:
             a_norm = alias.lower()
-            # Direct match on location name
-            if loc_norm and loc_norm not in generic_worldspaces:
-                if loc_norm == a_norm or a_norm in loc_norm or loc_norm in a_norm:
-                    return entry
-            # Match on cell EditorID from save filename (e.g., ConcordMuseum01, DunwichBorers01)
+            if loc_norm and loc_norm not in generic_worldspaces and loc_norm == a_norm:
+                return entry
+            if cell_norm and cell_norm not in generic_worldspaces and cell_norm == a_norm:
+                return entry
+
+    # Pass 2: cell EditorID prefix/containment (e.g. Vault111Cryo02), or explicit display-name prefix
+    for entry in COLLECTIBLES_LOCATIONS:
+        for alias in entry["aliases"]:
+            a_norm = alias.lower()
             if cell_norm and cell_norm not in generic_worldspaces:
-                if cell_norm == a_norm or cell_norm.startswith(a_norm) or a_norm in cell_norm:
+                if cell_norm.startswith(a_norm) or (len(a_norm) >= 6 and a_norm in cell_norm):
+                    return entry
+            # Only match colon-qualified display names (e.g. "University Point: Sedgwick Hall"),
+            # never unrelated sibling POIs that share a prefix ("Fort Hagen Filling Station").
+            if loc_norm and loc_norm not in generic_worldspaces and " " in alias:
+                if loc_norm.startswith(a_norm + ":") or a_norm.startswith(loc_norm + ":"):
                     return entry
 
     # Smart interior fallback: if inside any named interior cell not in generic worldspaces

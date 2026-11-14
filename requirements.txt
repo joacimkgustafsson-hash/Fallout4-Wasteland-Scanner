@@ -1,0 +1,4 @@
+# Runtime dependencies for Pip-Boy 3000 Collectible Radar (Python source mode).
+# Note: Only required when running `python pipboy_radar.py` directly.
+# Standalone Windows `.exe` builds bundle Python + `requests` automatically.
+requests>=2.31.0

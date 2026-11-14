@@ -1,18 +1,27 @@
 # -*- coding: utf-8 -*-
 """
-Pip-Boy 3000 Collectible Radar for Fallout 4
-Watches Fallout 4 Saves folder in real time, reads player Commonwealth coordinates,
-calculates distance & compass direction to all locations, tracks Bobbleheads, Magazines,
-Unique Gear, AND Advanced/Expert/Master Locks & Terminals directly from .fos save files!
+Pip-Boy 3000 Collectible Radar & Automap Server for Fallout 4
+=============================================================
+Starts a local HTTP + REST dashboard (port 8080) accessible on this PC or any phone/tablet over Wi-Fi.
+Supports two live telemetry backends seamlessly:
+  1. Console / Network Mode (PS4 / PS5 / Xbox / PC): Connects over Wi-Fi/LAN via Bethesda's
+     Pip-Boy Companion Protocol (UDP 28000 / TCP 27000) to stream live local automap frames,
+     live GPS coordinates & compass heading, active/completed quests, inventory collectibles,
+     and workshop settlement stats — no local save files required.
+  2. PC Local Save Mode: Watches ``Documents\\My Games\\Fallout4\\Saves`` for new ``.fos`` files
+     for instant ChangeForm detection (unlocked safes/terminals, Power Armor frames, Overdue Books,
+     and exact companion affinity percentages).
 """
 
 import json
 import math
 import os
+import re
 import socket
 import struct
 import threading
 import time
+import zlib
 from datetime import datetime
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -93,6 +102,254 @@ if PA_SETTLEMENTS_FILE.exists():
         PA_AND_SETTLEMENTS = json.loads(PA_SETTLEMENTS_FILE.read_text(encoding="utf-8"))
     except Exception:
         pass
+
+# Catalog of Settlement Crafting Workstations, Vendor Stores, and Utility Stations.
+# Used both to detect player-built objects inside .fos saves and for manual PS5/Xbox UI toggles.
+WORKSHOP_FACILITY_CATALOG = [
+    # --- Vendor Stores (base Fallout4.esm Lv1 / Lv2 / Lv3 + Vault-Tec Workshop counters) ---
+    {
+        "kind": "store_misc",
+        "short_label": "General Trader",
+        "icon": "🏪",
+        "category": "store",
+        "fids": {
+            ("Fallout4.esm", 0x020594): "Trading Stand (Lv1)",
+            ("Fallout4.esm", 0x1102F3): "Trading Shop (Lv2)",
+            ("Fallout4.esm", 0x1102F4): "Trading Emporium (Lv3)",
+            ("Fallout4.esm", 0x24A07E): "Vault General Counter (Lv1)",
+            ("Fallout4.esm", 0x24A07D): "Vault General Counter (Lv2)",
+            ("Fallout4.esm", 0x24A07F): "Vault General Emporium (Lv3)",
+        },
+    },
+    {
+        "kind": "store_weapons",
+        "short_label": "Weapons Store",
+        "icon": "⚔️",
+        "category": "store",
+        "fids": {
+            ("Fallout4.esm", 0x10C048): "Weapons Stand (Lv1)",
+            ("Fallout4.esm", 0x10C049): "Weapons Shop (Lv2)",
+            ("Fallout4.esm", 0x10C04A): "Weapons Emporium (Lv3)",
+            ("Fallout4.esm", 0x24A083): "Vault Weapons Counter (Lv1)",
+            ("Fallout4.esm", 0x24A084): "Vault Weapons Counter (Lv2)",
+            ("Fallout4.esm", 0x24A085): "Vault Weapons Emporium (Lv3)",
+        },
+    },
+    {
+        "kind": "store_armor",
+        "short_label": "Armor Store",
+        "icon": "🛡️",
+        "category": "store",
+        "fids": {
+            ("Fallout4.esm", 0x10FCB2): "Armor Stand (Lv1)",
+            ("Fallout4.esm", 0x10FCB3): "Armor Shop (Lv2)",
+            ("Fallout4.esm", 0x10FCB4): "Armor Emporium (Lv3)",
+            ("Fallout4.esm", 0x24A086): "Vault Armor Counter (Lv1)",
+            ("Fallout4.esm", 0x24A087): "Vault Armor Counter (Lv2)",
+            ("Fallout4.esm", 0x24A088): "Vault Armor Emporium (Lv3)",
+        },
+    },
+    {
+        "kind": "store_clinic",
+        "short_label": "Clinic / Doctor",
+        "icon": "🏥",
+        "category": "store",
+        "fids": {
+            ("Fallout4.esm", 0x18AF95): "First Aid Station (Lv1)",
+            ("Fallout4.esm", 0x18AF96): "Clinic (Lv2)",
+            ("Fallout4.esm", 0x18AF97): "Surgery Center (Lv3)",
+            ("Fallout4.esm", 0x24A089): "Vault Clinic Counter (Lv1)",
+            ("Fallout4.esm", 0x24A08A): "Vault Clinic Counter (Lv2)",
+            ("Fallout4.esm", 0x24A08B): "Vault Surgery Counter (Lv3)",
+        },
+    },
+    {
+        "kind": "store_bar",
+        "short_label": "Bar / Restaurant",
+        "icon": "🍺",
+        "category": "store",
+        "fids": {
+            ("Fallout4.esm", 0x05C2A1): "Drink Stand (Lv1)",
+            ("Fallout4.esm", 0x1102F1): "Bar (Lv2)",
+            ("Fallout4.esm", 0x1102F2): "Restaurant (Lv3)",
+            ("Fallout4.esm", 0x24A08C): "Vault Soda Bar (Lv1)",
+            ("Fallout4.esm", 0x24A08D): "Vault Bar Counter (Lv2)",
+            ("Fallout4.esm", 0x24A08E): "Vault Restaurant (Lv3)",
+            ("Fallout4.esm", 0x0C45EE): "Beer Keg / Drink Counter",
+            ("Fallout4.esm", 0x1254E7): "Specialty Bar",
+        },
+    },
+    {
+        "kind": "store_clothing",
+        "short_label": "Clothing Store",
+        "icon": "👕",
+        "category": "store",
+        "fids": {
+            ("Fallout4.esm", 0x06462B): "Clothing Stand (Lv1)",
+            ("Fallout4.esm", 0x064643): "Clothing Shop (Lv2)",
+            ("Fallout4.esm", 0x064667): "Clothing Emporium (Lv3)",
+            ("Fallout4.esm", 0x24A080): "Vault Clothing Counter (Lv1)",
+            ("Fallout4.esm", 0x24A081): "Vault Clothing Counter (Lv2)",
+            ("Fallout4.esm", 0x24A082): "Vault Clothing Emporium (Lv3)",
+        },
+    },
+    # --- Crafting Workstations ---
+    {
+        "kind": "weapons",
+        "short_label": "Weapons Workbench",
+        "icon": "🔫",
+        "category": "workstation",
+        "fids": {
+            ("Fallout4.esm", 0x17B3A4): "Weapons Workbench",
+            ("Fallout4.esm", 0x17E787): "Weapons Workbench",
+        },
+    },
+    {
+        "kind": "armor",
+        "short_label": "Armor Workbench",
+        "icon": "🦺",
+        "category": "workstation",
+        "fids": {
+            ("Fallout4.esm", 0x12EA9B): "Armor Workbench",
+        },
+    },
+    {
+        "kind": "chem",
+        "short_label": "Chemistry Station",
+        "icon": "⚗️",
+        "category": "workstation",
+        "fids": {
+            ("Fallout4.esm", 0x12F2F5): "Chemistry Station",
+            ("Fallout4.esm", 0x1487C1): "Chemistry Station",
+        },
+    },
+    {
+        "kind": "cooking",
+        "short_label": "Cooking Station",
+        "icon": "🍳",
+        "category": "workstation",
+        "fids": {
+            ("Fallout4.esm", 0x10C3B6): "Cooking Station",
+            ("Fallout4.esm", 0x14FBCD): "Cooking Station",
+            ("Fallout4.esm", 0x1865B9): "Cooking Station",
+            ("Fallout4.esm", 0x0C79B4): "Cooking Stove",
+            ("Fallout4.esm", 0x2476B7): "Cooking Spit",
+        },
+    },
+    {
+        "kind": "power_armor",
+        "short_label": "Power Armor Station",
+        "icon": "🦾",
+        "category": "workstation",
+        "fids": {
+            ("Fallout4.esm", 0x157FEB): "Power Armor Station",
+            ("Fallout4.esm", 0x13BD08): "Power Armor Station (Overhead)",
+        },
+    },
+    {
+        "kind": "robot",
+        "short_label": "Robot Workbench",
+        "icon": "🤖",
+        "category": "workstation",
+        "fids": {
+            ("DLCRobot.esm", 0x001F16): "Robot Workbench",
+        },
+    },
+    # --- Settlement Utility & Specialty Stations ---
+    {
+        "kind": "scavenging",
+        "short_label": "Scavenging Station",
+        "icon": "♻️",
+        "category": "utility",
+        "fids": {
+            ("Fallout4.esm", 0x08674C): "Scavenging Station",
+        },
+    },
+    {
+        "kind": "caravan",
+        "short_label": "Caravan Post",
+        "icon": "🐪",
+        "category": "utility",
+        "fids": {
+            ("Fallout4.esm", 0x0A46FC): "Bunker Hill Caravan Post",
+        },
+    },
+    {
+        "kind": "artillery",
+        "short_label": "Artillery Piece",
+        "icon": "💣",
+        "category": "utility",
+        "fids": {
+            ("Fallout4.esm", 0x18863A): "Minutemen Artillery",
+        },
+    },
+    {
+        "kind": "barber",
+        "short_label": "Barber Chair",
+        "icon": "💈",
+        "category": "utility",
+        "fids": {
+            ("DLCworkshop03.esm", 0x0052B5): "Barber Chair",
+        },
+    },
+    {
+        "kind": "surgery",
+        "short_label": "Facial Surgery Chair",
+        "icon": "🩺",
+        "category": "utility",
+        "fids": {
+            ("DLCworkshop03.esm", 0x0052B6): "Facial Reconstruction Surgery Chair",
+        },
+    },
+    {
+        "kind": "soda",
+        "short_label": "Soda Fountain",
+        "icon": "🥤",
+        "category": "utility",
+        "fids": {
+            ("DLCworkshop03.esm", 0x004F5F): "Vault-Tec Soda Fountain",
+            ("DLCworkshop03.esm", 0x004F60): "Vault-Tec Soda Fountain",
+            ("DLCworkshop03.esm", 0x004F61): "Vault-Tec Soda Fountain",
+            ("DLCworkshop03.esm", 0x0010FC): "Vault-Tec Soda Fountain",
+        },
+    },
+]
+
+WORKSHOP_FACILITY_BY_KIND: dict[str, dict] = {
+    entry["kind"]: {
+        "kind": entry["kind"],
+        "short_label": entry["short_label"],
+        "icon": entry["icon"],
+        "category": entry["category"],
+    }
+    for entry in WORKSHOP_FACILITY_CATALOG
+}
+
+WORKSHOP_FACILITY_BY_BASE_FID: dict[tuple[str, int], dict] = {}
+for _entry in WORKSHOP_FACILITY_CATALOG:
+    for _fkey, _flabel in _entry["fids"].items():
+        WORKSHOP_FACILITY_BY_BASE_FID[_fkey] = {
+            "kind": _entry["kind"],
+            "label": _flabel,
+            "short_label": _entry["short_label"],
+            "icon": _entry["icon"],
+            "category": _entry["category"],
+        }
+
+SETTLEMENT_NAME_ALIASES: dict[str, str] = {
+    "sanctuary hills": "sanctuary",
+    "starlight drive-in": "starlight drive in",
+    "sunshine tidings co-op": "sunshine tidings co op",
+    "covenant": "covenant",
+    "boston airport": "boston airport",
+}
+
+
+def _norm_settlement_name(name: str) -> str:
+    """Normalize settlement names across Channel 3 live feed and static save data."""
+    s = re.sub(r"[-_']+", " ", (name or "").strip().lower())
+    s = re.sub(r"\s+", " ", s).strip()
+    return SETTLEMENT_NAME_ALIASES.get(s, s)
 
 EDDIE_WINTER_TAPES = [
     {
@@ -403,7 +660,70 @@ COMPANION_PERKS = [
 ]
 
 
+def _build_cell_name_index() -> dict[str, str]:
+    """Build normalized name/alias -> canonical INTERIOR_MARKERS_BY_CELL EditorID lookup."""
+    idx: dict[str, str] = {}
+    for cid in INTERIOR_MARKERS_BY_CELL:
+        clean = "".join(ch for ch in cid.lower() if ch.isalnum())
+        if clean:
+            idx.setdefault(clean, cid)
+    for loc in COLLECTIBLES_LOCATIONS:
+        canon = None
+        for alias in loc.get("aliases", []):
+            if alias.lower() in INTERIOR_CELL_LOOKUP:
+                canon = INTERIOR_CELL_LOOKUP[alias.lower()]
+                break
+        if canon:
+            for key in [loc.get("name", ""), *loc.get("aliases", [])]:
+                clean_k = "".join(ch for ch in key.lower() if ch.isalnum())
+                if clean_k:
+                    idx.setdefault(clean_k, canon)
+    return idx
+
+
+_COMPANION_CELL_INDEX = _build_cell_name_index()
+
+
+def resolve_companion_cell(curr_cell: str, curr_worldspace: str = "") -> tuple[str, str]:
+    """
+    Resolve a Bethesda Channel 3 Map.CurrCell / Map.CurrWorldspace string to a canonical
+    automap cell_id (matching ``INTERIOR_MARKERS_BY_CELL``) and human-readable location name.
+    Used so PlayStation 5 / console players automatically switch interior dungeon maps!
+    """
+    c_str = (curr_cell or "").strip()
+    w_str = (curr_worldspace or "").strip()
+    if not c_str:
+        return ("Commonwealth", w_str or "Commonwealth Exterior")
+
+    # 1. Exact EditorID match
+    if c_str.lower() in INTERIOR_CELL_LOOKUP:
+        return (INTERIOR_CELL_LOOKUP[c_str.lower()], c_str)
+
+    # 2. Match against COLLECTIBLES_LOCATIONS aliases
+    matched = match_location(c_str, "")
+    if matched:
+        for alias in matched.get("aliases", []):
+            if alias.lower() in INTERIOR_CELL_LOOKUP:
+                return (INTERIOR_CELL_LOOKUP[alias.lower()], matched["name"])
+
+    # 3. Alphanumeric normalized match (e.g. "Federal Ration Stockpile" -> "FederalRationStockpile01")
+    norm_c = "".join(ch for ch in c_str.lower() if ch.isalnum())
+    if norm_c in _COMPANION_CELL_INDEX:
+        return (_COMPANION_CELL_INDEX[norm_c], c_str)
+    for k, cid in _COMPANION_CELL_INDEX.items():
+        if norm_c and (cid.lower().startswith(norm_c) or norm_c in k):
+            return (cid, c_str)
+
+    # 4. Safe fallback identifier based on interior display name
+    safe = "".join(ch for ch in c_str if ch.isalnum() or ch in ("_", "-")).strip() or "Interior"
+    return (safe, c_str)
+
+
+companion_client.set_cell_resolver(resolve_companion_cell)
+
+
 def get_lan_ip() -> str:
+    """Detect this PC's LAN IPv4 address so phones/tablets on the same Wi-Fi can connect."""
     try:
         s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
         s.connect(("8.8.8.8", 80))
@@ -411,6 +731,12 @@ def get_lan_ip() -> str:
         s.close()
         return ip
     except Exception:
+        try:
+            ip = socket.gethostbyname(socket.gethostname())
+            if ip and not ip.startswith("127."):
+                return ip
+        except Exception:
+            pass
         return "127.0.0.1"
 
 
@@ -670,6 +996,7 @@ def scan_save_binary_state(fos_path: Path) -> tuple[set[str], set[int], set[int]
         dlc_cf_map: dict[tuple[str, int], tuple[int, int, bytes]] = {}
         picked_dynamic_blobs: list[bytes] = []
         pending_dyn: list[tuple[int, bytes]] = []
+        built_facilities_raw: list[tuple[float, float, dict]] = []
 
         for _ in range(cf_count):
             if pos + 9 > n_data:
@@ -683,15 +1010,22 @@ def scan_save_binary_state(fos_path: Path) -> tuple[set[str], set[int], set[int]
             pos += 9
             if len_type == 0:
                 len1 = data[pos]
+                len2 = data[pos + 1]
                 pos += 2
             elif len_type == 1:
-                len1 = struct.unpack_from("<H", data, pos)[0]
+                len1, len2 = struct.unpack_from("<HH", data, pos)
                 pos += 4
             else:
-                len1 = struct.unpack_from("<I", data, pos)[0]
+                len1, len2 = struct.unpack_from("<II", data, pos)
                 pos += 8
             payload = data[pos : pos + len1]
             pos += len1
+            # Many settlement Workshop and Actor ChangeForms are zlib-compressed when len2 > 0
+            if len2 > 0 and payload:
+                try:
+                    payload = zlib.decompress(payload)
+                except Exception:
+                    pass
             rt = b0 >> 6
             if rt == 1:
                 fid_low = ref_val & 0x3FFFFF
@@ -704,7 +1038,7 @@ def scan_save_binary_state(fos_path: Path) -> tuple[set[str], set[int], set[int]
                         quest_states_live[("Fallout4.esm", fid_low)] = "active"
                         active_quests.add(fid_low)
                 # Container/Workshop/Vendor chest (rec_type==0) or Player inventory (fid==0x14)
-                if (cf_flags & 0x08000000) != 0 and len1 > 32 and (rec_type == 0 or fid_low == 0x14):
+                if (cf_flags & 0x08000000) != 0 and len(payload) > 32 and (rec_type == 0 or fid_low == 0x14):
                     picked_dynamic_blobs.append(payload)
             elif rt == 0:
                 fid_idx = ref_val & 0x3FFFFF
@@ -728,6 +1062,28 @@ def scan_save_binary_state(fos_path: Path) -> tuple[set[str], set[int], set[int]
                     owner_b0 = payload[m_idx + 4]
                     owner_fid = ((owner_b0 & 0x3F) << 16) | (payload[m_idx + 5] << 8) | payload[m_idx + 6]
                     pending_dyn.append((owner_fid, payload))
+                # Crafted settlement Workstations, Stores & Utility objects placed in Commonwealth exterior:
+                # 0x40 0x00 0x3c = Commonwealth worldspace cell ref, followed by (x, y, z) floats and base FormID at byte 28..31
+                if len(payload) >= 31 and payload[0:3] == b"\x40\x00\x3c":
+                    fx, fy = struct.unpack_from("<ff", payload, 3)
+                    rb0, rb1, rb2 = payload[28], payload[29], payload[30]
+                    rrt = rb0 >> 6
+                    rval = ((rb0 & 0x3F) << 16) | (rb1 << 8) | rb2
+                    f_esm = None
+                    f_low24 = None
+                    if rrt == 1:
+                        f_esm = "Fallout4.esm"
+                        f_low24 = rval
+                    elif rrt == 0 and rval < fid_cnt:
+                        ffull = fids[rval]
+                        midx = ffull >> 24
+                        if midx < len(plugins):
+                            f_esm = plugins[midx]
+                            f_low24 = ffull & 0xFFFFFF
+                    if f_esm is not None:
+                        fdef = WORKSHOP_FACILITY_BY_BASE_FID.get((f_esm, f_low24))
+                        if fdef:
+                            built_facilities_raw.append((fx, fy, fdef))
 
         for owner_fid, payload in pending_dyn:
             if owner_fid == 0x14 or (owner_fid in cf_map and cf_map[owner_fid][0] == 0):
@@ -831,7 +1187,28 @@ def scan_save_binary_state(fos_path: Path) -> tuple[set[str], set[int], set[int]
                 "beds": beds,
                 "radio": radio,
                 "warnings": warnings,
+                "built_facilities": [],
             }
+
+        # Map player-built Workstations, Stores & Utilities to their nearest settlement (<= 12,000 units)
+        all_ws_list = PA_AND_SETTLEMENTS.get("settlements", [])
+        for fx, fy, fdef in built_facilities_raw:
+            best_ws = None
+            best_d = 12000.0
+            for ws in all_ws_list:
+                d = math.hypot(fx - ws["x"], fy - ws["y"])
+                if d < best_d:
+                    best_d = d
+                    best_ws = ws
+            if best_ws and best_ws["refr_fid"] in settlements_live:
+                settlements_live[best_ws["refr_fid"]]["built_facilities"].append(
+                    {
+                        **fdef,
+                        "source": "built",
+                        "x": round(fx, 1),
+                        "y": round(fy, 1),
+                    }
+                )
 
         # 5. Check Companion Affinity (CA_Affinity 0x000A1B80) & Perk unlocks in player_pl
         for comp in COMPANION_PERKS:
@@ -878,24 +1255,29 @@ def scan_save_binary_state(fos_path: Path) -> tuple[set[str], set[int], set[int]
 
 
 class RadarState:
+    """Thread-safe central state store combining local save telemetry, Companion Channel 3 live sync, and manual UI progress."""
+
     def __init__(self):
         self.lock = threading.Lock()
         self.collected_by_char: dict[str, list[str]] = {}
         self.unlocked_by_char: dict[str, list[int]] = {}
         self.claimed_pa_by_char: dict[str, list[int]] = {}
         self.settlements_by_char: dict[str, dict] = {}
+        self.manual_facilities_by_char: dict[str, dict[str, list[str]]] = {}
+        self.live_ch3_workshops_by_char: dict[str, dict[str, dict]] = {}
         self.quests_by_char: dict[str, set[int]] = {}
         self.companions_by_char: dict[str, dict] = {}
         self.overdue_by_char: dict[str, dict] = {}
         self.settings = {
             "ntfy_enabled": False,
-            "ntfy_topic": "jocke-fo4-pipboy-77",
+            "ntfy_topic": "",
             "pc_beep_enabled": False,
             "target_host": "127.0.0.1",
         }
         self.load_state()
 
         self.latest_save: dict | None = None
+        self.live_player_info: dict | None = None
         self.last_player_coords: tuple[float, float] | None = None
         self.last_interior_coords: dict | None = None
         self.latest_dungeon_save: dict | None = None
@@ -904,8 +1286,227 @@ class RadarState:
         self.event_counter: int = 0
         self.last_alert: dict | None = None
         self._seen_save_key: tuple | None = None
+        self._seen_companion_loc_key: str | None = None
 
         self.initial_scan()
+
+    def _active_char_name_locked(self) -> str:
+        """Return active character name from PC save, Console Channel 3, or generic fallback."""
+        if self.latest_save and self.latest_save.get("player_name"):
+            return str(self.latest_save["player_name"]).strip()
+        if self.live_player_info and self.live_player_info.get("player_name"):
+            return str(self.live_player_info["player_name"]).strip()
+        return "Vault Dweller"
+
+    def _sync_from_companion_db_locked(self, db_state: dict):
+        """
+        Sync live character info, quests, collectibles, Overdue Books, and settlements
+        from Bethesda Channel 3 (DatabaseUpdate). Runs primarily for PS5/Xbox Wi-Fi sessions
+        where no PC .fos save files exist. Caller must hold self.lock.
+        """
+        if not db_state:
+            return
+
+        is_int = bool(db_state.get("is_interior", False))
+        # Always keep live indoor coordinates fresh when inside a building
+        if is_int and db_state.get("local_player"):
+            lp = db_state["local_player"]
+            self.last_interior_coords = {
+                "x": lp["x"],
+                "y": lp["y"],
+                "z": float((companion_client.player_marker or {}).get("z", 0.0)),
+                "cell_id": companion_client.active_cell_id,
+            }
+
+        # Cache live Channel 3 settlement workshops even in PC mode for real-time updates between saves
+        ch3_ws_always = db_state.get("workshops") or []
+        if ch3_ws_always:
+            cname_ws = (db_state.get("player_name") or "").strip() or self._active_char_name_locked()
+            ws_norm_map = {
+                _norm_settlement_name(w.get("name", "")): w
+                for w in ch3_ws_always
+                if isinstance(w, dict) and w.get("name")
+            }
+            if ws_norm_map:
+                self.live_ch3_workshops_by_char[cname_ws] = ws_norm_map
+
+        # When local PC .fos saves exist, they already provide full binary ChangeForm scans.
+        if self.latest_save is not None:
+            return
+
+        char_name = (db_state.get("player_name") or "").strip() or "Vault Dweller"
+        level = int(db_state.get("player_level") or 1)
+        loc_name = (db_state.get("curr_cell") or "").strip() or (db_state.get("curr_worldspace") or "").strip() or "Commonwealth"
+        active_cid = companion_client.active_cell_id or ("Commonwealth" if not is_int else "Interior")
+
+        self.live_player_info = {
+            "player_name": char_name,
+            "level": level,
+            "location_name": loc_name,
+            "cell_id": active_cid,
+            "is_exterior": not is_int,
+            "source": "companion_wifi",
+        }
+
+        # 1. Sync inventory collectibles (Bobbleheads, Magazines, Eddie Winter Tapes, Unique items, Overdue Books)
+        inv_items = db_state.get("inventory_items") or []
+        if inv_items:
+            fid_to_item_ids: dict[int, list[str]] = {}
+            for iid, meta in ITEM_FORMIDS.items():
+                for k in ("fid", "misc_fid"):
+                    fv = meta.get(k)
+                    if fv:
+                        fid_to_item_ids.setdefault(fv & 0x00FFFFFF, []).append(iid)
+
+            title_to_item_id: dict[str, str] = {}
+            for loc in COLLECTIBLES_LOCATIONS:
+                for it in loc.get("items", []):
+                    t_norm = (it.get("title") or "").strip().lower()
+                    if t_norm and it.get("type") in ("bobblehead", "magazine", "unique", "holotape"):
+                        title_to_item_id[t_norm] = it["id"]
+            for tape in EDDIE_WINTER_TAPES:
+                title_to_item_id[tape["title"].strip().lower()] = tape["id"]
+
+            held_books = 0
+            held_tokens = 0
+            lst = self.collected_by_char.setdefault(char_name, [])
+            changed = False
+            for inv in inv_items:
+                fid = int(inv.get("fid") or 0)
+                low24 = fid & 0x00FFFFFF
+                txt = (inv.get("text") or "").strip()
+                txt_l = txt.lower()
+                cnt = int(inv.get("count") or 1)
+
+                if low24 == 0x0FE257 or txt_l == "overdue book":
+                    held_books += cnt
+                elif low24 == 0x10DEE5 or txt_l == "book return token":
+                    held_tokens += cnt
+
+                matched_iids = list(fid_to_item_ids.get(low24, []))
+                if txt_l in title_to_item_id:
+                    matched_iids.append(title_to_item_id[txt_l])
+                for iid in matched_iids:
+                    if iid not in lst:
+                        lst.append(iid)
+                        changed = True
+
+            if changed:
+                self.save_state()
+
+            ob_entry = self.overdue_by_char.setdefault(char_name, {})
+            ob_entry["held_books"] = held_books
+            ob_entry["held_tokens"] = held_tokens
+
+        # 2. Sync live Quests for Quest Tracker, Faction Guide, and Dungeon Advisor
+        ch3_quests = db_state.get("quests") or []
+        if ch3_quests:
+            active_fids = set()
+            quest_states_live: dict[tuple[str, int], str] = {}
+            # Build (fid_low24, quest_name_lower) index for ALL_QUESTS + FACTION_QUESTS
+            known_quest_fids: dict[int, list[tuple[str, str]]] = {}
+            for qd in ALL_QUESTS:
+                esm_q = qd.get("esm", "Fallout4.esm")
+                for fv in [qd["fid"], *qd.get("alt_fids", [])]:
+                    known_quest_fids.setdefault(fv & 0x00FFFFFF, []).append((esm_q, qd["name"].strip().lower()))
+            for fac in FACTION_QUESTS.values():
+                for qd in fac.get("quests", []):
+                    for fv in [qd["fid"], *qd.get("alt_fids", [])]:
+                        known_quest_fids.setdefault(fv & 0x00FFFFFF, []).append(("Fallout4.esm", qd["name"].strip().lower()))
+
+            for cq in ch3_quests:
+                fid = int(cq.get("fid") or 0)
+                low24 = fid & 0x00FFFFFF
+                cname = (cq.get("text") or "").strip().lower()
+                if cq.get("enabled"):
+                    st_val = "active"
+                    active_fids.add(low24)
+                    active_fids.add(fid)
+                elif cq.get("any_obj_failed"):
+                    st_val = "failed"
+                else:
+                    st_val = "completed"
+
+                # Direct Fallout4.esm mapping when in base range, plus DLC-safe name verification
+                if fid <= 0x00FFFFFF:
+                    quest_states_live[("Fallout4.esm", fid)] = st_val
+                for esm_cand, qname_cand in known_quest_fids.get(low24, []):
+                    if fid <= 0x00FFFFFF and esm_cand == "Fallout4.esm":
+                        quest_states_live[(esm_cand, low24)] = st_val
+                    elif cname and (cname == qname_cand or cname in qname_cand or qname_cand in cname):
+                        quest_states_live[(esm_cand, low24)] = st_val
+
+            self.quests_by_char[char_name] = active_fids
+            self.overdue_by_char.setdefault(char_name, {})["quest_states"] = quest_states_live
+
+        # 3. Sync live Settlements from Workshop list
+        ch3_workshops = db_state.get("workshops") or []
+        if ch3_workshops:
+            ws_by_name = {
+                _norm_settlement_name(w.get("name") or ""): w
+                for w in ch3_workshops
+                if isinstance(w, dict) and w.get("name")
+            }
+            live_setts: dict[int, dict] = {}
+            for st in PA_AND_SETTLEMENTS.get("settlements", []):
+                w = ws_by_name.get(_norm_settlement_name(st["name"]))
+                if not w:
+                    continue
+                owned = bool(w.get("owned", False))
+                pop = int(w.get("population", 0))
+                food = float(w.get("food", 0.0))
+                water = float(w.get("water", 0.0))
+                power = float(w.get("power", 0.0))
+                safety = float(w.get("safety", 0.0))
+                beds = int(w.get("beds", 0))
+                happy = int(w.get("happiness", 50))
+                warnings = []
+                if owned and pop > 0:
+                    if beds < pop:
+                        warnings.append(f"Bed shortage ({beds}/{pop})")
+                    if food < pop:
+                        warnings.append(f"Food shortage ({food:.0f}/{pop})")
+                    if water < pop:
+                        warnings.append(f"Water shortage ({water:.0f}/{pop})")
+                    if safety < (pop + food + water) * 0.5 or safety == 0:
+                        warnings.append(f"Low defense ({safety:.0f} vs {pop} pop)")
+                live_setts[st["refr_fid"]] = {
+                    "owned": owned,
+                    "population": pop,
+                    "unassigned": 0,
+                    "happiness": happy,
+                    "happiness_target": happy,
+                    "food": food,
+                    "water": water,
+                    "power": power,
+                    "safety": safety,
+                    "beds": beds,
+                    "radio": False,
+                    "warnings": warnings,
+                    "built_facilities": [],
+                }
+            self.settlements_by_char[char_name] = live_setts
+
+        # 4. Trigger dungeon alert cleanly when entering a new interior location on PS5
+        loc_key = f"{loc_name}|{active_cid}"
+        if is_int and loc_name and loc_key != self._seen_companion_loc_key:
+            self._seen_companion_loc_key = loc_key
+            matched = match_location(loc_name, active_cid)
+            if matched:
+                c = LOCATIONS_META.get(matched["id"], {}).get("coords")
+                if c:
+                    self.last_player_coords = (c["x"], c["y"])
+                fake_info = {
+                    "player_name": char_name,
+                    "level": level,
+                    "location_name": loc_name,
+                    "cell_id": active_cid,
+                    "is_exterior": False,
+                    "time_str": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+                }
+                self.latest_dungeon_save = fake_info
+                self.latest_matched_location = matched
+                self._trigger_alert_locked(fake_info, matched, simulated=False)
 
     def load_state(self):
         if STATE_FILE.exists():
@@ -914,6 +1515,7 @@ class RadarState:
                 self.collected_by_char = data.get("collected_by_char", {})
                 self.unlocked_by_char = data.get("unlocked_by_char", {})
                 self.claimed_pa_by_char = data.get("claimed_pa_by_char", {})
+                self.manual_facilities_by_char = data.get("manual_facilities_by_char", {})
                 self.settings.update(data.get("settings", {}))
                 if companion_client and self.settings.get("target_host"):
                     companion_client.set_host(self.settings["target_host"])
@@ -926,11 +1528,26 @@ class RadarState:
                 "collected_by_char": self.collected_by_char,
                 "unlocked_by_char": self.unlocked_by_char,
                 "claimed_pa_by_char": self.claimed_pa_by_char,
+                "manual_facilities_by_char": self.manual_facilities_by_char,
                 "settings": self.settings,
             }
             STATE_FILE.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
         except Exception:
             pass
+
+    def toggle_settlement_facility(self, char_name: str, refr_fid: int, kind: str) -> list[str]:
+        """Manually mark/unmark a Store or Workstation on an owned settlement (for PS5/Console or custom builds)."""
+        with self.lock:
+            char_key = (char_name or "Default").strip()
+            ws_key = str(int(refr_fid))
+            char_map = self.manual_facilities_by_char.setdefault(char_key, {})
+            lst = char_map.setdefault(ws_key, [])
+            if kind in lst:
+                lst.remove(kind)
+            elif kind in WORKSHOP_FACILITY_BY_KIND:
+                lst.append(kind)
+            self.save_state()
+            return list(lst)
 
     def is_collected(self, char_name: str, item_id: str) -> bool:
         char_key = (char_name or "Default").strip()
@@ -1121,8 +1738,12 @@ class RadarState:
             if not target:
                 target = self.latest_matched_location or COLLECTIBLES_LOCATIONS[3]
 
-            char_name = self.latest_save["player_name"] if self.latest_save else "Daisy"
-            level = self.latest_save["level"] if self.latest_save else 14
+            char_name = self._active_char_name_locked()
+            level = (
+                self.latest_save["level"]
+                if self.latest_save
+                else ((self.live_player_info or {}).get("level") or 14)
+            )
             fake_save = {
                 "filename": "Simulated_Autosave.fos",
                 "player_name": char_name,
@@ -1157,7 +1778,7 @@ class RadarState:
         canonical = INTERIOR_CELL_LOOKUP.get(str(cell_id).strip().lower())
         if not canonical:
             return []
-        cname = (char_name or (self.latest_save["player_name"] if self.latest_save else "Daisy") or "Default").strip()
+        cname = (char_name or self._active_char_name_locked() or "Default").strip()
         collected_set = set(self.collected_by_char.get(cname, []))
         unlocked_set = set(self.unlocked_by_char.get(cname, []))
         claimed_pa_set = set(self.claimed_pa_by_char.get(cname, []))
@@ -1183,7 +1804,7 @@ class RadarState:
 
     def get_interior_marker_counts(self, char_name: str | None = None) -> dict[str, dict]:
         """Return compact per-cell total & remaining collectible counts for facility selector badges."""
-        cname = (char_name or (self.latest_save["player_name"] if self.latest_save else "Daisy") or "Default").strip()
+        cname = (char_name or self._active_char_name_locked() or "Default").strip()
         collected_set = set(self.collected_by_char.get(cname, []))
         unlocked_set = set(self.unlocked_by_char.get(cname, []))
         claimed_pa_set = set(self.claimed_pa_by_char.get(cname, []))
@@ -1305,8 +1926,13 @@ class RadarState:
             pass
 
     def get_status_snapshot(self) -> dict:
+        """Assemble the complete JSON snapshot consumed by the web UI (/api/status)."""
         with self.lock:
-            char_name = self.latest_save["player_name"] if self.latest_save else "Daisy"
+            if companion_client:
+                db_snap = companion_client.get_db_state()
+                if db_snap:
+                    self._sync_from_companion_db_locked(db_snap)
+            char_name = self._active_char_name_locked()
             collected_ids = set(self.collected_by_char.get(char_name, []))
             user_quests = self.quests_by_char.get(char_name, set())
             px, py = None, None
@@ -1395,7 +2021,7 @@ class RadarState:
                 rem_count = matched_el["remaining_count"] if matched_el else 0
                 lock_count = matched_el["locked_count"] if matched_el else 0
 
-                cat = lore_info.get("category", "Intressepunkt")
+                cat = lore_info.get("category", "Point of Interest")
                 thr = lore_info.get("threat", "Moderate")
                 ene = lore_info.get("enemies", "Unknown")
                 lor = lore_info.get("lore", "")
@@ -1439,7 +2065,13 @@ class RadarState:
             )
 
             active_loc = None
-            is_exterior = bool(self.latest_save and self.latest_save.get("is_exterior"))
+            comp_cid = companion_client.active_cell_id if companion_client else ""
+            if self.latest_save is not None:
+                is_exterior = bool(self.latest_save.get("is_exterior"))
+            elif self.live_player_info is not None:
+                is_exterior = bool(self.live_player_info.get("is_exterior"))
+            else:
+                is_exterior = (comp_cid == "Commonwealth")
 
             # 1. If outdoors in Commonwealth, check if player is within 160m of any known location/settlement
             if is_exterior and enriched_locations and enriched_locations[0].get("dist_m") is not None:
@@ -1517,8 +2149,10 @@ class RadarState:
                 key=lambda x: (x["dist_m"] is None, x["dist_m"] if x["dist_m"] is not None else 999999)
             )
 
-            # Build Settlements list (owned settlements first, then sorted by distance)
+            # Build Settlements list (merging PC .fos scan, live Channel 3 Workshop feed, vanilla stations, and manual toggles)
             live_setts = self.settlements_by_char.get(char_name, {})
+            live_ch3_ws = self.live_ch3_workshops_by_char.get(char_name, {})
+            manual_ws_map = self.manual_facilities_by_char.get(char_name, {})
             settlements_out = []
             for st in PA_AND_SETTLEMENTS.get("settlements", []):
                 dist_m = None
@@ -1529,21 +2163,92 @@ class RadarState:
                     dist_m = int(round(math.hypot(dx, dy) / 70.0))
                     direction = compass_direction(dx, dy)
                 live = live_setts.get(st["refr_fid"], {})
+                ch3_w = live_ch3_ws.get(_norm_settlement_name(st["name"]), {})
+
+                # Prefer .fos save stats (persistent ActorValues), falling back to live Channel 3 on PS5 or before first save
+                owned = bool(live.get("owned", False) or ch3_w.get("owned", False))
+                use_ch3 = bool(ch3_w) and (not live or (not live.get("owned") and ch3_w.get("owned")))
+                pop = int(ch3_w["population"]) if use_ch3 and "population" in ch3_w else int(live.get("population", 0))
+                food = float(ch3_w["food"]) if use_ch3 and "food" in ch3_w else float(live.get("food", 0))
+                water = float(ch3_w["water"]) if use_ch3 and "water" in ch3_w else float(live.get("water", 0))
+                power = float(ch3_w["power"]) if use_ch3 and "power" in ch3_w else float(live.get("power", 0))
+                safety = float(ch3_w["safety"]) if use_ch3 and "safety" in ch3_w else float(live.get("safety", 0))
+                beds = int(ch3_w["beds"]) if use_ch3 and "beds" in ch3_w else int(live.get("beds", 0))
+                happy = int(ch3_w["happiness"]) if use_ch3 and "happiness" in ch3_w else int(live.get("happiness", 50))
+                happy_target = int(live.get("happiness_target", happy))
+                unassigned = int(live.get("unassigned", 0))
+                radio = bool(live.get("radio", False))
+
+                warnings = list(live.get("warnings", []))
+                if use_ch3 and owned:
+                    warnings = []
+                    if pop > 0:
+                        if beds < pop:
+                            warnings.append(f"Bed shortage ({beds}/{pop})")
+                        if food < pop:
+                            warnings.append(f"Food shortage ({food:.0f}/{pop})")
+                        if water < pop:
+                            warnings.append(f"Water shortage ({water:.0f}/{pop})")
+                        if safety < (pop + food + water) * 0.5 or safety == 0:
+                            warnings.append(f"Low defense ({safety:.0f} vs {pop} pop)")
+                        if unassigned > 0:
+                            warnings.append(f"{unassigned} unassigned")
+
+                # Assemble Stations & Stores built or present at this settlement
+                facilities: list[dict] = []
+                detected_kinds: set[str] = set()
+                for bf in live.get("built_facilities", []):
+                    facilities.append({**bf})
+                    detected_kinds.add(bf["kind"])
+
+                if owned:
+                    for vs in st.get("vanilla_stations", []):
+                        meta = WORKSHOP_FACILITY_BY_KIND.get(vs["kind"], {})
+                        facilities.append(
+                            {
+                                "kind": vs["kind"],
+                                "label": vs["label"],
+                                "short_label": meta.get("short_label", vs["label"]),
+                                "icon": meta.get("icon", "🛠️"),
+                                "category": meta.get("category", "workstation"),
+                                "source": "vanilla",
+                                "x": vs["x"],
+                                "y": vs["y"],
+                            }
+                        )
+                        detected_kinds.add(vs["kind"])
+
+                manual_kinds = list(manual_ws_map.get(str(st["refr_fid"]), []))
+                for mk in manual_kinds:
+                    if mk not in detected_kinds and mk in WORKSHOP_FACILITY_BY_KIND:
+                        meta = WORKSHOP_FACILITY_BY_KIND[mk]
+                        facilities.append(
+                            {
+                                **meta,
+                                "label": meta["short_label"],
+                                "source": "manual",
+                                "x": st["x"],
+                                "y": st["y"],
+                            }
+                        )
+
                 settlements_out.append(
                     {
                         **st,
-                        "owned": live.get("owned", False),
-                        "population": live.get("population", 0),
-                        "unassigned": live.get("unassigned", 0),
-                        "happiness": live.get("happiness", 50),
-                        "happiness_target": live.get("happiness_target", 50),
-                        "food": live.get("food", 0),
-                        "water": live.get("water", 0),
-                        "power": live.get("power", 0),
-                        "safety": live.get("safety", 0),
-                        "beds": live.get("beds", 0),
-                        "radio": live.get("radio", 0),
-                        "warnings": live.get("warnings", []),
+                        "owned": owned,
+                        "population": pop,
+                        "unassigned": unassigned,
+                        "happiness": happy,
+                        "happiness_target": happy_target,
+                        "food": food,
+                        "water": water,
+                        "power": power,
+                        "safety": safety,
+                        "beds": beds,
+                        "radio": radio,
+                        "warnings": warnings,
+                        "facilities": facilities,
+                        "manual_facilities": manual_kinds,
                         "dist_m": dist_m,
                         "direction": direction,
                     }
@@ -1852,6 +2557,7 @@ class RadarState:
                 "lan_ip": get_lan_ip(),
                 "port": PORT,
                 "latest_save": self.latest_save,
+                "live_player": self.live_player_info,
                 "player_coords": {"x": px, "y": py} if px is not None else None,
                 "interior_coords": self.last_interior_coords,
                 "latest_dungeon_save": self.latest_dungeon_save,
@@ -1868,6 +2574,7 @@ class RadarState:
                 "all_pois": all_pois_out,
                 "power_armors": power_armors_out,
                 "settlements": settlements_out,
+                "facility_catalog": list(WORKSHOP_FACILITY_BY_KIND.values()),
                 "unmarked_secrets": unmarked_secrets_out,
                 "factions": factions_out,
                 "peace_guide": PEACE_ENDING_GUIDE,
@@ -2446,6 +3153,46 @@ HTML_PAGE = r"""<!DOCTYPE html>
     border-color: rgba(255, 92, 92, 0.45);
     background: rgba(22, 6, 6, 0.85);
   }
+  .pip-legal-footer {
+    max-width: 1220px;
+    margin: 18px auto 24px auto;
+    padding: 12px 16px;
+    border-top: 1px solid rgba(34, 255, 85, 0.35);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 0.78rem;
+    color: #88cc99;
+    background: rgba(4, 15, 6, 0.72);
+    border-radius: 6px;
+  }
+  dialog.legal-dialog {
+    margin: auto;
+    padding: 0;
+    width: min(860px, 92vw);
+    max-height: 86vh;
+    background: #061409;
+    color: #d8ffe0;
+    border: 2px solid var(--pip-green);
+    border-radius: 8px;
+    box-shadow: 0 0 28px rgba(34, 255, 85, 0.35);
+    font-family: Consolas, monospace;
+  }
+  dialog.legal-dialog[open] {
+    display: flex;
+    flex-direction: column;
+  }
+  dialog.legal-dialog:modal {
+    overscroll-behavior: contain;
+  }
+  dialog.legal-dialog::backdrop {
+    overflow: hidden;
+    overscroll-behavior: contain;
+    background: rgba(0, 8, 2, 0.78);
+    backdrop-filter: blur(2px);
+  }
 
 </style>
 </head>
@@ -2626,6 +3373,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
       <button id="btnPAMarkers" class="armed" style="padding:4px 9px; font-size:0.75rem; border-color:#c466ff; color:#e9c7ff;" onclick="togglePAMapMarkers()">🛡️ Power Armors: ON</button>
       <button id="btnUnmarkedSecrets" class="armed" style="padding:4px 9px; font-size:0.75rem; border-color:#00e5ff; color:#b3f7ff;" onclick="toggleUnmarkedSecrets()">👁️ Unmarked Secrets: ON</button>
       <button id="btnLayerSettlements" class="armed" style="padding:4px 9px; font-size:0.75rem; border-color:#22ff55; color:#b8ffc9;" onclick="toggleMapLayer('settlements')">🏠 Settlements: ON</button>
+      <button id="btnLayerBaseStations" class="armed" style="padding:4px 9px; font-size:0.75rem; border-color:#ffd166; color:#fff2cc;" onclick="toggleMapLayer('base_stations')">🛠️ Stations &amp; Stores: ON</button>
       <button id="btnLayerActiveQuests" class="armed" style="padding:4px 9px; font-size:0.75rem; border-color:#ffb82b; color:#ffe8b3;" onclick="toggleMapLayer('active_quests')">⚡ Active Quests: ON</button>
       <button id="btnLayerAllQuests" style="padding:4px 9px; font-size:0.75rem; border-color:#5ce1e6; color:#d0f8ff;" onclick="toggleMapLayer('all_quests')">📜 Unstarted Quests: OFF</button>
       <button id="btnLocalOverlays" class="armed" style="padding:4px 9px; font-size:0.75rem; border-color:#22ff55; color:#ffffff;" onclick="toggleLocalMapOverlays()">🔍 Local Automap Overlays: ON</button>
@@ -2642,6 +3390,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
       <span>🟣 <b>Power Armor (unclaimed)</b></span>
       <span>🔷 <b>Unmarked Secret / Quest</b></span>
       <span>🏠 <b>Your Settlements</b></span>
+      <span>🛠️ <b>Stores &amp; Workstations (zoom in)</b></span>
       <span>🔴 <b>Locked Safe / Terminal</b></span>
       <span><i>(Drag to pan • <b>Pinch or Scroll to zoom</b> • Drag bottom-right corner to resize height!)</i></span>
     </div>
@@ -2804,7 +3553,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
       <label style="display:flex; align-items:center; gap:6px; cursor:pointer;">
         <input type="checkbox" id="chkNtfy" onchange="saveSettings()"> Push notifications via ntfy.sh:
       </label>
-      <input type="text" id="txtNtfyTopic" class="ntfy-input" placeholder="e.g. jocke-fo4-pipboy-77" onchange="saveSettings()">
+      <input type="text" id="txtNtfyTopic" class="ntfy-input" placeholder="e.g. my-fo4-pipboy-alerts" onchange="saveSettings()">
       <label style="display:flex; align-items:center; gap:6px; cursor:pointer; margin-left:8px;">
         <input type="checkbox" id="chkPcBeep" onchange="saveSettings()"> Pip-Boy beep on PC speakers
       </label>
@@ -2828,6 +3577,30 @@ HTML_PAGE = r"""<!DOCTYPE html>
     </div>
   </div>
 </div>
+
+<!-- Minimal Legal Disclaimer Footer & Native Modal Dialog -->
+<footer class="pip-legal-footer">
+  <div>
+    <b>Unofficial Third-Party Companion Tool:</b> Not affiliated with Bethesda Softworks LLC, ZeniMax Media Inc., Sony Interactive Entertainment LLC, or Microsoft Corporation. Provided &ldquo;AS IS&rdquo; with read-only local save &amp; LAN operation (zero cloud tracking).
+  </div>
+  <button type="button" style="padding:5px 11px; font-size:0.78rem; border-color:rgba(34,255,85,0.6);" onclick="openLegalModal('disclaimer')">📜 Legal, EULA &amp; Privacy</button>
+</footer>
+
+<dialog id="legalModal" class="legal-dialog" closedby="any" aria-labelledby="legalModalTitle">
+  <div style="padding:12px 16px; border-bottom:1px solid rgba(34,255,85,0.35); display:flex; justify-content:space-between; align-items:center; gap:10px; background:rgba(8,28,12,0.95);">
+    <h2 id="legalModalTitle" style="margin:0; font-size:1.02rem; color:var(--pip-green);">📜 Legal Disclaimers, EULA &amp; Privacy Notice</h2>
+    <form method="dialog" style="margin:0;">
+      <button type="submit" value="close" autofocus style="padding:4px 10px; font-size:0.8rem; border-color:var(--pip-red); color:#ff9e9e;">✕ Close</button>
+    </form>
+  </div>
+  <div style="padding:8px 14px; border-bottom:1px solid rgba(34,255,85,0.2); display:flex; gap:6px; flex-wrap:wrap; background:rgba(4,16,7,0.9);">
+    <button type="button" id="legalTabDisclaimer" class="armed" style="padding:4px 9px; font-size:0.76rem;" onclick="switchLegalTab('disclaimer')">⚖️ Disclaimer</button>
+    <button type="button" id="legalTabEula" style="padding:4px 9px; font-size:0.76rem;" onclick="switchLegalTab('eula')">📜 EULA</button>
+    <button type="button" id="legalTabPrivacy" style="padding:4px 9px; font-size:0.76rem;" onclick="switchLegalTab('privacy')">🔒 Privacy &amp; LAN</button>
+    <button type="button" id="legalTabNotices" style="padding:4px 9px; font-size:0.76rem;" onclick="switchLegalTab('notices')">📦 3rd-Party Notices</button>
+  </div>
+  <pre id="legalModalBody" style="margin:0; padding:14px 18px; overflow-y:auto; white-space:pre-wrap; word-wrap:break-word; font-family:Consolas, monospace; font-size:0.81rem; line-height:1.48; color:#d8ffd9; flex:1 1 auto;">Loading legal documents...</pre>
+</dialog>
 
 <script>
 let voiceAlertsEnabled = false; // Muted by default so no unexpected screaming!
@@ -2871,6 +3644,7 @@ let showBobbleMarkers = true;
 let showCollectibleMarkers = true;
 let showLockMarkers = true;
 let showSettlementMarkers = true;
+let showBaseStations = true;
 let showActiveQuestMarkers = true;
 let showAllQuestMarkers = false;
 let mapLabelsMode = 'smart'; // 'smart', 'hover', 'off'
@@ -2886,6 +3660,7 @@ function saveMapLayerPrefs() {
       showCollectibleMarkers,
       showLockMarkers,
       showSettlementMarkers,
+      showBaseStations,
       showActiveQuestMarkers,
       showAllQuestMarkers,
       showLocalMapOverlays,
@@ -2908,6 +3683,7 @@ function syncMapLayerButtons() {
   setBtn('btnPAMarkers', showPAMarkers, `🛡️ Power Armors: ${showPAMarkers ? 'ON' : 'OFF'}`);
   setBtn('btnUnmarkedSecrets', showUnmarkedSecrets, `👁️ Unmarked Secrets (${secretCnt}): ${showUnmarkedSecrets ? 'ON' : 'OFF'}`);
   setBtn('btnLayerSettlements', showSettlementMarkers, `🏠 Settlements: ${showSettlementMarkers ? 'ON' : 'OFF'}`);
+  setBtn('btnLayerBaseStations', showBaseStations, `🛠️ Stations & Stores: ${showBaseStations ? 'ON' : 'OFF'}`);
   setBtn('btnLayerActiveQuests', showActiveQuestMarkers, `⚡ Active Quests: ${showActiveQuestMarkers ? 'ON' : 'OFF'}`);
   setBtn('btnLayerAllQuests', showAllQuestMarkers, `📜 Unstarted Quests: ${showAllQuestMarkers ? 'ON' : 'OFF'}`);
   setBtn('btnLocalOverlays', showLocalMapOverlays, `🔍 Local Automap Overlays: ${showLocalMapOverlays ? 'ON' : 'OFF'}`);
@@ -2921,6 +3697,7 @@ function toggleMapLayer(layer) {
   else if (layer === 'collectibles') showCollectibleMarkers = !showCollectibleMarkers;
   else if (layer === 'locks') showLockMarkers = !showLockMarkers;
   else if (layer === 'settlements') showSettlementMarkers = !showSettlementMarkers;
+  else if (layer === 'base_stations') showBaseStations = !showBaseStations;
   else if (layer === 'active_quests') showActiveQuestMarkers = !showActiveQuestMarkers;
   else if (layer === 'all_quests') showAllQuestMarkers = !showAllQuestMarkers;
   saveMapLayerPrefs();
@@ -2945,6 +3722,7 @@ function setMapLayerPreset(preset) {
     showPAMarkers = false;
     showUnmarkedSecrets = false;
     showSettlementMarkers = false;
+    showBaseStations = false;
     showActiveQuestMarkers = true;
     showAllQuestMarkers = false;
     showAll314Markers = false;
@@ -2956,6 +3734,7 @@ function setMapLayerPreset(preset) {
     showPAMarkers = true;
     showUnmarkedSecrets = true;
     showSettlementMarkers = true;
+    showBaseStations = true;
     showActiveQuestMarkers = true;
     showAll314Markers = true;
     mapLabelsMode = 'smart';
@@ -2985,6 +3764,7 @@ try {
     if (typeof savedLayers.showCollectibleMarkers === 'boolean') showCollectibleMarkers = savedLayers.showCollectibleMarkers;
     if (typeof savedLayers.showLockMarkers === 'boolean') showLockMarkers = savedLayers.showLockMarkers;
     if (typeof savedLayers.showSettlementMarkers === 'boolean') showSettlementMarkers = savedLayers.showSettlementMarkers;
+    if (typeof savedLayers.showBaseStations === 'boolean') showBaseStations = savedLayers.showBaseStations;
     if (typeof savedLayers.showActiveQuestMarkers === 'boolean') showActiveQuestMarkers = savedLayers.showActiveQuestMarkers;
     if (typeof savedLayers.showAllQuestMarkers === 'boolean') showAllQuestMarkers = savedLayers.showAllQuestMarkers;
     if (typeof savedLayers.showLocalMapOverlays === 'boolean') showLocalMapOverlays = savedLayers.showLocalMapOverlays;
@@ -3975,8 +4755,18 @@ function drawAutomapCanvas() {
   const effectiveFloor = getEffectiveAutomapFloor();
   const isAllFloorsMode = (automapSelectedFloor === 'all');
 
+  const orderedAutomapTiles = Array.from(automapTiles.values()).sort((a, b) => {
+    const resA = (a.width || 960) / Math.max(1, a.span_x || 3870);
+    const resB = (b.width || 960) / Math.max(1, b.span_x || 3870);
+    if (Math.abs(resA - resB) > 0.01) return resA - resB; // Low-res legacy backdrop underneath, crisp sectors on top!
+    const isRawA = !(a.is_composite || (a.id && a.id.startsWith('composite')));
+    const isRawB = !(b.is_composite || (b.id && b.id.startsWith('composite')));
+    if (isRawA !== isRawB) return isRawA ? 1 : -1;
+    return (a.timestamp || 0) - (b.timestamp || 0);
+  });
+
   for (let pass = 1; pass <= 2; pass++) {
-    for (const tile of automapTiles.values()) {
+    for (const tile of orderedAutomapTiles) {
       if (pass === 1) {
         if (tile.min_x < minX) minX = tile.min_x;
         if (tile.max_x > maxX) maxX = tile.max_x;
@@ -4032,6 +4822,7 @@ function drawAutomapCanvas() {
         }
 
         ctx.save();
+        ctx.imageSmoothingEnabled = (!automapCrispMode || automapZoom < 0.12);
         ctx.translate(nw_sx, nw_sy);
         ctx.transform(
           u_sx / tile.width,
@@ -4341,7 +5132,7 @@ function drawAutomapCanvas() {
     ctx.restore();
 
     // Player Name HUD Badge
-    const pName = appData?.latest_save?.player_name || 'Daisy';
+    const pName = appData?.latest_save?.player_name || appData?.live_player?.player_name || appData?.stats?.character || 'YOU';
     ctx.font = 'bold 11px Consolas, monospace';
     const tagText = `🎯 ${pName} (You)`;
     const tw = ctx.measureText(tagText).width;
@@ -4701,7 +5492,13 @@ function drawPipboyMap() {
 
   // 0. Draw Stitched Commonwealth Local Map Overlays (Explored high-res phosphor engine chunks)
   if (showLocalMapOverlays && outdoorMapTiles.size > 0) {
-    for (const tile of outdoorMapTiles.values()) {
+    const orderedOutdoor = Array.from(outdoorMapTiles.values()).sort((a, b) => {
+      const resA = (a.width || 960) / Math.max(1, a.span_x || 3870);
+      const resB = (b.width || 960) / Math.max(1, b.span_x || 3870);
+      if (Math.abs(resA - resB) > 0.01) return resA - resB;
+      return (a.timestamp || 0) - (b.timestamp || 0);
+    });
+    for (const tile of orderedOutdoor) {
       if (tile.img && tile.img.complete && tile.img.naturalWidth > 0) {
         const uv_tl = worldToUV(tile.min_x, tile.max_y);
         const uv_br = worldToUV(tile.max_x, tile.min_y);
@@ -4820,6 +5617,51 @@ function drawPipboyMap() {
           kind: 'settlement',
           raw: st
         });
+      }
+
+      // 2b. Render built Stores, Crafting Workstations & Utility stations inside owned settlements when zoomed in
+      if (st.owned && showBaseStations && mapZoom >= 2.1 && Array.isArray(st.facilities)) {
+        for (let fi = 0; fi < st.facilities.length; fi++) {
+          const fac = st.facilities[fi];
+          if (fac.x === undefined || fac.y === undefined) continue;
+          const fuv = worldToUV(fac.x, fac.y);
+          const fsx = originX + fuv.u * side;
+          const fsy = originY + fuv.v * side;
+          if (fsx < -30 || fsx > W + 30 || fsy < -30 || fsy > H + 30) continue;
+
+          const isStore = fac.category === 'store';
+          const isUtil = fac.category === 'utility';
+          const pinCol = isStore ? '#ffd166' : (isUtil ? '#b5ff6b' : '#5ce1e6');
+          const mr = isStore ? 4.5 : 3.6;
+
+          ctx.fillStyle = pinCol;
+          ctx.strokeStyle = '#031206';
+          ctx.lineWidth = 1.2;
+          if (isStore) {
+            ctx.fillRect(fsx - mr, fsy - mr, mr * 2, mr * 2);
+            ctx.strokeRect(fsx - mr, fsy - mr, mr * 2, mr * 2);
+          } else {
+            ctx.beginPath();
+            ctx.arc(fsx, fsy, mr, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+          }
+
+          if (mapZoom >= 3.2) {
+            labelCandidates.push({
+              id: `fac_${st.refr_fid}_${fi}`,
+              name: `${fac.label} (${st.name})`,
+              displayTitle: `${fac.icon || '🛠️'} ${fac.label}`,
+              sx: fsx,
+              sy: fsy,
+              color: pinCol,
+              isSelected: false,
+              priority: isStore ? 68 : 48,
+              kind: 'settlement_facility',
+              raw: { ...fac, settlement_name: st.name, settlement_id: st.id || st.name }
+            });
+          }
+        }
       }
     }
   }
@@ -5299,7 +6141,7 @@ function drawPipboyMap() {
       ctx.stroke();
     }
 
-    const pname = appData?.latest_save?.player_name || 'DU';
+    const pname = appData?.latest_save?.player_name || appData?.live_player?.player_name || appData?.stats?.character || 'YOU';
     labelCandidates.push({
       id: 'player',
       name: pname,
@@ -5646,6 +6488,11 @@ function initMapInteractions() {
         if (targetItem.id === 'player') {
           centerOnPlayer(3.2);
           return;
+        } else if (targetItem.kind === 'settlement_facility' && targetItem.raw && targetItem.raw.settlement_id) {
+          selectedMapLocId = targetItem.raw.settlement_id;
+          renderActiveDungeon();
+          drawPipboyMap();
+          return;
         } else if (targetItem.id) {
           selectedMapLocId = targetItem.id;
           renderActiveDungeon();
@@ -5896,7 +6743,7 @@ function toggleVoiceAlerts() {
   } else {
     playPipBoyChime();
     if (!chimeOnlyEnabled) {
-      speakSwedish('Voice alerts enabled', true);
+      speakAlert('Voice alerts enabled', true);
     }
   }
   updateVoiceUI();
@@ -6151,7 +6998,7 @@ function resolveCollectibleMeta(id, data) {
 let prevCollectedIds = null;
 let prevUnlockedCompanions = null;
 
-function speakSwedish(text, force = false) {
+function speakAlert(text, force = false) {
   if (!('speechSynthesis' in window)) return;
   // If voice is muted or chime only is selected, silence immediately unless explicitly forced by button click
   if (!force && (!voiceAlertsEnabled || chimeOnlyEnabled)) {
@@ -6221,7 +7068,7 @@ function renderLocksBar(locks) {
 }
 
 async function toggleCollectible(itemId) {
-  const charName = appData?.latest_save?.player_name || appData?.stats?.character || 'Daisy';
+  const charName = appData?.latest_save?.player_name || appData?.live_player?.player_name || appData?.stats?.character || 'Vault Dweller';
   await fetch('/api/toggle', {
     method: 'POST',
     headers: {'Content-Type': 'application/json'},
@@ -6231,7 +7078,7 @@ async function toggleCollectible(itemId) {
 }
 
 async function toggleOverdueGroup(itemIds, markCollected) {
-  const charName = appData?.latest_save?.player_name || appData?.stats?.character || 'Daisy';
+  const charName = appData?.latest_save?.player_name || appData?.live_player?.player_name || appData?.stats?.character || 'Vault Dweller';
   await fetch('/api/toggle_batch', {
     method: 'POST',
     headers: {'Content-Type': 'application/json'},
@@ -6344,6 +7191,105 @@ function setFilter(f) {
   if (typeof drawPipboyMap === 'function') drawPipboyMap();
 }
 
+const openFacilityDrawers = new Set();
+
+function toggleFacilityDrawer(refrFid) {
+  const key = String(refrFid);
+  if (openFacilityDrawers.has(key)) openFacilityDrawers.delete(key);
+  else openFacilityDrawers.add(key);
+  renderSettlementsList();
+  renderActiveDungeon();
+}
+
+async function toggleSettlementFacility(refrFid, kind) {
+  const charName = appData?.stats?.character || 'Vault Dweller';
+  try {
+    const res = await fetch('/api/settlement/toggle_facility', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ character: charName, refr_fid: refrFid, kind })
+    });
+    const out = await res.json();
+    if (out && out.ok) {
+      await fetchStatus();
+    }
+  } catch (e) {}
+}
+
+function buildSettlementFacilitiesHtml(st, compact = false) {
+  if (!st || !st.owned) return '';
+  const facs = Array.isArray(st.facilities) ? st.facilities : [];
+  const manualSet = new Set(st.manual_facilities || []);
+  const catalog = Array.isArray(appData?.facility_catalog) ? appData.facility_catalog : [];
+
+  // Aggregate instances by (category, kind, label) so multiples collapse into clean pills (e.g. Weapons Workbench x2)
+  const grouped = new Map();
+  for (const f of facs) {
+    const k = `${f.category || 'workstation'}|${f.kind}|${f.label || f.short_label}`;
+    if (!grouped.has(k)) grouped.set(k, { ...f, count: 0 });
+    grouped.get(k).count += 1;
+  }
+
+  const orderCat = { store: 0, workstation: 1, utility: 2 };
+  const sortedPills = Array.from(grouped.values()).sort((a, b) => {
+    const ca = orderCat[a.category] ?? 9;
+    const cb = orderCat[b.category] ?? 9;
+    if (ca !== cb) return ca - cb;
+    return (a.label || '').localeCompare(b.label || '');
+  });
+
+  const pillsHtml = sortedPills.length > 0
+    ? sortedPills.map(f => {
+        const isStore = f.category === 'store';
+        const isUtil = f.category === 'utility';
+        const bg = isStore ? 'rgba(255,209,102,0.16)' : (isUtil ? 'rgba(181,255,107,0.12)' : 'rgba(92,225,230,0.13)');
+        const border = isStore ? 'rgba(255,209,102,0.65)' : (isUtil ? 'rgba(181,255,107,0.5)' : 'rgba(92,225,230,0.5)');
+        const col = isStore ? '#ffe8a3' : (isUtil ? '#dcffad' : '#baf6ff');
+        const cntTxt = f.count > 1 ? ` &times;${f.count}` : '';
+        const srcTitle = f.source === 'built' ? 'Detected in save (Player-built)' : (f.source === 'vanilla' ? 'Pre-existing settlement station' : 'Manually marked');
+        return `<span title="${srcTitle}" style="background:${bg}; border:1px solid ${border}; color:${col}; font-size:0.74rem; padding:2px 7px; border-radius:4px; display:inline-flex; align-items:center; gap:3px;">${f.icon || '🛠️'} ${f.label || f.short_label}${cntTxt}</span>`;
+      }).join('')
+    : `<span style="font-size:0.75rem; color:#88cc99; font-style:italic;">No stores or workstations detected yet</span>`;
+
+  const drawerOpen = openFacilityDrawers.has(String(st.refr_fid));
+  let drawerHtml = '';
+  if (drawerOpen && catalog.length > 0) {
+    const autoKinds = new Set(facs.filter(f => f.source !== 'manual').map(f => f.kind));
+    drawerHtml = `
+      <div style="margin-top:8px; padding:8px; background:rgba(3,14,6,0.9); border:1px dashed rgba(34,255,85,0.38); border-radius:5px;">
+        <div style="font-size:0.73rem; color:#9effb5; margin-bottom:6px;">
+          Toggle built <b>Stores &amp; Workstations</b> manually (synced to your playthrough • ideal for PS5/console or interior builds):
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:5px;">
+          ${catalog.map(c => {
+            const isAuto = autoKinds.has(c.kind);
+            const isMan = manualSet.has(c.kind);
+            const on = isAuto || isMan;
+            const style = on
+              ? 'background:rgba(34,255,85,0.22); border:1px solid #22ff55; color:#e6ffeb;'
+              : 'background:rgba(8,22,10,0.7); border:1px solid rgba(34,255,85,0.25); color:#82b88f;';
+            const tag = isAuto ? ' (Auto)' : (isMan ? ' ✓' : '');
+            return `<button style="padding:3px 7px; font-size:0.72rem; border-radius:4px; cursor:pointer; ${style}" onclick="toggleSettlementFacility(${st.refr_fid}, '${c.kind}')">${c.icon} ${c.short_label}${tag}</button>`;
+          }).join('')}
+        </div>
+      </div>
+    `;
+  }
+
+  return `
+    <div style="margin-top:${compact ? '6px' : '8px'}; padding-top:${compact ? '6px' : '7px'}; border-top:1px dotted rgba(34,255,85,0.25);">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+        <div style="display:flex; flex-wrap:wrap; gap:5px; align-items:center;">
+          <span style="font-size:0.74rem; font-weight:bold; color:#9effb5;">🛠️ Stores &amp; Stations:</span>
+          ${pillsHtml}
+        </div>
+        <button style="padding:2px 8px; font-size:0.71rem; border-color:rgba(255,209,102,0.55); color:#ffe8a3; background:rgba(255,209,102,0.10);" onclick="toggleFacilityDrawer(${st.refr_fid})">${drawerOpen ? '✕ Close' : '+ Mark Built'}</button>
+      </div>
+      ${drawerHtml}
+    </div>
+  `;
+}
+
 function renderSettlementsList() {
   if (!appData || !appData.settlements) return;
   const listEl = document.getElementById('settlementsList');
@@ -6390,6 +7336,11 @@ function renderSettlementsList() {
         `</div>`
       : `<div style="margin-top:6px; font-size:0.76rem; color:#77ff99;">✓ All basic needs met</div>`;
 
+    const foodVal = Math.round(st.food || 0);
+    const waterVal = Math.round(st.water || 0);
+    const safetyVal = Math.round(st.safety || 0);
+    const powerVal = Math.round(st.power || 0);
+
     return `
       <div style="border:1.5px solid ${borderCol}; border-radius:6px; padding:10px; background:rgba(8,26,11,0.78);">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; border-bottom:1px dotted rgba(34,255,85,0.25); padding-bottom:6px;">
@@ -6403,15 +7354,16 @@ function renderSettlementsList() {
           <div>👥 <b>Pop:</b> ${st.population} ${st.unassigned > 0 ? `<span style="color:var(--pip-amber);">(${st.unassigned} unassigned)</span>` : ''}</div>
           <div>😊 <b>Happiness:</b> ${st.happiness}% <span style="font-size:0.74rem; color:#9effb5;">(${trendArrow})</span></div>
           <div>🛏️ <b>Beds:</b> <span style="color:${st.beds < st.population ? 'var(--pip-red)' : 'var(--pip-green)'};">${st.beds}</span></div>
-          <div>🌽 <b>Food:</b> <span style="color:${st.food < st.population ? 'var(--pip-red)' : 'var(--pip-green)'};">${st.food}</span></div>
-          <div>💧 <b>Water:</b> <span style="color:${st.water < st.population ? 'var(--pip-red)' : 'var(--pip-green)'};">${st.water}</span></div>
-          <div>🛡️ <b>Defense:</b> <span style="color:${st.safety < st.population ? 'var(--pip-red)' : 'var(--pip-green)'};">${st.safety}</span></div>
+          <div>🌽 <b>Food:</b> <span style="color:${foodVal < st.population ? 'var(--pip-red)' : 'var(--pip-green)'};">${foodVal}</span></div>
+          <div>💧 <b>Water:</b> <span style="color:${waterVal < st.population ? 'var(--pip-red)' : 'var(--pip-green)'};">${waterVal}</span></div>
+          <div>🛡️ <b>Defense:</b> <span style="color:${safetyVal < st.population ? 'var(--pip-red)' : 'var(--pip-green)'};">${safetyVal}</span></div>
         </div>
         <div style="display:flex; justify-content:space-between; align-items:center; margin-top:5px; font-size:0.78rem; color:#9effb5;">
-          <span>⚡ Power: ${st.power}</span>
+          <span>⚡ Power: ${powerVal}</span>
           <span>📻 Recruitment Beacon: ${st.radio > 0 ? 'ON 📡' : 'OFF'}</span>
         </div>
         ${warnHtml}
+        ${buildSettlementFacilitiesHtml(st, false)}
       </div>
     `;
   }).join('');
@@ -6435,7 +7387,7 @@ function readPoiLore(locId) {
       parts.push(`There are ${uncol.length} valuable items to collect here.`);
     }
   }
-  speakSwedish(parts.join('. '), true);
+  speakAlert(parts.join('. '), true);
 }
 
 function renderActiveDungeon() {
@@ -6591,14 +7543,17 @@ function renderActiveDungeon() {
     const st = matchedSettlement;
     if (st.owned) {
       settlementBanner = `
-        <div style="margin-bottom:12px; padding:10px 14px; background:rgba(14,42,20,0.85); border:1.5px solid #22ff55; border-radius:6px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-          <div>
-            <div style="font-weight:bold; color:#a8ffbe; font-size:0.92rem;">🏠 YOUR SETTLEMENT (CLAIMED)</div>
-            <div style="font-size:0.82rem; color:#d8ffd9; margin-top:2px;">
-              👥 ${st.population} settlers &bull; 😊 ${st.happiness}% happiness &bull; 🛏️ ${st.beds} beds &bull; 🌽 ${Math.round(st.food)} food &bull; 💧 ${Math.round(st.water)} water &bull; 🛡️ ${Math.round(st.safety)} defense
+        <div style="margin-bottom:12px; padding:10px 14px; background:rgba(14,42,20,0.85); border:1.5px solid #22ff55; border-radius:6px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <div>
+              <div style="font-weight:bold; color:#a8ffbe; font-size:0.92rem;">🏠 YOUR SETTLEMENT (CLAIMED)</div>
+              <div style="font-size:0.82rem; color:#d8ffd9; margin-top:2px;">
+                👥 ${st.population} settlers &bull; 😊 ${st.happiness}% happiness &bull; 🛏️ ${st.beds} beds &bull; 🌽 ${Math.round(st.food)} food &bull; 💧 ${Math.round(st.water)} water &bull; 🛡️ ${Math.round(st.safety)} defense
+              </div>
             </div>
+            ${st.warnings && st.warnings.length > 0 ? `<span class="badge" style="background:rgba(255,184,43,0.18); border:1px solid #ffb82b; color:#ffe08a;">⚠️ ${st.warnings.join(', ')}</span>` : ''}
           </div>
-          ${st.warnings && st.warnings.length > 0 ? `<span class="badge" style="background:rgba(255,184,43,0.18); border:1px solid #ffb82b; color:#ffe08a;">⚠️ ${st.warnings.join(', ')}</span>` : ''}
+          ${buildSettlementFacilitiesHtml(st, true)}
         </div>
       `;
     } else {
@@ -6620,7 +7575,7 @@ function speakEddieTape(num) {
   if (!appData || !appData.eddie_winter) return;
   const t = appData.eddie_winter.tapes.find(x => x.number === num);
   if (!t) return;
-  speakSwedish(`Eddie Winter Holotape ${t.number} at ${t.loc_name}. ${t.where}`, true);
+  speakAlert(`Eddie Winter Holotape ${t.number} at ${t.loc_name}. ${t.where}`, true);
 }
 
 function renderEddieWinterSection() {
@@ -6771,7 +7726,7 @@ function renderCompanionsSection() {
     })
     .slice()
     .sort((a, b) => {
-      if (a.unlocked !== b.unlocked) return a.unlocked ? 1 : -1; // ej upplåsta först så man ser nästa mål
+      if (a.unlocked !== b.unlocked) return a.unlocked ? 1 : -1; // Show locked targets first so the next goal stands out
       return b.affinity - a.affinity;
     });
 
@@ -7852,7 +8807,7 @@ function renderLocationsList() {
             <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
               ${distBadge}
               <button style="padding:5px 9px; font-size:0.76rem; border-color:#00e5ff; color:#a6f5ff;" onclick="centerOnCoords(${s.x}, ${s.y}, 3.5); selectedMapLocId='${s.id}'; renderActiveDungeon();">🗺️ Show on Map</button>
-              <button style="padding:5px 9px; font-size:0.76rem;" onclick="speakSwedish('${s.name.replace("'", "")}. ${s.secret_loot.replace("'", "")}', true)">🔊 Read Aloud</button>
+              <button style="padding:5px 9px; font-size:0.76rem;" onclick="speakAlert('${s.name.replace("'", "")}. ${s.secret_loot.replace("'", "")}', true)">🔊 Read Aloud</button>
             </div>
           </div>
           <div style="margin-top:8px; padding:8px 10px; background:rgba(0,229,255,0.08); border-left:3px solid #00e5ff; border-radius:3px; font-size:0.83rem; line-height:1.4; color:#ffffff;">
@@ -8205,11 +9160,17 @@ async function fetchStatus() {
         `Character: ${s.player_name} (Level ${s.level}) • Current Zone: ${s.location_name}`;
       document.getElementById('saveStatus').innerText =
         `Last save: ${s.time_str.split(' ')[1]}`;
+    } else if (data.live_player) {
+      const lp = data.live_player;
+      document.getElementById('charStatus').innerText =
+        `Character: ${lp.player_name} (Level ${lp.level}) • Current Zone: ${lp.location_name}`;
+      document.getElementById('saveStatus').innerText =
+        data.companion?.connected ? `Console Live (Wi-Fi): ${data.companion.host}` : 'Console Mode (Standby)';
     } else {
       const charEl = document.getElementById('charStatus');
       const saveEl = document.getElementById('saveStatus');
       if (charEl) charEl.innerText = `Console / Network Mode • ${data.companion?.connected ? 'Online' : 'Awaiting Connection'}`;
-      if (saveEl) saveEl.innerText = data.player_coords ? `GPS: X:${Math.round(data.player_coords.x)}, Y:${Math.round(data.player_coords.y)}` : 'Pip-Boy Companion Streaming Active';
+      if (saveEl) saveEl.innerText = data.player_coords ? `GPS: X:${Math.round(data.player_coords.x)}, Y:${Math.round(data.player_coords.y)}` : 'Click Auto-Discover (UDP) below to pair PS5 / Xbox';
     }
 
     document.getElementById('totalProgress').innerText =
@@ -8319,7 +9280,7 @@ async function fetchStatus() {
         playPipBoyChime();
       }
       if (voiceAlertsEnabled && !chimeOnlyEnabled) {
-        speakSwedish(alertObj.speech_text, false);
+        speakAlert(alertObj.speech_text, false);
       }
       if ('Notification' in window && Notification.permission === 'granted') {
         new Notification(`☢️ ${alertObj.location_name}`, { body: alertObj.speech_text });
@@ -8675,6 +9636,50 @@ function initCollapsiblePanels() {
 
 initCollapsiblePanels();
 
+let cachedLegalDocs = null;
+async function openLegalModal(tab = 'disclaimer') {
+  const dlg = document.getElementById('legalModal');
+  if (!dlg) return;
+  if (!dlg.open) dlg.showModal();
+  if (!cachedLegalDocs) {
+    try {
+      const res = await fetch('/api/legal');
+      if (res.ok) cachedLegalDocs = await res.json();
+    } catch (e) {}
+  }
+  switchLegalTab(tab);
+}
+
+function switchLegalTab(tab) {
+  const tabs = {
+    disclaimer: 'legalTabDisclaimer',
+    eula: 'legalTabEula',
+    privacy: 'legalTabPrivacy',
+    notices: 'legalTabNotices'
+  };
+  for (const [k, id] of Object.entries(tabs)) {
+    const btn = document.getElementById(id);
+    if (btn) btn.className = (k === tab) ? 'armed' : '';
+  }
+  const body = document.getElementById('legalModalBody');
+  if (body) {
+    body.textContent = (cachedLegalDocs && cachedLegalDocs[tab]) ? cachedLegalDocs[tab] : 'Document unavailable.';
+  }
+}
+
+// Progressive-enhancement light-dismiss fallback for browsers without <dialog closedby="any">
+if (typeof HTMLDialogElement !== 'undefined' && !('closedBy' in HTMLDialogElement.prototype)) {
+  const outside = (e, dialog) => {
+    const r = dialog.getBoundingClientRect();
+    return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+  };
+  for (const dlg of document.querySelectorAll('dialog[closedby="any"]')) {
+    let pressedOutside = false;
+    dlg.addEventListener('pointerdown', (e) => { pressedOutside = outside(e, dlg); });
+    dlg.addEventListener('pointerup', (e) => { if (pressedOutside && outside(e, dlg)) dlg.close(); });
+  }
+}
+
 setInterval(fetchStatus, 1200);
 fetchStatus();
 </script>
@@ -8687,10 +9692,14 @@ STATE = RadarState()
 
 
 class RadarHTTPHandler(BaseHTTPRequestHandler):
+    """REST + Static HTML handler serving the single-page Pip-Boy 3000 dashboard and API endpoints."""
+
     def log_message(self, format, *args):
+        """Suppress noisy stdlib HTTP access logs in the console window."""
         pass
 
     def _send_json(self, payload: dict, status: int = 200):
+        """Serialize ``payload`` as unescaped UTF-8 JSON with no-store cache headers."""
         raw = json.dumps(payload, ensure_ascii=False).encode("utf-8")
         self.send_response(status)
         self.send_header("Content-Type", "application/json; charset=utf-8")
@@ -8750,6 +9759,25 @@ class RadarHTTPHandler(BaseHTTPRequestHandler):
             self._send_json({"markers": ALL_MAP_MARKERS})
             return
 
+        if parsed.path == "/api/legal":
+            doc_files = {
+                "disclaimer": ("DISCLAIMER.md", "Unofficial third-party companion tool. Not affiliated with Bethesda Softworks or ZeniMax Media. Provided AS IS without warranty."),
+                "eula": ("EULA.md", "Personal use end-user license agreement. Commercial redistribution prohibited without authorization."),
+                "privacy": ("PRIVACY_AND_TELEMETRY.md", "100% local-first design. Zero analytics/tracking. Saves & maps remain on your PC/LAN."),
+                "notices": ("THIRD_PARTY_NOTICES.md", "Includes Python (PSF-2.0), requests (Apache-2.0), and PyInstaller bootloader exception."),
+            }
+            out_docs = {}
+            for key, (fname, fallback) in doc_files.items():
+                p = BUNDLE_DIR / fname
+                if not p.exists():
+                    p = BASE_DIR / fname
+                try:
+                    out_docs[key] = p.read_text(encoding="utf-8") if p.exists() else fallback
+                except Exception:
+                    out_docs[key] = fallback
+            self._send_json(out_docs)
+            return
+
         if parsed.path == "/worldmap.png" and WORLDMAP_PNG.exists():
             raw = WORLDMAP_PNG.read_bytes()
             self.send_response(200)
@@ -8807,18 +9835,26 @@ class RadarHTTPHandler(BaseHTTPRequestHandler):
             return
 
         if parsed.path == "/api/toggle":
-            char_name = data.get("character", "Daisy")
+            char_name = data.get("character", "Vault Dweller")
             item_id = data.get("item_id", "")
             now_col = STATE.toggle_collected(char_name, item_id)
             self._send_json({"ok": True, "collected": now_col})
             return
 
         if parsed.path == "/api/toggle_batch":
-            char_name = data.get("character", "Daisy")
+            char_name = data.get("character", "Vault Dweller")
             item_ids = data.get("item_ids") or []
             collected = bool(data.get("collected", True))
             updated = STATE.toggle_batch(char_name, list(item_ids), collected)
             self._send_json({"ok": True, "collected_count": len(updated)})
+            return
+
+        if parsed.path == "/api/settlement/toggle_facility":
+            char_name = data.get("character", "Vault Dweller")
+            refr_fid = int(data.get("refr_fid") or 0)
+            kind = str(data.get("kind") or "").strip()
+            updated = STATE.toggle_settlement_facility(char_name, refr_fid, kind)
+            self._send_json({"ok": True, "manual_facilities": updated})
             return
 
         if parsed.path == "/api/simulate":
@@ -8867,6 +9903,7 @@ class RadarHTTPHandler(BaseHTTPRequestHandler):
 
 
 def watcher_loop():
+    """Background daemon thread polling Documents\\My Games\\Fallout4\\Saves every 1s (for PC saves)."""
     while True:
         STATE.check_for_new_saves()
         time.sleep(1.0)
@@ -8899,6 +9936,7 @@ def kill_competing_radar_instances():
 
 
 def main():
+    """Start the Pip-Boy Companion client, save watcher, and multi-threaded web server on port 8080."""
     kill_competing_radar_instances()
     lan_ip = get_lan_ip()
     companion_client.start()
@@ -8915,16 +9953,21 @@ def main():
     threading.Thread(target=_open_browser, daemon=True).start()
 
     server = ThreadingHTTPServer(("0.0.0.0", PORT), RadarHTTPHandler)
-    print("=" * 64)
-    print("  PIP-BOY 3000 COLLECTIBLE RADAR AR IGANG!")
-    print("=" * 64)
-    print(f"  Oppna pa din Samsung Tab (Wi-Fi):  http://{lan_ip}:{PORT}")
-    print(f"  Oppna pa PC:n:                     http://localhost:{PORT}")
-    print(f"  Bevakar Saves-mapp:                {SAVES_DIR}")
+    print("=" * 68)
+    print("  PIP-BOY 3000 COLLECTIBLE RADAR & AUTOMAP SERVER IS RUNNING!")
+    print("=" * 68)
+    print(f"  Open on this PC:                  http://localhost:{PORT}")
+    print(f"  Open on Phone / Tablet (Wi-Fi):   http://{lan_ip}:{PORT}")
+    if SAVES_DIR.exists():
+        print(f"  PC Saves Folder (Watched):        {SAVES_DIR}")
+    else:
+        print("  Mode:                             Console / Wi-Fi Companion (PS5/Xbox)")
+        print("  Tip: Open Game Connection panel -> Auto-Discover (UDP) or enter PS5 IP")
     if STATE.latest_save:
         s = STATE.latest_save
-        print(f"  Aktiv karaktar:                    {s['player_name']} (Level {s['level']}) @ {s['location_name']}")
-    print("=" * 64)
+        print(f"  Active Character (Local Save):    {s['player_name']} (Level {s['level']}) @ {s['location_name']}")
+    print("  Notice:                           Unofficial Fan Tool (AS IS) - see DISCLAIMER.md / EULA.md")
+    print("=" * 68)
     server.serve_forever()
 
 

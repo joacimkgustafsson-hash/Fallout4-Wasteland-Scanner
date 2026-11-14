@@ -653,15 +653,35 @@ def evaluate_dungeon_decision(loc_id: str, loc_name: str, user_quests_set: set) 
     Evaluates whether a dungeon or POI is safe to clear now, has an active quest,
     is tied to a future quest, or triggers a local quest.
     """
-    # Look up in database by ID or normalized name
+    # Exact key aliases for map markers that legitimately map to an interior quest hub
+    poi_name_aliases = {
+        "graygarden": "graygarden_homestead",
+        "vault 81 atrium": "vault_81",
+        "the shamrock taphouse": "shamrock_taphouse",
+        "diamond city market": "diamond_city",
+        "home plate": "diamond_city",
+        "concord civic access": "concord_speakeasy",
+        "park street station": "vault_114",
+        "malden middle school": "vault_75",
+        "abandoned shack": "federal_surveillance_center",
+        "lonely chapel": "federal_ration_stockpile",
+        "railroad hq": "old_north_church",
+        "mass fusion executive suite": "mass_fusion_building",
+        "rocky cave": "virgils_laboratory",
+    }
+
+    # Look up in database by ID, exact normalized name, or curated alias map (never arbitrary substrings)
     data = DUNGEON_QUEST_DATA.get(loc_id)
     if not data:
-        # Try matching by name
-        norm_name = loc_name.strip().lower()
-        for k, v in DUNGEON_QUEST_DATA.items():
-            if k.replace("_", " ") in norm_name or norm_name in k.replace("_", " "):
-                data = v
-                break
+        norm_name = (loc_name or "").strip().lower()
+        alias_id = poi_name_aliases.get(norm_name)
+        if alias_id:
+            data = DUNGEON_QUEST_DATA.get(alias_id)
+        if not data:
+            for k, v in DUNGEON_QUEST_DATA.items():
+                if norm_name == k.replace("_", " "):
+                    data = v
+                    break
 
     # If location is not in specific database, it is a standalone Commonwealth POI!
     if not data:

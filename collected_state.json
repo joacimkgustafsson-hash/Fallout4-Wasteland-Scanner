@@ -41,7 +41,10 @@
       "ob_f4_217ac3",
       "ob_f4_1a7678",
       "ob_f4_217aa9",
-      "mag_covert_4"
+      "mag_covert_4",
+      "mag_covert_3",
+      "mag_tesla_reeb",
+      "mag_wsg_8"
     ]
   },
   "unlocked_by_char": {
@@ -105,7 +108,8 @@
       672059,
       725324,
       468745,
-      930258
+      930258,
+      288349
     ]
   },
   "claimed_pa_by_char": {
@@ -113,6 +117,11 @@
       225507,
       1901423
     ]
+  },
+  "manual_facilities_by_char": {
+    "Daisy": {
+      "1268368": []
+    }
   },
   "settings": {
     "ntfy_enabled": false,

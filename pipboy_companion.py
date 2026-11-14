@@ -1,7 +1,15 @@
 """
 Fallout 4 Pip-Boy Companion App Protocol Client
-Connects to Fallout 4's built-in Pip-Boy Companion server (TCP port 27000 / UDP 28000),
-receives live data updates, and captures real-time Local Map (Channel 4) rendering passes!
+===============================================
+Reverse-engineered Bethesda Companion Protocol client for Fallout 4 (PC, PlayStation 4/5, and Xbox):
+  - Broadcasts UDP autodiscovery probes on port 28000 to locate active Fallout 4 instances on LAN/Wi-Fi.
+  - Connects via TCP port 27000 and maintains a background heartbeat (Channel 0).
+  - Decodes live JSON handshakes (Channel 1), full/delta binary database trees (Channel 3: player stats,
+    live GPS coordinates & compass heading, cell transitions, inventory items, quests, and settlements),
+    and 8-bit phosphor Local Map frames (Channel 4).
+  - Persists captured map keyframes per interior cell or Commonwealth worldspace under ``local_maps_db/``,
+    and incrementally stitches multi-floor interiors into crisp single-layer composites using seam-carved
+    Voronoi blending.
 """
 
 import socket
@@ -20,15 +28,19 @@ import sys
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("PipBoyCompanion")
 
+# When running from a PyInstaller executable, store discovered map tiles beside the .exe
+# so exploration progress persists across restarts; in source mode, store beside this script.
 if getattr(sys, 'frozen', False):
     MAPS_DB_DIR = Path(sys.executable).resolve().parent / "local_maps_db"
 else:
     MAPS_DB_DIR = Path(__file__).resolve().parent / "local_maps_db"
 MAPS_DB_DIR.mkdir(parents=True, exist_ok=True)
 
+# Bethesda Pip-Boy Companion network ports
 FALLOUT_TCP_PORT = 27000
 FALLOUT_UDP_PORT = 28000
 
+# Binary framing channel IDs (<uint32 length><uint8 channel><payload>)
 CH_HEARTBEAT = 0
 CH_HANDSHAKE = 1
 CH_BUSY = 2
@@ -37,12 +49,13 @@ CH_LOCAL_MAP_UPDATE = 4
 CH_COMMAND_REQUEST = 5
 CH_COMMAND_RESPONSE = 6
 
+# RPC command ID sent on Channel 5 to trigger an on-demand LocalMapUpdate packet
 CMD_REQUEST_LOCAL_MAP = 13
 
 
 def encode_png_rgba(width: int, height: int, rgba_bytes: bytes) -> bytes:
     """
-    Pure Python zero-dependency PNG encoder using standard library zlib & struct.
+    Encode an RGBA byte buffer into a standard 32-bit PNG using only stdlib ``zlib`` and ``struct``.
     """
     signature = b'\x89PNG\r\n\x1a\n'
     ihdr_data = struct.pack('>IIBBBBB', width, height, 8, 6, 0, 0, 0)
@@ -222,6 +235,8 @@ def compute_tile_bounds(nw: dict, ne: dict, sw: dict) -> dict:
 
 
 class PipBoyCompanionClient:
+    """Background TCP/UDP client for live Fallout 4 Pip-Boy protocol telemetry and local automapping."""
+
     def __init__(self, host='127.0.0.1', port=FALLOUT_TCP_PORT):
         self.host = host
         self.port = port
@@ -230,11 +245,12 @@ class PipBoyCompanionClient:
         self.running = False
         self.thread = None
         self.cmd_id = 1
-        
+
         self.latest_handshake = None
         self.latest_local_map = None
-        self.active_cell_id = "FederalRationStockpile01"
-        self.active_cell_name = "Federal Ration Stockpile"
+        # Default cleanly to Commonwealth exterior so fresh PS5/console sessions never pollute a dungeon folder
+        self.active_cell_id = "Commonwealth"
+        self.active_cell_name = "Commonwealth Exterior"
         self.local_map_tiles = []
         self.tile_counter = 0
         self.tile_version = 0
@@ -249,9 +265,19 @@ class PipBoyCompanionClient:
         self.last_cell_switch_time = 0
         self.lock = threading.Lock()
         self.consolidate_lock = threading.Lock()
-        
-        # Load any existing persistent tiles from disk
+
+        # Live Channel 3 (DatabaseUpdate) node store and extracted telemetry snapshot
+        self.db_nodes = {}
+        self.db_state = {}
+        self.last_db_extract_time = 0.0
+        self.cell_resolver = None
+
+        # Load any existing persistent tiles from disk without creating empty folders upfront
         self._load_cell_from_disk(self.active_cell_id)
+
+    def set_cell_resolver(self, resolver):
+        """Register a callback(curr_cell, curr_worldspace) -> (canonical_cell_id, display_name)."""
+        self.cell_resolver = resolver
 
     @staticmethod
     def _serialize_tile_meta(t: dict) -> dict:
@@ -356,6 +382,9 @@ class PipBoyCompanionClient:
             self.port = port
             self.is_connected = False
             self.latest_handshake = None
+            self.db_nodes = {}
+            self.db_state = {}
+            self.last_db_extract_time = 0.0
             if self.sock:
                 try:
                     self.sock.close()
@@ -434,6 +463,7 @@ class PipBoyCompanionClient:
             return False
 
     def _send_heartbeat(self):
+        """Send a 5-byte Channel 0 keep-alive heartbeat packet to Fallout 4."""
         if not self.is_connected or not self.sock:
             return
         try:
@@ -444,6 +474,7 @@ class PipBoyCompanionClient:
             pass
 
     def _recv_exact(self, num_bytes):
+        """Block until ``num_bytes`` are read from the TCP socket, or return None on EOF/stop."""
         buf = bytearray()
         while len(buf) < num_bytes and self.running:
             chunk = self.sock.recv(num_bytes - len(buf))
@@ -453,6 +484,12 @@ class PipBoyCompanionClient:
         return bytes(buf)
 
     def _parse_local_map_payload(self, payload):
+        """
+        Parse a Channel 4 LocalMapUpdate binary frame:
+          - 32-byte header: width, height (uint32), NW/NE/SW world-space corner coords (float32).
+          - Remainder: 8-bit grayscale phosphor pixels (cropped from DirectX stride if padded).
+        Returns encoded PNG bytes, base64 data URI, and corner bounds, or None for blank frames.
+        """
         if len(payload) < 32:
             return None
         
@@ -551,7 +588,7 @@ class PipBoyCompanionClient:
 
     def _load_cell_from_disk(self, cell_id: str):
         safe_id = self._sanitize_cell_id(cell_id)
-        cell_dir = self._get_cell_dir(safe_id)
+        cell_dir = MAPS_DB_DIR / safe_id
         manifest_file = cell_dir / "manifest.json"
         if not manifest_file.exists():
             return
@@ -719,11 +756,12 @@ class PipBoyCompanionClient:
                 pass
         return []
 
-    def _render_floor_composite(self, cell_dir: Path, floor: int, floor_tiles: list[dict]) -> tuple[dict, bytes] | None:
+    def _render_floor_composite(self, cell_dir: Path, floor: int, floor_tiles: list[dict], comp_id: str | None = None) -> tuple[dict, bytes] | None:
         """
-        Stitch all tiles belonging to a single floor into an isotropic, pixel-grid-aligned
-        composite_f<floor>.png using pure radial Voronoi + persisted score maps (zero wall dilation).
+        Stitch all tiles belonging to a single floor (or spatial sector) into an isotropic, pixel-grid-aligned
+        composite PNG using pure radial Voronoi + persisted score maps (zero wall dilation).
         """
+        target_comp_id = comp_id or f"composite_f{floor}"
         composites = [t for t in floor_tiles if t.get("is_composite") or str(t.get("id", "")).startswith("composite")]
         raw_tiles = [t for t in floor_tiles if t not in composites]
 
@@ -1015,7 +1053,7 @@ class PipBoyCompanionClient:
             return None
 
         composite_bytes = encode_png_rgba(out_w, out_h, bytes(canvas))
-        comp_id = f"composite_f{floor}"
+        comp_id = target_comp_id
         comp_file = cell_dir / f"{comp_id}.png"
         comp_file.write_bytes(composite_bytes)
 
@@ -1088,18 +1126,29 @@ class PipBoyCompanionClient:
                 floor_groups.setdefault(fl, []).append(t)
 
             target_set = set(target_floors) if target_floors is not None else set(floor_groups.keys())
+            EXTERIOR_SECTOR_SIZE = 10000.0
+            is_spatial_exterior = (safe_id == "Commonwealth")
             loose_files = list(cell_dir.glob("tile_*.png"))
             needs_work = force
-            for fl in target_set:
-                ftiles = floor_groups.get(fl, [])
-                if len(ftiles) > 1:
+            if is_spatial_exterior:
+                if loose_files:
                     needs_work = True
-                elif len(ftiles) == 1 and ftiles[0].get("id") != f"composite_f{fl}":
-                    needs_work = True
+                for t in tiles:
+                    tid = str(t.get("id", ""))
+                    if not (t.get("is_composite") or tid.startswith("composite")):
+                        needs_work = True
+                        break
+            else:
+                for fl in target_set:
+                    ftiles = floor_groups.get(fl, [])
+                    if len(ftiles) > 1:
+                        needs_work = True
+                    elif len(ftiles) == 1 and ftiles[0].get("id") != f"composite_f{fl}":
+                        needs_work = True
             if not needs_work and not loose_files:
                 return {"ok": True, "already_consolidated": True, "tile_count": len(tiles), "floors": sorted(floor_groups.keys())}
 
-            logger.info(f"📦 Starting per-floor consolidation for '{safe_id}' across floors {sorted(floor_groups.keys())}...")
+            logger.info(f"📦 Starting {'spatial sector ' if is_spatial_exterior else 'per-floor '}consolidation for '{safe_id}' across floors {sorted(floor_groups.keys())}...")
 
             new_tiles = []
             rendered_bytes: dict[str, bytes] = {}
@@ -1111,6 +1160,75 @@ class PipBoyCompanionClient:
 
             for fl in sorted(floor_groups.keys(), reverse=True):
                 ftiles = floor_groups[fl]
+                if is_spatial_exterior:
+                    # Keep any previously downscaled giant composite_f0 strictly as a low-res backdrop
+                    # so new/revisited regions stitch at native 1:1 resolution into 10,000u spatial sectors!
+                    legacy_backdrops = []
+                    sector_buckets: dict[str, list[dict]] = {}
+                    for t in ftiles:
+                        tid = str(t.get("id", ""))
+                        is_c = bool(t.get("is_composite") or tid.startswith("composite"))
+                        tspan_x = max(1.0, float(t.get("span_x") or (t["max_x"] - t["min_x"])))
+                        px_per_u = float(t.get("width", 0)) / tspan_x
+                        if is_c and not tid.startswith("composite_sec_") and px_per_u < 0.16:
+                            legacy_backdrops.append(t)
+                            continue
+                        if tid.startswith("composite_sec_"):
+                            sec_id = tid
+                        else:
+                            tcx = (t["min_x"] + t["max_x"]) / 2.0
+                            tcy = (t["min_y"] + t["max_y"]) / 2.0
+                            gx = int(math.floor(tcx / EXTERIOR_SECTOR_SIZE))
+                            gy = int(math.floor(tcy / EXTERIOR_SECTOR_SIZE))
+                            sec_id = f"composite_sec_{gx}_{gy}"
+                        sector_buckets.setdefault(sec_id, []).append(t)
+
+                    for lt in legacy_backdrops:
+                        kt_meta = self._serialize_tile_meta(lt)
+                        new_tiles.append(kt_meta)
+                        p_exist = cell_dir / f"{kt_meta['id']}.png"
+                        if p_exist.exists():
+                            total_size_kb += p_exist.stat().st_size / 1024.0
+                            last_w, last_h = kt_meta["width"], kt_meta["height"]
+
+                    for sec_id in sorted(sector_buckets.keys()):
+                        stiles = sector_buckets[sec_id]
+                        has_raw = any(not (st.get("is_composite") or str(st.get("id", "")).startswith("composite")) for st in stiles)
+                        already_sec = (
+                            not force
+                            and not has_raw
+                            and len(stiles) == 1
+                            and stiles[0].get("id") == sec_id
+                            and (cell_dir / f"{sec_id}.png").exists()
+                        )
+                        if already_sec:
+                            kt_meta = self._serialize_tile_meta(stiles[0])
+                            new_tiles.append(kt_meta)
+                            p_exist = cell_dir / f"{kt_meta['id']}.png"
+                            if p_exist.exists():
+                                rendered_bytes[kt_meta["id"]] = p_exist.read_bytes()
+                                total_size_kb += len(rendered_bytes[kt_meta["id"]]) / 1024.0
+                                last_w, last_h = kt_meta["width"], kt_meta["height"]
+                            continue
+
+                        res = self._render_floor_composite(cell_dir, fl, stiles, comp_id=sec_id)
+                        if res:
+                            comp_meta, comp_bytes = res
+                            new_tiles.append(comp_meta)
+                            rendered_bytes[comp_meta["id"]] = comp_bytes
+                            total_size_kb += len(comp_bytes) / 1024.0
+                            last_w, last_h = comp_meta["width"], comp_meta["height"]
+                            total_raw_sections += int(comp_meta.get("original_sections", len(stiles)))
+                            if fl not in floors_done:
+                                floors_done.append(fl)
+                            for src_t in stiles:
+                                if src_t["id"] != comp_meta["id"]:
+                                    merged_source_ids.add(src_t["id"])
+                        else:
+                            for kt in stiles:
+                                new_tiles.append(self._serialize_tile_meta(kt))
+                    continue
+
                 already_single = (
                     not force
                     and len(ftiles) == 1
@@ -1542,8 +1660,7 @@ class PipBoyCompanionClient:
                         self._add_local_map_tile(parsed_map)
                         logger.info(f"🗺️ Received LocalMapUpdate ({parsed_map['width']}x{parsed_map['height']} px, total tiles: {len(self.local_map_tiles)})!")
                 elif channel == CH_DATABASE_UPDATE:
-                    # Database state sync (inventory, player stats, coords)
-                    pass
+                    self._handle_database_update(payload)
 
             except socket.timeout:
                 # Timeout is normal when no packets arrive; continue loop
@@ -1551,12 +1668,299 @@ class PipBoyCompanionClient:
             except Exception as e:
                 logger.warning(f"Pip-Boy companion connection error: {e}")
                 self.is_connected = False
+                self.latest_handshake = None
+                self.db_nodes = {}
+                self.db_state = {}
                 if self.sock:
                     try:
                         self.sock.close()
                     except Exception:
                         pass
                 time.sleep(1.0)
+
+    def _resolve_db_node(self, nid: int, max_depth: int = 8, _seen: set | None = None):
+        """Recursively resolve a Channel 3 node subtree with cycle and depth protection."""
+        if max_depth <= 0:
+            return None
+        if _seen is None:
+            _seen = set()
+        if nid in _seen:
+            return None
+        v = self.db_nodes.get(nid)
+        if not isinstance(v, tuple):
+            return v
+        tag = v[0]
+        next_seen = _seen | {nid}
+        if tag == "__arr__":
+            return [self._resolve_db_node(cid, max_depth - 1, next_seen) for cid in v[1]]
+        if tag == "__obj__":
+            return {k: self._resolve_db_node(cid, max_depth - 1, next_seen) for k, cid in v[1].items()}
+        return None
+
+    def _get_db_child_id(self, parent_nid: int, key: str):
+        """Return child node ID for an Object node key, or None."""
+        node = self.db_nodes.get(parent_nid)
+        if isinstance(node, tuple) and node[0] == "__obj__":
+            return node[1].get(key)
+        return None
+
+    def _handle_database_update(self, payload: bytes):
+        """
+        Decode Bethesda Channel 3 binary DatabaseUpdate stream (full initial tree + deltas).
+        Extracts live character info, GPS coordinates/heading, current interior/exterior cell,
+        quests, inventory collectibles, and workshop settlement telemetry (crucial for PS5 over Wi-Fi).
+        """
+        if not payload:
+            return
+        pos = 0
+        n = len(payload)
+        try:
+            while pos < n:
+                t = payload[pos]
+                pos += 1
+                if pos + 4 > n:
+                    break
+                nid = struct.unpack_from("<I", payload, pos)[0]
+                pos += 4
+                if t == 0:  # Bool
+                    val = bool(payload[pos])
+                    pos += 1
+                elif t == 1:  # Int8
+                    val = struct.unpack_from("<b", payload, pos)[0]
+                    pos += 1
+                elif t == 2:  # UInt8
+                    val = payload[pos]
+                    pos += 1
+                elif t == 3:  # Int32
+                    val = struct.unpack_from("<i", payload, pos)[0]
+                    pos += 4
+                elif t == 4:  # UInt32
+                    val = struct.unpack_from("<I", payload, pos)[0]
+                    pos += 4
+                elif t == 5:  # Float
+                    val = struct.unpack_from("<f", payload, pos)[0]
+                    pos += 4
+                elif t == 6:  # Null-terminated UTF-8 String
+                    end = payload.index(b"\x00", pos)
+                    val = payload[pos:end].decode("utf-8", errors="replace")
+                    pos = end + 1
+                elif t == 7:  # Array of child node IDs
+                    cnt = struct.unpack_from("<H", payload, pos)[0]
+                    pos += 2
+                    arr = list(struct.unpack_from(f"<{cnt}I", payload, pos))
+                    pos += cnt * 4
+                    val = ("__arr__", arr)
+                elif t == 8:  # Object dict: incremental adds + child ID removals
+                    add_cnt = struct.unpack_from("<H", payload, pos)[0]
+                    pos += 2
+                    adds = {}
+                    for _ in range(add_cnt):
+                        cid = struct.unpack_from("<I", payload, pos)[0]
+                        pos += 4
+                        end = payload.index(b"\x00", pos)
+                        key = payload[pos:end].decode("utf-8", errors="replace")
+                        pos = end + 1
+                        adds[key] = cid
+                    rem_cnt = struct.unpack_from("<H", payload, pos)[0]
+                    pos += 2
+                    rems = set(struct.unpack_from(f"<{rem_cnt}I", payload, pos))
+                    pos += rem_cnt * 4
+
+                    existing = self.db_nodes.get(nid)
+                    if isinstance(existing, tuple) and existing[0] == "__obj__":
+                        obj_dict = dict(existing[1])
+                        if rems:
+                            obj_dict = {k: v for k, v in obj_dict.items() if v not in rems}
+                        obj_dict.update(adds)
+                        val = ("__obj__", obj_dict)
+                    else:
+                        val = ("__obj__", adds)
+                else:
+                    break
+                self.db_nodes[nid] = val
+        except Exception as e:
+            logger.debug(f"Channel 3 decode truncated/skipped at byte {pos}/{n}: {e}")
+            return
+
+        # Extract lightweight live telemetry immediately; throttle heavy lists (Inventory/Quests/Workshop)
+        now = time.time()
+        full_extract = (not self.db_state) or (len(payload) >= 2048) or (now - self.last_db_extract_time >= 1.5)
+        if full_extract:
+            self.last_db_extract_time = now
+
+        pinfo_id = self._get_db_child_id(0, "PlayerInfo")
+        map_id = self._get_db_child_id(0, "Map")
+
+        p_name = self.db_state.get("player_name")
+        p_level = self.db_state.get("player_level")
+        if pinfo_id is not None:
+            pinfo = self._resolve_db_node(pinfo_id, max_depth=3) or {}
+            if isinstance(pinfo, dict):
+                if pinfo.get("PlayerName"):
+                    p_name = str(pinfo["PlayerName"]).strip()
+                if isinstance(pinfo.get("XPLevel"), (int, float)):
+                    p_level = int(pinfo["XPLevel"])
+
+        curr_world = self.db_state.get("curr_worldspace", "")
+        curr_cell = self.db_state.get("curr_cell", "")
+        world_player = self.db_state.get("world_player")
+        local_player = self.db_state.get("local_player")
+        if map_id is not None:
+            cw_id = self._get_db_child_id(map_id, "CurrWorldspace")
+            cc_id = self._get_db_child_id(map_id, "CurrCell")
+            if cw_id is not None:
+                cw_val = self._resolve_db_node(cw_id, max_depth=2)
+                if isinstance(cw_val, str):
+                    curr_world = cw_val.strip()
+            if cc_id is not None:
+                cc_val = self._resolve_db_node(cc_id, max_depth=2)
+                if isinstance(cc_val, str):
+                    curr_cell = cc_val.strip()
+
+            w_id = self._get_db_child_id(map_id, "World")
+            if w_id is not None:
+                wp_id = self._get_db_child_id(w_id, "Player")
+                if wp_id is not None:
+                    wp = self._resolve_db_node(wp_id, max_depth=3)
+                    if isinstance(wp, dict) and "X" in wp and "Y" in wp:
+                        world_player = {
+                            "x": round(float(wp["X"]), 1),
+                            "y": round(float(wp["Y"]), 1),
+                            "rotation": round(float(wp.get("Rotation", 0.0)), 1),
+                        }
+
+            l_id = self._get_db_child_id(map_id, "Local")
+            if l_id is not None:
+                lp_id = self._get_db_child_id(l_id, "Player")
+                if lp_id is not None:
+                    lp = self._resolve_db_node(lp_id, max_depth=3)
+                    if isinstance(lp, dict) and "X" in lp and "Y" in lp:
+                        local_player = {
+                            "x": round(float(lp["X"]), 1),
+                            "y": round(float(lp["Y"]), 1),
+                            "rotation": round(float(lp.get("Rotation", 0.0)), 1),
+                        }
+
+        # Automatically synchronize active_cell_id and live GPS/heading from Channel 3
+        is_interior = bool(curr_cell)
+        if curr_world or curr_cell:
+            if is_interior:
+                if self.cell_resolver:
+                    tgt_id, tgt_name = self.cell_resolver(curr_cell, curr_world)
+                else:
+                    tgt_id, tgt_name = self._sanitize_cell_id(curr_cell), curr_cell
+            else:
+                tgt_id, tgt_name = "Commonwealth", (curr_world or "Commonwealth Exterior")
+
+            if tgt_id and tgt_id != self.active_cell_id:
+                self.set_active_cell(tgt_id, tgt_name)
+
+        # Keep live player coordinates & exact Pip-Boy compass heading updated between map snapshots
+        live_p = local_player if is_interior else world_player
+        if live_p:
+            with self.lock:
+                self.last_known_coords = {
+                    "x": live_p["x"],
+                    "y": live_p["y"],
+                    "is_exterior": not is_interior,
+                }
+                cur_z = self.current_player_z
+                fl = 0 if not is_interior else (self._classify_z_floor(cur_z, is_exterior=False) or 0)
+                self.player_marker = {
+                    "x": live_p["x"],
+                    "y": live_p["y"],
+                    "z": round(cur_z, 1) if cur_z is not None else 0.0,
+                    "floor": fl,
+                    "heading": live_p["rotation"] % 360.0,
+                    "updated_at": now,
+                    "cell_id": self.active_cell_id,
+                    "is_exterior": not is_interior,
+                }
+
+        quests_out = self.db_state.get("quests", [])
+        inv_out = self.db_state.get("inventory_items", [])
+        workshop_out = self.db_state.get("workshops", [])
+
+        if full_extract:
+            q_id = self._get_db_child_id(0, "Quests")
+            if q_id is not None:
+                q_raw = self._resolve_db_node(q_id, max_depth=4)
+                if isinstance(q_raw, list):
+                    quests_out = []
+                    for q in q_raw:
+                        if not isinstance(q, dict) or not q.get("formID"):
+                            continue
+                        objs = q.get("objectives") or []
+                        all_done = bool(objs) and all(bool(o.get("completed")) for o in objs if isinstance(o, dict))
+                        any_failed = any(bool(o.get("failed")) for o in objs if isinstance(o, dict))
+                        quests_out.append({
+                            "fid": int(q["formID"]),
+                            "text": str(q.get("text") or ""),
+                            "enabled": bool(q.get("enabled", False)),
+                            "active": bool(q.get("active", False)),
+                            "all_obj_done": all_done,
+                            "any_obj_failed": any_failed,
+                        })
+
+            inv_id = self._get_db_child_id(0, "Inventory")
+            if inv_id is not None:
+                inv_out = []
+                # Categories: 30=Books/Notes/Magazines, 35=Misc (Bobbleheads/Overdue Books), 47=Keys, 50=Holotapes
+                for cat_key in ("30", "35", "47", "50"):
+                    cat_nid = self._get_db_child_id(inv_id, cat_key)
+                    if cat_nid is None:
+                        continue
+                    cat_list = self._resolve_db_node(cat_nid, max_depth=3)
+                    if isinstance(cat_list, list):
+                        for it in cat_list:
+                            if not isinstance(it, dict):
+                                continue
+                            inv_out.append({
+                                "fid": int(it.get("formID") or 0),
+                                "text": str(it.get("text") or ""),
+                                "count": int(it.get("count") or 1),
+                                "category": cat_key,
+                            })
+
+            ws_id = self._get_db_child_id(0, "Workshop")
+            if ws_id is not None:
+                ws_raw = self._resolve_db_node(ws_id, max_depth=4)
+                if isinstance(ws_raw, list):
+                    workshop_out = []
+                    for w in ws_raw:
+                        if not isinstance(w, dict):
+                            continue
+                        stats_map = {}
+                        for d_ent in (w.get("workshopData") or []):
+                            if isinstance(d_ent, dict) and d_ent.get("text"):
+                                stats_map[d_ent["text"]] = d_ent.get("Value", 0)
+                        workshop_out.append({
+                            "name": str(w.get("text") or ""),
+                            "owned": bool(w.get("owned", False)),
+                            "map_marker_id": int(w.get("mapMarkerID") or 0),
+                            "population": int(round(float(stats_map.get("WorkshopRatingPopulation", 0)))),
+                            "food": float(stats_map.get("Food", 0)),
+                            "water": float(stats_map.get("Water", 0)),
+                            "power": float(stats_map.get("PowerGenerated", 0)),
+                            "safety": float(stats_map.get("Defense", 0)),
+                            "beds": int(round(float(stats_map.get("Bed", 0)))),
+                            "happiness": int(round(float(stats_map.get("Happiness", 50)))),
+                        })
+
+        with self.lock:
+            self.db_state = {
+                "player_name": p_name,
+                "player_level": p_level,
+                "curr_worldspace": curr_world,
+                "curr_cell": curr_cell,
+                "is_interior": is_interior,
+                "world_player": world_player,
+                "local_player": local_player,
+                "quests": quests_out,
+                "inventory_items": inv_out,
+                "workshops": workshop_out,
+                "updated_at": now,
+            }
 
     def get_status(self):
         with self.lock:
@@ -1589,7 +1993,19 @@ class PipBoyCompanionClient:
                 "player_marker": self.player_marker,
                 "all_facilities": self.get_all_mapped_cells(),
                 "is_persistent": True,
+                "db_player": {
+                    "player_name": self.db_state.get("player_name"),
+                    "player_level": self.db_state.get("player_level"),
+                    "curr_worldspace": self.db_state.get("curr_worldspace"),
+                    "curr_cell": self.db_state.get("curr_cell"),
+                    "is_interior": self.db_state.get("is_interior"),
+                } if self.db_state else None,
             }
+
+    def get_db_state(self) -> dict:
+        """Return a thread-safe shallow copy of the decoded Channel 3 DatabaseUpdate snapshot."""
+        with self.lock:
+            return dict(self.db_state) if self.db_state else {}
 
 
 # Global singleton instance

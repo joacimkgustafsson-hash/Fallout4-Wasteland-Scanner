@@ -2,10 +2,10 @@
   "2219449": {
     "refr_fid": 2219449,
     "name": "Vault 81 Atrium",
-    "category": "Vault Facility",
-    "threat": "Moderate",
-    "enemies": "Security Robots",
-    "lore": "Vault 81 Atrium is a notable point of interest in the Commonwealth. A secured underground bunker complex built by Vault-Tec.",
+    "category": "Operational Vault / Town Entrance",
+    "threat": "Low (Friendly)",
+    "enemies": "Vault Security & Residents",
+    "lore": "The main subterranean entrance cavern and commercial atrium of Vault 81, bustling with merchants, technicians, and trading caravans.",
     "x": -40789.7,
     "y": -20621.4,
     "type": 15
@@ -15,8 +15,8 @@
     "name": "Peabody House",
     "category": "Residential Area",
     "threat": "Low to Moderate",
-    "enemies": "Insects / Raiders",
-    "lore": "Peabody House provides a glimpse into the daily lives of Boston citizens right before the bombs fell in 2077. Dressers and wall safes often hold pre-war cash and valuables.",
+    "enemies": "Insects / Raiders / Ghouls",
+    "lore": "Peabody House offers a quiet snapshot of pre-war Boston domestic life right before the bombs fell in 2077, with dressers and safes often left intact.",
     "x": 34691.0,
     "y": -93687.5,
     "type": 3
@@ -38,7 +38,7 @@
     "category": "Church / Shrine",
     "threat": "Moderate",
     "enemies": "Feral Ghouls",
-    "lore": "Lonely Chapel was a pre-war house of worship. In the post-war ruins, pews lie splintered and the crypts below are frequently infested with radioactive ghouls.",
+    "lore": "Lonely Chapel is a pre-war house of worship where splintered pews and silent crypts frequently shelter feral ghouls.",
     "x": -90837.6,
     "y": 29422.9,
     "type": 20
@@ -46,10 +46,10 @@
   "2393208": {
     "refr_fid": 2393208,
     "name": "Tucker Memorial Bridge",
-    "category": "Landmark / Point of Interest",
+    "category": "Rigged Highway Bridge",
     "threat": "Moderate",
-    "enemies": "Wasteland Creatures",
-    "lore": "Tucker Memorial Bridge is a notable point of interest in the Commonwealth. A notable location in the Commonwealth containing pre-war secrets and salvage.",
+    "enemies": "Automated Mines & Propane Traps",
+    "lore": "A pre-war river crossing packed with abandoned cars, tripwires, and chained gas canisters rigged by ingenious scavengers.",
     "x": 1576.4,
     "y": 31418.8,
     "type": 19
@@ -57,10 +57,10 @@
   "2290180": {
     "refr_fid": 2290180,
     "name": "Fort Hagen Filling Station",
-    "category": "Rail / Subway Station",
-    "threat": "Moderate",
-    "enemies": "Raiders or Ghouls",
-    "lore": "Fort Hagen Filling Station served as a key transit hub in Boston's public transportation network. Underground platforms offer sheltered travel across the ruins, but beware of ambushes in the dark.",
+    "category": "Roadside Service Station",
+    "threat": "Low",
+    "enemies": "Radroaches & Mole Rats",
+    "lore": "A weathered Red Rocket filling station standing beside the highway approach to Fort Hagen. Its service bay shelters basic crafting stations and pre-war road supplies.",
     "x": -87137.5,
     "y": -1005.5,
     "type": 27
@@ -79,10 +79,10 @@
   "2041401": {
     "refr_fid": 2041401,
     "name": "Weatherby Savings & Loan",
-    "category": "Residential / Neighborhood",
-    "threat": "Low",
-    "enemies": "Raiders & Insects",
-    "lore": "Weatherby Savings & Loan is a notable point of interest in the Commonwealth. The remnants of a pre-war suburban neighborhood or residential apartment block.",
+    "category": "Urban Business / District",
+    "threat": "Moderate",
+    "enemies": "Raiders / Super Mutants / Ghouls",
+    "lore": "Weatherby Savings & Loan is a pre-war Boston commercial storefront whose ruined interior preserves traces of 2077 city life alongside lootable counters and safes.",
     "x": 27522.5,
     "y": 13183.3,
     "type": 11
@@ -104,7 +104,7 @@
     "category": "Radio & Distress Signals",
     "threat": "Low",
     "enemies": "Local wildlife nearby",
-    "lore": "Relay Tower 0MC-810 is a pre-war signal relay station. Flipping the circuit breaker on-site raises the antenna array, broadcasting encrypted radio distress signals to your Pip-Boy that guide you to hidden bunkers and emergency caches.",
+    "lore": "Relay Tower 0MC-810 is a pre-war signal relay station. Throwing its circuit breaker raises the antenna mast and tunes in nearby distress beacons on your Pip-Boy.",
     "x": 25985.6,
     "y": 38866.6,
     "type": 42
@@ -115,7 +115,7 @@
     "category": "Radio & Distress Signals",
     "threat": "Low",
     "enemies": "Local wildlife nearby",
-    "lore": "Relay Tower 0SC-527 is a pre-war signal relay station. Flipping the circuit breaker on-site raises the antenna array, broadcasting encrypted radio distress signals to your Pip-Boy that guide you to hidden bunkers and emergency caches.",
+    "lore": "Relay Tower 0SC-527 is a pre-war signal relay station. Throwing its circuit breaker raises the antenna mast and tunes in nearby distress beacons on your Pip-Boy.",
     "x": -4279.5,
     "y": -48715.8,
     "type": 42
@@ -123,10 +123,10 @@
   "1759779": {
     "refr_fid": 1759779,
     "name": "Coastal Cottage",
-    "category": "Coastal Settlement",
+    "category": "Cliffside Homestead / Settlement",
     "threat": "Moderate",
-    "enemies": "Raiders / Mirelurks",
-    "lore": "A battered seaside cottage overlooking the northeastern cliffs. Features a large gaping crater in the ground that can be built over into a unique sunken bunker homestead.",
+    "enemies": "Mirelurks & Deathclaw nearby",
+    "lore": "A wind-battered hillside cottage perched above the northeastern coastal road with a deep sinkhole cave beside the ruined house. Claimable for the Minutemen once cleared.",
     "x": 69518.9,
     "y": 89355.3,
     "type": 10
@@ -137,7 +137,7 @@
     "category": "Radio & Distress Signals",
     "threat": "Low",
     "enemies": "Local wildlife nearby",
-    "lore": "Relay Tower 0DB-521 is a pre-war signal relay station. Flipping the circuit breaker on-site raises the antenna array, broadcasting encrypted radio distress signals to your Pip-Boy that guide you to hidden bunkers and emergency caches.",
+    "lore": "Relay Tower 0DB-521 is a pre-war signal relay station. Throwing its circuit breaker raises the antenna mast and tunes in nearby distress beacons on your Pip-Boy.",
     "x": -53973.9,
     "y": -111388.3,
     "type": 42
@@ -159,7 +159,7 @@
     "category": "Outpost / Camp",
     "threat": "Moderate",
     "enemies": "Raiders",
-    "lore": "Footbridge Camp is an improvised wasteland camp established by scavengers or raiders. Watch for watchtowers, tripwires, and makeshift alarms.",
+    "lore": "Footbridge Camp is a fortified wasteland encampment rigged with lookout posts, tripwires, and salvaged barricades.",
     "x": -856.7,
     "y": -13236.0,
     "type": 24
@@ -169,8 +169,8 @@
     "name": "Marlborough House",
     "category": "Residential Area",
     "threat": "Low to Moderate",
-    "enemies": "Insects / Raiders",
-    "lore": "Marlborough House provides a glimpse into the daily lives of Boston citizens right before the bombs fell in 2077. Dressers and wall safes often hold pre-war cash and valuables.",
+    "enemies": "Insects / Raiders / Ghouls",
+    "lore": "Marlborough House offers a quiet snapshot of pre-war Boston domestic life right before the bombs fell in 2077, with dressers and safes often left intact.",
     "x": 2832.5,
     "y": -14438.0,
     "type": 9
@@ -178,10 +178,10 @@
   "1484276": {
     "refr_fid": 1484276,
     "name": "Warren Theater",
-    "category": "Residential / Neighborhood",
-    "threat": "Low",
-    "enemies": "Raiders & Insects",
-    "lore": "Warren Theater is a notable point of interest in the Commonwealth. The remnants of a pre-war suburban neighborhood or residential apartment block.",
+    "category": "Urban Business / District",
+    "threat": "Moderate",
+    "enemies": "Raiders / Super Mutants / Ghouls",
+    "lore": "Warren Theater is a pre-war Boston commercial storefront whose ruined interior preserves traces of 2077 city life alongside lootable counters and safes.",
     "x": 10889.0,
     "y": -26245.1,
     "type": 11
@@ -189,10 +189,10 @@
   "1348627": {
     "refr_fid": 1348627,
     "name": "Jimbo's Tower",
-    "category": "Residential / Neighborhood",
-    "threat": "Low",
-    "enemies": "Raiders & Insects",
-    "lore": "Jimbo's Tower is a notable point of interest in the Commonwealth. The remnants of a pre-war suburban neighborhood or residential apartment block.",
+    "category": "Urban Building / Commercial Block",
+    "threat": "Moderate",
+    "enemies": "Raiders & Ghouls",
+    "lore": "Jimbo's Tower — A weathered Boston commercial building or urban brownstone with scavengeable rooms.",
     "x": 8323.7,
     "y": -24087.4,
     "type": 11
@@ -200,10 +200,10 @@
   "1348591": {
     "refr_fid": 1348591,
     "name": "Harbormaster Hotel",
-    "category": "Residential / Neighborhood",
-    "threat": "Low",
-    "enemies": "Raiders & Insects",
-    "lore": "Harbormaster Hotel is a notable point of interest in the Commonwealth. The remnants of a pre-war suburban neighborhood or residential apartment block.",
+    "category": "Waterfront Hotel / Skybridge",
+    "threat": "High",
+    "enemies": "Super Mutants & Raiders",
+    "lore": "A once-upscale boutique hotel overlooking Boston Harbor whose rear exterior lifts ascend to a fortified rooftop sniper terrace and steamer trunk.",
     "x": 28405.8,
     "y": -20982.0,
     "type": 11
@@ -211,10 +211,10 @@
   "1348589": {
     "refr_fid": 1348589,
     "name": "Union Man's Circle",
-    "category": "Residential / Neighborhood",
-    "threat": "Low",
-    "enemies": "Raiders & Insects",
-    "lore": "Union Man's Circle is a notable point of interest in the Commonwealth. The remnants of a pre-war suburban neighborhood or residential apartment block.",
+    "category": "Urban Building / Commercial Block",
+    "threat": "Moderate",
+    "enemies": "Raiders & Ghouls",
+    "lore": "Union Man's Circle — A weathered Boston commercial building or urban brownstone with scavengeable rooms.",
     "x": 24922.3,
     "y": -47829.8,
     "type": 11
@@ -222,10 +222,10 @@
   "1348587": {
     "refr_fid": 1348587,
     "name": "Factory",
-    "category": "Industrial Complex",
-    "threat": "High",
-    "enemies": "Super Mutants",
-    "lore": "Factory is a notable point of interest in the Commonwealth. A heavy industrial production facility featuring smokestacks and warehouse bays.",
+    "category": "South Boston Industrial Ruin",
+    "threat": "Moderate",
+    "enemies": "Ghouls / Scavengers",
+    "lore": "A weathered brick manufacturing building in South Boston packed with workbench salvage, chemical drums, and derelict machinery.",
     "x": 27806.3,
     "y": -36407.8,
     "type": 33
@@ -233,10 +233,10 @@
   "1348575": {
     "refr_fid": 1348575,
     "name": "Ivan's",
-    "category": "Subway / Underground Tunnel",
-    "threat": "High",
-    "enemies": "Feral Ghouls & Mirelurks",
-    "lore": "Ivan's is a notable point of interest in the Commonwealth. A dark transit tunnel system beneath the city where irradiated runoff collects and ghouls gather.",
+    "category": "Town Ruins / Coastal Building",
+    "threat": "Moderate",
+    "enemies": "Feral Ghouls & Raiders",
+    "lore": "Ivan's — A pre-war neighborhood or waterside structure scarred by the Great War.",
     "x": 42081.4,
     "y": -43732.5,
     "type": 10
@@ -245,9 +245,9 @@
     "refr_fid": 1309149,
     "name": "North End Graveyard",
     "category": "Cemetery / Burial Ground",
-    "threat": "High",
+    "threat": "Moderate",
     "enemies": "Feral Ghouls",
-    "lore": "North End Graveyard is a notable point of interest in the Commonwealth. An ancient burial ground where graves have been disturbed by nuclear shockwaves.",
+    "lore": "North End Graveyard is a historic burial ground whose crumbling crypts and headstones are often disturbed by wandering ghouls.",
     "x": 23840.0,
     "y": 2976.0,
     "type": 30
@@ -257,8 +257,8 @@
     "name": "Lexington Apartments",
     "category": "Residential Area",
     "threat": "Low to Moderate",
-    "enemies": "Insects / Raiders",
-    "lore": "Lexington Apartments provides a glimpse into the daily lives of Boston citizens right before the bombs fell in 2077. Dressers and wall safes often hold pre-war cash and valuables.",
+    "enemies": "Insects / Raiders / Ghouls",
+    "lore": "Lexington Apartments offers a quiet snapshot of pre-war Boston domestic life right before the bombs fell in 2077, with dressers and safes often left intact.",
     "x": -27751.1,
     "y": 36870.7,
     "type": 1
@@ -266,10 +266,10 @@
   "851725": {
     "refr_fid": 851725,
     "name": "Evans Way Cul-de-Sac",
-    "category": "Residential / Neighborhood",
-    "threat": "Low",
-    "enemies": "Raiders & Insects",
-    "lore": "Evans Way Cul-de-Sac is a notable point of interest in the Commonwealth. The remnants of a pre-war suburban neighborhood or residential apartment block.",
+    "category": "Urban Building / Commercial Block",
+    "threat": "Moderate",
+    "enemies": "Raiders & Ghouls",
+    "lore": "Evans Way Cul-de-Sac — A weathered Boston commercial building or urban brownstone with scavengeable rooms.",
     "x": -13352.8,
     "y": -34920.9,
     "type": 11
@@ -277,10 +277,10 @@
   "826302": {
     "refr_fid": 826302,
     "name": "Murkwater Construction Site",
-    "category": "Landmark / Point of Interest",
-    "threat": "Moderate",
-    "enemies": "Wasteland Creatures",
-    "lore": "Murkwater Construction Site is a notable point of interest in the Commonwealth. A notable location in the Commonwealth containing pre-war secrets and salvage.",
+    "category": "Swamp Settlement / Ruin",
+    "threat": "Very High (Mirelurk Queen)",
+    "enemies": "Mirelurk Queen & Mirelurks (Before clearing)",
+    "lore": "A waterlogged housing construction site in the southern marshes where abandoned diggers sink into black mud. Claiming this remote workshop requires surviving an ambush by an enraged Mirelurk Queen.",
     "x": 5154.4,
     "y": -95173.8,
     "type": 39
@@ -301,8 +301,8 @@
     "name": "Valenti Station",
     "category": "Rail / Subway Station",
     "threat": "Moderate",
-    "enemies": "Raiders or Ghouls",
-    "lore": "Valenti Station served as a key transit hub in Boston's public transportation network. Underground platforms offer sheltered travel across the ruins, but beware of ambushes in the dark.",
+    "enemies": "Raiders or Feral Ghouls",
+    "lore": "Valenti Station served as an MBTA transit hub beneath the streets of Boston. Dark ticket halls and rail tunnels hold salvage alongside subterranean ambushes.",
     "x": 29380.5,
     "y": -3039.5,
     "type": 6
@@ -310,10 +310,10 @@
   "691309": {
     "refr_fid": 691309,
     "name": "Mean Pastries",
-    "category": "Urban Ruins / District",
+    "category": "Urban Business / District",
     "threat": "Moderate",
-    "enemies": "Super Mutants & Raiders",
-    "lore": "Mean Pastries is a notable point of interest in the Commonwealth. A bombed city block in downtown Boston where rubble chokes the streets and snipers perch overhead.",
+    "enemies": "Raiders / Super Mutants / Ghouls",
+    "lore": "Mean Pastries is a pre-war Boston commercial storefront whose ruined interior preserves traces of 2077 city life alongside lootable counters and safes.",
     "x": 23950.0,
     "y": 1204.6,
     "type": 9
@@ -321,10 +321,10 @@
   "690753": {
     "refr_fid": 690753,
     "name": "Apartment",
-    "category": "Urban Ruins / District",
+    "category": "Urban Ruins / Business District",
     "threat": "Moderate",
     "enemies": "Super Mutants & Raiders",
-    "lore": "Apartment is a notable point of interest in the Commonwealth. A bombed city block in downtown Boston where rubble chokes the streets and snipers perch overhead.",
+    "lore": "Apartment — A ruined city block lined with brick storefronts, offices, and rooftop sniper perches.",
     "x": 21521.5,
     "y": 3707.7,
     "type": 9
@@ -332,10 +332,10 @@
   "673364": {
     "refr_fid": 673364,
     "name": "Raider Drug Den",
-    "category": "Residential / Neighborhood",
-    "threat": "Low",
-    "enemies": "Raiders & Insects",
-    "lore": "Raider Drug Den is a notable point of interest in the Commonwealth. The remnants of a pre-war suburban neighborhood or residential apartment block.",
+    "category": "Urban Building / Commercial Block",
+    "threat": "Moderate",
+    "enemies": "Raiders & Ghouls",
+    "lore": "Raider Drug Den — A weathered Boston commercial building or urban brownstone with scavengeable rooms.",
     "x": 25092.0,
     "y": 17358.0,
     "type": 11
@@ -344,9 +344,9 @@
     "refr_fid": 661225,
     "name": "South Boston Graveyard",
     "category": "Cemetery / Burial Ground",
-    "threat": "High",
+    "threat": "Moderate",
     "enemies": "Feral Ghouls",
-    "lore": "South Boston Graveyard is a notable point of interest in the Commonwealth. An ancient burial ground where graves have been disturbed by nuclear shockwaves.",
+    "lore": "South Boston Graveyard is a historic burial ground whose crumbling crypts and headstones are often disturbed by wandering ghouls.",
     "x": 37029.7,
     "y": -47622.1,
     "type": 30
@@ -354,10 +354,10 @@
   "661224": {
     "refr_fid": 661224,
     "name": "South Boston High School",
-    "category": "Landmark / Point of Interest",
-    "threat": "Moderate",
-    "enemies": "Wasteland Creatures",
-    "lore": "South Boston High School is a notable point of interest in the Commonwealth. A notable location in the Commonwealth containing pre-war secrets and salvage.",
+    "category": "Urban School / Raider Turf",
+    "threat": "Moderate to High",
+    "enemies": "Raiders",
+    "lore": "A brick South Boston schoolhouse standing near the waterfront tunnels, offering chalkboard classrooms, trophies, and multi-story fire escapes.",
     "x": 31786.4,
     "y": -49232.5,
     "type": 44
@@ -367,8 +367,8 @@
     "name": "Hub 360",
     "category": "High-Rise / Skyscraper",
     "threat": "High",
-    "enemies": "Gunners & Raiders",
-    "lore": "Hub 360 is a notable point of interest in the Commonwealth. A towering landmark in the Boston skyline featuring operational express elevators and rooftop observation decks.",
+    "enemies": "Super Mutants / Gunners / Raiders",
+    "lore": "Hub 360 — A towering downtown Boston high-rise with upper offices, lifts, and panoramic ledges.",
     "x": 22953.2,
     "y": -19596.8,
     "type": 54
@@ -376,10 +376,10 @@
   "655742": {
     "refr_fid": 655742,
     "name": "Oakwood Residences",
-    "category": "High-Rise / Skyscraper",
-    "threat": "High",
-    "enemies": "Gunners & Raiders",
-    "lore": "Oakwood Residences is a notable point of interest in the Commonwealth. A towering landmark in the Boston skyline featuring operational express elevators and rooftop observation decks.",
+    "category": "Residential Area",
+    "threat": "Low to Moderate",
+    "enemies": "Insects / Raiders / Ghouls",
+    "lore": "Oakwood Residences offers a quiet snapshot of pre-war Boston domestic life right before the bombs fell in 2077, with dressers and safes often left intact.",
     "x": 16819.3,
     "y": -21425.8,
     "type": 54
@@ -387,10 +387,10 @@
   "655165": {
     "refr_fid": 655165,
     "name": "Navy Yard",
-    "category": "Subway / Underground Tunnel",
-    "threat": "High",
-    "enemies": "Feral Ghouls & Mirelurks",
-    "lore": "Navy Yard is a notable point of interest in the Commonwealth. A dark transit tunnel system beneath the city where irradiated runoff collects and ghouls gather.",
+    "category": "Town Ruins / Coastal Building",
+    "threat": "Moderate",
+    "enemies": "Feral Ghouls & Raiders",
+    "lore": "Navy Yard — A pre-war neighborhood or waterside structure scarred by the Great War.",
     "x": 22976.0,
     "y": 10432.0,
     "type": 10
@@ -400,8 +400,8 @@
     "name": "Tower Apartments",
     "category": "Residential Area",
     "threat": "Low to Moderate",
-    "enemies": "Insects / Raiders",
-    "lore": "Tower Apartments provides a glimpse into the daily lives of Boston citizens right before the bombs fell in 2077. Dressers and wall safes often hold pre-war cash and valuables.",
+    "enemies": "Insects / Raiders / Ghouls",
+    "lore": "Tower Apartments offers a quiet snapshot of pre-war Boston domestic life right before the bombs fell in 2077, with dressers and safes often left intact.",
     "x": 11461.8,
     "y": -3810.6,
     "type": 11
@@ -422,8 +422,8 @@
     "name": "Vault-Tec Regional HQ",
     "category": "High-Rise / Skyscraper",
     "threat": "High",
-    "enemies": "Gunners & Raiders",
-    "lore": "Vault-Tec Regional HQ is a notable point of interest in the Commonwealth. A towering landmark in the Boston skyline featuring operational express elevators and rooftop observation decks.",
+    "enemies": "Super Mutants / Gunners / Raiders",
+    "lore": "Vault-Tec Regional HQ — A towering downtown Boston high-rise with upper offices, lifts, and panoramic ledges.",
     "x": 12480.8,
     "y": -9530.2,
     "type": 54
@@ -431,10 +431,10 @@
   "572647": {
     "refr_fid": 572647,
     "name": "Yangtze",
-    "category": "Landmark / Point of Interest",
-    "threat": "Moderate",
-    "enemies": "Wasteland Creatures",
-    "lore": "Yangtze is a notable point of interest in the Commonwealth. A notable location in the Commonwealth containing pre-war secrets and salvage.",
+    "category": "Submarine / Glowing Reactor",
+    "threat": "Moderate (Friendly Captain)",
+    "enemies": "Feral Crew (Captain Zao is peaceful)",
+    "lore": "A stranded Chinese ballistic missile submarine anchored silently in Boston Harbor under the solitary command of Captain Zao, a pre-war ghoul seeking to repair his leaky nuclear drive.",
     "x": 41475.6,
     "y": -22655.2,
     "type": 46
@@ -464,10 +464,10 @@
   "478175": {
     "refr_fid": 478175,
     "name": "Weatherby Investment Trust",
-    "category": "High-Rise / Skyscraper",
-    "threat": "High",
-    "enemies": "Gunners & Raiders",
-    "lore": "Weatherby Investment Trust is a notable point of interest in the Commonwealth. A towering landmark in the Boston skyline featuring operational express elevators and rooftop observation decks.",
+    "category": "Urban Business / District",
+    "threat": "Moderate",
+    "enemies": "Raiders / Super Mutants / Ghouls",
+    "lore": "Weatherby Investment Trust is a pre-war Boston commercial storefront whose ruined interior preserves traces of 2077 city life alongside lootable counters and safes.",
     "x": 27359.9,
     "y": -3820.0,
     "type": 54
@@ -475,10 +475,10 @@
   "466788": {
     "refr_fid": 466788,
     "name": "Commonwealth Bank",
-    "category": "High-Rise / Skyscraper",
-    "threat": "High",
-    "enemies": "Gunners & Raiders",
-    "lore": "Commonwealth Bank is a notable point of interest in the Commonwealth. A towering landmark in the Boston skyline featuring operational express elevators and rooftop observation decks.",
+    "category": "Park / Public Grounds",
+    "threat": "Moderate",
+    "enemies": "Super Mutants & Local Fauna",
+    "lore": "Commonwealth Bank is a pre-war public park and green space amidst the ruined neighborhoods of Greater Boston.",
     "x": 27367.0,
     "y": -8134.4,
     "type": 54
@@ -486,10 +486,10 @@
   "455458": {
     "refr_fid": 455458,
     "name": "Garden Terrace",
-    "category": "High-Rise / Skyscraper",
-    "threat": "High",
-    "enemies": "Gunners & Raiders",
-    "lore": "Garden Terrace is a notable point of interest in the Commonwealth. A towering landmark in the Boston skyline featuring operational express elevators and rooftop observation decks.",
+    "category": "Park / Public Grounds",
+    "threat": "Moderate",
+    "enemies": "Super Mutants & Local Fauna",
+    "lore": "Garden Terrace is a pre-war public park and green space amidst the ruined neighborhoods of Greater Boston.",
     "x": 24278.7,
     "y": -4063.9,
     "type": 54
@@ -497,10 +497,10 @@
   "455364": {
     "refr_fid": 455364,
     "name": "Fallen Skybridge",
-    "category": "Landmark / Point of Interest",
-    "threat": "Moderate",
-    "enemies": "Wasteland Creatures",
-    "lore": "Fallen Skybridge is a notable point of interest in the Commonwealth. A notable location in the Commonwealth containing pre-war secrets and salvage.",
+    "category": "Highway Overpass Outpost",
+    "threat": "High",
+    "enemies": "Gunners / Raiders",
+    "lore": "Fallen Skybridge — An elevated stretch of interstate highway fortified with scrap barricades.",
     "x": 21460.4,
     "y": -16121.0,
     "type": 24
@@ -510,8 +510,8 @@
     "name": "Water Street Apartments",
     "category": "Residential Area",
     "threat": "Low to Moderate",
-    "enemies": "Insects / Raiders",
-    "lore": "Water Street Apartments provides a glimpse into the daily lives of Boston citizens right before the bombs fell in 2077. Dressers and wall safes often hold pre-war cash and valuables.",
+    "enemies": "Insects / Raiders / Ghouls",
+    "lore": "Water Street Apartments offers a quiet snapshot of pre-war Boston domestic life right before the bombs fell in 2077, with dressers and safes often left intact.",
     "x": 21734.7,
     "y": -14946.5,
     "type": 11
@@ -530,10 +530,10 @@
   "419397": {
     "refr_fid": 419397,
     "name": "Haymarket Mall",
-    "category": "Residential / Neighborhood",
-    "threat": "Low",
-    "enemies": "Raiders & Insects",
-    "lore": "Haymarket Mall is a notable point of interest in the Commonwealth. The remnants of a pre-war suburban neighborhood or residential apartment block.",
+    "category": "Urban Business / District",
+    "threat": "Moderate",
+    "enemies": "Raiders / Super Mutants / Ghouls",
+    "lore": "Haymarket Mall is a pre-war Boston commercial storefront whose ruined interior preserves traces of 2077 city life alongside lootable counters and safes.",
     "x": 21960.0,
     "y": -3656.0,
     "type": 11
@@ -541,10 +541,10 @@
   "408935": {
     "refr_fid": 408935,
     "name": "Postal Square",
-    "category": "Residential / Neighborhood",
-    "threat": "Low",
-    "enemies": "Raiders & Insects",
-    "lore": "Postal Square is a notable point of interest in the Commonwealth. The remnants of a pre-war suburban neighborhood or residential apartment block.",
+    "category": "Urban Building / Commercial Block",
+    "threat": "Moderate",
+    "enemies": "Raiders & Ghouls",
+    "lore": "Postal Square — A weathered Boston commercial building or urban brownstone with scavengeable rooms.",
     "x": 26546.7,
     "y": -14843.2,
     "type": 11
@@ -552,10 +552,10 @@
   "177360": {
     "refr_fid": 177360,
     "name": "Fort Hagen Satellite Array",
-    "category": "Landmark / Point of Interest",
-    "threat": "Moderate",
-    "enemies": "Wasteland Creatures",
-    "lore": "Fort Hagen Satellite Array is a notable point of interest in the Commonwealth. A notable location in the Commonwealth containing pre-war secrets and salvage.",
+    "category": "Satellite Relay / Rust Devils Outpost",
+    "threat": "High",
+    "enemies": "Rust Devils & Modified Robots",
+    "lore": "An array of parabolic radar dishes adjacent to the Fort Hagen bunker complex. Heavily fortified by the Rust Devils raider gang and their salvaged, razor-armed Automatron robots.",
     "x": -100535.5,
     "y": -2366.1,
     "type": 62
@@ -565,8 +565,8 @@
     "name": "Waypoint Echo",
     "category": "Military Installation / Fort",
     "threat": "High",
-    "enemies": "Gunners & Sentry Bots",
-    "lore": "Waypoint Echo is a notable point of interest in the Commonwealth. A fortified military installation or radar outpost constructed by the US Armed Forces before the war.",
+    "enemies": "Gunners / Super Mutants / Robots",
+    "lore": "Waypoint Echo — A fortified pre-war U.S. military outpost or checkpoint.",
     "x": -51720.1,
     "y": -82807.0,
     "type": 7
@@ -574,10 +574,10 @@
   "105583": {
     "refr_fid": 105583,
     "name": "Boston Airport Ruins",
-    "category": "Raider Camp / Outpost",
-    "threat": "Moderate",
-    "enemies": "Raiders",
-    "lore": "Boston Airport Ruins is a notable point of interest in the Commonwealth. A fortified camp erected by raiders to ambush trade caravans and travelers.",
+    "category": "Homestead / Outpost",
+    "threat": "Low to Moderate",
+    "enemies": "Raiders / Wildlife",
+    "lore": "Boston Airport Ruins — A modest pre-war cabin or makeshift wasteland outpost.",
     "x": 47088.0,
     "y": -5384.0,
     "type": 3
@@ -585,10 +585,10 @@
   "1733265": {
     "refr_fid": 1733265,
     "name": "Malden Middle School",
-    "category": "Landmark / Point of Interest",
-    "threat": "Moderate",
-    "enemies": "Wasteland Creatures",
-    "lore": "Malden Middle School is a notable point of interest in the Commonwealth. A notable location in the Commonwealth containing pre-war secrets and salvage.",
+    "category": "School / Vault 75 Surface Ruin",
+    "threat": "High",
+    "enemies": "Gunners",
+    "lore": "A ruined suburban schoolhouse whose subterranean basement conceals the armored blast door leading directly into the eugenics experiment of Vault 75.",
     "x": 18994.8,
     "y": 61599.4,
     "type": 44
@@ -598,8 +598,8 @@
     "name": "Paul Revere House",
     "category": "Residential Area",
     "threat": "Low to Moderate",
-    "enemies": "Insects / Raiders",
-    "lore": "Paul Revere House provides a glimpse into the daily lives of Boston citizens right before the bombs fell in 2077. Dressers and wall safes often hold pre-war cash and valuables.",
+    "enemies": "Insects / Raiders / Ghouls",
+    "lore": "Paul Revere House offers a quiet snapshot of pre-war Boston domestic life right before the bombs fell in 2077, with dressers and safes often left intact.",
     "x": 30939.0,
     "y": -1848.9,
     "type": 10
@@ -607,10 +607,10 @@
   "1727334": {
     "refr_fid": 1727334,
     "name": "Old Corner Bookstore",
-    "category": "Urban Ruins / District",
+    "category": "Urban Business / District",
     "threat": "Moderate",
-    "enemies": "Super Mutants & Raiders",
-    "lore": "Old Corner Bookstore is a notable point of interest in the Commonwealth. A bombed city block in downtown Boston where rubble chokes the streets and snipers perch overhead.",
+    "enemies": "Raiders / Super Mutants / Ghouls",
+    "lore": "Old Corner Bookstore is a pre-war Boston commercial storefront whose ruined interior preserves traces of 2077 city life alongside lootable counters and safes.",
     "x": 20928.0,
     "y": -6144.0,
     "type": 9
@@ -620,8 +620,8 @@
     "name": "Massachusetts State House",
     "category": "Residential Area",
     "threat": "Low to Moderate",
-    "enemies": "Insects / Raiders",
-    "lore": "Massachusetts State House provides a glimpse into the daily lives of Boston citizens right before the bombs fell in 2077. Dressers and wall safes often hold pre-war cash and valuables.",
+    "enemies": "Insects / Raiders / Ghouls",
+    "lore": "Massachusetts State House offers a quiet snapshot of pre-war Boston domestic life right before the bombs fell in 2077, with dressers and safes often left intact.",
     "x": 12895.2,
     "y": -12818.0,
     "type": 5
@@ -629,10 +629,10 @@
   "1658806": {
     "refr_fid": 1658806,
     "name": "Medical Center Metro",
-    "category": "Historic Monument",
-    "threat": "Low",
-    "enemies": "Travelers",
-    "lore": "Medical Center Metro is a notable point of interest in the Commonwealth. A preserved historical monument from the Revolutionary War or Boston's colonial heritage.",
+    "category": "Healthcare / Hospital",
+    "threat": "High",
+    "enemies": "Super Mutants / Gunners / Ghouls",
+    "lore": "Medical Center Metro provided pre-war emergency medical care. Its triage wards and pharmacies still hold Stimpaks, RadAway, and surgical salvage.",
     "x": 15598.8,
     "y": -27821.5,
     "type": 6
@@ -640,10 +640,10 @@
   "1658804": {
     "refr_fid": 1658804,
     "name": "Gwinnett Brewery",
-    "category": "Industrial Complex",
+    "category": "Industrial Complex / Factory",
     "threat": "High",
-    "enemies": "Super Mutants",
-    "lore": "Gwinnett Brewery is a notable point of interest in the Commonwealth. A heavy industrial production facility featuring smokestacks and warehouse bays.",
+    "enemies": "Super Mutants / Raiders / Robots",
+    "lore": "Gwinnett Brewery — A heavy manufacturing plant lined with smokestacks, machinery halls, and loading bays.",
     "x": 31750.0,
     "y": -41667.4,
     "type": 33
@@ -654,7 +654,7 @@
     "category": "Radio & Distress Signals",
     "threat": "Low",
     "enemies": "Local wildlife nearby",
-    "lore": "Relay Tower 0BB-915 is a pre-war signal relay station. Flipping the circuit breaker on-site raises the antenna array, broadcasting encrypted radio distress signals to your Pip-Boy that guide you to hidden bunkers and emergency caches.",
+    "lore": "Relay Tower 0BB-915 is a pre-war signal relay station. Throwing its circuit breaker raises the antenna mast and tunes in nearby distress beacons on your Pip-Boy.",
     "x": -91276.8,
     "y": 5004.6,
     "type": 42
@@ -662,10 +662,10 @@
   "1645956": {
     "refr_fid": 1645956,
     "name": "Mass Bay Medical Center",
-    "category": "Radio Tower / Relay Mast",
-    "threat": "Low",
-    "enemies": "Broadcast Systems",
-    "lore": "Mass Bay Medical Center is a notable point of interest in the Commonwealth. A radio relay tower with manual breaker switches to extend antennae and triangulate distress frequencies.",
+    "category": "High-Rise Hospital / Gunner Fortress",
+    "threat": "Very High",
+    "enemies": "Gunners & Security Robots",
+    "lore": "A sprawling downtown Boston medical tower occupied by heavily armed Gunner mercenaries. Express elevators scale the atrium toward a rooftop helipad and operating suites.",
     "x": 19286.1,
     "y": -26527.1,
     "type": 31
@@ -684,10 +684,10 @@
   "1600464": {
     "refr_fid": 1600464,
     "name": "East Boston Police Station",
-    "category": "Rail / Subway Station",
+    "category": "Police Precinct / Station",
     "threat": "Moderate",
-    "enemies": "Raiders or Ghouls",
-    "lore": "East Boston Police Station served as a key transit hub in Boston's public transportation network. Underground platforms offer sheltered travel across the ruins, but beware of ambushes in the dark.",
+    "enemies": "Raiders / Feral Ghouls",
+    "lore": "East Boston Police Station is a former local law-enforcement precinct featuring holding cells, case-file terminals, and an evidence armory.",
     "x": 39165.0,
     "y": 9458.0,
     "type": 58
@@ -695,10 +695,10 @@
   "1599291": {
     "refr_fid": 1599291,
     "name": "Nahant Sherrif's Department",
-    "category": "Landmark / Point of Interest",
+    "category": "Police Precinct / Station",
     "threat": "Moderate",
-    "enemies": "Wasteland Creatures",
-    "lore": "Nahant Sherrif's Department is a notable point of interest in the Commonwealth. A notable location in the Commonwealth containing pre-war secrets and salvage.",
+    "enemies": "Raiders / Feral Ghouls",
+    "lore": "Nahant Sherrif's Department is a former local law-enforcement precinct featuring holding cells, case-file terminals, and an evidence armory.",
     "x": 83133.6,
     "y": 28209.3,
     "type": 58
@@ -706,10 +706,10 @@
   "1599290": {
     "refr_fid": 1599290,
     "name": "Quincy Police Station",
-    "category": "Rail / Subway Station",
+    "category": "Police Precinct / Station",
     "threat": "Moderate",
-    "enemies": "Raiders or Ghouls",
-    "lore": "Quincy Police Station served as a key transit hub in Boston's public transportation network. Underground platforms offer sheltered travel across the ruins, but beware of ambushes in the dark.",
+    "enemies": "Raiders / Feral Ghouls",
+    "lore": "Quincy Police Station is a former local law-enforcement precinct featuring holding cells, case-file terminals, and an evidence armory.",
     "x": 29625.2,
     "y": -89561.8,
     "type": 58
@@ -717,10 +717,10 @@
   "1587915": {
     "refr_fid": 1587915,
     "name": "Natick Police Department",
-    "category": "Landmark / Point of Interest",
+    "category": "Police Precinct / Station",
     "threat": "Moderate",
-    "enemies": "Wasteland Creatures",
-    "lore": "Natick Police Department is a notable point of interest in the Commonwealth. A notable location in the Commonwealth containing pre-war secrets and salvage.",
+    "enemies": "Raiders / Feral Ghouls",
+    "lore": "Natick Police Department is a former local law-enforcement precinct featuring holding cells, case-file terminals, and an evidence armory.",
     "x": -84458.1,
     "y": -48120.3,
     "type": 58
@@ -728,10 +728,10 @@
   "1532024": {
     "refr_fid": 1532024,
     "name": "South Boston Police Department",
-    "category": "Landmark / Point of Interest",
+    "category": "Police Precinct / Station",
     "threat": "Moderate",
-    "enemies": "Wasteland Creatures",
-    "lore": "South Boston Police Department is a notable point of interest in the Commonwealth. A notable location in the Commonwealth containing pre-war secrets and salvage.",
+    "enemies": "Raiders / Feral Ghouls",
+    "lore": "South Boston Police Department is a former local law-enforcement precinct featuring holding cells, case-file terminals, and an evidence armory.",
     "x": 26155.5,
     "y": -42843.3,
     "type": 58
@@ -739,10 +739,10 @@
   "1474756": {
     "refr_fid": 1474756,
     "name": "Cambridge Crater",
-    "category": "Residential / Neighborhood",
-    "threat": "Low",
-    "enemies": "Raiders & Insects",
-    "lore": "Cambridge Crater is a notable point of interest in the Commonwealth. The remnants of a pre-war suburban neighborhood or residential apartment block.",
+    "category": "Urban Building / Commercial Block",
+    "threat": "Moderate",
+    "enemies": "Raiders & Ghouls",
+    "lore": "Cambridge Crater — A weathered Boston commercial building or urban brownstone with scavengeable rooms.",
     "x": -1926.4,
     "y": 7685.8,
     "type": 11
@@ -761,10 +761,10 @@
   "1436071": {
     "refr_fid": 1436071,
     "name": "Edge of the Glowing Sea",
-    "category": "Corporate Office / Skyscraper",
+    "category": "Park / Public Grounds",
     "threat": "Moderate",
-    "enemies": "Ghouls & Raiders",
-    "lore": "Edge of the Glowing Sea is a notable point of interest in the Commonwealth. Former commercial offices of Boston's financial district, now looted and decaying.",
+    "enemies": "Super Mutants & Wildlife",
+    "lore": "Edge of the Glowing Sea — Open parkland or recreational grounds amidst the Boston ruins.",
     "x": -56092.3,
     "y": -78515.8,
     "type": 8
@@ -772,10 +772,10 @@
   "1430330": {
     "refr_fid": 1430330,
     "name": "Mass Fusion Executive Suite",
-    "category": "High-Rise / Skyscraper",
-    "threat": "High",
-    "enemies": "Gunners & Raiders",
-    "lore": "Mass Fusion Executive Suite is a notable point of interest in the Commonwealth. A towering landmark in the Boston skyline featuring operational express elevators and rooftop observation decks.",
+    "category": "Skyscraper Rooftop / Penthouse",
+    "threat": "Very High",
+    "enemies": "Gunners / Brotherhood / Synths",
+    "lore": "The glass-walled corporate penthouse and rooftop Vertibird landing pad perched atop the towering Mass Fusion skyscraper in downtown Boston.",
     "x": 19808.0,
     "y": -7072.0,
     "type": 54
@@ -783,10 +783,10 @@
   "1364335": {
     "refr_fid": 1364335,
     "name": "Railroad HQ",
-    "category": "Landmark / Point of Interest",
-    "threat": "Moderate",
-    "enemies": "Wasteland Creatures",
-    "lore": "Railroad HQ is a notable point of interest in the Commonwealth. A notable location in the Commonwealth containing pre-war secrets and salvage.",
+    "category": "Secret Underground Base",
+    "threat": "Low (Friendly)",
+    "enemies": "Railroad Agents (Desdemona, Tinker Tom, Deacon)",
+    "lore": "The hidden subterranean operations center beneath Old North Church where The Railroad coordinates safe-passage networks for escaped Institute synths.",
     "x": 32562.1,
     "y": 234.4,
     "type": 60
@@ -794,10 +794,10 @@
   "1344671": {
     "refr_fid": 1344671,
     "name": "Police Precinct 8",
-    "category": "Landmark / Point of Interest",
+    "category": "Police Precinct / Station",
     "threat": "Moderate",
-    "enemies": "Wasteland Creatures",
-    "lore": "Police Precinct 8 is a notable point of interest in the Commonwealth. A notable location in the Commonwealth containing pre-war secrets and salvage.",
+    "enemies": "Raiders / Feral Ghouls",
+    "lore": "Police Precinct 8 is a former local law-enforcement precinct featuring holding cells, case-file terminals, and an evidence armory.",
     "x": -7144.6,
     "y": -23396.2,
     "type": 58
@@ -805,10 +805,10 @@
   "1332084": {
     "refr_fid": 1332084,
     "name": "Bridgeway Trust",
-    "category": "Urban Ruins / District",
+    "category": "Urban Business / District",
     "threat": "Moderate",
-    "enemies": "Super Mutants & Raiders",
-    "lore": "Bridgeway Trust is a notable point of interest in the Commonwealth. A bombed city block in downtown Boston where rubble chokes the streets and snipers perch overhead.",
+    "enemies": "Raiders / Super Mutants / Ghouls",
+    "lore": "Bridgeway Trust is a pre-war Boston commercial storefront whose ruined interior preserves traces of 2077 city life alongside lootable counters and safes.",
     "x": -9586.3,
     "y": -17027.6,
     "type": 9
@@ -818,8 +818,8 @@
     "name": "South Fens Tower",
     "category": "High-Rise / Skyscraper",
     "threat": "High",
-    "enemies": "Gunners & Raiders",
-    "lore": "South Fens Tower is a notable point of interest in the Commonwealth. A towering landmark in the Boston skyline featuring operational express elevators and rooftop observation decks.",
+    "enemies": "Super Mutants / Gunners / Raiders",
+    "lore": "South Fens Tower — A towering downtown Boston high-rise with upper offices, lifts, and panoramic ledges.",
     "x": -12605.6,
     "y": -32759.1,
     "type": 54
@@ -827,10 +827,10 @@
   "1332077": {
     "refr_fid": 1332077,
     "name": "Brookline Building",
-    "category": "Residential / Neighborhood",
-    "threat": "Low",
-    "enemies": "Raiders & Insects",
-    "lore": "Brookline Building is a notable point of interest in the Commonwealth. The remnants of a pre-war suburban neighborhood or residential apartment block.",
+    "category": "Urban Building / Commercial Block",
+    "threat": "Moderate",
+    "enemies": "Raiders & Ghouls",
+    "lore": "Brookline Building — A weathered Boston commercial building or urban brownstone with scavengeable rooms.",
     "x": -19808.5,
     "y": -21239.3,
     "type": 11
@@ -840,8 +840,8 @@
     "name": "Parkview Apartments",
     "category": "Residential Area",
     "threat": "Low to Moderate",
-    "enemies": "Insects / Raiders",
-    "lore": "Parkview Apartments provides a glimpse into the daily lives of Boston citizens right before the bombs fell in 2077. Dressers and wall safes often hold pre-war cash and valuables.",
+    "enemies": "Insects / Raiders / Ghouls",
+    "lore": "Parkview Apartments offers a quiet snapshot of pre-war Boston domestic life right before the bombs fell in 2077, with dressers and safes often left intact.",
     "x": -21935.7,
     "y": -28362.5,
     "type": 1
@@ -849,10 +849,10 @@
   "1181734": {
     "refr_fid": 1181734,
     "name": "Christopher Columbus Park",
-    "category": "Corporate Office / Skyscraper",
+    "category": "Park / Public Grounds",
     "threat": "Moderate",
-    "enemies": "Ghouls & Raiders",
-    "lore": "Christopher Columbus Park is a notable point of interest in the Commonwealth. Former commercial offices of Boston's financial district, now looted and decaying.",
+    "enemies": "Super Mutants & Local Fauna",
+    "lore": "Christopher Columbus Park is a pre-war public park and green space amidst the ruined neighborhoods of Greater Boston.",
     "x": 33847.4,
     "y": -5220.5,
     "type": 8
@@ -860,10 +860,10 @@
   "1087582": {
     "refr_fid": 1087582,
     "name": "Weston Water Treatment Plant",
-    "category": "Landmark / Point of Interest",
-    "threat": "Moderate",
-    "enemies": "Wasteland Creatures",
-    "lore": "Weston Water Treatment Plant is a notable point of interest in the Commonwealth. A notable location in the Commonwealth containing pre-war secrets and salvage.",
+    "category": "Municipal Waterworks",
+    "threat": "High",
+    "enemies": "Super Mutants & Mirelurks",
+    "lore": "A pre-war pumping and filtration plant vital to restoring clean irrigation water to Graygarden's greenhouse robots once its flooded turbine halls are drained.",
     "x": -61250.7,
     "y": -1831.1,
     "type": 32
@@ -871,10 +871,10 @@
   "1087580": {
     "refr_fid": 1087580,
     "name": "Fairline Hill Estates",
-    "category": "Subway / Underground Tunnel",
+    "category": "Overrun Residential Cul-de-Sac",
     "threat": "High",
-    "enemies": "Feral Ghouls & Mirelurks",
-    "lore": "Fairline Hill Estates is a notable point of interest in the Commonwealth. A dark transit tunnel system beneath the city where irradiated runoff collects and ghouls gather.",
+    "enemies": "Yao Guai",
+    "lore": "An affluent pre-war cul-de-sac ringed by brick colonials and white picket fences, now eerily silent save for territorial Yao Guai bears prowling the overgrown lawns.",
     "x": -13878.2,
     "y": -51513.5,
     "type": 10
@@ -893,10 +893,10 @@
   "1083800": {
     "refr_fid": 1083800,
     "name": "Lake Quannapowitt",
-    "category": "Landmark / Point of Interest",
+    "category": "Pond / Reservoir / Marsh",
     "threat": "Moderate",
-    "enemies": "Wasteland Creatures",
-    "lore": "Lake Quannapowitt is a notable point of interest in the Commonwealth. A notable location in the Commonwealth containing pre-war secrets and salvage.",
+    "enemies": "Mirelurks & Bloodbugs",
+    "lore": "Lake Quannapowitt is an inland body of water surrounded by reed banks and half-sunken pre-war debris.",
     "x": 4448.3,
     "y": 93224.1,
     "type": 39
@@ -915,10 +915,10 @@
   "858159": {
     "refr_fid": 858159,
     "name": "Mass Pike Tunnel East",
-    "category": "Harbor / Shipwreck",
-    "threat": "Moderate",
-    "enemies": "Mirelurks & Scavengers",
-    "lore": "Mass Pike Tunnel East is a notable point of interest in the Commonwealth. A coastal marine area on Massachusetts Bay with grounded cargo vessels and rusted piers.",
+    "category": "Subterranean Highway Tunnel",
+    "threat": "High",
+    "enemies": "Feral Ghouls & Glowing Ones",
+    "lore": "The eastern portal into a cavernous section of the Massachusetts Turnpike collapsed underground, haunted by dense packs of feral ghouls and rusted pre-war commuter wrecks.",
     "x": -5264.0,
     "y": -33040.0,
     "type": 13
@@ -926,10 +926,10 @@
   "858158": {
     "refr_fid": 858158,
     "name": "Mass Pike Tunnel West",
-    "category": "Harbor / Shipwreck",
-    "threat": "Moderate",
-    "enemies": "Mirelurks & Scavengers",
-    "lore": "Mass Pike Tunnel West is a notable point of interest in the Commonwealth. A coastal marine area on Massachusetts Bay with grounded cargo vessels and rusted piers.",
+    "category": "Subterranean Highway Tunnel",
+    "threat": "High",
+    "enemies": "Feral Ghouls & Glowing Ones",
+    "lore": "The western portal of the ruined Mass Pike highway tunnel, linking underground passages filled with wrecked boxcars, toxic puddles, and ghoul nests.",
     "x": -29693.2,
     "y": -32666.3,
     "type": 13
@@ -938,9 +938,9 @@
     "refr_fid": 1013225,
     "name": "General Atomics Factory",
     "category": "Robotics Manufacturing Plant",
-    "threat": "Moderate",
-    "enemies": "Malfunctioning Mr. Handys & Sentry Bots",
-    "lore": "The assembly plant for General Atomics' Mr. Handy and Miss Nanny units. Traversing the showroom Quality Assurance demonstration requires solving three pre-war domestic household puzzles to unlock the executive safe!",
+    "threat": "High",
+    "enemies": "Protectrons, Mr. Handys & Assaultrons",
+    "lore": "The sprawling South Boston assembly plant where domestic Mr. Handy and military Gutsy units were manufactured, complete with live quality-assurance test rooms.",
     "x": 37859.4,
     "y": -35456.2,
     "type": 33
@@ -948,10 +948,10 @@
   "1007847": {
     "refr_fid": 1007847,
     "name": "Mass Fusion Containment Shed",
-    "category": "Natural Cave / Sinkhole",
-    "threat": "High",
-    "enemies": "Mirelurks / Radscorpions",
-    "lore": "Mass Fusion Containment Shed is a notable point of interest in the Commonwealth. A deep rock formation or subterranean cavern carved by blast waves and water erosion.",
+    "category": "Industrial / Radioactive Containment",
+    "threat": "Moderate to High",
+    "enemies": "Feral Ghouls & Glowing Ones",
+    "lore": "A remote radioactive waste storage facility north of Medford Memorial Hospital. Mass Fusion terminals inside reveal secret illegal nuclear dumping prior to the Great War; packs of glowing feral ghouls now haunt the contaminated concrete shed.",
     "x": 19599.8,
     "y": 78334.5,
     "type": 4
@@ -970,10 +970,10 @@
   "974062": {
     "refr_fid": 974062,
     "name": "Drumlin Diner",
-    "category": "Landmark / Point of Interest",
-    "threat": "Moderate",
-    "enemies": "Wasteland Creatures",
-    "lore": "Drumlin Diner is a notable point of interest in the Commonwealth. A notable location in the Commonwealth containing pre-war secrets and salvage.",
+    "category": "Roadside Diner / Commercial Lot",
+    "threat": "Low to Moderate",
+    "enemies": "Raiders / Wildlife",
+    "lore": "Drumlin Diner — A pre-war roadside business, diner, or parking complex along a Commonwealth route.",
     "x": -50291.5,
     "y": 55078.9,
     "type": 56
@@ -995,7 +995,7 @@
     "category": "Church / Shrine",
     "threat": "Moderate",
     "enemies": "Feral Ghouls",
-    "lore": "Nahant Chapel was a pre-war house of worship. In the post-war ruins, pews lie splintered and the crypts below are frequently infested with radioactive ghouls.",
+    "lore": "Nahant Chapel is a pre-war house of worship where splintered pews and silent crypts frequently shelter feral ghouls.",
     "x": 101052.3,
     "y": 33670.5,
     "type": 20
@@ -1014,10 +1014,10 @@
   "775333": {
     "refr_fid": 775333,
     "name": "Sandy Coves Convalescent Home",
-    "category": "Radio Tower / Relay Mast",
-    "threat": "Low",
-    "enemies": "Broadcast Systems",
-    "lore": "Sandy Coves Convalescent Home is a notable point of interest in the Commonwealth. A radio relay tower with manual breaker switches to extend antennae and triangulate distress frequencies.",
+    "category": "Coastal Retirement Home",
+    "threat": "Low (Robots) / Synths later",
+    "enemies": "Friendly Mr. Handys (or Synths)",
+    "lore": "An orderly waterfront retirement home in Salem still tended by dutiful pre-war Mr. Handy nurses, unaware their elderly residents perished two centuries ago.",
     "x": 89531.3,
     "y": 79111.7,
     "type": 31
@@ -1028,7 +1028,7 @@
     "category": "Harbor / Coastal",
     "threat": "Moderate",
     "enemies": "Mirelurks",
-    "lore": "Lynn Pier Parking borders the waters of Massachusetts Bay. Be vigilant for submerged egg clutches and adult Mirelurks burrowed in the mudflats along the waterline.",
+    "lore": "Lynn Pier Parking borders the waters of Massachusetts Bay. Watch the shoreline mudflats for concealed Mirelurk clutches.",
     "x": 68952.1,
     "y": 50418.0,
     "type": 56
@@ -1036,10 +1036,10 @@
   "763963": {
     "refr_fid": 763963,
     "name": "Recon Bunker Theta",
-    "category": "Landmark / Point of Interest",
-    "threat": "Moderate",
-    "enemies": "Wasteland Creatures",
-    "lore": "Recon Bunker Theta is a notable point of interest in the Commonwealth. A notable location in the Commonwealth containing pre-war secrets and salvage.",
+    "category": "Brotherhood Recon Bunker",
+    "threat": "Moderate (Friendly to BoS)",
+    "enemies": "Automated Turrets / Paladin Brandis",
+    "lore": "A secluded subterranean Brotherhood of Steel shelter at the northern frontier where lone survivor Paladin Brandis retreated after the ambush of Squad Artemis during 'The Lost Patrol'.",
     "x": 20120.0,
     "y": 101840.0,
     "type": 52
@@ -1047,10 +1047,10 @@
   "736966": {
     "refr_fid": 736966,
     "name": "Mercer Safehouse",
-    "category": "Landmark / Point of Interest",
-    "threat": "Moderate",
-    "enemies": "Wasteland Creatures",
-    "lore": "Mercer Safehouse is a notable point of interest in the Commonwealth. A notable location in the Commonwealth containing pre-war secrets and salvage.",
+    "category": "Secret Safehouse",
+    "threat": "Low",
+    "enemies": "Railroad Agents",
+    "lore": "Mercer Safehouse — A concealed safehouse operated by the Commonwealth underground.",
     "x": 27980.9,
     "y": 17094.0,
     "type": 60
@@ -1104,8 +1104,8 @@
     "name": "Ticonderoga",
     "category": "High-Rise / Skyscraper",
     "threat": "High",
-    "enemies": "Gunners & Raiders",
-    "lore": "Ticonderoga is a notable point of interest in the Commonwealth. A towering landmark in the Boston skyline featuring operational express elevators and rooftop observation decks.",
+    "enemies": "Super Mutants / Gunners / Raiders",
+    "lore": "Ticonderoga — A towering downtown Boston high-rise with upper offices, lifts, and panoramic ledges.",
     "x": 5023.0,
     "y": 3699.9,
     "type": 54
@@ -1113,10 +1113,10 @@
   "617609": {
     "refr_fid": 617609,
     "name": "Listening Post Bravo",
-    "category": "Military Listening Post",
-    "threat": "Moderate",
-    "enemies": "Security Turrets / Feral Ghouls",
-    "lore": "A classified military signal intercept station disguised as a routine radio repeater in the northern woods. The sanctuary where Paladin Danse retreats when his true identity is uncovered.",
+    "category": "Classified Intelligence Bunker",
+    "threat": "High",
+    "enemies": "Automated Defense Turrets & Robots",
+    "lore": "A covert pre-war U.S. military signals bunker etched into the snowy northern cliffs. Its lower elevator shafts become the final refuge during the Brotherhood quest 'Blind Betrayal'.",
     "x": 38353.5,
     "y": 62590.9,
     "type": 52
@@ -1148,8 +1148,8 @@
     "name": "Concord",
     "category": "Historic Colonial Town",
     "threat": "Moderate",
-    "enemies": "Raiders & Subterranean Deathclaw",
-    "lore": "The birthplace of the American Revolution where the 'Shot Heard 'Round the World' was fired in 1775. Here you rescue Preston Garvey and the last surviving Minutemen inside the Museum of Freedom.",
+    "enemies": "Raiders & Deathclaw in early game",
+    "lore": "A historic Revolutionary War town where Preston Garvey's stranded Minutemen make their stand inside the Museum of Freedom.",
     "x": -60286.0,
     "y": 72977.8,
     "type": 10
@@ -1159,8 +1159,8 @@
     "name": "Greenetech Genetics",
     "category": "High-Rise / Skyscraper",
     "threat": "High",
-    "enemies": "Gunners & Raiders",
-    "lore": "Greenetech Genetics is a notable point of interest in the Commonwealth. A towering landmark in the Boston skyline featuring operational express elevators and rooftop observation decks.",
+    "enemies": "Super Mutants / Gunners / Raiders",
+    "lore": "Greenetech Genetics — A towering downtown Boston high-rise with upper offices, lifts, and panoramic ledges.",
     "x": -2667.1,
     "y": 882.5,
     "type": 54
@@ -1179,10 +1179,10 @@
   "469576": {
     "refr_fid": 469576,
     "name": "Sanctuary",
-    "category": "Vault-Tec Fallout Shelter",
-    "threat": "Variable",
-    "enemies": "Vault Dwellers or Mutants",
-    "lore": "Sanctuary is a notable point of interest in the Commonwealth. An underground fallout shelter engineered by Vault-Tec to conduct social experiments on its population.",
+    "category": "Settlement / Town",
+    "threat": "Low",
+    "enemies": "Settlers",
+    "lore": "Sanctuary — A habitable Commonwealth settlement site.",
     "x": -80768.2,
     "y": 88174.8,
     "type": 12
@@ -1212,10 +1212,10 @@
   "386608": {
     "refr_fid": 386608,
     "name": "Jamaica Plain",
-    "category": "Subway / Underground Tunnel",
-    "threat": "High",
-    "enemies": "Feral Ghouls & Mirelurks",
-    "lore": "Jamaica Plain is a notable point of interest in the Commonwealth. A dark transit tunnel system beneath the city where irradiated runoff collects and ghouls gather.",
+    "category": "Town Ruins / Settlement & Vault",
+    "threat": "Moderate to High",
+    "enemies": "Feral Ghouls",
+    "lore": "A historic Boston suburb swarming with feral ghouls. Beneath the fortified Town Hall, Mayor John's famously overhyped 'Treasures of Jamaica Plain' time capsule awaits behind a corridor of laser tripwires.",
     "x": 9968.9,
     "y": -63015.9,
     "type": 10
@@ -1267,10 +1267,10 @@
   "251955": {
     "refr_fid": 251955,
     "name": "Longneck Lukowski's Cannery",
-    "category": "Industrial Complex",
-    "threat": "High",
-    "enemies": "Super Mutants",
-    "lore": "Longneck Lukowski's Cannery is a notable point of interest in the Commonwealth. A heavy industrial production facility featuring smokestacks and warehouse bays.",
+    "category": "Industrial / Manufacturing",
+    "threat": "Moderate to High",
+    "enemies": "Raiders / Super Mutants / Robots",
+    "lore": "Longneck Lukowski's Cannery is a pre-war industrial complex packed with heavy machinery, storage crates, and valuable mechanical scrap.",
     "x": 79992.0,
     "y": 55488.0,
     "type": 33
@@ -1278,10 +1278,10 @@
   "156777": {
     "refr_fid": 156777,
     "name": "Finch Farm",
-    "category": "Farm / Plantation",
+    "category": "Farm / Agricultural Settlement",
     "threat": "Low",
     "enemies": "Farmers",
-    "lore": "Finch Farm is a notable point of interest in the Commonwealth. Agricultural fields where tato, mutfruit, and corn are cultivated to sustain Commonwealth survivors.",
+    "lore": "Finch Farm — Cultivated soil where settlers grow mutfruit, tatos, and corn.",
     "x": 55168.0,
     "y": 47680.0,
     "type": 26
@@ -1289,10 +1289,10 @@
   "149850": {
     "refr_fid": 149850,
     "name": "Outpost Zimonja",
-    "category": "Relay Tower",
-    "threat": "Low",
-    "enemies": "Distress Signals",
-    "lore": "Outpost Zimonja is a notable point of interest in the Commonwealth. A signal repeater station capable of unlocking encrypted military and civilian distress beacons across the Pip-Boy radio.",
+    "category": "Northern Relay Outpost / Settlement",
+    "threat": "Moderate",
+    "enemies": "Raiders (Boomer in Power Armor)",
+    "lore": "A fortified radio mast perched at the northern edge of the Commonwealth. Raider commander Boomer patrols the perimeter in makeshift Power Armor armed with a Fat Man launcher.",
     "x": -10606.7,
     "y": 100158.2,
     "type": 42
@@ -1311,10 +1311,10 @@
   "346175": {
     "refr_fid": 346175,
     "name": "Mahkra Fishpacking",
-    "category": "Industrial Complex",
+    "category": "Industrial Complex / Factory",
     "threat": "High",
-    "enemies": "Super Mutants",
-    "lore": "Mahkra Fishpacking is a notable point of interest in the Commonwealth. A heavy industrial production facility featuring smokestacks and warehouse bays.",
+    "enemies": "Super Mutants / Raiders / Robots",
+    "lore": "Mahkra Fishpacking — A heavy manufacturing plant lined with smokestacks, machinery halls, and loading bays.",
     "x": 83679.5,
     "y": 99042.9,
     "type": 33
@@ -1322,10 +1322,10 @@
   "316734": {
     "refr_fid": 316734,
     "name": "Parsons Creamery",
-    "category": "Natural Cave / Sinkhole",
-    "threat": "High",
-    "enemies": "Mirelurks / Radscorpions",
-    "lore": "Parsons Creamery is a notable point of interest in the Commonwealth. A deep rock formation or subterranean cavern carved by blast waves and water erosion.",
+    "category": "Industrial / Dairy Plant",
+    "threat": "Moderate",
+    "enemies": "Feral Ghouls & Radroaches",
+    "lore": "A derelict pre-war dairy bottling facility tucked in the hills near Lynn Woods and Parsons State Insane Asylum. Corroded bottling lines and storage rooms hold salvageable aluminum, glassware, and abandoned supply crates.",
     "x": 49253.8,
     "y": 99758.3,
     "type": 4
@@ -1333,10 +1333,10 @@
   "152297": {
     "refr_fid": 152297,
     "name": "Wilson Atomatoys Corporate HQ",
-    "category": "Landmark / Point of Interest",
-    "threat": "Moderate",
-    "enemies": "Wasteland Creatures",
-    "lore": "Wilson Atomatoys Corporate HQ is a notable point of interest in the Commonwealth. A notable location in the Commonwealth containing pre-war secrets and salvage.",
+    "category": "Corporate Toymakers' HQ",
+    "threat": "High",
+    "enemies": "Super Mutants",
+    "lore": "The downtown administrative headquarters of Wilson Atomatoys, where internal memos from lead designer Arlen Glass are stored alongside pre-war prototypes.",
     "x": 6406.1,
     "y": -29624.5,
     "type": 56
@@ -1399,10 +1399,10 @@
   "151455": {
     "refr_fid": 151455,
     "name": "Robotics Disposal Ground",
-    "category": "Landmark / Point of Interest",
-    "threat": "Moderate",
-    "enemies": "Wasteland Creatures",
-    "lore": "Robotics Disposal Ground is a notable point of interest in the Commonwealth. A notable location in the Commonwealth containing pre-war secrets and salvage.",
+    "category": "Military Scrapyard",
+    "threat": "Low (Sentry Bot can be activated)",
+    "enemies": "Molerats & Dormant Sentry Bot",
+    "lore": "A fenced scrapyard east of Sanctuary where a dormant U.S. Army Prototype Sentry Bot sits beside old car hulks, a terminal, and an abandoned Fat Man.",
     "x": -53451.2,
     "y": 99311.9,
     "type": 36
@@ -1410,10 +1410,10 @@
   "151454": {
     "refr_fid": 151454,
     "name": "Ranger Cabin",
-    "category": "Raider Camp / Outpost",
-    "threat": "Moderate",
-    "enemies": "Raiders",
-    "lore": "Ranger Cabin is a notable point of interest in the Commonwealth. A fortified camp erected by raiders to ambush trade caravans and travelers.",
+    "category": "Forest Ranger Outpost",
+    "threat": "Low",
+    "enemies": "Bloatflies & Stingwings",
+    "lore": "A quiet pre-war park ranger cabin nestled in the pines south of Sanctuary Hills, holding a heartbreaking farewell holotape on its shelf.",
     "x": -88073.7,
     "y": 71694.4,
     "type": 3
@@ -1421,10 +1421,10 @@
   "151453": {
     "refr_fid": 151453,
     "name": "Gorski Cabin",
-    "category": "Raider Camp / Outpost",
+    "category": "Secluded Cabin / Underground Bunker",
     "threat": "Moderate",
-    "enemies": "Raiders",
-    "lore": "Gorski Cabin is a notable point of interest in the Commonwealth. A fortified camp erected by raiders to ambush trade caravans and travelers.",
+    "enemies": "Feral Ghouls (Wayne Gorski)",
+    "lore": "A modest timber cabin hiding a secret basement shelter beneath the floorboards, where paranoid survivalist Wayne Gorski assembled mini-nuke components.",
     "x": -63734.5,
     "y": 58183.4,
     "type": 3
@@ -1432,10 +1432,10 @@
   "151452": {
     "refr_fid": 151452,
     "name": "Lexington",
-    "category": "Settlement / Town",
-    "threat": "Low",
-    "enemies": "Settlers & Merchants",
-    "lore": "Lexington is a notable point of interest in the Commonwealth. An established community where wastelanders trade, farm, and rebuild society.",
+    "category": "Ruined Suburban Town",
+    "threat": "High",
+    "enemies": "Feral Ghouls & Power-Armored Raiders",
+    "lore": "A bombed-out commuter town anchored by the Corvega plant and Super Duper Mart, famously prowled by a Raider wielding a Fat Man on the elevated pedestrian skybridge.",
     "x": -33029.7,
     "y": 41006.2,
     "type": 1
@@ -1443,10 +1443,10 @@
   "151451": {
     "refr_fid": 151451,
     "name": "Hesters Consumer Robotics",
-    "category": "Urban Ruins / District",
+    "category": "Urban Ruins / Business District",
     "threat": "Moderate",
     "enemies": "Super Mutants & Raiders",
-    "lore": "Hesters Consumer Robotics is a notable point of interest in the Commonwealth. A bombed city block in downtown Boston where rubble chokes the streets and snipers perch overhead.",
+    "lore": "Hesters Consumer Robotics — A ruined city block lined with brick storefronts, offices, and rooftop sniper perches.",
     "x": 21672.8,
     "y": -29512.5,
     "type": 9
@@ -1465,10 +1465,10 @@
   "151445": {
     "refr_fid": 151445,
     "name": "Starlight Drive In",
-    "category": "Landmark / Point of Interest",
-    "threat": "Moderate",
-    "enemies": "Wasteland Creatures",
-    "lore": "Starlight Drive In is a notable point of interest in the Commonwealth. A notable location in the Commonwealth containing pre-war secrets and salvage.",
+    "category": "Drive-In Theater / Settlement",
+    "threat": "Low (Rad barrel hazard in puddle)",
+    "enemies": "Molerats (Before clearing)",
+    "lore": "An expansive concrete drive-in movie lot with a towering projection screen and central irradiated pool. One of the flattest, most versatile Minutemen settlements.",
     "x": -39208.8,
     "y": 57600.9,
     "type": 23
@@ -1489,8 +1489,8 @@
     "name": "Park Street Station",
     "category": "Rail / Subway Station",
     "threat": "Moderate",
-    "enemies": "Raiders or Ghouls",
-    "lore": "Park Street Station served as a key transit hub in Boston's public transportation network. Underground platforms offer sheltered travel across the ruins, but beware of ambushes in the dark.",
+    "enemies": "Raiders or Feral Ghouls",
+    "lore": "Park Street Station served as an MBTA transit hub beneath the streets of Boston. Dark ticket halls and rail tunnels hold salvage alongside subterranean ambushes.",
     "x": 14878.1,
     "y": -15941.3,
     "type": 6
@@ -1498,10 +1498,10 @@
   "123654": {
     "refr_fid": 123654,
     "name": "Swan's Pond",
-    "category": "Landmark / Point of Interest",
-    "threat": "Moderate",
-    "enemies": "Wasteland Creatures",
-    "lore": "Swan's Pond is a notable point of interest in the Commonwealth. A notable location in the Commonwealth containing pre-war secrets and salvage.",
+    "category": "Irradiated Park Pond",
+    "threat": "Extreme (Swan!)",
+    "enemies": "Swan (Super Mutant Behemoth)",
+    "lore": "The serene-looking swan boat lagoon in Boston Common—actually the resting lair of Edgar Swann, an ancient Super Mutant Behemoth draped in swan-boat armor.",
     "x": 11509.3,
     "y": -18008.1,
     "type": 47
@@ -1510,9 +1510,9 @@
     "refr_fid": 123653,
     "name": "Old Granary Burying Ground",
     "category": "Cemetery / Burial Ground",
-    "threat": "High",
+    "threat": "Moderate",
     "enemies": "Feral Ghouls",
-    "lore": "Old Granary Burying Ground is a notable point of interest in the Commonwealth. An ancient burial ground where graves have been disturbed by nuclear shockwaves.",
+    "lore": "Old Granary Burying Ground is a historic burial ground whose crumbling crypts and headstones are often disturbed by wandering ghouls.",
     "x": 15654.1,
     "y": -13778.3,
     "type": 30
@@ -1520,10 +1520,10 @@
   "120551": {
     "refr_fid": 120551,
     "name": "Trinity Plaza",
-    "category": "Chapel / Shrine",
-    "threat": "Low",
-    "enemies": "Religious Enclaves",
-    "lore": "Trinity Plaza is a notable point of interest in the Commonwealth. A quiet spiritual sanctuary or cult chapel amidst the wasteland.",
+    "category": "Church / Shrine",
+    "threat": "Moderate",
+    "enemies": "Feral Ghouls",
+    "lore": "Trinity Plaza — A weathered house of worship where pews lie splintered amidst silent crypts.",
     "x": 1342.8,
     "y": -22208.7,
     "type": 20
@@ -1619,10 +1619,10 @@
   "179038": {
     "refr_fid": 179038,
     "name": "Electrical Hobbyist's Club",
-    "category": "Natural Cave / Sinkhole",
-    "threat": "High",
-    "enemies": "Mirelurks / Radscorpions",
-    "lore": "Electrical Hobbyist's Club is a notable point of interest in the Commonwealth. A deep rock formation or subterranean cavern carved by blast waves and water erosion.",
+    "category": "Underground Workshop / Ruin",
+    "threat": "Moderate",
+    "enemies": "Protectrons, Radscorpions & Turrets",
+    "lore": "Beneath a collapsed residential cottage lies the basement hideout of a pre-war robotics and electronics club, complete with improvised Tesla arc defenses, workbenches, and vintage spare parts.",
     "x": -58187.3,
     "y": -53621.0,
     "type": 4
@@ -1641,10 +1641,10 @@
   "179050": {
     "refr_fid": 179050,
     "name": "Cutler Bend",
-    "category": "Stranded Shipwreck",
-    "threat": "Moderate",
-    "enemies": "Mirelurks & Raiders",
-    "lore": "Cutler Bend is a notable point of interest in the Commonwealth. A cargo vessel washed ashore by the devastating tsunami following the 2077 detonations.",
+    "category": "Marsh Wreckage / Swamp Crossing",
+    "threat": "High",
+    "enemies": "Mirelurks & Bloodbugs",
+    "lore": "A flooded bend along the western river lined with capsized barges and wooden boardwalks crawling with Mirelurks.",
     "x": -27473.9,
     "y": -74349.2,
     "type": 45
@@ -1652,10 +1652,10 @@
   "179073": {
     "refr_fid": 179073,
     "name": "Fallon's Department Store",
-    "category": "Urban Ruins / District",
+    "category": "Urban Ruins / Business District",
     "threat": "Moderate",
     "enemies": "Super Mutants & Raiders",
-    "lore": "Fallon's Department Store is a notable point of interest in the Commonwealth. A bombed city block in downtown Boston where rubble chokes the streets and snipers perch overhead.",
+    "lore": "Fallon's Department Store — A ruined city block lined with brick storefronts, offices, and rooftop sniper perches.",
     "x": -12726.9,
     "y": -61941.5,
     "type": 9
@@ -1685,10 +1685,10 @@
   "179152": {
     "refr_fid": 179152,
     "name": "Forest Grove Marsh",
-    "category": "Subway / Underground Tunnel",
-    "threat": "High",
+    "category": "Flooded Town / Swamp Ruins",
+    "threat": "Moderate",
     "enemies": "Feral Ghouls & Mirelurks",
-    "lore": "Forest Grove Marsh is a notable point of interest in the Commonwealth. A dark transit tunnel system beneath the city where irradiated runoff collects and ghouls gather.",
+    "lore": "A drowned suburban town south of Relay Tower 0BB-915 whose wooden roofs barely jut above the brackish water, hiding submerged interiors and feral ghouls.",
     "x": -60894.7,
     "y": -18509.5,
     "type": 10
@@ -1698,8 +1698,8 @@
     "name": "West Roxbury Station",
     "category": "Rail / Subway Station",
     "threat": "Moderate",
-    "enemies": "Raiders or Ghouls",
-    "lore": "West Roxbury Station served as a key transit hub in Boston's public transportation network. Underground platforms offer sheltered travel across the ruins, but beware of ambushes in the dark.",
+    "enemies": "Raiders or Feral Ghouls",
+    "lore": "West Roxbury Station served as an MBTA transit hub beneath the streets of Boston. Dark ticket halls and rail tunnels hold salvage alongside subterranean ambushes.",
     "x": -7894.2,
     "y": -63110.2,
     "type": 6
@@ -1740,10 +1740,10 @@
   "179226": {
     "refr_fid": 179226,
     "name": "Wreck of the FMS Northern Star",
-    "category": "Stranded Shipwreck",
-    "threat": "Moderate",
-    "enemies": "Mirelurks & Raiders",
-    "lore": "Wreck of the FMS Northern Star is a notable point of interest in the Commonwealth. A cargo vessel washed ashore by the devastating tsunami following the 2077 detonations.",
+    "category": "Stranded Cargo Shipwreck",
+    "threat": "High",
+    "enemies": "Norwegian Ghoul Raiders",
+    "lore": "A massive ocean freighter driven ashore in 2077 whose surviving Norwegian crew mutated into ghouls, still calling out plaintively in Norwegian to intruders boarding their hull.",
     "x": 60962.6,
     "y": -84373.2,
     "type": 45
@@ -1764,8 +1764,8 @@
     "name": "USAF Satellite Station Olivia",
     "category": "Rail / Subway Station",
     "threat": "Moderate",
-    "enemies": "Raiders or Ghouls",
-    "lore": "USAF Satellite Station Olivia served as a key transit hub in Boston's public transportation network. Underground platforms offer sheltered travel across the ruins, but beware of ambushes in the dark.",
+    "enemies": "Raiders or Feral Ghouls",
+    "lore": "USAF Satellite Station Olivia served as an MBTA transit hub beneath the streets of Boston. Dark ticket halls and rail tunnels hold salvage alongside subterranean ambushes.",
     "x": -41433.9,
     "y": 93037.6,
     "type": 62
@@ -1773,10 +1773,10 @@
   "179318": {
     "refr_fid": 179318,
     "name": "The Shamrock Taphouse",
-    "category": "Urban Ruins / District",
+    "category": "Historic Waterfront Pub",
     "threat": "Moderate",
-    "enemies": "Super Mutants & Raiders",
-    "lore": "The Shamrock Taphouse is a notable point of interest in the Commonwealth. A bombed city block in downtown Boston where rubble chokes the streets and snipers perch overhead.",
+    "enemies": "Raiders",
+    "lore": "An authentic Boston Irish tavern near the docks housing the quirky brewing Protectron 'Drinkin' Buddy' down in its basement fermentation cellar.",
     "x": 31491.1,
     "y": -17614.8,
     "type": 9
@@ -1784,10 +1784,10 @@
   "179340": {
     "refr_fid": 179340,
     "name": "The Gwinnett Restaurant",
-    "category": "Urban Ruins / District",
+    "category": "Waterfront Pub / Brewery Access",
     "threat": "Moderate",
-    "enemies": "Super Mutants & Raiders",
-    "lore": "The Gwinnett Restaurant is a notable point of interest in the Commonwealth. A bombed city block in downtown Boston where rubble chokes the streets and snipers perch overhead.",
+    "enemies": "Super Mutants / Mirelurks",
+    "lore": "A cozy South Boston taproom and patio restaurant connected directly to the adjacent Gwinnett Brewery production vats.",
     "x": 32818.8,
     "y": -45179.5,
     "type": 9
@@ -1795,10 +1795,10 @@
   "179352": {
     "refr_fid": 179352,
     "name": "D.B. Technical High School",
-    "category": "Landmark / Point of Interest",
-    "threat": "Moderate",
-    "enemies": "Wasteland Creatures",
-    "lore": "D.B. Technical High School is a notable point of interest in the Commonwealth. A notable location in the Commonwealth containing pre-war secrets and salvage.",
+    "category": "Technical School / Raider Arena",
+    "threat": "High",
+    "enemies": "Raiders (led by Bosco)",
+    "lore": "A sprawling South Boston vocational high school ruled by the deranged raider leader Bosco, who wears a bear mascot head while losing his mind to rabies after hoarding the school's hallways.",
     "x": 13417.6,
     "y": -30767.0,
     "type": 44
@@ -1817,10 +1817,10 @@
   "179431": {
     "refr_fid": 179431,
     "name": "NH&M Freight Depot",
-    "category": "Landmark / Point of Interest",
+    "category": "Freight Depot / Checkpoint",
     "threat": "Moderate",
-    "enemies": "Wasteland Creatures",
-    "lore": "NH&M Freight Depot is a notable point of interest in the Commonwealth. A notable location in the Commonwealth containing pre-war secrets and salvage.",
+    "enemies": "Feral Ghouls / Raiders",
+    "lore": "NH&M Freight Depot — A pre-war logistics yard, rail depot, or emergency checkpoint.",
     "x": -6426.7,
     "y": -39689.5,
     "type": 61
@@ -1830,8 +1830,8 @@
     "name": "S. Boston Military Checkpoint",
     "category": "Military Installation / Fort",
     "threat": "High",
-    "enemies": "Gunners & Sentry Bots",
-    "lore": "S. Boston Military Checkpoint is a notable point of interest in the Commonwealth. A fortified military installation or radar outpost constructed by the US Armed Forces before the war.",
+    "enemies": "Gunners / Super Mutants / Robots",
+    "lore": "S. Boston Military Checkpoint — A fortified pre-war U.S. military outpost or checkpoint.",
     "x": 14510.5,
     "y": -46451.5,
     "type": 7
@@ -1861,10 +1861,10 @@
   "180161": {
     "refr_fid": 180161,
     "name": "Super Duper Mart",
-    "category": "Residential / Neighborhood",
-    "threat": "Low",
-    "enemies": "Raiders & Insects",
-    "lore": "Super Duper Mart is a notable point of interest in the Commonwealth. The remnants of a pre-war suburban neighborhood or residential apartment block.",
+    "category": "Urban Building / Commercial Block",
+    "threat": "Moderate",
+    "enemies": "Raiders & Ghouls",
+    "lore": "Super Duper Mart — A weathered Boston commercial building or urban brownstone with scavengeable rooms.",
     "x": -34491.4,
     "y": 43176.0,
     "type": 11
@@ -1875,7 +1875,7 @@
     "category": "Harbor / Coastal",
     "threat": "Moderate",
     "enemies": "Mirelurks",
-    "lore": "Gibson Point Pier borders the waters of Massachusetts Bay. Be vigilant for submerged egg clutches and adult Mirelurks burrowed in the mudflats along the waterline.",
+    "lore": "Gibson Point Pier borders the waters of Massachusetts Bay. Watch the shoreline mudflats for concealed Mirelurk clutches.",
     "x": 65372.8,
     "y": 41444.5,
     "type": 38
@@ -1883,10 +1883,10 @@
   "180175": {
     "refr_fid": 180175,
     "name": "West Everett Estates",
-    "category": "Subway / Underground Tunnel",
+    "category": "Ruined Suburb / Super Mutant Camp",
     "threat": "High",
-    "enemies": "Feral Ghouls & Mirelurks",
-    "lore": "West Everett Estates is a notable point of interest in the Commonwealth. A dark transit tunnel system beneath the city where irradiated runoff collects and ghouls gather.",
+    "enemies": "Super Mutants",
+    "lore": "A fortified cul-de-sac of suburban homes turned into an armored Super Mutant stronghold under Hammer. Holotapes scattered around the neighborhood tell the heartbreaking story of the Tourtellotte family's survival after the bombs fell.",
     "x": 13591.4,
     "y": 38601.0,
     "type": 10
@@ -1897,7 +1897,7 @@
     "category": "Harbor / Coastal",
     "threat": "Moderate",
     "enemies": "Mirelurks",
-    "lore": "Reeb Marina borders the waters of Massachusetts Bay. Be vigilant for submerged egg clutches and adult Mirelurks burrowed in the mudflats along the waterline.",
+    "lore": "Reeb Marina borders the waters of Massachusetts Bay. Watch the shoreline mudflats for concealed Mirelurk clutches.",
     "x": 58176.0,
     "y": 37760.0,
     "type": 38
@@ -1916,10 +1916,10 @@
   "180222": {
     "refr_fid": 180222,
     "name": "Taffington Boathouse",
-    "category": "Urban Ruins / District",
-    "threat": "Moderate",
-    "enemies": "Super Mutants & Raiders",
-    "lore": "Taffington Boathouse is a notable point of interest in the Commonwealth. A bombed city block in downtown Boston where rubble chokes the streets and snipers perch overhead.",
+    "category": "Lakeside Boathouse / Settlement",
+    "threat": "Low to Moderate",
+    "enemies": "Bloodbugs (Before clearing)",
+    "lore": "A storm-weathered boathouse and rustic waterside dwelling perched along the Mystic River. Claiming its workshop yields direct water access for purifying plants after clearing out the giant Bloodbug infestation.",
     "x": 6617.5,
     "y": 46030.3,
     "type": 9
@@ -1949,10 +1949,10 @@
   "180360": {
     "refr_fid": 180360,
     "name": "Vault 75",
-    "category": "Vault Facility",
-    "threat": "Moderate",
-    "enemies": "Security Robots",
-    "lore": "Vault 75 is a notable point of interest in the Commonwealth. A secured underground bunker complex built by Vault-Tec.",
+    "category": "Vault-Tec Combat Experiment",
+    "threat": "High",
+    "enemies": "Gunners",
+    "lore": "Built underneath Malden Middle School to harvest athletic 'superior genes' from schoolchildren through ruthless training simulations. Now heavily garrisoned by Gunner mercenaries.",
     "x": 18994.8,
     "y": 61599.4,
     "type": 15
@@ -1960,10 +1960,10 @@
   "180437": {
     "refr_fid": 180437,
     "name": "Slocum's Joe Corporate HQ",
-    "category": "Residential / Neighborhood",
-    "threat": "Low",
-    "enemies": "Raiders & Insects",
-    "lore": "Slocum's Joe Corporate HQ is a notable point of interest in the Commonwealth. The remnants of a pre-war suburban neighborhood or residential apartment block.",
+    "category": "Urban Building / Commercial Block",
+    "threat": "Moderate",
+    "enemies": "Raiders & Ghouls",
+    "lore": "Slocum's Joe Corporate HQ — A weathered Boston commercial building or urban brownstone with scavengeable rooms.",
     "x": 17285.4,
     "y": 58287.3,
     "type": 11
@@ -1983,9 +1983,9 @@
     "refr_fid": 180495,
     "name": "Wildwood Cemetery",
     "category": "Cemetery / Burial Ground",
-    "threat": "High",
+    "threat": "Moderate",
     "enemies": "Feral Ghouls",
-    "lore": "Wildwood Cemetery is a notable point of interest in the Commonwealth. An ancient burial ground where graves have been disturbed by nuclear shockwaves.",
+    "lore": "Wildwood Cemetery is a historic burial ground whose crumbling crypts and headstones are often disturbed by wandering ghouls.",
     "x": -11694.4,
     "y": 67820.0,
     "type": 30
@@ -1995,8 +1995,8 @@
     "name": "Medford Memorial Hospital",
     "category": "Healthcare / Hospital",
     "threat": "High",
-    "enemies": "Super Mutants / Ghouls",
-    "lore": "Medford Memorial Hospital provided emergency medical services before the war. The triage wards frequently contain valuable medical supplies such as Stimpaks, RadAway, and surgical steel.",
+    "enemies": "Super Mutants / Gunners / Ghouls",
+    "lore": "Medford Memorial Hospital provided pre-war emergency medical care. Its triage wards and pharmacies still hold Stimpaks, RadAway, and surgical salvage.",
     "x": 11072.0,
     "y": 59584.0,
     "type": 31
@@ -2004,10 +2004,10 @@
   "180592": {
     "refr_fid": 180592,
     "name": "Skylanes Flight 1981",
-    "category": "Police Station",
+    "category": "Airliner Crash Site",
     "threat": "Moderate",
-    "enemies": "Raiders / Ghouls",
-    "lore": "Skylanes Flight 1981 is a notable point of interest in the Commonwealth. A local precinct station equipped with holding cells and an evidence armory.",
+    "enemies": "Super Mutants / Radscorpions",
+    "lore": "The torn fuselage of a pre-war commercial airliner strewn across a northern hillside. Beneath the fractured cockpit lies an illicit smuggling compartment packed with weapons, pre-war cash, and chems.",
     "x": -5564.8,
     "y": 78981.0,
     "type": 16
@@ -2028,8 +2028,8 @@
     "name": "Rook Family House",
     "category": "Residential Area",
     "threat": "Low to Moderate",
-    "enemies": "Insects / Raiders",
-    "lore": "Rook Family House provides a glimpse into the daily lives of Boston citizens right before the bombs fell in 2077. Dressers and wall safes often hold pre-war cash and valuables.",
+    "enemies": "Insects / Raiders / Ghouls",
+    "lore": "Rook Family House offers a quiet snapshot of pre-war Boston domestic life right before the bombs fell in 2077, with dressers and safes often left intact.",
     "x": 94874.0,
     "y": 86668.9,
     "type": 10
@@ -2037,10 +2037,10 @@
   "181692": {
     "refr_fid": 181692,
     "name": "Scrap Palace",
-    "category": "Landmark / Point of Interest",
+    "category": "Salvage Yard / Auto Wreckers",
     "threat": "Moderate",
-    "enemies": "Wasteland Creatures",
-    "lore": "Scrap Palace is a notable point of interest in the Commonwealth. A notable location in the Commonwealth containing pre-war secrets and salvage.",
+    "enemies": "Super Mutants / Mole Rats",
+    "lore": "Scrap Palace — A sprawling junkyard stacked with rusted cars, scrap steel, and pre-war mechanical parts.",
     "x": -44192.8,
     "y": -74941.4,
     "type": 36
@@ -2048,10 +2048,10 @@
   "181693": {
     "refr_fid": 181693,
     "name": "Rocky Narrows Park",
-    "category": "Airfield / Hangar",
-    "threat": "High",
-    "enemies": "Military Forces",
-    "lore": "Rocky Narrows Park is a notable point of interest in the Commonwealth. An airfield containing wreckage of pre-war passenger jets and downed Vertibirds.",
+    "category": "Park / Public Grounds",
+    "threat": "Moderate",
+    "enemies": "Super Mutants & Local Fauna",
+    "lore": "Rocky Narrows Park is a pre-war public park and green space amidst the ruined neighborhoods of Greater Boston.",
     "x": -55195.8,
     "y": 26826.6,
     "type": 18
@@ -2059,10 +2059,10 @@
   "181744": {
     "refr_fid": 181744,
     "name": "Robotics Pioneer Park",
-    "category": "Landmark / Point of Interest",
+    "category": "Park / Public Grounds",
     "threat": "Moderate",
-    "enemies": "Wasteland Creatures",
-    "lore": "Robotics Pioneer Park is a notable point of interest in the Commonwealth. A notable location in the Commonwealth containing pre-war secrets and salvage.",
+    "enemies": "Super Mutants & Local Fauna",
+    "lore": "Robotics Pioneer Park is a pre-war public park and green space amidst the ruined neighborhoods of Greater Boston.",
     "x": -49668.0,
     "y": -68420.5,
     "type": 28
@@ -2081,10 +2081,10 @@
   "181836": {
     "refr_fid": 181836,
     "name": "Quincy Quarries",
-    "category": "Landmark / Point of Interest",
-    "threat": "Moderate",
-    "enemies": "Wasteland Creatures",
-    "lore": "Quincy Quarries is a notable point of interest in the Commonwealth. A notable location in the Commonwealth containing pre-war secrets and salvage.",
+    "category": "Raider Quarry & Vault 88 Portal",
+    "threat": "High",
+    "enemies": "Raiders",
+    "lore": "A deep rocky limestone quarry southeast of Quincy filled with Raider shacks. An excavated railway tunnel at the bottom leads straight into Vault 88.",
     "x": 14544.5,
     "y": -81255.9,
     "type": 40
@@ -2092,10 +2092,10 @@
   "181837": {
     "refr_fid": 181837,
     "name": "Boston Police Rationing Site",
-    "category": "Landmark / Point of Interest",
-    "threat": "Moderate",
-    "enemies": "Wasteland Creatures",
-    "lore": "Boston Police Rationing Site is a notable point of interest in the Commonwealth. A notable location in the Commonwealth containing pre-war secrets and salvage.",
+    "category": "Quarantine Relief Checkpoint",
+    "threat": "High",
+    "enemies": "Feral Ghouls & Radroaches",
+    "lore": "A pre-war martial-law food distribution yard lined with military trailers and barricades where desperate Boston residents once queued for emergency rations.",
     "x": -16594.6,
     "y": -39282.5,
     "type": 61
@@ -2106,7 +2106,7 @@
     "category": "Harbor / Coastal",
     "threat": "Moderate",
     "enemies": "Mirelurks",
-    "lore": "Coast Guard Pier borders the waters of Massachusetts Bay. Be vigilant for submerged egg clutches and adult Mirelurks burrowed in the mudflats along the waterline.",
+    "lore": "Coast Guard Pier borders the waters of Massachusetts Bay. Watch the shoreline mudflats for concealed Mirelurk clutches.",
     "x": -33693.2,
     "y": -51814.7,
     "type": 7
@@ -2117,7 +2117,7 @@
     "category": "Harbor / Coastal",
     "threat": "Moderate",
     "enemies": "Mirelurks",
-    "lore": "Egret Tours Marina borders the waters of Massachusetts Bay. Be vigilant for submerged egg clutches and adult Mirelurks burrowed in the mudflats along the waterline.",
+    "lore": "Egret Tours Marina borders the waters of Massachusetts Bay. Watch the shoreline mudflats for concealed Mirelurk clutches.",
     "x": -31166.3,
     "y": -62889.0,
     "type": 38
@@ -2125,10 +2125,10 @@
   "181987": {
     "refr_fid": 181987,
     "name": "Westing Estate",
-    "category": "Landmark / Point of Interest",
+    "category": "Reservoir / Marsh / Lake",
     "threat": "Moderate",
-    "enemies": "Wasteland Creatures",
-    "lore": "Westing Estate is a notable point of interest in the Commonwealth. A notable location in the Commonwealth containing pre-war secrets and salvage.",
+    "enemies": "Mirelurks & Bloodbugs",
+    "lore": "Westing Estate — An inland pond, marsh, or municipal reservoir frequented by amphibious wasteland wildlife.",
     "x": -47263.3,
     "y": -43526.1,
     "type": 39
@@ -2158,10 +2158,10 @@
   "182046": {
     "refr_fid": 182046,
     "name": "Hardware Town",
-    "category": "Subway / Underground Tunnel",
-    "threat": "High",
-    "enemies": "Feral Ghouls & Mirelurks",
-    "lore": "Hardware Town is a notable point of interest in the Commonwealth. A dark transit tunnel system beneath the city where irradiated runoff collects and ghouls gather.",
+    "category": "Hardware Store / Raider Ambush",
+    "threat": "Moderate",
+    "enemies": "Raiders",
+    "lore": "A pre-war home-improvement store near Diamond City where raiders lure unsuspecting travelers indoors with false cries for help. Famous for storing cans of green paint needed for Diamond City's wall.",
     "x": -23475.6,
     "y": -33961.0,
     "type": 10
@@ -2180,10 +2180,10 @@
   "182062": {
     "refr_fid": 182062,
     "name": "HalluciGen, Inc.",
-    "category": "Urban Ruins / District",
+    "category": "Urban Ruins / Business District",
     "threat": "Moderate",
     "enemies": "Super Mutants & Raiders",
-    "lore": "HalluciGen, Inc. is a notable point of interest in the Commonwealth. A bombed city block in downtown Boston where rubble chokes the streets and snipers perch overhead.",
+    "lore": "HalluciGen, Inc. — A ruined city block lined with brick storefronts, offices, and rooftop sniper perches.",
     "x": 6103.6,
     "y": -13656.5,
     "type": 9
@@ -2191,10 +2191,10 @@
   "182063": {
     "refr_fid": 182063,
     "name": "Jalbert Brothers Disposal",
-    "category": "Landmark / Point of Interest",
+    "category": "Salvage Yard / Auto Wreckers",
     "threat": "Moderate",
-    "enemies": "Wasteland Creatures",
-    "lore": "Jalbert Brothers Disposal is a notable point of interest in the Commonwealth. A notable location in the Commonwealth containing pre-war secrets and salvage.",
+    "enemies": "Super Mutants / Mole Rats",
+    "lore": "Jalbert Brothers Disposal — A sprawling junkyard stacked with rusted cars, scrap steel, and pre-war mechanical parts.",
     "x": -46588.0,
     "y": 25835.7,
     "type": 36
@@ -2204,8 +2204,8 @@
     "name": "WRVR Broadcast Station",
     "category": "Rail / Subway Station",
     "threat": "Moderate",
-    "enemies": "Raiders or Ghouls",
-    "lore": "WRVR Broadcast Station served as a key transit hub in Boston's public transportation network. Underground platforms offer sheltered travel across the ruins, but beware of ambushes in the dark.",
+    "enemies": "Raiders or Feral Ghouls",
+    "lore": "WRVR Broadcast Station served as an MBTA transit hub beneath the streets of Boston. Dark ticket halls and rail tunnels hold salvage alongside subterranean ambushes.",
     "x": -39728.0,
     "y": -56840.0,
     "type": 42
@@ -2213,10 +2213,10 @@
   "182144": {
     "refr_fid": 182144,
     "name": "Lake Cochituate",
-    "category": "Landmark / Point of Interest",
+    "category": "Pond / Reservoir / Marsh",
     "threat": "Moderate",
-    "enemies": "Wasteland Creatures",
-    "lore": "Lake Cochituate is a notable point of interest in the Commonwealth. A notable location in the Commonwealth containing pre-war secrets and salvage.",
+    "enemies": "Mirelurks & Bloodbugs",
+    "lore": "Lake Cochituate is an inland body of water surrounded by reed banks and half-sunken pre-war debris.",
     "x": -78974.2,
     "y": -44483.9,
     "type": 39
@@ -2224,10 +2224,10 @@
   "182274": {
     "refr_fid": 182274,
     "name": "Mass Pike Interchange",
-    "category": "Elevated Highway Outpost",
-    "threat": "High",
-    "enemies": "Gunners",
-    "lore": "A tactical military outpost built upon the elevated highway overpass accessible via an industrial ground lift. Gunners garrison the overpass with missile launchers, sniper perches, and Power Armor suits.",
+    "category": "Elevated Highway / Gunner Bastion",
+    "threat": "Extreme",
+    "enemies": "Gunners & Assaultrons",
+    "lore": "A towering elevated freeway intersection crowned by a fortified Gunner camp with Power Armor commanders, heavy turrets, and sweeping sniper sightlines.",
     "x": -69224.6,
     "y": -34810.9,
     "type": 24
@@ -2235,10 +2235,10 @@
   "182288": {
     "refr_fid": 182288,
     "name": "University Point",
-    "category": "Landmark / Point of Interest",
-    "threat": "Moderate",
-    "enemies": "Wasteland Creatures",
-    "lore": "University Point is a notable point of interest in the Commonwealth. A notable location in the Commonwealth containing pre-war secrets and salvage.",
+    "category": "Destroyed Settlement / Synth Ruins",
+    "threat": "High",
+    "enemies": "Synths",
+    "lore": "Once a thriving trading town built in pre-war university halls, wiped out completely by Institute Synths seeking lost reactor research data. The Credit Union basement hides the Mayor's secret laser vault.",
     "x": 23471.9,
     "y": -57168.0,
     "type": 44
@@ -2246,10 +2246,10 @@
   "182305": {
     "refr_fid": 182305,
     "name": "Natick Banks",
-    "category": "Subway / Underground Tunnel",
-    "threat": "High",
-    "enemies": "Feral Ghouls & Mirelurks",
-    "lore": "Natick Banks is a notable point of interest in the Commonwealth. A dark transit tunnel system beneath the city where irradiated runoff collects and ghouls gather.",
+    "category": "Urban Business / District",
+    "threat": "Moderate",
+    "enemies": "Raiders / Super Mutants / Ghouls",
+    "lore": "Natick Banks is a pre-war Boston commercial storefront whose ruined interior preserves traces of 2077 city life alongside lootable counters and safes.",
     "x": -86800.0,
     "y": -47056.0,
     "type": 10
@@ -2257,10 +2257,10 @@
   "182327": {
     "refr_fid": 182327,
     "name": "Neponset Park",
-    "category": "Landmark / Point of Interest",
+    "category": "Park / Public Grounds",
     "threat": "Moderate",
-    "enemies": "Wasteland Creatures",
-    "lore": "Neponset Park is a notable point of interest in the Commonwealth. A notable location in the Commonwealth containing pre-war secrets and salvage.",
+    "enemies": "Super Mutants & Local Fauna",
+    "lore": "Neponset Park is a pre-war public park and green space amidst the ruined neighborhoods of Greater Boston.",
     "x": 21658.4,
     "y": -72891.2,
     "type": 39
@@ -2301,10 +2301,10 @@
   "182601": {
     "refr_fid": 182601,
     "name": "Fens Street Sewer",
-    "category": "Hospital / Medical Clinic",
+    "category": "Sewer / Drainage System",
     "threat": "High",
-    "enemies": "Super Mutants & Ghouls",
-    "lore": "Fens Street Sewer is a notable point of interest in the Commonwealth. A healthcare facility containing pre-war medical supplies, chems, and research records.",
+    "enemies": "Mirelurks & Feral Ghouls",
+    "lore": "Fens Street Sewer — Dark underground storm drains and maintenance catwalks beneath Boston.",
     "x": -19309.4,
     "y": -26817.5,
     "type": 14
@@ -2312,10 +2312,10 @@
   "181601": {
     "refr_fid": 181601,
     "name": "Malden Center",
-    "category": "Historic Monument",
-    "threat": "Low",
-    "enemies": "Travelers",
-    "lore": "Malden Center is a notable point of interest in the Commonwealth. A preserved historical monument from the Revolutionary War or Boston's colonial heritage.",
+    "category": "Metro / Subway Station",
+    "threat": "High",
+    "enemies": "Feral Ghouls & Raiders",
+    "lore": "Malden Center — An underground MBTA transit station whose platforms and service tunnels shelter salvage and ambushers.",
     "x": 14824.6,
     "y": 58814.3,
     "type": 6
@@ -2323,10 +2323,10 @@
   "181460": {
     "refr_fid": 181460,
     "name": "Rotten Landfill",
-    "category": "Landmark / Point of Interest",
+    "category": "Salvage Yard / Auto Wreckers",
     "threat": "Moderate",
-    "enemies": "Wasteland Creatures",
-    "lore": "Rotten Landfill is a notable point of interest in the Commonwealth. A notable location in the Commonwealth containing pre-war secrets and salvage.",
+    "enemies": "Super Mutants / Mole Rats",
+    "lore": "Rotten Landfill — A sprawling junkyard stacked with rusted cars, scrap steel, and pre-war mechanical parts.",
     "x": -22614.1,
     "y": 62543.7,
     "type": 36
@@ -2334,10 +2334,10 @@
   "181385": {
     "refr_fid": 181385,
     "name": "Breakheart Banks",
-    "category": "Farm / Plantation",
-    "threat": "Low",
-    "enemies": "Farmers",
-    "lore": "Breakheart Banks is a notable point of interest in the Commonwealth. Agricultural fields where tato, mutfruit, and corn are cultivated to sustain Commonwealth survivors.",
+    "category": "Urban Business / District",
+    "threat": "Moderate",
+    "enemies": "Raiders / Super Mutants / Ghouls",
+    "lore": "Breakheart Banks is a pre-war Boston commercial storefront whose ruined interior preserves traces of 2077 city life alongside lootable counters and safes.",
     "x": 36038.0,
     "y": 77691.5,
     "type": 26
@@ -2347,8 +2347,8 @@
     "name": "Milton General Hospital",
     "category": "Healthcare / Hospital",
     "threat": "High",
-    "enemies": "Super Mutants / Ghouls",
-    "lore": "Milton General Hospital provided emergency medical services before the war. The triage wards frequently contain valuable medical supplies such as Stimpaks, RadAway, and surgical steel.",
+    "enemies": "Super Mutants / Gunners / Ghouls",
+    "lore": "Milton General Hospital provided pre-war emergency medical care. Its triage wards and pharmacies still hold Stimpaks, RadAway, and surgical salvage.",
     "x": -7838.5,
     "y": -58291.7,
     "type": 31
@@ -2356,10 +2356,10 @@
   "180911": {
     "refr_fid": 180911,
     "name": "Lynn Woods",
-    "category": "Harbor / Shipwreck",
+    "category": "Ruins / Encampment",
     "threat": "Moderate",
-    "enemies": "Mirelurks & Scavengers",
-    "lore": "Lynn Woods is a notable point of interest in the Commonwealth. A coastal marine area on Massachusetts Bay with grounded cargo vessels and rusted piers.",
+    "enemies": "Raiders / Local Fauna",
+    "lore": "Lynn Woods — A strategic wasteland crossing or ruined complex claimed by local factions.",
     "x": 42547.7,
     "y": 90805.9,
     "type": 13
@@ -2367,10 +2367,10 @@
   "180846": {
     "refr_fid": 180846,
     "name": "Kingsport Lighthouse",
-    "category": "Landmark / Point of Interest",
-    "threat": "Moderate",
-    "enemies": "Wasteland Creatures",
-    "lore": "Kingsport Lighthouse is a notable point of interest in the Commonwealth. A notable location in the Commonwealth containing pre-war secrets and salvage.",
+    "category": "Coastal Lighthouse / Settlement",
+    "threat": "Moderate to High",
+    "enemies": "Children of Atom (Before clearing)",
+    "lore": "A historic coastal beacon towering above the Atlantic surf, complete with a boathouse, pier, and Keeper's cottage. Seized by Children of Atom zealots worshipping the Glowing One trapped in the lantern room.",
     "x": 89557.9,
     "y": 59967.4,
     "type": 38
@@ -2389,10 +2389,10 @@
   "180699": {
     "refr_fid": 180699,
     "name": "Hub City Auto Wreckers",
-    "category": "Landmark / Point of Interest",
+    "category": "Salvage Yard / Auto Wreckers",
     "threat": "Moderate",
-    "enemies": "Wasteland Creatures",
-    "lore": "Hub City Auto Wreckers is a notable point of interest in the Commonwealth. A notable location in the Commonwealth containing pre-war secrets and salvage.",
+    "enemies": "Super Mutants / Mole Rats",
+    "lore": "Hub City Auto Wreckers — A sprawling junkyard stacked with rusted cars, scrap steel, and pre-war mechanical parts.",
     "x": 61514.5,
     "y": 57117.3,
     "type": 36
@@ -2411,10 +2411,10 @@
   "178831": {
     "refr_fid": 178831,
     "name": "The Slog",
-    "category": "Farm / Plantation",
+    "category": "Farm / Agricultural Settlement",
     "threat": "Low",
     "enemies": "Farmers",
-    "lore": "The Slog is a notable point of interest in the Commonwealth. Agricultural fields where tato, mutfruit, and corn are cultivated to sustain Commonwealth survivors.",
+    "lore": "The Slog — Cultivated soil where settlers grow mutfruit, tatos, and corn.",
     "x": 52512.5,
     "y": 70576.6,
     "type": 26
@@ -2422,10 +2422,10 @@
   "178828": {
     "refr_fid": 178828,
     "name": "Croup Manor",
-    "category": "Subway / Underground Tunnel",
-    "threat": "High",
-    "enemies": "Feral Ghouls & Mirelurks",
-    "lore": "Croup Manor is a notable point of interest in the Commonwealth. A dark transit tunnel system beneath the city where irradiated runoff collects and ghouls gather.",
+    "category": "Coastal Estate / Settlement",
+    "threat": "Moderate",
+    "enemies": "Feral Ghouls (Before clearing)",
+    "lore": "An opulent pre-war cliffside mansion overlooking Nahant Bay. Terminal logs inside chronicle the tragic demise of the Croup family after one member succumbed to ghoulification and locked his relatives in the basement.",
     "x": 91189.4,
     "y": 37248.3,
     "type": 10
@@ -2435,8 +2435,8 @@
     "name": "Revere Beach Station",
     "category": "Rail / Subway Station",
     "threat": "Moderate",
-    "enemies": "Raiders or Ghouls",
-    "lore": "Revere Beach Station served as a key transit hub in Boston's public transportation network. Underground platforms offer sheltered travel across the ruins, but beware of ambushes in the dark.",
+    "enemies": "Raiders or Feral Ghouls",
+    "lore": "Revere Beach Station served as an MBTA transit hub beneath the streets of Boston. Dark ticket halls and rail tunnels hold salvage alongside subterranean ambushes.",
     "x": 57612.6,
     "y": 29377.8,
     "type": 6
@@ -2444,10 +2444,10 @@
   "178763": {
     "refr_fid": 178763,
     "name": "Poseiden Energy Turbine #18-F",
-    "category": "Industrial Complex",
-    "threat": "High",
-    "enemies": "Super Mutants",
-    "lore": "Poseiden Energy Turbine #18-F is a notable point of interest in the Commonwealth. A heavy industrial production facility featuring smokestacks and warehouse bays.",
+    "category": "Power Substation / Turbine Hall",
+    "threat": "Moderate to High",
+    "enemies": "Feral Ghouls & Mirelurks",
+    "lore": "A pre-war hydroelectric substation along the northern waterways whose elevated catwalks house operational switches, turbines, and repair lockers.",
     "x": 10177.8,
     "y": 30224.1,
     "type": 33
@@ -2466,10 +2466,10 @@
   "178734": {
     "refr_fid": 178734,
     "name": "Mass Gravel & Sand",
-    "category": "Landmark / Point of Interest",
-    "threat": "Moderate",
-    "enemies": "Wasteland Creatures",
-    "lore": "Mass Gravel & Sand is a notable point of interest in the Commonwealth. A notable location in the Commonwealth containing pre-war secrets and salvage.",
+    "category": "Stone Quarry / Excavation",
+    "threat": "High",
+    "enemies": "Raiders / Mirelurks",
+    "lore": "Mass Gravel & Sand — A terraced rock quarry carved deep into the bedrock.",
     "x": -19939.3,
     "y": 26626.4,
     "type": 40
@@ -2477,10 +2477,10 @@
   "178678": {
     "refr_fid": 178678,
     "name": "Wattz Consumer Electronics",
-    "category": "Urban Ruins / District",
+    "category": "Urban Ruins / Business District",
     "threat": "Moderate",
     "enemies": "Super Mutants & Raiders",
-    "lore": "Wattz Consumer Electronics is a notable point of interest in the Commonwealth. A bombed city block in downtown Boston where rubble chokes the streets and snipers perch overhead.",
+    "lore": "Wattz Consumer Electronics — A ruined city block lined with brick storefronts, offices, and rooftop sniper perches.",
     "x": -6048.0,
     "y": 22912.0,
     "type": 9
@@ -2488,10 +2488,10 @@
   "178654": {
     "refr_fid": 178654,
     "name": "Shaw High School",
-    "category": "Landmark / Point of Interest",
-    "threat": "Moderate",
-    "enemies": "Wasteland Creatures",
-    "lore": "Shaw High School is a notable point of interest in the Commonwealth. A notable location in the Commonwealth containing pre-war secrets and salvage.",
+    "category": "High School / Super Mutant Fort",
+    "threat": "High",
+    "enemies": "Super Mutants",
+    "lore": "A pre-war high school southwest of Diamond City fortified by Super Mutants. Before the war, students and teachers traded Mentats inside an illicit locker-room drug ring.",
     "x": -3432.2,
     "y": -62774.6,
     "type": 44
@@ -2510,10 +2510,10 @@
   "178537": {
     "refr_fid": 178537,
     "name": "Federal Ration Stockpile",
-    "category": "Landmark / Point of Interest",
-    "threat": "Moderate",
-    "enemies": "Wasteland Creatures",
-    "lore": "Federal Ration Stockpile is a notable point of interest in the Commonwealth. A notable location in the Commonwealth containing pre-war secrets and salvage.",
+    "category": "Subterranean Bunker / Raider Stronghold",
+    "threat": "High",
+    "enemies": "Raiders (led by Red Tourette)",
+    "lore": "A massive pre-war federal food reserve accessed through Lonely Chapel or a wooded loading yard. Red Tourette's raider gang hoards canned goods here while feuding over her kidnapped sister Lily.",
     "x": -83879.1,
     "y": 23204.1,
     "type": 52
@@ -2521,10 +2521,10 @@
   "178535": {
     "refr_fid": 178535,
     "name": "Liberitalia",
-    "category": "Landmark / Point of Interest",
-    "threat": "Moderate",
-    "enemies": "Wasteland Creatures",
-    "lore": "Liberitalia is a notable point of interest in the Commonwealth. A notable location in the Commonwealth containing pre-war secrets and salvage.",
+    "category": "Floating Flotilla",
+    "threat": "High",
+    "enemies": "Raiders",
+    "lore": "Liberitalia — A sprawling shantytown lashed together atop half-sunken ship hulls.",
     "x": 79545.0,
     "y": 17805.0,
     "type": 55
@@ -2554,10 +2554,10 @@
   "178319": {
     "refr_fid": 178319,
     "name": "East Boston Preparatory School",
-    "category": "Prep School / Raider Fort",
+    "category": "Prep School / Raider Camp",
     "threat": "Moderate",
-    "enemies": "Raiders (Judge and crew)",
-    "lore": "A prestigious pre-war private school where students were groomed for Ivy League admission. Now fortified by raiders who have rigged classrooms with tripwires and holding cells.",
+    "enemies": "Raiders",
+    "lore": "An urban preparatory academy fortified by raiders overlooking East Boston. Terminal logs reveal how pre-war students tampered with academic grades and military recruitment quotas.",
     "x": 45883.0,
     "y": 12726.0,
     "type": 44
@@ -2565,10 +2565,10 @@
   "178313": {
     "refr_fid": 178313,
     "name": "Graygarden",
-    "category": "Farm / Plantation",
+    "category": "Farm / Agricultural Settlement",
     "threat": "Low",
     "enemies": "Farmers",
-    "lore": "Graygarden is a notable point of interest in the Commonwealth. Agricultural fields where tato, mutfruit, and corn are cultivated to sustain Commonwealth survivors.",
+    "lore": "Graygarden — Cultivated soil where settlers grow mutfruit, tatos, and corn.",
     "x": -47985.4,
     "y": 18472.8,
     "type": 26
@@ -2598,10 +2598,10 @@
   "178283": {
     "refr_fid": 178283,
     "name": "Old Gullet Sinkhole",
-    "category": "Landmark / Point of Interest",
-    "threat": "Moderate",
-    "enemies": "Wasteland Creatures",
-    "lore": "Old Gullet Sinkhole is a notable point of interest in the Commonwealth. A notable location in the Commonwealth containing pre-war secrets and salvage.",
+    "category": "Flooded Sinkhole / Subterranean Cavern",
+    "threat": "Very High (Deathclaw)",
+    "enemies": "Deathclaw & Radroaches",
+    "lore": "A massive collapsed earth pit near Medford that plunges into a subterranean river tunnel—home to a territorial Deathclaw lurking beside submerged loot.",
     "x": 21780.9,
     "y": 68194.2,
     "type": 39
@@ -2642,10 +2642,10 @@
   "178124": {
     "refr_fid": 178124,
     "name": "The Institute",
-    "category": "Landmark / Point of Interest",
-    "threat": "Moderate",
-    "enemies": "Wasteland Creatures",
-    "lore": "The Institute is a notable point of interest in the Commonwealth. A notable location in the Commonwealth containing pre-war secrets and salvage.",
+    "category": "Subterranean Scientific Enclave",
+    "threat": "Variable (Story Faction)",
+    "enemies": "Synth Troopers & Scientists",
+    "lore": "Hidden deep beneath the ruins of the Commonwealth Institute of Technology, this gleaming underground utopia represents pre-war science isolated from the surface wasteland.",
     "x": -16775.3,
     "y": 1159.7,
     "type": 34
@@ -2653,10 +2653,10 @@
   "178122": {
     "refr_fid": 178122,
     "name": "Fraternal Post 115",
-    "category": "Industrial / Manufacturing",
-    "threat": "High",
-    "enemies": "Raiders & Security Robots",
-    "lore": "Fraternal Post 115 is a notable point of interest in the Commonwealth. A pre-war factory packed with heavy machinery, hazardous chemicals, and valuable industrial scrap.",
+    "category": "Historic / Civic Landmark",
+    "threat": "Moderate",
+    "enemies": "Super Mutants / Raiders",
+    "lore": "Fraternal Post 115 — A pre-war civic hall or historic Boston landmark bearing colonial heritage.",
     "x": -26528.0,
     "y": 3104.0,
     "type": 5
@@ -2664,10 +2664,10 @@
   "173243": {
     "refr_fid": 173243,
     "name": "Suffolk County Charter School",
-    "category": "Landmark / Point of Interest",
-    "threat": "Moderate",
-    "enemies": "Wasteland Creatures",
-    "lore": "Suffolk County Charter School is a notable point of interest in the Commonwealth. A notable location in the Commonwealth containing pre-war secrets and salvage.",
+    "category": "Charter School / Pink Ghoul Ruins",
+    "threat": "Moderate to High",
+    "enemies": "Feral Ghouls (Pink Paste)",
+    "lore": "A pre-war public charter school tainted by the bizarre 'Food Paste' government nutrition experiment, leaving feral ghouls stained bright Pepto-pink across its flooded halls.",
     "x": 3077.6,
     "y": -84298.7,
     "type": 44
@@ -2675,10 +2675,10 @@
   "168396": {
     "refr_fid": 168396,
     "name": "Roadside Pines Motel",
-    "category": "Landmark / Point of Interest",
-    "threat": "Moderate",
-    "enemies": "Wasteland Creatures",
-    "lore": "Roadside Pines Motel is a notable point of interest in the Commonwealth. A notable location in the Commonwealth containing pre-war secrets and salvage.",
+    "category": "Roadside Diner / Commercial Lot",
+    "threat": "Low to Moderate",
+    "enemies": "Raiders / Wildlife",
+    "lore": "Roadside Pines Motel — A pre-war roadside business, diner, or parking complex along a Commonwealth route.",
     "x": -89318.0,
     "y": -41435.7,
     "type": 56
@@ -2697,10 +2697,10 @@
   "152804": {
     "refr_fid": 152804,
     "name": "Wilson Atomatoys Factory",
-    "category": "Industrial Complex",
+    "category": "Toy Manufacturing Plant",
     "threat": "High",
     "enemies": "Super Mutants",
-    "lore": "Wilson Atomatoys Factory is a notable point of interest in the Commonwealth. A heavy industrial production facility featuring smokestacks and warehouse bays.",
+    "lore": "The primary production plant for Buttercup mechanical toy ponies—now occupied by Super Mutants surrounded by half-assembled Giddyup Buttercup torsos.",
     "x": 18906.3,
     "y": -91393.1,
     "type": 33
@@ -2708,10 +2708,10 @@
   "293370": {
     "refr_fid": 293370,
     "name": "Mass Fusion Disposal Site",
-    "category": "Landmark / Point of Interest",
-    "threat": "Moderate",
-    "enemies": "Wasteland Creatures",
-    "lore": "Mass Fusion Disposal Site is a notable point of interest in the Commonwealth. A notable location in the Commonwealth containing pre-war secrets and salvage.",
+    "category": "Radioactive Waste Dump",
+    "threat": "Very High",
+    "enemies": "Deathclaw & Glowing Ones",
+    "lore": "A heavily contaminated open-air dumping ground covered in leaking yellow nuclear waste barrels, emitting fierce radiation spikes near the Glowing Sea.",
     "x": -70692.8,
     "y": -54919.9,
     "type": 41
@@ -2719,10 +2719,10 @@
   "635313": {
     "refr_fid": 635313,
     "name": "Tenpines Bluff",
-    "category": "Farm / Plantation",
-    "threat": "Low",
-    "enemies": "Farmers",
-    "lore": "Tenpines Bluff is a notable point of interest in the Commonwealth. Agricultural fields where tato, mutfruit, and corn are cultivated to sustain Commonwealth survivors.",
+    "category": "Hilltop Settlement / Farm",
+    "threat": "Low (Friendly)",
+    "enemies": "Friendly Settlers",
+    "lore": "A windswept ridge-top settlement overlooking the northern rail tracks. Often the very first fledgling farmstead requesting Minutemen protection from nearby raiders.",
     "x": -22154.8,
     "y": 89056.1,
     "type": 26
@@ -2730,10 +2730,10 @@
   "635327": {
     "refr_fid": 635327,
     "name": "Nordhagen Beach",
-    "category": "Farm / Plantation",
-    "threat": "Low",
-    "enemies": "Farmers",
-    "lore": "Nordhagen Beach is a notable point of interest in the Commonwealth. Agricultural fields where tato, mutfruit, and corn are cultivated to sustain Commonwealth survivors.",
+    "category": "Beachfront Settlement / Farm",
+    "threat": "Low (Friendly)",
+    "enemies": "Friendly Settlers / Mirelurks nearby",
+    "lore": "A sandy spit facing Boston Airport across the harbor channel. A resilient family tending tatos and razorgrain beside the surf makes it an ideal waterfront artillery outpost.",
     "x": 64214.7,
     "y": 3311.3,
     "type": 26
@@ -2743,8 +2743,8 @@
     "name": "Oberland Station",
     "category": "Rail / Subway Station",
     "threat": "Moderate",
-    "enemies": "Raiders or Ghouls",
-    "lore": "Oberland Station served as a key transit hub in Boston's public transportation network. Underground platforms offer sheltered travel across the ruins, but beware of ambushes in the dark.",
+    "enemies": "Raiders or Feral Ghouls",
+    "lore": "Oberland Station served as an MBTA transit hub beneath the streets of Boston. Dark ticket halls and rail tunnels hold salvage alongside subterranean ambushes.",
     "x": -46180.3,
     "y": -4997.8,
     "type": 26
@@ -2752,10 +2752,10 @@
   "635354": {
     "refr_fid": 635354,
     "name": "County Crossing",
-    "category": "Farm / Plantation",
-    "threat": "Low",
-    "enemies": "Farmers",
-    "lore": "County Crossing is a notable point of interest in the Commonwealth. Agricultural fields where tato, mutfruit, and corn are cultivated to sustain Commonwealth survivors.",
+    "category": "Crossroads Settlement / Farm",
+    "threat": "Low (Friendly)",
+    "enemies": "Friendly Settlers",
+    "lore": "A humble roadside shack and mutfruit patch standing at a busy northern caravan crossroads near the National Guard Training Yard.",
     "x": 38674.2,
     "y": 31457.0,
     "type": 26
@@ -2763,10 +2763,10 @@
   "635365": {
     "refr_fid": 635365,
     "name": "Somerville Place",
-    "category": "Farm / Plantation",
-    "threat": "Low",
-    "enemies": "Farmers",
-    "lore": "Somerville Place is a notable point of interest in the Commonwealth. Agricultural fields where tato, mutfruit, and corn are cultivated to sustain Commonwealth survivors.",
+    "category": "Southern Settlement / Farm",
+    "threat": "Low (Friendly)",
+    "enemies": "Friendly Settlers",
+    "lore": "One of the southernmost farmsteads in the Commonwealth, overlooking the misty border of the Glowing Sea. A lone father and his two children scratch out a living farming mutfruit among the pines.",
     "x": -36033.7,
     "y": -91751.7,
     "type": 26
@@ -2774,10 +2774,10 @@
   "635376": {
     "refr_fid": 635376,
     "name": "Greentop Nursery",
-    "category": "Farm / Plantation",
-    "threat": "Low",
-    "enemies": "Farmers",
-    "lore": "Greentop Nursery is a notable point of interest in the Commonwealth. Agricultural fields where tato, mutfruit, and corn are cultivated to sustain Commonwealth survivors.",
+    "category": "Greenhouse Settlement / Farm",
+    "threat": "Low (Friendly)",
+    "enemies": "Friendly Settlers",
+    "lore": "An agricultural settlement centered around a large glass conservatory filled with flourishing mutfruit trees, sheltering hardy farmers north of Medford.",
     "x": 29735.7,
     "y": 67383.0,
     "type": 26
@@ -2785,10 +2785,10 @@
   "637985": {
     "refr_fid": 637985,
     "name": "Poseidon Reservoir",
-    "category": "Industrial Complex",
-    "threat": "High",
-    "enemies": "Super Mutants",
-    "lore": "Poseidon Reservoir is a notable point of interest in the Commonwealth. A heavy industrial production facility featuring smokestacks and warehouse bays.",
+    "category": "Municipal Reservoir / Utility",
+    "threat": "Moderate",
+    "enemies": "Mirelurks & Raiders",
+    "lore": "A large pre-war water containment facility surrounded by chain-link fencing and pump houses patrolling the western valley.",
     "x": -87711.3,
     "y": -34164.8,
     "type": 33
@@ -2796,10 +2796,10 @@
   "1197788": {
     "refr_fid": 1197788,
     "name": "Nahant Wharf",
-    "category": "Landmark / Point of Interest",
+    "category": "Harbor / Coastal",
     "threat": "Moderate",
-    "enemies": "Wasteland Creatures",
-    "lore": "Nahant Wharf is a notable point of interest in the Commonwealth. A notable location in the Commonwealth containing pre-war secrets and salvage.",
+    "enemies": "Mirelurks",
+    "lore": "Nahant Wharf borders the waters of Massachusetts Bay. Watch the shoreline mudflats for concealed Mirelurk clutches.",
     "x": 82153.8,
     "y": 25431.3,
     "type": 38
@@ -2807,10 +2807,10 @@
   "639884": {
     "refr_fid": 639884,
     "name": "Dorchester Heights Monument",
-    "category": "Industrial / Manufacturing",
-    "threat": "High",
-    "enemies": "Raiders & Security Robots",
-    "lore": "Dorchester Heights Monument is a notable point of interest in the Commonwealth. A pre-war factory packed with heavy machinery, hazardous chemicals, and valuable industrial scrap.",
+    "category": "Historic / Civic Landmark",
+    "threat": "Moderate",
+    "enemies": "Super Mutants / Raiders",
+    "lore": "Dorchester Heights Monument — A pre-war civic hall or historic Boston landmark bearing colonial heritage.",
     "x": 29610.0,
     "y": -47920.5,
     "type": 5
@@ -2818,10 +2818,10 @@
   "639886": {
     "refr_fid": 639886,
     "name": "L Street Bathhouse",
-    "category": "Urban Ruins / District",
+    "category": "Urban Ruins / Business District",
     "threat": "Moderate",
     "enemies": "Super Mutants & Raiders",
-    "lore": "L Street Bathhouse is a notable point of interest in the Commonwealth. A bombed city block in downtown Boston where rubble chokes the streets and snipers perch overhead.",
+    "lore": "L Street Bathhouse — A ruined city block lined with brick storefronts, offices, and rooftop sniper perches.",
     "x": 32951.8,
     "y": -52946.2,
     "type": 9
@@ -2829,10 +2829,10 @@
   "639888": {
     "refr_fid": 639888,
     "name": "Hawthorne Estate",
-    "category": "Landmark / Point of Interest",
+    "category": "Rural Estate",
     "threat": "Moderate",
-    "enemies": "Wasteland Creatures",
-    "lore": "Hawthorne Estate is a notable point of interest in the Commonwealth. A notable location in the Commonwealth containing pre-war secrets and salvage.",
+    "enemies": "Local Wildlife",
+    "lore": "Hawthorne Estate — A secluded pre-war country estate surrounded by wooded hills.",
     "x": 23777.9,
     "y": -50443.9,
     "type": 49
@@ -2840,10 +2840,10 @@
   "657054": {
     "refr_fid": 657054,
     "name": "Long Wharf",
-    "category": "Landmark / Point of Interest",
+    "category": "Harbor / Coastal",
     "threat": "Moderate",
-    "enemies": "Wasteland Creatures",
-    "lore": "Long Wharf is a notable point of interest in the Commonwealth. A notable location in the Commonwealth containing pre-war secrets and salvage.",
+    "enemies": "Mirelurks",
+    "lore": "Long Wharf borders the waters of Massachusetts Bay. Watch the shoreline mudflats for concealed Mirelurk clutches.",
     "x": 40938.5,
     "y": -8881.3,
     "type": 38
@@ -2851,10 +2851,10 @@
   "664049": {
     "refr_fid": 664049,
     "name": "Shenley's Oyster Bar",
-    "category": "Residential / Neighborhood",
-    "threat": "Low",
-    "enemies": "Raiders & Insects",
-    "lore": "Shenley's Oyster Bar is a notable point of interest in the Commonwealth. The remnants of a pre-war suburban neighborhood or residential apartment block.",
+    "category": "Urban Business / District",
+    "threat": "Moderate",
+    "enemies": "Raiders / Super Mutants / Ghouls",
+    "lore": "Shenley's Oyster Bar is a pre-war Boston commercial storefront whose ruined interior preserves traces of 2077 city life alongside lootable counters and safes.",
     "x": 4801.1,
     "y": -18039.3,
     "type": 11
@@ -2862,10 +2862,10 @@
   "664088": {
     "refr_fid": 664088,
     "name": "Layton Towers",
-    "category": "Settlement / Town",
-    "threat": "Low",
-    "enemies": "Settlers & Merchants",
-    "lore": "Layton Towers is a notable point of interest in the Commonwealth. An established community where wastelanders trade, farm, and rebuild society.",
+    "category": "Town Ruins / Apartment Block",
+    "threat": "Moderate",
+    "enemies": "Raiders & Feral Ghouls",
+    "lore": "Layton Towers — Multi-story residential ruins offering street-level cover and scavengeable interiors.",
     "x": 1302.5,
     "y": -30543.7,
     "type": 1
@@ -2873,10 +2873,10 @@
   "678379": {
     "refr_fid": 678379,
     "name": "Holy Mission Congregation",
-    "category": "Chapel / Shrine",
-    "threat": "Low",
-    "enemies": "Religious Enclaves",
-    "lore": "Holy Mission Congregation is a notable point of interest in the Commonwealth. A quiet spiritual sanctuary or cult chapel amidst the wasteland.",
+    "category": "Church / Shrine",
+    "threat": "Moderate",
+    "enemies": "Feral Ghouls",
+    "lore": "Holy Mission Congregation is a pre-war house of worship where splintered pews and silent crypts frequently shelter feral ghouls.",
     "x": -5428.1,
     "y": -17064.1,
     "type": 20
@@ -2884,10 +2884,10 @@
   "679944": {
     "refr_fid": 679944,
     "name": "Boxing Gym",
-    "category": "Landmark / Point of Interest",
+    "category": "Urban Business / District",
     "threat": "Moderate",
-    "enemies": "Wasteland Creatures",
-    "lore": "Boxing Gym is a notable point of interest in the Commonwealth. A notable location in the Commonwealth containing pre-war secrets and salvage.",
+    "enemies": "Raiders / Super Mutants / Ghouls",
+    "lore": "Boxing Gym is a pre-war Boston commercial storefront whose ruined interior preserves traces of 2077 city life alongside lootable counters and safes.",
     "x": 26750.2,
     "y": 2325.5,
     "type": 35
@@ -2895,10 +2895,10 @@
   "693968": {
     "refr_fid": 693968,
     "name": "Cambridge Academic Center",
-    "category": "Residential / Neighborhood",
-    "threat": "Low",
-    "enemies": "Raiders & Insects",
-    "lore": "Cambridge Academic Center is a notable point of interest in the Commonwealth. The remnants of a pre-war suburban neighborhood or residential apartment block.",
+    "category": "School / Campus Hall",
+    "threat": "Moderate to High",
+    "enemies": "Raiders / Super Mutants / Ghouls",
+    "lore": "Cambridge Academic Center is a pre-war educational building whose classrooms, lockers, and offices hold pre-war books and terminal logs.",
     "x": -23939.8,
     "y": 10198.7,
     "type": 11
@@ -2906,10 +2906,10 @@
   "693970": {
     "refr_fid": 693970,
     "name": "Collegiate Administration Building",
-    "category": "High-Rise / Skyscraper",
-    "threat": "High",
-    "enemies": "Gunners & Raiders",
-    "lore": "Collegiate Administration Building is a notable point of interest in the Commonwealth. A towering landmark in the Boston skyline featuring operational express elevators and rooftop observation decks.",
+    "category": "School / Campus Hall",
+    "threat": "Moderate to High",
+    "enemies": "Raiders / Super Mutants / Ghouls",
+    "lore": "Collegiate Administration Building is a pre-war educational building whose classrooms, lockers, and offices hold pre-war books and terminal logs.",
     "x": -22337.4,
     "y": 16284.0,
     "type": 54
@@ -2920,7 +2920,7 @@
     "category": "Outpost / Camp",
     "threat": "Moderate",
     "enemies": "Raiders",
-    "lore": "Cambridge Campus Diner is an improvised wasteland camp established by scavengers or raiders. Watch for watchtowers, tripwires, and makeshift alarms.",
+    "lore": "Cambridge Campus Diner is a fortified wasteland encampment rigged with lookout posts, tripwires, and salvaged barricades.",
     "x": -22087.6,
     "y": 7850.0,
     "type": 9
@@ -2931,7 +2931,7 @@
     "category": "Outpost / Camp",
     "threat": "Moderate",
     "enemies": "Raiders",
-    "lore": "Campus Law Offices is an improvised wasteland camp established by scavengers or raiders. Watch for watchtowers, tripwires, and makeshift alarms.",
+    "lore": "Campus Law Offices is a fortified wasteland encampment rigged with lookout posts, tripwires, and salvaged barricades.",
     "x": -19636.3,
     "y": 5926.5,
     "type": 11
@@ -2940,9 +2940,9 @@
     "refr_fid": 693984,
     "name": "Cambridge Graveyard",
     "category": "Cemetery / Burial Ground",
-    "threat": "High",
+    "threat": "Moderate",
     "enemies": "Feral Ghouls",
-    "lore": "Cambridge Graveyard is a notable point of interest in the Commonwealth. An ancient burial ground where graves have been disturbed by nuclear shockwaves.",
+    "lore": "Cambridge Graveyard is a historic burial ground whose crumbling crypts and headstones are often disturbed by wandering ghouls.",
     "x": -19200.0,
     "y": 12752.0,
     "type": 30
@@ -2950,10 +2950,10 @@
   "694000": {
     "refr_fid": 694000,
     "name": "Cambridge Raider Base",
-    "category": "Harbor / Shipwreck",
+    "category": "Ruins / Encampment",
     "threat": "Moderate",
-    "enemies": "Mirelurks & Scavengers",
-    "lore": "Cambridge Raider Base is a notable point of interest in the Commonwealth. A coastal marine area on Massachusetts Bay with grounded cargo vessels and rusted piers.",
+    "enemies": "Raiders / Local Fauna",
+    "lore": "Cambridge Raider Base — A strategic wasteland crossing or ruined complex claimed by local factions.",
     "x": -11529.6,
     "y": 15110.3,
     "type": 13
@@ -2961,10 +2961,10 @@
   "694002": {
     "refr_fid": 694002,
     "name": "Cambridge Hardware Store",
-    "category": "Subway / Underground Tunnel",
-    "threat": "High",
-    "enemies": "Feral Ghouls & Mirelurks",
-    "lore": "Cambridge Hardware Store is a notable point of interest in the Commonwealth. A dark transit tunnel system beneath the city where irradiated runoff collects and ghouls gather.",
+    "category": "Town Ruins / Coastal Building",
+    "threat": "Moderate",
+    "enemies": "Feral Ghouls & Raiders",
+    "lore": "Cambridge Hardware Store — A pre-war neighborhood or waterside structure scarred by the Great War.",
     "x": -15113.3,
     "y": 17892.1,
     "type": 10
@@ -2972,10 +2972,10 @@
   "694008": {
     "refr_fid": 694008,
     "name": "Cambridge Baseball Diamond",
-    "category": "Corporate Office / Skyscraper",
+    "category": "Park / Public Grounds",
     "threat": "Moderate",
-    "enemies": "Ghouls & Raiders",
-    "lore": "Cambridge Baseball Diamond is a notable point of interest in the Commonwealth. Former commercial offices of Boston's financial district, now looted and decaying.",
+    "enemies": "Super Mutants & Local Fauna",
+    "lore": "Cambridge Baseball Diamond is a pre-war public park and green space amidst the ruined neighborhoods of Greater Boston.",
     "x": -8253.3,
     "y": 10033.5,
     "type": 8
@@ -2986,7 +2986,7 @@
     "category": "Church / Shrine",
     "threat": "Moderate",
     "enemies": "Feral Ghouls",
-    "lore": "Cambridge Church was a pre-war house of worship. In the post-war ruins, pews lie splintered and the crypts below are frequently infested with radioactive ghouls.",
+    "lore": "Cambridge Church is a pre-war house of worship where splintered pews and silent crypts frequently shelter feral ghouls.",
     "x": 3591.6,
     "y": 18399.3,
     "type": 20
@@ -2996,8 +2996,8 @@
     "name": "Cambridge Construction Site",
     "category": "High-Rise / Skyscraper",
     "threat": "High",
-    "enemies": "Gunners & Raiders",
-    "lore": "Cambridge Construction Site is a notable point of interest in the Commonwealth. A towering landmark in the Boston skyline featuring operational express elevators and rooftop observation decks.",
+    "enemies": "Super Mutants / Gunners / Raiders",
+    "lore": "Cambridge Construction Site — A towering downtown Boston high-rise with upper offices, lifts, and panoramic ledges.",
     "x": 9393.9,
     "y": 12229.4,
     "type": 54
@@ -3005,10 +3005,10 @@
   "694026": {
     "refr_fid": 694026,
     "name": "Cambridge Warehouse",
-    "category": "Natural Cave / Sinkhole",
-    "threat": "High",
-    "enemies": "Mirelurks / Radscorpions",
-    "lore": "Cambridge Warehouse is a notable point of interest in the Commonwealth. A deep rock formation or subterranean cavern carved by blast waves and water erosion.",
+    "category": "Urban Industrial Warehouse",
+    "threat": "Moderate",
+    "enemies": "Super Mutants or Raiders",
+    "lore": "A fortified brick logistics depot in Cambridge filled with shipping crates, industrial shelving, and pre-war freight. Frequently contested by scavenger bands and Super Mutant patrols.",
     "x": 5762.1,
     "y": 15111.8,
     "type": 4
@@ -3016,10 +3016,10 @@
   "694028": {
     "refr_fid": 694028,
     "name": "Monsignor Plaza",
-    "category": "Settlement / Town",
-    "threat": "Low",
-    "enemies": "Settlers & Merchants",
-    "lore": "Monsignor Plaza is a notable point of interest in the Commonwealth. An established community where wastelanders trade, farm, and rebuild society.",
+    "category": "Town Ruins / Apartment Block",
+    "threat": "Moderate",
+    "enemies": "Raiders & Feral Ghouls",
+    "lore": "Monsignor Plaza — Multi-story residential ruins offering street-level cover and scavengeable interiors.",
     "x": 4641.6,
     "y": 8677.6,
     "type": 1
@@ -3030,7 +3030,7 @@
     "category": "Outpost / Camp",
     "threat": "Moderate",
     "enemies": "Raiders",
-    "lore": "East C.I.T. Raider Camp is an improvised wasteland camp established by scavengers or raiders. Watch for watchtowers, tripwires, and makeshift alarms.",
+    "lore": "East C.I.T. Raider Camp is a fortified wasteland encampment rigged with lookout posts, tripwires, and salvaged barricades.",
     "x": -9376.0,
     "y": -320.0,
     "type": 11
@@ -3049,10 +3049,10 @@
   "712076": {
     "refr_fid": 712076,
     "name": "Skylanes Flight 1665",
-    "category": "Police Station",
-    "threat": "Moderate",
-    "enemies": "Raiders / Ghouls",
-    "lore": "Skylanes Flight 1665 is a notable point of interest in the Commonwealth. A local precinct station equipped with holding cells and an evidence armory.",
+    "category": "Airliner Crash Site / Glowing Sea",
+    "threat": "Extreme",
+    "enemies": "Stingwings & Radscorpions",
+    "lore": "The shattered wreckage of a jumbo jet resting half-buried in the nuclear ash of the Glowing Sea. Its black box and hidden smugglers' hold lie buried amid toxic craters.",
     "x": -64854.2,
     "y": -125006.3,
     "type": 16
@@ -3063,7 +3063,7 @@
     "category": "Church / Shrine",
     "threat": "Moderate",
     "enemies": "Feral Ghouls",
-    "lore": "Hopesmarch Pentecostal Church was a pre-war house of worship. In the post-war ruins, pews lie splintered and the crypts below are frequently infested with radioactive ghouls.",
+    "lore": "Hopesmarch Pentecostal Church is a pre-war house of worship where splintered pews and silent crypts frequently shelter feral ghouls.",
     "x": -60448.1,
     "y": -101168.7,
     "type": 20
@@ -3071,10 +3071,10 @@
   "712080": {
     "refr_fid": 712080,
     "name": "Cave",
-    "category": "Landmark / Commonwealth",
-    "threat": "Moderate",
-    "enemies": "Wasteland Wildlife",
-    "lore": "Cave is a notable point of interest in the Commonwealth. A notable Commonwealth landmark bearing historical significance from before the Great War.",
+    "category": "Natural Cavern / Glowing Sea",
+    "threat": "High",
+    "enemies": "Radscorpions / Deathclaws",
+    "lore": "A deep limestone fissure sheltered beneath the blasted rock of the southwestern Commonwealth, offering brief cover from radiation storms—provided the local apex predators are cleared first.",
     "x": -75417.7,
     "y": -89808.6,
     "type": 0
@@ -3082,21 +3082,21 @@
   "712083": {
     "refr_fid": 712083,
     "name": "Cave",
-    "category": "Landmark / Commonwealth",
-    "threat": "Moderate",
-    "enemies": "Wasteland Wildlife",
-    "lore": "Cave is a notable point of interest in the Commonwealth. A notable Commonwealth landmark bearing historical significance from before the Great War.",
+    "category": "Natural Cavern / Glowing Sea",
+    "threat": "High",
+    "enemies": "Radscorpions / Deathclaws",
+    "lore": "A deep limestone fissure sheltered beneath the blasted rock of the southwestern Commonwealth, offering brief cover from radiation storms—provided the local apex predators are cleared first.",
     "x": -71997.0,
     "y": -116780.5,
     "type": 0
   },
   "712084": {
     "refr_fid": 712084,
-    "name": "O�Neill Family Manufacturing",
-    "category": "Natural Cave / Sinkhole",
-    "threat": "High",
-    "enemies": "Mirelurks / Radscorpions",
-    "lore": "O�Neill Family Manufacturing is a notable point of interest in the Commonwealth. A deep rock formation or subterranean cavern carved by blast waves and water erosion.",
+    "name": "O'Neill Family Manufacturing",
+    "category": "Industrial / Manufacturing Plant",
+    "threat": "Moderate to High",
+    "enemies": "Raiders & Guard Dogs",
+    "lore": "A rugged family-owned manufacturing plant deep in the southern reaches of the Commonwealth. Inside the sheet-metal bays, heavy presses and catwalks offer scrap metal, tools, and fortified sniper positions.",
     "x": -78873.6,
     "y": -130105.4,
     "type": 4
@@ -3104,10 +3104,10 @@
   "712086": {
     "refr_fid": 712086,
     "name": "Capsized Factory",
-    "category": "Natural Cave / Sinkhole",
+    "category": "Flooded Industrial Ruin",
     "threat": "High",
-    "enemies": "Mirelurks / Radscorpions",
-    "lore": "Capsized Factory is a notable point of interest in the Commonwealth. A deep rock formation or subterranean cavern carved by blast waves and water erosion.",
+    "enemies": "Mirelurks & Feral Ghouls",
+    "lore": "A sunken pre-war factory near the edge of the Glowing Sea whose foundations buckled into stagnant, irradiated marshwater. Hazardous pools surround its tilted assembly bays.",
     "x": -85175.8,
     "y": -97384.5,
     "type": 4
@@ -3118,7 +3118,7 @@
     "category": "Church / Shrine",
     "threat": "Moderate",
     "enemies": "Feral Ghouls",
-    "lore": "Forgotten Church was a pre-war house of worship. In the post-war ruins, pews lie splintered and the crypts below are frequently infested with radioactive ghouls.",
+    "lore": "Forgotten Church is a pre-war house of worship where splintered pews and silent crypts frequently shelter feral ghouls.",
     "x": -121180.1,
     "y": -86049.0,
     "type": 20
@@ -3126,10 +3126,10 @@
   "712090": {
     "refr_fid": 712090,
     "name": "Vertibird Wreckage",
-    "category": "Police Station",
-    "threat": "Moderate",
-    "enemies": "Raiders / Ghouls",
-    "lore": "Vertibird Wreckage is a notable point of interest in the Commonwealth. A local precinct station equipped with holding cells and an evidence armory.",
+    "category": "Downed Military Aircraft",
+    "threat": "High (Glowing Sea)",
+    "enemies": "Deathclaws & Radscorpions",
+    "lore": "A pre-war military Vertibird brought down by the Great War's electromagnetic pulse. A suit of leveled Power Armor often stands nearby beside the torn rotor blades.",
     "x": -62551.5,
     "y": -109744.9,
     "type": 16
@@ -3137,10 +3137,10 @@
   "712092": {
     "refr_fid": 712092,
     "name": "Federal Supply Cache 84NE",
-    "category": "Landmark / Point of Interest",
-    "threat": "Moderate",
-    "enemies": "Wasteland Creatures",
-    "lore": "Federal Supply Cache 84NE is a notable point of interest in the Commonwealth. A notable location in the Commonwealth containing pre-war secrets and salvage.",
+    "category": "Underground Military Bunker",
+    "threat": "High",
+    "enemies": "Protectrons / Assaultron",
+    "lore": "A concealed emergency government cache tucked inside a fortified hillock near the Glowing Sea, guarded by pre-war security automatons protecting bottled water and combat gear.",
     "x": -91048.7,
     "y": -74600.7,
     "type": 52
@@ -3150,8 +3150,8 @@
     "name": "Atlantic Offices",
     "category": "High-Rise / Skyscraper",
     "threat": "High",
-    "enemies": "Gunners & Raiders",
-    "lore": "Atlantic Offices is a notable point of interest in the Commonwealth. A towering landmark in the Boston skyline featuring operational express elevators and rooftop observation decks.",
+    "enemies": "Super Mutants / Gunners / Raiders",
+    "lore": "Atlantic Offices — A towering downtown Boston high-rise with upper offices, lifts, and panoramic ledges.",
     "x": -94747.8,
     "y": -94894.4,
     "type": 54
@@ -3159,10 +3159,10 @@
   "712096": {
     "refr_fid": 712096,
     "name": "Decrepit Factory",
-    "category": "Industrial Complex",
-    "threat": "High",
-    "enemies": "Super Mutants",
-    "lore": "Decrepit Factory is a notable point of interest in the Commonwealth. A heavy industrial production facility featuring smokestacks and warehouse bays.",
+    "category": "Borderland Industrial Plant",
+    "threat": "High (Glowing Sea Edge)",
+    "enemies": "Feral Ghouls & Radscorpions",
+    "lore": "A crumbling concrete industrial ruin near the edge of the Glowing Sea whose collapsed catwalks overlook pools of toxic sludge.",
     "x": -109093.4,
     "y": -121065.8,
     "type": 33
@@ -3170,10 +3170,10 @@
   "712098": {
     "refr_fid": 712098,
     "name": "Decayed Reactor Site",
-    "category": "Landmark / Point of Interest",
-    "threat": "Moderate",
-    "enemies": "Wasteland Creatures",
-    "lore": "Decayed Reactor Site is a notable point of interest in the Commonwealth. A notable location in the Commonwealth containing pre-war secrets and salvage.",
+    "category": "Irradiated Nuclear Facility",
+    "threat": "Extreme (Heavy Radiation)",
+    "enemies": "Deathclaw & Glowing Ones",
+    "lore": "A cracked, heavily irradiated concrete reactor dome in the Glowing Sea leaking lethal ambient radiation. Treasure hunters brave the rads for its Fusion Core stash and high-level chest.",
     "x": -117022.9,
     "y": -107646.3,
     "type": 32
@@ -3181,10 +3181,10 @@
   "712100": {
     "refr_fid": 712100,
     "name": "Sentinel Site",
-    "category": "Landmark / Point of Interest",
-    "threat": "Moderate",
-    "enemies": "Wasteland Creatures",
-    "lore": "Sentinel Site is a notable point of interest in the Commonwealth. A notable location in the Commonwealth containing pre-war secrets and salvage.",
+    "category": "Nuclear Missile Silo / Glowing Sea",
+    "threat": "Extreme",
+    "enemies": "Children of Atom & Feral Ghouls",
+    "lore": "A colossal concrete pyramid rising above the irradiated wastes of the Glowing Sea. Deep underground chambers still house pre-war Mark 28 tactical nuclear warheads sought in the endgame.",
     "x": -79765.6,
     "y": -141218.4,
     "type": 63
@@ -3192,10 +3192,10 @@
   "738900": {
     "refr_fid": 738900,
     "name": "Rocky Cave",
-    "category": "Landmark / Commonwealth",
-    "threat": "Moderate",
-    "enemies": "Wasteland Wildlife",
-    "lore": "Rocky Cave is a notable point of interest in the Commonwealth. A notable Commonwealth landmark bearing historical significance from before the Great War.",
+    "category": "Natural Cavern / Virgil's Refuge",
+    "threat": "High (Glowing Sea)",
+    "enemies": "Protected by Automated Turrets (Dr. Brian Virgil)",
+    "lore": "An isolated cavern deep within the Glowing Sea guarded by laser tripwires and ceiling turrets. Serves as the secret laboratory where former Institute scientist Dr. Brian Virgil seeks to cure himself of FEV.",
     "x": -116397.0,
     "y": -136728.8,
     "type": 0
@@ -3203,10 +3203,10 @@
   "819279": {
     "refr_fid": 819279,
     "name": "Founder's Triangle",
-    "category": "Residential / Neighborhood",
-    "threat": "Low",
-    "enemies": "Raiders & Insects",
-    "lore": "Founder's Triangle is a notable point of interest in the Commonwealth. The remnants of a pre-war suburban neighborhood or residential apartment block.",
+    "category": "Urban Building / Commercial Block",
+    "threat": "Moderate",
+    "enemies": "Raiders & Ghouls",
+    "lore": "Founder's Triangle — A weathered Boston commercial building or urban brownstone with scavengeable rooms.",
     "x": -21461.6,
     "y": -25709.9,
     "type": 11
@@ -3214,10 +3214,10 @@
   "1294124": {
     "refr_fid": 1294124,
     "name": "Hugo's Hole",
-    "category": "Landmark / Point of Interest",
-    "threat": "Moderate",
-    "enemies": "Wasteland Creatures",
-    "lore": "Hugo's Hole is a notable point of interest in the Commonwealth. A notable location in the Commonwealth containing pre-war secrets and salvage.",
+    "category": "Trapped Quarry Shelter",
+    "threat": "High",
+    "enemies": "Irradiated Traps & Mines",
+    "lore": "A perilous rocky pit and narrow cave hideout laced with improvised mines and pressure plates left behind by a paranoid pre-war scavenger named Hugo.",
     "x": 73386.2,
     "y": 72231.5,
     "type": 41
@@ -3236,10 +3236,10 @@
   "1484463": {
     "refr_fid": 1484463,
     "name": "Science Center Gift Shop",
-    "category": "Landmark / Point of Interest",
+    "category": "Harbor / Marina / Waterfront",
     "threat": "Moderate",
-    "enemies": "Wasteland Creatures",
-    "lore": "Science Center Gift Shop is a notable point of interest in the Commonwealth. A notable location in the Commonwealth containing pre-war secrets and salvage.",
+    "enemies": "Mirelurks & Raiders",
+    "lore": "Science Center Gift Shop — A coastal pier, marina, or seawall overlooking Massachusetts Bay.",
     "x": 9596.0,
     "y": 6023.1,
     "type": 38
@@ -3250,7 +3250,7 @@
     "category": "Outpost / Camp",
     "threat": "Moderate",
     "enemies": "Raiders",
-    "lore": "Camp Kendall is an improvised wasteland camp established by scavengers or raiders. Watch for watchtowers, tripwires, and makeshift alarms.",
+    "lore": "Camp Kendall is a fortified wasteland encampment rigged with lookout posts, tripwires, and salvaged barricades.",
     "x": 2235.1,
     "y": -1361.3,
     "type": 11
@@ -3258,10 +3258,10 @@
   "1484466": {
     "refr_fid": 1484466,
     "name": "Kendall Parking Garage",
-    "category": "Residential / Neighborhood",
-    "threat": "Low",
-    "enemies": "Raiders & Insects",
-    "lore": "Kendall Parking Garage is a notable point of interest in the Commonwealth. The remnants of a pre-war suburban neighborhood or residential apartment block.",
+    "category": "Park / Public Grounds",
+    "threat": "Moderate",
+    "enemies": "Super Mutants & Local Fauna",
+    "lore": "Kendall Parking Garage is a pre-war public park and green space amidst the ruined neighborhoods of Greater Boston.",
     "x": -927.6,
     "y": 3075.7,
     "type": 11
@@ -3269,10 +3269,10 @@
   "1484472": {
     "refr_fid": 1484472,
     "name": "Major Crossroad",
-    "category": "Residential / Neighborhood",
-    "threat": "Low",
-    "enemies": "Raiders & Insects",
-    "lore": "Major Crossroad is a notable point of interest in the Commonwealth. The remnants of a pre-war suburban neighborhood or residential apartment block.",
+    "category": "Urban Building / Commercial Block",
+    "threat": "Moderate",
+    "enemies": "Raiders & Ghouls",
+    "lore": "Major Crossroad — A weathered Boston commercial building or urban brownstone with scavengeable rooms.",
     "x": -11871.6,
     "y": 4695.9,
     "type": 11
@@ -3282,8 +3282,8 @@
     "name": "Kendall Hospital",
     "category": "Healthcare / Hospital",
     "threat": "High",
-    "enemies": "Super Mutants / Ghouls",
-    "lore": "Kendall Hospital provided emergency medical services before the war. The triage wards frequently contain valuable medical supplies such as Stimpaks, RadAway, and surgical steel.",
+    "enemies": "Super Mutants / Gunners / Ghouls",
+    "lore": "Kendall Hospital provided pre-war emergency medical care. Its triage wards and pharmacies still hold Stimpaks, RadAway, and surgical salvage.",
     "x": -15164.8,
     "y": 9908.3,
     "type": 31
@@ -3291,10 +3291,10 @@
   "1493510": {
     "refr_fid": 1493510,
     "name": "Freeway Pileup",
-    "category": "Landmark / Point of Interest",
+    "category": "Bridge / Highway Crossing",
     "threat": "Moderate",
-    "enemies": "Wasteland Creatures",
-    "lore": "Freeway Pileup is a notable point of interest in the Commonwealth. A notable location in the Commonwealth containing pre-war secrets and salvage.",
+    "enemies": "Raiders / Wildlife",
+    "lore": "Freeway Pileup — A damaged concrete overpass or river bridge choked with rusted pre-war vehicles.",
     "x": 13384.2,
     "y": -33877.5,
     "type": 19
@@ -3305,7 +3305,7 @@
     "category": "Outpost / Camp",
     "threat": "Moderate",
     "enemies": "Raiders",
-    "lore": "Back Alley Camp is an improvised wasteland camp established by scavengers or raiders. Watch for watchtowers, tripwires, and makeshift alarms.",
+    "lore": "Back Alley Camp is a fortified wasteland encampment rigged with lookout posts, tripwires, and salvaged barricades.",
     "x": 17510.8,
     "y": -31376.9,
     "type": 3
@@ -3313,10 +3313,10 @@
   "1493524": {
     "refr_fid": 1493524,
     "name": "Ticker Tape Lounge",
-    "category": "Residential / Neighborhood",
-    "threat": "Low",
-    "enemies": "Raiders & Insects",
-    "lore": "Ticker Tape Lounge is a notable point of interest in the Commonwealth. The remnants of a pre-war suburban neighborhood or residential apartment block.",
+    "category": "Urban Business / District",
+    "threat": "Moderate",
+    "enemies": "Raiders / Super Mutants / Ghouls",
+    "lore": "Ticker Tape Lounge is a pre-war Boston commercial storefront whose ruined interior preserves traces of 2077 city life alongside lootable counters and safes.",
     "x": 21591.6,
     "y": -22744.5,
     "type": 11
@@ -3324,10 +3324,10 @@
   "1493526": {
     "refr_fid": 1493526,
     "name": "Pizza Parlour",
-    "category": "Residential / Neighborhood",
-    "threat": "Low",
-    "enemies": "Raiders & Insects",
-    "lore": "Pizza Parlour is a notable point of interest in the Commonwealth. The remnants of a pre-war suburban neighborhood or residential apartment block.",
+    "category": "Urban Building / Commercial Block",
+    "threat": "Moderate",
+    "enemies": "Raiders & Ghouls",
+    "lore": "Pizza Parlour — A weathered Boston commercial building or urban brownstone with scavengeable rooms.",
     "x": 28873.2,
     "y": 5435.6,
     "type": 11
@@ -3335,10 +3335,10 @@
   "1493528": {
     "refr_fid": 1493528,
     "name": "Raider Alleyway Outpost",
-    "category": "Residential / Neighborhood",
-    "threat": "Low",
-    "enemies": "Raiders & Insects",
-    "lore": "Raider Alleyway Outpost is a notable point of interest in the Commonwealth. The remnants of a pre-war suburban neighborhood or residential apartment block.",
+    "category": "Outpost / Camp",
+    "threat": "Moderate",
+    "enemies": "Raiders",
+    "lore": "Raider Alleyway Outpost is a fortified wasteland encampment rigged with lookout posts, tripwires, and salvaged barricades.",
     "x": -4528.4,
     "y": -15218.0,
     "type": 11
@@ -3346,10 +3346,10 @@
   "1493531": {
     "refr_fid": 1493531,
     "name": "Lil' Gentry Playground",
-    "category": "Corporate Office / Skyscraper",
+    "category": "Park / Public Grounds",
     "threat": "Moderate",
-    "enemies": "Ghouls & Raiders",
-    "lore": "Lil' Gentry Playground is a notable point of interest in the Commonwealth. Former commercial offices of Boston's financial district, now looted and decaying.",
+    "enemies": "Super Mutants & Local Fauna",
+    "lore": "Lil' Gentry Playground is a pre-war public park and green space amidst the ruined neighborhoods of Greater Boston.",
     "x": 14516.2,
     "y": -6060.1,
     "type": 8
@@ -3370,8 +3370,8 @@
     "name": "Subway Station",
     "category": "Rail / Subway Station",
     "threat": "Moderate",
-    "enemies": "Raiders or Ghouls",
-    "lore": "Subway Station served as a key transit hub in Boston's public transportation network. Underground platforms offer sheltered travel across the ruins, but beware of ambushes in the dark.",
+    "enemies": "Raiders or Feral Ghouls",
+    "lore": "Subway Station served as an MBTA transit hub beneath the streets of Boston. Dark ticket halls and rail tunnels hold salvage alongside subterranean ambushes.",
     "x": -25456.0,
     "y": -20336.0,
     "type": 6
@@ -3379,10 +3379,10 @@
   "1493536": {
     "refr_fid": 1493536,
     "name": "Flagon Tunnel",
-    "category": "Residential / Neighborhood",
-    "threat": "Low",
-    "enemies": "Raiders & Insects",
-    "lore": "Flagon Tunnel is a notable point of interest in the Commonwealth. The remnants of a pre-war suburban neighborhood or residential apartment block.",
+    "category": "Urban Building / Commercial Block",
+    "threat": "Moderate",
+    "enemies": "Raiders & Ghouls",
+    "lore": "Flagon Tunnel — A weathered Boston commercial building or urban brownstone with scavengeable rooms.",
     "x": -16447.6,
     "y": -18528.9,
     "type": 11
@@ -3390,10 +3390,10 @@
   "1907431": {
     "refr_fid": 1907431,
     "name": "Radio Tower 3SM-U81",
-    "category": "Relay Tower",
+    "category": "Radio & Distress Signals",
     "threat": "Low",
-    "enemies": "Distress Signals",
-    "lore": "Radio Tower 3SM-U81 is a notable point of interest in the Commonwealth. A signal repeater station capable of unlocking encrypted military and civilian distress beacons across the Pip-Boy radio.",
+    "enemies": "Local wildlife nearby",
+    "lore": "Radio Tower 3SM-U81 is a pre-war signal relay station. Throwing its circuit breaker raises the antenna mast and tunes in nearby distress beacons on your Pip-Boy.",
     "x": 14423.3,
     "y": 88399.2,
     "type": 42
@@ -3404,7 +3404,7 @@
     "category": "Radio & Distress Signals",
     "threat": "Low",
     "enemies": "Local wildlife nearby",
-    "lore": "Relay Tower 1DL-109 is a pre-war signal relay station. Flipping the circuit breaker on-site raises the antenna array, broadcasting encrypted radio distress signals to your Pip-Boy that guide you to hidden bunkers and emergency caches.",
+    "lore": "Relay Tower 1DL-109 is a pre-war signal relay station. Throwing its circuit breaker raises the antenna mast and tunes in nearby distress beacons on your Pip-Boy.",
     "x": -51070.1,
     "y": -11633.6,
     "type": 42
@@ -3412,10 +3412,10 @@
   "117464": {
     "refr_fid": 117464,
     "name": "Diamond City Market",
-    "category": "Harbor / Shipwreck",
-    "threat": "Moderate",
-    "enemies": "Mirelurks & Scavengers",
-    "lore": "Diamond City Market is a notable point of interest in the Commonwealth. A coastal marine area on Massachusetts Bay with grounded cargo vessels and rusted piers.",
+    "category": "Commonwealth Capital Marketplace",
+    "threat": "Low (Safe Haven)",
+    "enemies": "Diamond City Security (Friendly)",
+    "lore": "The bustling commercial heart of Fenway Park—packed with armorers, weaponsmiths, Power Noodles, doctors, and informants surrounding the baseball diamond.",
     "x": 1373.4,
     "y": 410.8,
     "type": 13
@@ -3434,10 +3434,10 @@
   "1403031": {
     "refr_fid": 1403031,
     "name": "Home Plate",
-    "category": "Harbor / Shipwreck",
-    "threat": "Moderate",
-    "enemies": "Mirelurks & Scavengers",
-    "lore": "Home Plate is a notable point of interest in the Commonwealth. A coastal marine area on Massachusetts Bay with grounded cargo vessels and rusted piers.",
+    "category": "Player Home / Diamond City",
+    "threat": "Low (Safe Haven)",
+    "enemies": "Friendly Citizens",
+    "lore": "A private customizable workshop residence located beside the Diamond City Market dugout, purchasable from Mayor McDonough's secretary Geneva.",
     "x": 3162.5,
     "y": 1861.4,
     "type": 13
