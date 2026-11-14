@@ -43,7 +43,7 @@ COLLECTIBLES_LOCATIONS = [
         "items": [
             {
                 "id": "special_book",
-                "type": "bobblehead",
+                "type": "special",
                 "title": "You're SPECIAL! Book",
                 "effect": "+1 permanent point to any S.P.E.C.I.A.L. attribute",
                 "where": "In your pre-war home (Shaun's nursery), on the floor beneath the dresser."
@@ -510,25 +510,6 @@ COLLECTIBLES_LOCATIONS = [
         ]
     },
     {
-        "id": "slocums_joe_hq",
-        "name": "Slocum's Joe Corporate HQ",
-        "aliases": [
-            "Slocum's Joe Corporate HQ",
-            "SlocumsJoeHQ01",
-            "Slocum's Joe"
-        ],
-        "region": "Malden",
-        "items": [
-            {
-                "id": "mag_wsg_2",
-                "type": "magazine",
-                "title": "Wasteland Survival Guide #2",
-                "effect": "+5% swim speed and heal 50% more from packaged food and water",
-                "where": "On the upper floor of the ruined building, resting on a wooden crate beside a mattress."
-            }
-        ]
-    },
-    {
         "id": "med_tek_research",
         "name": "Med-Tek Research",
         "aliases": [
@@ -589,23 +570,6 @@ COLLECTIBLES_LOCATIONS = [
                 "title": "Wasteland Survival Guide #3",
                 "effect": "Permanently gain a discount on food and drink from merchants",
                 "where": "Inside the largest wooden shack at the base of the stone tower, on the floor beside the sleeping bag."
-            }
-        ]
-    },
-    {
-        "id": "breakheart_banks",
-        "name": "Breakheart Banks",
-        "aliases": [
-            "Breakheart Banks"
-        ],
-        "region": "Northeastern Commonwealth",
-        "items": [
-            {
-                "id": "mag_total_hack_1",
-                "type": "magazine",
-                "title": "Total Hack #1 (Protectron Override)",
-                "effect": "Unlocks Protectron control software for your Pip-Boy",
-                "where": "Wattz Consumer Electronics – in the basement robotics workshop, on the computer desk beside the terminal."
             }
         ]
     },
@@ -793,8 +757,8 @@ COLLECTIBLES_LOCATIONS = [
                 "id": "mag_covert_3",
                 "type": "magazine",
                 "title": "U.S. Covert Operations Manual #3",
-                "effect": "permanently harder to detect while sneaking",
-                "where": "in the mittersta satellit-parabolen (the without tak on skjulet at the top) – on a bord next to a trasig terminal."
+                "effect": "Permanently harder to detect while sneaking",
+                "where": "In the center satellite dish (the one without a roof), inside the shack on a small table next to a broken terminal."
             }
         ]
     },
@@ -812,7 +776,7 @@ COLLECTIBLES_LOCATIONS = [
                 "type": "magazine",
                 "title": "Live & Love #2",
                 "effect": "Companions inflict +5% damage permanently",
-                "where": "Fiddler's Green Trailer Estates – inside the locked green trailer near the pool, on the bedside table beside the radio."
+                "where": "Inside the boiler room on the upper promenade of the subway station, resting on top of crates."
             }
         ]
     },
@@ -832,7 +796,7 @@ COLLECTIBLES_LOCATIONS = [
                 "type": "magazine",
                 "title": "U.S. Covert Operations Manual #4",
                 "effect": "Permanently more difficult to detect while sneaking",
-                "where": "Revere Satellite Array – at the top of the middle satellite dish antenna, inside the shack on the dish catwalk."
+                "where": "Inside the National Guard Barracks, on a table in the ground-floor cafeteria/kitchen area."
             },
             {
                 "id": "pa_natguard",
@@ -858,7 +822,7 @@ COLLECTIBLES_LOCATIONS = [
                 "type": "magazine",
                 "title": "Live & Love #3",
                 "effect": "Companions inflict +5% damage when player is below 25% health",
-                "where": "Revere Beach Station – inside the boiler room on the upper promenade of the subway station, on the crates."
+                "where": "At the very top of the Bunker Hill Monument, on a small table next to the wall."
             }
         ]
     },
@@ -1147,13 +1111,6 @@ COLLECTIBLES_LOCATIONS = [
                 "title": "Live & Love #4",
                 "effect": "Companions permanently gain +10 Carry Weight",
                 "where": "Inside the Diamond City Schoolhouse, on the ground floor in the sleeping quarters – on the nightstand between the bunk beds."
-            },
-            {
-                "id": "mag_picket_4",
-                "type": "magazine",
-                "title": "Picket Fences #4",
-                "effect": "Unlocks potted plants and decorative topiary for your settlements",
-                "where": "Inside Fallon's Basement in Diamond City, on a round table near the safe at the foot of the stairs."
             }
         ]
     },
@@ -1383,10 +1340,10 @@ COLLECTIBLES_LOCATIONS = [
         "region": "Theater District (Boston)",
         "items": [
             {
-                "id": "mag_awesome_8",
+                "id": "mag_picket_4",
                 "type": "magazine",
-                "title": "Astoundingly Awesome Tales #8",
-                "effect": "Companions permanently take 5% less damage (plus Cait can be recruited here!)",
+                "title": "Picket Fences #4 (Modern Lawn Care!)",
+                "effect": "Unlocks potted plants and decorative topiary for your settlements (plus Cait can be recruited here!)",
                 "where": "At the edge of the fighting cage in Combat Zone – on a table with beer bottles to the left of the stairs leading to the cage."
             }
         ]
@@ -1410,20 +1367,20 @@ COLLECTIBLES_LOCATIONS = [
         ]
     },
     {
-        "id": "mass_bay_medical_center",
-        "name": "Mass Bay Medical Center",
+        "id": "medford_memorial_hospital",
+        "name": "Medford Memorial Hospital",
         "aliases": [
-            "Mass Bay Medical Center",
-            "MassBayMedicalCenter01"
+            "Medford Memorial Hospital",
+            "MedfordMemorial01"
         ],
-        "region": "Theater District / Waterfront",
+        "region": "Northern Commonwealth / Malden",
         "items": [
             {
                 "id": "mag_msj_8",
                 "type": "magazine",
                 "title": "Massachusetts Surgical Journal #8",
                 "effect": "Inflict +2% limb damage permanently",
-                "where": "On the top floor radiology wing, take the elevator down one floor to the locked office, on the desk."
+                "where": "Inside the filing/storage room on the west side balcony above the main lobby (accessible via the upper walkway / locked door), on a shelf."
             }
         ]
     },
@@ -1467,7 +1424,7 @@ COLLECTIBLES_LOCATIONS = [
                 "type": "magazine",
                 "title": "Tesla Science #4",
                 "effect": "Energy weapons inflict +5% critical damage permanently",
-                "where": "Mahkra Fishpacking – in the lowest basement freezer level, on the table next to the mattress."
+                "where": "Inside the central metal catwalk office suspended above the main turbine chamber, on the desk next to the terminal (right beside the Endurance Bobblehead)."
             }
         ]
     },
@@ -1558,8 +1515,8 @@ COLLECTIBLES_LOCATIONS = [
                 "id": "mag_hotrod_2",
                 "type": "magazine",
                 "title": "Hot Rodder #2 (Shark Paint)",
-                "effect": "Unlocks Shark-lackering to Power Armor",
-                "where": "in Zekes husvagn behind garaget – on the nightstand at sangen."
+                "effect": "Unlocks the Shark paint scheme for Power Armor",
+                "where": "Inside Zeke's trailer behind the garage, on the nightstand next to the bed."
             }
         ]
     },
@@ -1597,14 +1554,14 @@ COLLECTIBLES_LOCATIONS = [
             "MiltonGeneral01",
             "Milton Parking Garage"
         ],
-        "region": "Southern Commonwealth (Silver Shroud-uppdraget)",
+        "region": "Southern Commonwealth (The Silver Shroud)",
         "items": [
             {
                 "id": "mag_unstoppables_2",
                 "type": "magazine",
                 "title": "Unstoppables #2",
                 "effect": "+1% chance to completely avoid damage",
-                "where": "Halvvags genom sjukhuset on 2:a the floor, in a rum with trasiga skyltdockor and bokhyllor – on the laga the shelf at vaggen."
+                "where": "Halfway through the hospital on the 2nd floor, in a room with broken mannequins and bookshelves – on the low shelf by the wall."
             },
             {
                 "id": "mag_hotrod_3",
@@ -1706,11 +1663,11 @@ COLLECTIBLES_LOCATIONS = [
         "region": "Waterfront (Boston)",
         "items": [
             {
-                "id": "mag_tumblers_2",
+                "id": "mag_total_hack_2",
                 "type": "magazine",
-                "title": "Tumblers Today #2",
-                "effect": "Lockpicking sweet spot is permanently wider",
-                "where": "On the ground floor bar, held in the hands of a mannequin standing to the right of the pool table."
+                "title": "Total Hack #2 (Spotlight Override)",
+                "effect": "Unlocks spotlight override software for your Pip-Boy",
+                "where": "On the ground floor bar counter in the game room, held in the hands of a mannequin standing to the right of the pool table."
             },
             {
                 "id": "uniq_drinking_buddy",
@@ -1912,9 +1869,9 @@ COLLECTIBLES_LOCATIONS = [
             {
                 "id": "mag_islander_acadia",
                 "type": "magazine",
-                "title": "Islander's Almanac #4 (Precision Hunting)",
-                "effect": "Permanently gain +5% V.A.T.S. hit chance",
-                "where": "On the lowest floor of the observatory (Acadia) – at Dejen's vendor counter on the south side."
+                "title": "Islander's Almanac #2 (Children of Atom Expose)",
+                "effect": "Permanently take 10% less damage from radiation attacks",
+                "where": "On the lowest floor of the observatory (Acadia) – at Dejen's vendor/reception counter on the south side."
             }
         ]
     },
@@ -2173,11 +2130,11 @@ COLLECTIBLES_LOCATIONS = [
         "region": "Malden",
         "items": [
             {
-                "id": "mag_total_hack_2",
+                "id": "mag_tumblers_4",
                 "type": "magazine",
-                "title": "Total Hack #2 (Turret Override)",
-                "effect": "Unlocks spotlight and turret override software for your Pip-Boy",
-                "where": "Shamrock Taphouse – in the game room on the bar counter beside the mannequin holding a pool cue."
+                "title": "Tumblers Today (Malden Center)",
+                "effect": "Lockpicking sweet spot is permanently wider",
+                "where": "In the subway tunnel / raider camp area inside one of the open cargo train cars, on a small crate/table."
             },
             {
                 "id": "holotape_eddie_2",
@@ -2803,6 +2760,163 @@ COLLECTIBLES_LOCATIONS = [
                 "where": "Inside the ground floor holding cells, in the jail cell on the far right."
             }
         ]
+    },
+    {
+        "id": "far_harbor_last_plank",
+        "name": "Far Harbor (The Last Plank)",
+        "aliases": ["Far Harbor", "The Last Plank", "DLC03FarHarbor"],
+        "region": "Far Harbor (The Island)",
+        "items": [
+            {
+                "id": "mag_islander_1",
+                "type": "magazine",
+                "title": "Islander's Almanac #1 (Far Harbor Sightseer's Guide)",
+                "effect": "Unlocks Point of Interest (POI) map markers across The Island",
+                "where": "Inside The Last Plank bar in Far Harbor, on a table in the windowed corner on the right side as you enter."
+            }
+        ]
+    },
+    {
+        "id": "national_park_visitors_center",
+        "name": "National Park Visitor's Center",
+        "aliases": ["National Park Visitor's Center", "DLC03VisitorCenter"],
+        "region": "Far Harbor (The Island)",
+        "items": [
+            {
+                "id": "mag_islander_3",
+                "type": "magazine",
+                "title": "Islander's Almanac #3 (Recipe Roundup)",
+                "effect": "Unlocks unique sludge-based and local Far Harbor recipes at cooking stations",
+                "where": "Inside the main exhibition / gift shop building, on the curved counter on the right side."
+            }
+        ]
+    },
+    {
+        "id": "brookes_head_lighthouse",
+        "name": "Brooke's Head Lighthouse",
+        "aliases": ["Brooke's Head Lighthouse", "DLC03BrookesHeadLighthouse"],
+        "region": "Far Harbor (The Island)",
+        "items": [
+            {
+                "id": "mag_islander_4",
+                "type": "magazine",
+                "title": "Islander's Almanac #4 (Precision Hunting)",
+                "effect": "Permanently gain +5% V.A.T.S. hit chance against animals",
+                "where": "Climb to the very top room of the lighthouse; resting on a small dresser/table next to a window."
+            }
+        ]
+    },
+    {
+        "id": "northwood_ridge_quarry",
+        "name": "Northwood Ridge Quarry",
+        "aliases": ["Northwood Ridge Quarry", "DLC03NorthwoodRidgeQuarry"],
+        "region": "Far Harbor (The Island)",
+        "items": [
+            {
+                "id": "mag_islander_5",
+                "type": "magazine",
+                "title": "Islander's Almanac #5 (Pincer Dodge)",
+                "effect": "Permanently take 5% less damage from Mirelurk melee attacks",
+                "where": "In the makeshift Trapper camp at the very end of the quarry cave system, on a table next to a mattress."
+            }
+        ]
+    },
+    {
+        "id": "vim_pop_factory",
+        "name": "Vim! Pop Factory",
+        "aliases": ["Vim! Pop Factory", "Vim Pop Factory", "DLC03VimPopFactory"],
+        "region": "Far Harbor (The Island)",
+        "items": [
+            {
+                "id": "mag_vim_drink_recipes",
+                "type": "magazine",
+                "title": "Vim! Drink Recipes (R&D Terminal)",
+                "effect": "Unlocks Vim!, Vim! Quartz, Vim! Refresh, and Vim! Captain's Blend crafting recipes at cooking stations",
+                "where": "Inside the R&D / executive offices of Vim! Pop Factory; download the beverage formulas from the R&D terminal."
+            },
+            {
+                "id": "mag_vim_pa_paint",
+                "type": "magazine",
+                "title": "Vim! Power Armor Paint Schematics",
+                "effect": "Unlocks permanent Vim! and Vim! Quartz paint schemes for T-51 Power Armor",
+                "where": "Inside the Vim! Pop Factory room beneath the giant 'Vim! Quartz' wall mural, on the terminal next to the red T-51 Power Armor."
+            }
+        ]
+    },
+    {
+        "id": "nw_galactic_zone_starport",
+        "name": "Galactic Zone (Starport Nuka)",
+        "aliases": ["Starport Nuka", "Galactic Zone", "DLC04GalacticZone"],
+        "region": "Nuka-World",
+        "items": [
+            {
+                "id": "mag_scav_1",
+                "type": "magazine",
+                "title": "SCAV! #1 (The Terrible Truce)",
+                "effect": "Permanently increases Speech challenge success chance by +10% (Villainous Virtuosity)",
+                "where": "Behind the main Starport Nuka tower building, near a camper, campfire, and sleeping mats – sitting on top of a brown crate."
+            }
+        ]
+    },
+    {
+        "id": "nw_junkyard",
+        "name": "Nuka-World Junkyard",
+        "aliases": ["Nuka-World Junkyard", "DLC04Junkyard"],
+        "region": "Nuka-World",
+        "items": [
+            {
+                "id": "mag_scav_2",
+                "type": "magazine",
+                "title": "SCAV! #2 (Fear the Knife King)",
+                "effect": "+25% damage with combat knives and switchblades (Bladed Bravado)",
+                "where": "Inside the barn/building on the east side of the junkyard, up the metal stairs on the top floor desk next to a wall safe and terminal."
+            }
+        ]
+    },
+    {
+        "id": "nw_kiddie_kingdom_funhouse",
+        "name": "Kiddie Kingdom (The Funhouse)",
+        "aliases": ["Kiddie Kingdom", "The Funhouse", "DLC04KiddieKingdom"],
+        "region": "Nuka-World",
+        "items": [
+            {
+                "id": "mag_scav_3",
+                "type": "magazine",
+                "title": "SCAV! #3 (Mutant Fists of Stephie Knuckles)",
+                "effect": "+10% unarmed / hand-to-hand damage (Pugilistic Propensities)",
+                "where": "Inside the Funhouse Hypno Halls (after the rotating bottle room): take the first tunnel right, then turn left to a dead-end wall – on the floor near a dead raider."
+            }
+        ]
+    },
+    {
+        "id": "nw_grandchester_mansion",
+        "name": "Grandchester Mystery Mansion",
+        "aliases": ["Grandchester Mystery Mansion", "DLC04GrandchesterMansion"],
+        "region": "Nuka-World",
+        "items": [
+            {
+                "id": "mag_scav_4",
+                "type": "magazine",
+                "title": "SCAV! #4 (Nuka Brahmin Stampede!)",
+                "effect": "+5% explosives damage (Cautionary Crafts)",
+                "where": "At the very end of the mansion tour near the exit sign, pick the Master-locked employees-only door, go up to the attic/workroom – on a box to your right."
+            }
+        ]
+    },
+    {
+        "id": "nw_dry_rock_gulch_employee",
+        "name": "Dry Rock Gulch (Employee Area)",
+        "aliases": ["Dry Rock Gulch", "DLC04DryRockGulch"],
+        "region": "Nuka-World",
+        "items": [
+            {
+                "id": "mag_scav_5",
+                "type": "magazine",
+                "title": "SCAV! #5 (That No-Caps Rage)",
+                "effect": "Bonus Strength and Endurance when carrying fewer Caps (up to +3 STR/END under 100 Caps)",
+                "where": "On the roof of the central Dry Rock Gulch Employee Area building (easiest after restoring park power or using a Jetpack / southeast wall terminal)."
+            }
+        ]
     }
 ]
 
@@ -2864,7 +2978,6 @@ ITEM_FORMIDS = {
     "mag_hotrod_3":           {"book_fid": 0x185CBF, "refr_fid": 0x20E895},  # Milton Parking Garage
 
     "mag_wsg_1":              {"book_fid": 0x185CBA, "refr_fid": 0x185CBB},  # Gorski Cabin
-    "mag_wsg_2":              {"book_fid": 0x135F0A, "refr_fid": 0x184D9D},  # Crater House / Slocum's
     "mag_wsg_3":              {"book_fid": 0x135F0E, "refr_fid": 0x185CB2},  # Lynn Woods
     "mag_wsg_4":              {"book_fid": 0x08E75E, "refr_fid": 0x184D99},  # Wreck of the USS Riptide
     "mag_wsg_5":              {"book_fid": 0x135F0D, "refr_fid": 0x184DA4},  # Egret Tours Marina
@@ -2916,12 +3029,12 @@ ITEM_FORMIDS = {
     "mag_msj_5":              {"book_fid": 0x1D1F55, "refr_fid": 0x1FB9FE},  # Sandy Coves Convalescent Home
     "mag_msj_6":              {"book_fid": 0x08E74F, "refr_fid": 0x184D93},  # Cabot House
     "mag_msj_7":              {"book_fid": 0x08E74C, "refr_fid": 0x1A4BF8},  # Boston Public Library
-    "mag_msj_8":              {"book_fid": 0x1D1F53, "refr_fid": 0x1FB9FD},  # Mass Bay / Medford Memorial
+    "mag_msj_8":              {"book_fid": 0x1D1F53, "refr_fid": 0x1FB9FD},  # Medford Memorial Hospital
 
     "mag_picket_1":           {"book_fid": 0x184D8B, "refr_fid": 0x184D8C},  # Beantown Brewery
     "mag_picket_2":           {"book_fid": 0x185CEE, "refr_fid": 0x185CEF},  # Weston Water Treatment Plant
     "mag_picket_3":           {"book_fid": 0x180A36, "refr_fid": 0x180A37},  # Saugus Ironworks
-    "mag_picket_4":           {"book_fid": 0x185CDD, "refr_fid": 0x185CDE},  # Combat Zone / Fallon's
+    "mag_picket_4":           {"book_fid": 0x185CDD, "refr_fid": 0x185CDE},  # Combat Zone
     "mag_picket_5":           {"book_fid": 0x184DB7, "refr_fid": 0x184DB8},  # Hardware Town
 
     "mag_awesome_1":          {"book_fid": 0x16969C, "refr_fid": 0x048B74},  # Dunwich Borers
@@ -2930,7 +3043,6 @@ ITEM_FORMIDS = {
     "mag_awesome_1_regen":    {"book_fid": 0x16969A, "refr_fid": 0x184D8F},  # Boston Mayoral Shelter
     "mag_awesome_6":          {"book_fid": 0x1696A1, "refr_fid": 0x180A3C},  # Vault 114
     "mag_awesome_7":          {"book_fid": 0x16969D, "refr_fid": 0x23B4FB},  # Hubris Comics
-    "mag_awesome_8":          {"book_fid": 0x185CDD, "refr_fid": 0x185CDE},  # Combat Zone
     "mag_awesome_institute":  {"book_fid": 0x1696A5, "refr_fid": 0x245D04},  # The Institute
     "mag_awesome_sentinel":   {"book_fid": 0x1696A3, "refr_fid": 0x185CAA},  # Sentinel Site
     "mag_awesome_coastguard": {"book_fid": 0x16969B, "refr_fid": 0x184D9A},  # Coast Guard Pier
@@ -2940,18 +3052,16 @@ ITEM_FORMIDS = {
     "mag_awesome_crater":     {"book_fid": 0x1696A6, "refr_fid": 0x23B4FC},  # Crater of Atom
 
     "mag_tumblers_1":         {"book_fid": 0x092A6F, "refr_fid": 0x184DAB},  # Fens Street Sewer
-    "mag_tumblers_2":         {"book_fid": 0x094735, "refr_fid": 0x185CE1},  # Shamrock Taphouse
     "mag_tumblers_3":         {"book_fid": 0x092A6D, "refr_fid": 0x184DA3},  # Easy City Downs
     "mag_tumblers_4":         {"book_fid": 0x092A71, "refr_fid": 0x185CB5},  # Malden Center
 
     "mag_unstoppables_1":     {"book_fid": 0x135F07, "refr_fid": 0x185CA6},  # Hubris Comics
-    "mag_unstoppables_2":     {"book_fid": 0x135F05, "refr_fid": 0x184DAC},  # Milton General / Westing
+    "mag_unstoppables_2":     {"book_fid": 0x135F05, "refr_fid": 0x184DAC},  # Milton General Hospital
     "mag_unstoppables_3":     {"book_fid": 0x135F03, "refr_fid": 0x184D98},  # Shaw High School
     "mag_unstoppables_4":     {"book_fid": 0x135F06, "refr_fid": 0x184DBD},  # Suffolk County Charter School
     "mag_unstoppables_5":     {"book_fid": 0x135F04, "refr_fid": 0x184D9F},  # D.B. Technical High School
 
-    "mag_total_hack_1":       {"book_fid": 0x094736, "refr_fid": 0x185CF1},  # Wildwood / Breakheart
-    "mag_total_hack_2":       {"book_fid": 0x094735, "refr_fid": 0x185CE1},  # Shamrock / Malden
+    "mag_total_hack_2":       {"book_fid": 0x094735, "refr_fid": 0x185CE1},  # Shamrock Taphouse
     "mag_total_hack_3":       {"book_fid": 0x094734, "refr_fid": 0x184D91},  # Wattz Consumer Electronics
 
     "mag_la_coiffe_1":        {"book_fid": 0x09473E, "refr_fid": 0x184D89},  # Fallon's Department Store

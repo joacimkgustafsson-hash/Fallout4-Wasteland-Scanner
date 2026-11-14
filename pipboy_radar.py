@@ -24,9 +24,20 @@ import webbrowser
 
 from collectibles_db import COLLECTIBLES_LOCATIONS, ITEM_FORMIDS, match_location
 from faction_quests_db import FACTION_QUESTS, PEACE_ENDING_GUIDE
+from quests_db import ALL_QUESTS, QUEST_CATEGORIES
 from dungeon_advisor_db import evaluate_dungeon_decision
 from dungeon_floorplans_db import DUNGEON_FLOORPLANS
+from overdue_books_db import (
+    OVERDUE_BOOK_GROUPS,
+    BOOK_RETURN_MACHINES,
+    BOOK_RETURN_PRIZE_POOL,
+    TOKENS_PER_BOOK,
+    XP_PER_RETURN,
+)
 from pipboy_companion import companion_client
+from interior_markers_db import INTERIOR_MARKERS_BY_CELL
+
+INTERIOR_CELL_LOOKUP = {k.lower(): k for k in INTERIOR_MARKERS_BY_CELL}
 
 if getattr(sys, 'frozen', False):
     BUNDLE_DIR = Path(sys._MEIPASS)
@@ -211,9 +222,9 @@ COMPANION_PERKS = [
         "id": "comp_preston",
         "companion": "Preston Garvey",
         "perk_name": "United We Stand",
-        "effect": "+20% damage och +20 Damage Resistance när du strider mot 3 eller fler fiender samtidigt.",
-        "likes": "Hjälpa settlements, bygga/modifiera vapen, snälla & hjälpsamma svar, Minutemen.",
-        "dislikes": "Stjäla, mörda oskyldiga, själviska krav på mer caps, Brotherhood/Raiders.",
+        "effect": "+20% damage and +20 Damage Resistance when facing 3 or more enemies.",
+        "likes": "Helping settlements, modifying weapons, kind & helpful dialogue, Minutemen.",
+        "dislikes": "Stealing, murdering innocents, greedy cap demands, Brotherhood/Raiders.",
         "location": "Museum of Freedom (Concord) / Sanctuary Hills",
         "quest_note": None,
         "dlc": None,
@@ -224,9 +235,9 @@ COMPANION_PERKS = [
         "id": "comp_piper",
         "companion": "Piper Wright",
         "perk_name": "Gift of Gab",
-        "effect": "Dubbel XP (+100%) när du lyckas med övertalningar (Speech Checks) och när du upptäcker nya platser.",
-        "likes": "Dyrka upp olåsta/ägda lås (ej röda stulna), vara ärlig, hjälpa folk, donera prylar.",
-        "dislikes": "Stjäla, äta lik (Cannibal), hjälpa Brotherhood/Institute, grymma val.",
+        "effect": "Double XP (+100%) for passing Speech Checks and discovering new locations.",
+        "likes": "Picking unowned locks, being honest, helping people, donating items.",
+        "dislikes": "Stealing, Cannibalism, helping Brotherhood/Institute, cruel choices.",
         "location": "Publick Occurrences (Diamond City Gate)",
         "quest_note": None,
         "dlc": None,
@@ -237,11 +248,11 @@ COMPANION_PERKS = [
         "id": "comp_nick",
         "companion": "Nick Valentine",
         "perk_name": "Close to Metal",
-        "effect": "+1 extra gissning vid terminal-hackning och 50% snabbare cooldown om du blir utelåst.",
-        "likes": "Hacka terminaler, hjälpa synths/oskyldiga, vara snäll mot ghouls, lösa mysterier.",
-        "dislikes": "Stjäla, döda oskyldiga, Brotherhood-extremism, sarkasm mot offer.",
+        "effect": "+1 extra guess when hacking terminals and 50% faster lockout cooldown.",
+        "likes": "Hacking terminals, helping synths/innocents, kindness to ghouls, solving mysteries.",
+        "dislikes": "Stealing, killing innocents, Brotherhood extremism, mocking victims.",
         "location": "Vault 114 -> Valentine Detective Agency (Diamond City)",
-        "quest_note": "Kräver questen 'Long Time Coming' (alla 10 Eddie Winter-band) vid 750+ affinity.",
+        "quest_note": "Requires the quest 'Long Time Coming' (all 10 Eddie Winter tapes) at 750+ affinity.",
         "dlc": None,
         "achr_fids": [0x00002F25],
         "perk_fid": 0x001E67BD,
@@ -250,9 +261,9 @@ COMPANION_PERKS = [
         "id": "comp_codsworth",
         "companion": "Codsworth",
         "perk_name": "Robot Sympathy",
-        "effect": "+10 Damage Resistance mot energiattacker från robotar.",
-        "likes": "Modifiera vapen och Power Armor, vara artig, hjälpa settlements.",
-        "dislikes": "Droger (chems), stjäla, dyrka privata lås, mord.",
+        "effect": "+10 Damage Resistance against robot energy attacks.",
+        "likes": "Modifying weapons and Power Armor, polite dialogue, helping settlements.",
+        "dislikes": "Chems, stealing, picking owned locks, murder.",
         "location": "Sanctuary Hills",
         "quest_note": None,
         "dlc": None,
@@ -263,11 +274,11 @@ COMPANION_PERKS = [
         "id": "comp_cait",
         "companion": "Cait",
         "perk_name": "Trigger Rush",
-        "effect": "Action Points (AP) återhämtas 25% snabbare när du har under 25% HP.",
-        "likes": "Dyrka lås, dricka alkohol, springa naken (fast travel utan kläder), kräva mer caps.",
-        "dislikes": "Droger efter hennes quest, ge bort grejer gratis, snälla Minutemen-val.",
+        "effect": "Action Points (AP) regenerate 25% faster when below 25% HP.",
+        "likes": "Lockpicking, drinking alcohol, fast-traveling naked, demanding more caps.",
+        "dislikes": "Using chems (after her quest), giving items away for free, selfless Minutemen choices.",
         "location": "Combat Zone (Central Boston)",
-        "quest_note": "Kräver questen 'Benign Intervention' (Vault 95) innan 1000 affinity kan nås.",
+        "quest_note": "Requires the quest 'Benign Intervention' (Vault 95) before 1000 affinity can be reached.",
         "dlc": None,
         "achr_fids": [0x00079305],
         "perk_fid": 0x001F4187,
@@ -276,11 +287,11 @@ COMPANION_PERKS = [
         "id": "comp_maccready",
         "companion": "Robert MacCready",
         "perk_name": "Killshot",
-        "effect": "+20% träffchans på huvudskott (Headshots) i V.A.T.S.",
-        "likes": "Dyrka röda/ägda lås, stjäla, be om mer betalning/caps, legosoldat-attityd.",
-        "dislikes": "Droger, mord på oskyldiga, hjälpa folk gratis, ge bort prylar.",
+        "effect": "+20% headshot accuracy in V.A.T.S.",
+        "likes": "Picking owned (red) locks, stealing, haggling for more caps, mercenary attitude.",
+        "dislikes": "Chems, murdering innocents, helping people for free, giving items away.",
         "location": "The Third Rail (Goodneighbor)",
-        "quest_note": "Kräver questen 'Long Road Ahead' (Med-Tek Research) vid 750+ affinity.",
+        "quest_note": "Requires the quest 'Long Road Ahead' (Med-Tek Research) at 750+ affinity.",
         "dlc": None,
         "achr_fids": [0x0002A8A7],
         "perk_fid": 0x00178D50,
@@ -289,9 +300,9 @@ COMPANION_PERKS = [
         "id": "comp_hancock",
         "companion": "John Hancock",
         "perk_name": "Isodoped",
-        "effect": "Critical hits i V.A.T.S. fylls på 20% snabbare när du har 250+ Rads.",
-        "likes": "Ta chems (droger), hjälpa utsatta, sarkastiska/rebelliska svar, frihet.",
-        "dislikes": "Stjäla från fattiga, mörda oskyldiga, Brotherhood-fascism, gå runt naken.",
+        "effect": "Critical meter fills 20% faster when you have 250+ Rads.",
+        "likes": "Taking chems, helping underdogs, sarcastic/rebellious dialogue, freedom.",
+        "dislikes": "Stealing from the poor, murdering innocents, Brotherhood authoritarianism, nudity.",
         "location": "Goodneighbor (Old State House)",
         "quest_note": None,
         "dlc": None,
@@ -302,11 +313,11 @@ COMPANION_PERKS = [
         "id": "comp_danse",
         "companion": "Paladin Danse",
         "perk_name": "Know Your Enemy",
-        "effect": "+20% damage mot Feral Ghouls, Super Mutants och Synths.",
-        "likes": "Hoppa in i Power Armor, modifiera vapen/armor, stödja Brotherhood of Steel.",
-        "dislikes": "Droger, stjäla, mord, hjälpa Synths/Ghouls/Railroad.",
+        "effect": "+20% damage against Feral Ghouls, Super Mutants, and Synths.",
+        "likes": "Entering Power Armor, modifying weapons/armor, supporting the Brotherhood of Steel.",
+        "dislikes": "Chems, stealing, murder, helping Synths/Ghouls/Railroad.",
         "location": "Cambridge Police Station / The Prydwen",
-        "quest_note": "Kräver att du slutför Brotherhood-questen 'Blind Betrayal' innan 1000 affinity kan nås.",
+        "quest_note": "Requires completing the Brotherhood quest 'Blind Betrayal' before 1000 affinity can be reached.",
         "dlc": None,
         "achr_fids": [0x0005DE4D],
         "perk_fid": 0x0008428D,
@@ -315,11 +326,11 @@ COMPANION_PERKS = [
         "id": "comp_curie",
         "companion": "Curie",
         "perk_name": "Combat Medic",
-        "effect": "Helar automatiskt 100 HP en gång per dygn när din hälsa faller under 10%.",
-        "likes": "Fredliga lösningar, hjälpa sjuka/utsatta, medicin & vetenskap, snällhet.",
-        "dislikes": "Droger, stjäla, mord, själviskhet och våld i onödan.",
+        "effect": "Automatically heals 100 HP once per day when your health drops below 10%.",
+        "likes": "Peaceful solutions, helping the sick/needy, science & medicine, kindness.",
+        "dislikes": "Chems, stealing, murder, selfishness and unnecessary violence.",
         "location": "Vault 81 (Secret Vault 81)",
-        "quest_note": "Kräver questen 'Emergent Behavior' innan 1000 affinity kan nås.",
+        "quest_note": "Requires the quest 'Emergent Behavior' before 1000 affinity can be reached.",
         "dlc": None,
         "achr_fids": [0x00102249, 0x001647C6],
         "perk_fid": 0x001E67BC,
@@ -328,9 +339,9 @@ COMPANION_PERKS = [
         "id": "comp_strong",
         "companion": "Strong",
         "perk_name": "Berserk",
-        "effect": "+20% närstridsskada (Melee damage) när din HP är under 25%.",
-        "likes": "Närstridsstrid, äta lik (Cannibal), slåss och hjälpa andra/dela byte.",
-        "dislikes": "Dyrka lås, hacka terminaler, gå in i Power Armor, vertibirds.",
+        "effect": "+20% melee damage when your HP drops below 25%.",
+        "likes": "Melee combat, Cannibalism, fighting, sharing loot/helping allies.",
+        "dislikes": "Lockpicking, hacking terminals, entering Power Armor, Vertibirds.",
         "location": "Trinity Tower",
         "quest_note": None,
         "dlc": None,
@@ -341,9 +352,9 @@ COMPANION_PERKS = [
         "id": "comp_deacon",
         "companion": "Deacon",
         "perk_name": "Cloak & Dagger",
-        "effect": "+20% Sneak Attack-skada och Stealth Boys varar 40% längre.",
-        "likes": "Dyrka lås, hacka terminaler, hjälpa synths & Railroad, snälla val.",
-        "dislikes": "Droger, Cannibal, mord på oskyldiga, Brotherhood/Institute.",
+        "effect": "+20% Sneak Attack damage and Stealth Boys last 40% longer.",
+        "likes": "Lockpicking, hacking terminals, helping synths & the Railroad, kind choices.",
+        "dislikes": "Chems, Cannibalism, murdering innocents, Brotherhood/Institute.",
         "location": "Old North Church (Railroad HQ)",
         "quest_note": None,
         "dlc": None,
@@ -354,9 +365,9 @@ COMPANION_PERKS = [
         "id": "comp_x6_88",
         "companion": "X6-88",
         "perk_name": "Shield Harmonics",
-        "effect": "+20 Energy Resistance permanent.",
-        "likes": "Modifiera vapen/Power Armor, hoppa in i Power Armor, stödja Institute.",
-        "dislikes": "Droger, ta av dig Power Armor, hjälpa Railroad/Minutemen, ge bort prylar.",
+        "effect": "+20 Energy Resistance permanently.",
+        "likes": "Modifying weapons/Power Armor, entering Power Armor, supporting the Institute.",
+        "dislikes": "Chems, exiting Power Armor, helping Railroad/Minutemen, giving away items.",
         "location": "The Institute (SRB)",
         "quest_note": None,
         "dlc": None,
@@ -367,11 +378,11 @@ COMPANION_PERKS = [
         "id": "comp_longfellow",
         "companion": "Old Longfellow",
         "perk_name": "Hunter's Wisdom",
-        "effect": "Alla djur och havsvarelser får sin Damage Resistance och Energy Resistance sänkt med 25% mot dina attacker.",
-        "likes": "Dricka alkohol, jaga/döda varelser, hjälpa Far Harbor, praktiska svar.",
-        "dislikes": "Droger, stjäla, mord, hjälpa Children of Atom.",
+        "effect": "All animals and sea creatures have their Damage Resistance and Energy Resistance reduced by 25% against your attacks.",
+        "likes": "Drinking alcohol, hunting/killing creatures, helping Far Harbor, practical dialogue.",
+        "dislikes": "Chems, stealing, murder, helping Children of Atom.",
         "location": "The Last Plank (Far Harbor)",
-        "quest_note": "Far Harbor DLC – Affinity & perk spåras via quest/manuell status.",
+        "quest_note": "Far Harbor DLC – Tracked manually via unlock button.",
         "dlc": "Far Harbor",
         "achr_fids": [],
         "perk_fid": None,
@@ -380,11 +391,11 @@ COMPANION_PERKS = [
         "id": "comp_gage",
         "companion": "Porter Gage",
         "perk_name": "Lessons in Blood",
-        "effect": "+5% XP per kill och +10 Damage Resistance permanent.",
-        "likes": "Dyrka lås, modifiera vapen, stjäla, kräva mer caps, raider-beslut.",
-        "dislikes": "Droger/alkohol (han ogillar missbruk!), snälla altruistiska val.",
+        "effect": "+5% XP per kill and +10 Damage Resistance permanently.",
+        "likes": "Lockpicking, modifying weapons, stealing, demanding more caps, raider decisions.",
+        "dislikes": "Chems & alcohol (dislikes addiction!), selfless/altruistic choices.",
         "location": "Fizztop Grille (Nuka-World)",
-        "quest_note": "Nuka-World DLC – Affinity & perk spåras via quest/manuell status.",
+        "quest_note": "Nuka-World DLC – Tracked manually via unlock button.",
         "dlc": "Nuka-World",
         "achr_fids": [],
         "perk_fid": None,
@@ -507,7 +518,54 @@ def _read_av_float(pl: bytes, av_fid: int, default: float = 0.0) -> float:
     return default
 
 
-def scan_save_binary_state(fos_path: Path) -> tuple[set[str], set[int], set[int], dict[int, dict]]:
+def _read_player_inv_count(player_pl: bytes, base_fid_low: int) -> int:
+    """Read total carried item count for a base-game Misc/Book FormID from Player (0x14) ChangeForm payload."""
+    if not player_pl:
+        return 0
+    ref3 = bytes([0x40 | ((base_fid_low >> 16) & 0x3F), (base_fid_low >> 8) & 0xFF, base_fid_low & 0xFF])
+    start = 0
+    n_pl = len(player_pl)
+    while True:
+        idx = player_pl.find(ref3, start)
+        if idx < 0 or idx + 7 > n_pl:
+            return 0
+        nstacks = struct.unpack_from("<I", player_pl, idx + 3)[0]
+        if 1 <= nstacks <= 32:
+            p = idx + 7
+            tot = 0
+            parsed_any = False
+            for _ in range(nstacks):
+                if p >= n_pl:
+                    break
+                extra = player_pl[p]
+                p += 1
+                if extra == 0:
+                    if p + 6 > n_pl:
+                        break
+                    qty = struct.unpack_from("<I", player_pl, p)[0]
+                    if not (1 <= qty <= 5000):
+                        break
+                    tot += qty
+                    p += 6
+                    parsed_any = True
+                elif extra == 8:
+                    if p + 19 > n_pl:
+                        break
+                    p += 13
+                    qty = struct.unpack_from("<I", player_pl, p)[0]
+                    if not (1 <= qty <= 5000):
+                        break
+                    tot += qty
+                    p += 6
+                    parsed_any = True
+                else:
+                    break
+            if parsed_any and tot > 0:
+                return tot
+        start = idx + 1
+
+
+def scan_save_binary_state(fos_path: Path) -> tuple[set[str], set[int], set[int], dict[int, dict], set[int], dict[str, dict], dict]:
     """
     Reads the binary ChangeForms and Player Inventory inside a Fallout 4 .fos save file.
     Returns:
@@ -515,6 +573,9 @@ def scan_save_binary_state(fos_path: Path) -> tuple[set[str], set[int], set[int]
       - unlocked_refrs: set of lock/terminal REFR FormIDs that have been unlocked/opened
       - claimed_pa_refrs: set of Power Armor REFR FormIDs that have been claimed/moved
       - settlements_live: dict of Workshop REFR FormID -> live Settlement stats
+      - active_quests: set of active quest FormIDs
+      - companions_live: dict of companion_id -> affinity/perk status
+      - overdue_live: dict with held_books, held_tokens, terminal_token_count, total_returned
     """
     detected_items: set[str] = set()
     unlocked_refrs: set[int] = set()
@@ -522,10 +583,18 @@ def scan_save_binary_state(fos_path: Path) -> tuple[set[str], set[int], set[int]
     settlements_live: dict[int, dict] = {}
     active_quests: set[int] = set()
     companions_live: dict[str, dict] = {}
+    overdue_live: dict = {
+        "held_books": 0,
+        "held_tokens": None,
+        "terminal_token_count": None,
+        "total_returned": None,
+        "quest_states": {},
+    }
+    quest_states_live: dict[tuple[str, int], str] = {}
     try:
         data = fos_path.read_bytes()
         if len(data) < 256 or not data.startswith(b"FO4_SAVEGAME"):
-            return detected_items, unlocked_refrs, claimed_pa_refrs, settlements_live, active_quests, companions_live
+            return detected_items, unlocked_refrs, claimed_pa_refrs, settlements_live, active_quests, companions_live, overdue_live
 
         hsize = struct.unpack_from("<I", data, 12)[0]
         wh_pos = 16 + hsize - 8
@@ -535,16 +604,72 @@ def scan_save_binary_state(fos_path: Path) -> tuple[set[str], set[int], set[int]
         gv_len = struct.unpack_from("<H", data, off)[0]
         off += 2 + gv_len
         p_size = struct.unpack_from("<I", data, off)[0]
+        p_off = off + 4
+        plugins: list[str] = []
+        n_data = len(data)
+        if p_size > 0 and p_off < n_data:
+            p_cnt = data[p_off]
+            pp = p_off + 1
+            p_end = min(n_data, p_off + p_size)
+            for _ in range(p_cnt):
+                if pp + 2 > p_end:
+                    break
+                slen = struct.unpack_from("<H", data, pp)[0]
+                pp += 2
+                if pp + slen > p_end:
+                    break
+                plugins.append(data[pp : pp + slen].decode("utf-8", errors="replace"))
+                pp += slen
         off += 4 + p_size
 
         flt = struct.unpack_from("<25I", data, off)
+        fid_off = flt[0]
+        fids: tuple[int, ...] = ()
+        fid_cnt = 0
+        if fid_off + 4 <= n_data:
+            fid_cnt = struct.unpack_from("<I", data, fid_off)[0]
+            if fid_off + 4 + fid_cnt * 4 <= n_data:
+                fids = struct.unpack_from(f"<{fid_cnt}I", data, fid_off + 4)
+            else:
+                fid_cnt = 0
+
+        # GlobalDataTable1: read gtype == 3 (GlobalVariables) for Book Return Terminal counters
+        gd_pos, gd_cnt = flt[2], flt[6]
+        for _ in range(gd_cnt):
+            if gd_pos + 8 > n_data:
+                break
+            gtype, glen = struct.unpack_from("<II", data, gd_pos)
+            gd_pos += 8
+            if gtype == 3 and gd_pos + glen <= n_data and glen >= 1:
+                vb0 = data[gd_pos]
+                if (vb0 & 3) == 0:
+                    vcnt, gp = vb0 >> 2, gd_pos + 1
+                elif (vb0 & 3) == 1 and glen >= 2:
+                    vcnt, gp = struct.unpack_from("<H", data, gd_pos)[0] >> 2, gd_pos + 2
+                elif glen >= 3:
+                    vcnt, gp = (vb0 | (data[gd_pos + 1] << 8) | (data[gd_pos + 2] << 16)) >> 2, gd_pos + 3
+                else:
+                    vcnt, gp = 0, gd_pos + glen
+                gd_end = gd_pos + glen
+                for _ in range(vcnt):
+                    if gp + 7 > gd_end:
+                        break
+                    b3 = data[gp : gp + 3]
+                    if b3 == b"\x50\xe9\x92":
+                        overdue_live["terminal_token_count"] = int(round(struct.unpack_from("<f", data, gp + 3)[0]))
+                    elif b3 == b"\x4f\xe2\x58":
+                        overdue_live["total_returned"] = int(round(struct.unpack_from("<f", data, gp + 3)[0]))
+                    gp += 7
+            gd_pos += glen
+
         cf_off, cf_count = flt[4], flt[9]
 
         pos = cf_off
         cf_map: dict[int, tuple[int, int, bytes]] = {}
+        dlc_plugins = {"DLCCoast.esm", "DLCNukaWorld.esm", "DLCRobot.esm", "DLCworkshop03.esm"}
+        dlc_cf_map: dict[tuple[str, int], tuple[int, int, bytes]] = {}
         picked_dynamic_blobs: list[bytes] = []
         pending_dyn: list[tuple[int, bytes]] = []
-        n_data = len(data)
 
         for _ in range(cf_count):
             if pos + 9 > n_data:
@@ -567,15 +692,36 @@ def scan_save_binary_state(fos_path: Path) -> tuple[set[str], set[int], set[int]
                 pos += 8
             payload = data[pos : pos + len1]
             pos += len1
-            if (b0 >> 6) == 1:
+            rt = b0 >> 6
+            if rt == 1:
                 fid_low = ref_val & 0x3FFFFF
                 cf_map[fid_low] = (rec_type, cf_flags, payload)
-                if rec_type == 8:
-                    active_quests.add(fid_low)
+                if rec_type == 8 and (cf_flags & 0x2) != 0 and len(payload) >= 1:
+                    qb0 = payload[0]
+                    if (qb0 & 0x02) != 0:
+                        quest_states_live[("Fallout4.esm", fid_low)] = "failed" if (qb0 & 0x40) != 0 else "completed"
+                    elif (qb0 & 0x21) == 0x21 and (cf_flags & 0x20000000) != 0:
+                        quest_states_live[("Fallout4.esm", fid_low)] = "active"
+                        active_quests.add(fid_low)
                 # Container/Workshop/Vendor chest (rec_type==0) or Player inventory (fid==0x14)
                 if (cf_flags & 0x08000000) != 0 and len1 > 32 and (rec_type == 0 or fid_low == 0x14):
                     picked_dynamic_blobs.append(payload)
-            elif (b0 >> 6) == 2 and rec_type == 0:
+            elif rt == 0:
+                fid_idx = ref_val & 0x3FFFFF
+                if fid_idx < fid_cnt:
+                    full_fid = fids[fid_idx]
+                    midx = full_fid >> 24
+                    if midx < len(plugins) and plugins[midx] in dlc_plugins:
+                        esm_name = plugins[midx]
+                        dlc_fid = full_fid & 0xFFFFFF
+                        dlc_cf_map[(esm_name, dlc_fid)] = (rec_type, cf_flags, payload)
+                        if rec_type == 8 and (cf_flags & 0x2) != 0 and len(payload) >= 1:
+                            qb0 = payload[0]
+                            if (qb0 & 0x02) != 0:
+                                quest_states_live[(esm_name, dlc_fid)] = "failed" if (qb0 & 0x40) != 0 else "completed"
+                            elif (qb0 & 0x21) == 0x21 and (cf_flags & 0x20000000) != 0:
+                                quest_states_live[(esm_name, dlc_fid)] = "active"
+            elif rt == 2 and rec_type == 0:
                 marker = b"\x1c" + bytes([b0, b1, b2])
                 m_idx = payload.find(marker)
                 if m_idx != -1 and m_idx + 7 <= len(payload):
@@ -614,7 +760,7 @@ def scan_save_binary_state(fos_path: Path) -> tuple[set[str], set[int], set[int]
                 ref_val = 0x400000 | misc_fid
                 ref_be = bytes([(ref_val >> 16) & 0xFF, (ref_val >> 8) & 0xFF, ref_val & 0xFF])
                 ref_direct = bytes([(misc_fid >> 16) & 0xFF, (misc_fid >> 8) & 0xFF, misc_fid & 0xFF])
-                if (player_pl and (ref_be in player_pl or ref_direct in player_pl)) or (ref_direct in data):
+                if player_pl and (ref_be in player_pl or ref_direct in player_pl):
                     detected_items.add(item_id)
                     continue
 
@@ -709,9 +855,26 @@ def scan_save_binary_state(fos_path: Path) -> tuple[set[str], set[int], set[int]
                 "unlocked": unlocked,
             }
 
+        # 6. Check Overdue Books (placed Base/DLC books + held books/tokens)
+        for grp in OVERDUE_BOOK_GROUPS:
+            esm = grp["esm"]
+            for bk in grp["books"]:
+                rfid = bk["refr_fid"]
+                ent = cf_map.get(rfid) if esm == "Fallout4.esm" else dlc_cf_map.get((esm, rfid))
+                if not ent:
+                    continue
+                _, r_flags, r_pl = ent
+                if (r_flags & 0x400) != 0 or ((r_flags & 0x1) != 0 and len(r_pl) in (6, 7) and (r_pl[0] & 0x20) != 0):
+                    detected_items.add(bk["id"])
+
+        if player_pl:
+            overdue_live["held_books"] = _read_player_inv_count(player_pl, 0x0FE257)
+            overdue_live["held_tokens"] = _read_player_inv_count(player_pl, 0x10DEE5)
+        overdue_live["quest_states"] = quest_states_live
+
     except Exception:
         pass
-    return detected_items, unlocked_refrs, claimed_pa_refrs, settlements_live, active_quests, companions_live
+    return detected_items, unlocked_refrs, claimed_pa_refrs, settlements_live, active_quests, companions_live, overdue_live
 
 
 class RadarState:
@@ -723,6 +886,7 @@ class RadarState:
         self.settlements_by_char: dict[str, dict] = {}
         self.quests_by_char: dict[str, set[int]] = {}
         self.companions_by_char: dict[str, dict] = {}
+        self.overdue_by_char: dict[str, dict] = {}
         self.settings = {
             "ntfy_enabled": False,
             "ntfy_topic": "jocke-fo4-pipboy-77",
@@ -785,11 +949,27 @@ class RadarState:
             self.save_state()
             return now_collected
 
+    def toggle_batch(self, char_name: str, item_ids: list[str], collected: bool) -> list[str]:
+        with self.lock:
+            lst = self.collected_by_char.setdefault(char_name, [])
+            changed = False
+            for item_id in item_ids:
+                if collected and item_id not in lst:
+                    lst.append(item_id)
+                    changed = True
+                elif not collected and item_id in lst:
+                    lst.remove(item_id)
+                    changed = True
+            if changed:
+                self.save_state()
+            return list(lst)
+
     def _sync_from_save(self, fos_path: Path, info: dict):
         char_key = (info.get("player_name") or "Default").strip()
-        auto_items, auto_locks, auto_pa, live_settlements, live_quests, live_companions = scan_save_binary_state(fos_path)
+        auto_items, auto_locks, auto_pa, live_settlements, live_quests, live_companions, live_overdue = scan_save_binary_state(fos_path)
         self.quests_by_char[char_key] = live_quests
         self.companions_by_char[char_key] = live_companions
+        self.overdue_by_char[char_key] = live_overdue
 
         lst = self.collected_by_char.setdefault(char_key, [])
         ulst = self.unlocked_by_char.setdefault(char_key, [])
@@ -842,8 +1022,8 @@ class RadarState:
                 else:
                     if self.last_interior_coords is None:
                         self.last_interior_coords = {"x": info["player_x"], "y": info["player_y"], "z": info.get("player_z", 0.0), "cell_id": info.get("cell_id")}
-                    if info.get("player_z") is not None:
-                        companion_client.set_player_z(info["player_z"])
+                        if companion_client and info.get("player_z") is not None and self.latest_save and info.get("cell_id") == self.latest_save.get("cell_id"):
+                            companion_client.set_player_z(info["player_z"], cell_id=info.get("cell_id"))
 
             matched = match_location(info["location_name"], info["cell_id"])
             if not matched and info.get("is_exterior") and info.get("player_x") is not None:
@@ -908,8 +1088,8 @@ class RadarState:
                         self.last_player_coords = (info["player_x"], info["player_y"])
                     else:
                         self.last_interior_coords = {"x": info["player_x"], "y": info["player_y"], "z": info.get("player_z", 0.0), "cell_id": info.get("cell_id")}
-                        if info.get("player_z") is not None:
-                            companion_client.set_player_z(info["player_z"])
+                        if companion_client and info.get("player_z") is not None:
+                            companion_client.set_player_z(info["player_z"], cell_id=info.get("cell_id"))
 
                 matched = match_location(info["location_name"], info["cell_id"])
                 if not matched and info.get("is_exterior") and info.get("player_x") is not None:
@@ -969,6 +1149,62 @@ class RadarState:
                 }
             )
         return out
+
+    def _get_enriched_interior_markers_locked(self, cell_id: str, char_name: str | None = None) -> list[dict]:
+        """Return interior markers for a given CELL EDID with live collected/unlocked status (caller holds self.lock)."""
+        if not cell_id:
+            return []
+        canonical = INTERIOR_CELL_LOOKUP.get(str(cell_id).strip().lower())
+        if not canonical:
+            return []
+        cname = (char_name or (self.latest_save["player_name"] if self.latest_save else "Daisy") or "Default").strip()
+        collected_set = set(self.collected_by_char.get(cname, []))
+        unlocked_set = set(self.unlocked_by_char.get(cname, []))
+        claimed_pa_set = set(self.claimed_pa_by_char.get(cname, []))
+        out = []
+        for m in INTERIOR_MARKERS_BY_CELL.get(canonical, []):
+            kind = m.get("kind")
+            rfid = m.get("refr_fid")
+            iid = m.get("id")
+            if kind == "lock":
+                done = bool(rfid in unlocked_set) if rfid is not None else False
+            elif kind == "power_armor":
+                done = bool(rfid in claimed_pa_set) if rfid is not None else False
+            elif kind == "book_machine":
+                done = False
+            else:
+                done = bool(iid in collected_set) if iid else False
+            out.append({**m, "cell_id": canonical, "done": done})
+        return out
+
+    def get_enriched_interior_markers(self, cell_id: str, char_name: str | None = None) -> list[dict]:
+        with self.lock:
+            return self._get_enriched_interior_markers_locked(cell_id, char_name)
+
+    def get_interior_marker_counts(self, char_name: str | None = None) -> dict[str, dict]:
+        """Return compact per-cell total & remaining collectible counts for facility selector badges."""
+        cname = (char_name or (self.latest_save["player_name"] if self.latest_save else "Daisy") or "Default").strip()
+        collected_set = set(self.collected_by_char.get(cname, []))
+        unlocked_set = set(self.unlocked_by_char.get(cname, []))
+        claimed_pa_set = set(self.claimed_pa_by_char.get(cname, []))
+        counts = {}
+        for cid, ms in INTERIOR_MARKERS_BY_CELL.items():
+            rem_col = 0
+            tot_all = len(ms)
+            for m in ms:
+                kind = m.get("kind")
+                if kind == "lock":
+                    done = bool(m.get("refr_fid") in unlocked_set)
+                elif kind == "power_armor":
+                    done = bool(m.get("refr_fid") in claimed_pa_set)
+                elif kind == "book_machine":
+                    done = False
+                else:
+                    done = bool(m.get("id") in collected_set)
+                if not done and kind in ("bobblehead", "magazine", "unique", "special", "eddie_tape", "star_core", "overdue_book", "power_armor"):
+                    rem_col += 1
+            counts[cid] = {"total": tot_all, "remaining": rem_col}
+        return counts
 
     def _trigger_alert_locked(self, save_info: dict, matched_loc: dict, simulated: bool = False):
         char_name = save_info.get("player_name", "Vault Dweller")
@@ -1314,26 +1550,45 @@ class RadarState:
                 )
 
             # Build Faction Progression and Point of No Return data
-            user_quests = self.quests_by_char.get(char_name, set())
+            collected_tape_set = set(self.collected_by_char.get(char_name, []))
+            ob_live = self.overdue_by_char.get(char_name, {})
+            quest_states = ob_live.get("quest_states", {})
+
+            def _resolve_quest_status(esm_name: str, fid_list: list[int], q_id: str) -> str:
+                if f"quest_{q_id}" in collected_tape_set:
+                    return "completed"
+                best = "not_started"
+                rank = {"not_started": 0, "failed": 1, "active": 2, "completed": 3}
+                for fval in fid_list:
+                    st_cand = quest_states.get((esm_name, fval), "not_started")
+                    if rank.get(st_cand, 0) > rank.get(best, 0):
+                        best = st_cand
+                return best
+
             factions_out = {}
             for fac_key, fac in FACTION_QUESTS.items():
                 q_list = fac["quests"]
-                highest_idx = -1
-                for idx, q in enumerate(q_list):
-                    if q["fid"] in user_quests:
-                        highest_idx = idx
-
                 processed_quests = []
-                for idx, q in enumerate(q_list):
-                    if idx < highest_idx:
-                        st = "completed"
-                    elif idx == highest_idx:
-                        st = "active"
-                    else:
-                        st = "not_started"
+                active_q_name = None
+                for q in q_list:
+                    fids_to_check = [q["fid"], *q.get("alt_fids", [])]
+                    st = _resolve_quest_status("Fallout4.esm", fids_to_check, q["id"])
+                    if st == "active":
+                        active_q_name = q["name"]
+                    q_dist = None
+                    q_dir = None
+                    if q.get("x") is not None and q.get("y") is not None and px is not None and py is not None:
+                        q_dx = q["x"] - px
+                        q_dy = q["y"] - py
+                        q_dist = int(round(math.hypot(q_dx, q_dy) / 70.0))
+                        q_dir = compass_direction(q_dx, q_dy)
                     processed_quests.append({
                         **q,
-                        "status": st
+                        "status": st,
+                        "toggle_id": f"quest_{q['id']}",
+                        "manual_completed": f"quest_{q['id']}" in collected_tape_set,
+                        "dist_m": q_dist,
+                        "direction": q_dir,
                     })
                 factions_out[fac_key] = {
                     "id": fac["id"],
@@ -1344,8 +1599,9 @@ class RadarState:
                     "max_safe_quest": fac["max_safe_quest"],
                     "key_rewards": fac["key_rewards"],
                     "quests": processed_quests,
-                    "active_quest": processed_quests[highest_idx]["name"] if highest_idx >= 0 else None,
+                    "active_quest": active_q_name,
                     "completed_count": sum(1 for q in processed_quests if q["status"] == "completed"),
+                    "active_count": sum(1 for q in processed_quests if q["status"] == "active"),
                     "total_count": len(processed_quests)
                 }
 
@@ -1358,7 +1614,6 @@ class RadarState:
             )
 
             # Build Eddie Winter Holotapes data
-            collected_tape_set = set(self.collected_by_char.get(char_name, []))
             eddie_tapes_out = []
             eddie_collected_count = 0
             for tape in EDDIE_WINTER_TAPES:
@@ -1414,7 +1669,7 @@ class RadarState:
                 if unlocked:
                     comp_unlocked_count += 1
                 if unlocked or aff >= 1000.0:
-                    tier = "Maxed (Perk Unlocked)" if unlocked else "Maxed (Prata med följeslagaren!)"
+                    tier = "Maxed (Perk Unlocked)" if unlocked else "Maxed (Talk to companion!)"
                 elif aff >= 750.0:
                     tier = "Idolized"
                 elif aff >= 500.0:
@@ -1446,6 +1701,152 @@ class RadarState:
                 "total_count": len(COMPANION_PERKS),
             }
 
+            # Build Overdue Books & Book Return Terminals data
+            ob_groups_out = []
+            ob_col_total = 0
+            ob_total_books = 0
+            ob_collected_ids = []
+            for grp in OVERDUE_BOOK_GROUPS:
+                dist_m = None
+                direction = None
+                gx, gy = grp.get("x"), grp.get("y")
+                if px is not None and py is not None and gx is not None and gy is not None:
+                    dx = gx - px
+                    dy = gy - py
+                    dist_m = int(round(math.hypot(dx, dy) / 70.0))
+                    direction = compass_direction(dx, dy)
+                books_out = []
+                g_col = 0
+                for bk in grp["books"]:
+                    is_col = (bk["id"] in collected_tape_set)
+                    if is_col:
+                        g_col += 1
+                        ob_collected_ids.append(bk["id"])
+                    books_out.append({**bk, "collected": is_col})
+                g_tot = len(books_out)
+                ob_col_total += g_col
+                ob_total_books += g_tot
+                ob_groups_out.append({
+                    **grp,
+                    "books": books_out,
+                    "collected_count": g_col,
+                    "total_count": g_tot,
+                    "remaining_count": g_tot - g_col,
+                    "dist_m": dist_m,
+                    "direction": direction,
+                })
+            ob_groups_out.sort(
+                key=lambda x: (
+                    x["remaining_count"] == 0,
+                    x["dist_m"] is None,
+                    x["dist_m"] if x["dist_m"] is not None else 999999,
+                    x["name"],
+                )
+            )
+
+            ob_machines_out = []
+            for m in BOOK_RETURN_MACHINES:
+                dist_m = None
+                direction = None
+                mx, my = m.get("x"), m.get("y")
+                if px is not None and py is not None and mx is not None and my is not None:
+                    dx = mx - px
+                    dy = my - py
+                    dist_m = int(round(math.hypot(dx, dy) / 70.0))
+                    direction = compass_direction(dx, dy)
+                ob_machines_out.append({
+                    **m,
+                    "dist_m": dist_m,
+                    "direction": direction,
+                })
+            ob_machines_out.sort(
+                key=lambda x: (
+                    x["dist_m"] is None,
+                    x["dist_m"] if x["dist_m"] is not None else 999999,
+                    x["name"],
+                )
+            )
+
+            overdue_books_out = {
+                "groups": ob_groups_out,
+                "machines": ob_machines_out,
+                "prize_pool": BOOK_RETURN_PRIZE_POOL,
+                "tokens_per_book": TOKENS_PER_BOOK,
+                "xp_per_return": XP_PER_RETURN,
+                "collected_count": ob_col_total,
+                "total_count": ob_total_books,
+                "collected_ids": ob_collected_ids,
+                "held_books": ob_live.get("held_books", 0),
+                "held_tokens": ob_live.get("held_tokens"),
+                "terminal_token_count": ob_live.get("terminal_token_count"),
+                "total_returned": ob_live.get("total_returned"),
+            }
+
+            # Build Comprehensive Quest Tracker data
+            quests_items_out = []
+            qt_completed = 0
+            qt_active = 0
+            qt_failed = 0
+            cat_stats: dict[str, dict[str, int]] = {}
+            for cat in QUEST_CATEGORIES:
+                cat_stats[cat["id"]] = {"completed": 0, "active": 0, "failed": 0, "total": 0}
+
+            for idx, q in enumerate(ALL_QUESTS):
+                fids_to_check = [q["fid"], *q.get("alt_fids", [])]
+                st = _resolve_quest_status(q["esm"], fids_to_check, q["id"])
+                if st == "completed":
+                    qt_completed += 1
+                elif st == "active":
+                    qt_active += 1
+                elif st == "failed":
+                    qt_failed += 1
+
+                cid = q["category"]
+                if cid in cat_stats:
+                    cat_stats[cid]["total"] += 1
+                    if st in ("completed", "active", "failed"):
+                        cat_stats[cid][st] += 1
+                cat_stats["ALL"]["total"] += 1
+                if st in ("completed", "active", "failed"):
+                    cat_stats["ALL"][st] += 1
+
+                q_dist = None
+                q_dir = None
+                if q.get("x") is not None and q.get("y") is not None and px is not None and py is not None:
+                    q_dx = q["x"] - px
+                    q_dy = q["y"] - py
+                    q_dist = int(round(math.hypot(q_dx, q_dy) / 70.0))
+                    q_dir = compass_direction(q_dx, q_dy)
+
+                quests_items_out.append({
+                    **q,
+                    "order_idx": idx,
+                    "status": st,
+                    "toggle_id": f"quest_{q['id']}",
+                    "manual_completed": f"quest_{q['id']}" in collected_tape_set,
+                    "dist_m": q_dist,
+                    "direction": q_dir,
+                })
+
+            qt_categories_out = [
+                {
+                    **cat,
+                    **(cat_stats.get(cat["id"], {"completed": 0, "active": 0, "failed": 0, "total": 0})),
+                }
+                for cat in QUEST_CATEGORIES
+            ]
+
+            quests_tracker_out = {
+                "categories": qt_categories_out,
+                "items": quests_items_out,
+                "completed_count": qt_completed,
+                "active_count": qt_active,
+                "failed_count": qt_failed,
+                "total_count": len(quests_items_out),
+            }
+
+            comp_status = companion_client.get_status()
+            active_cell_id = comp_status.get("active_cell_id") or ""
             return {
                 "server_start_time": SERVER_START_TIME,
                 "lan_ip": get_lan_ip(),
@@ -1472,8 +1873,13 @@ class RadarState:
                 "peace_guide": PEACE_ENDING_GUIDE,
                 "eddie_winter": eddie_winter_out,
                 "companions": companions_out,
+                "overdue_books": overdue_books_out,
+                "quests_tracker": quests_tracker_out,
+                "collected_ids": sorted(collected_tape_set),
                 "floorplans": DUNGEON_FLOORPLANS,
-                "companion": companion_client.get_status(),
+                "active_interior_markers": self._get_enriched_interior_markers_locked(active_cell_id, char_name),
+                "interior_marker_counts": self.get_interior_marker_counts(char_name),
+                "companion": comp_status,
             }
 
 
@@ -1595,9 +2001,11 @@ HTML_PAGE = r"""<!DOCTYPE html>
     box-shadow: 0 0 14px rgba(34, 255, 85, 0.65);
   }
   button.armed {
-    background: var(--pip-green);
-    color: #031004;
+    background: var(--pip-green) !important;
+    color: #031004 !important;
+    border-color: var(--pip-green) !important;
     box-shadow: 0 0 15px rgba(34, 255, 85, 0.7);
+    text-shadow: none !important;
   }
   button.amber {
     border-color: var(--pip-amber);
@@ -1638,6 +2046,32 @@ HTML_PAGE = r"""<!DOCTYPE html>
     gap: 6px;
     border-bottom: 1px dashed var(--pip-green-dim);
     padding-bottom: 8px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .panel-title:hover {
+    color: #ffffff;
+  }
+  .panel-chevron {
+    display: inline-block;
+    font-size: 0.85rem;
+    margin-right: 6px;
+    color: var(--pip-green);
+    transition: transform 0.15s ease;
+  }
+  .panel.collapsed {
+    padding-bottom: 10px;
+  }
+  .panel.collapsed > :not(.panel-title) {
+    display: none !important;
+  }
+  .panel.collapsed .panel-title {
+    margin-bottom: 0;
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+  .panel.collapsed .panel-chevron {
+    transform: rotate(-90deg);
   }
   .item-card {
     border: 1px solid var(--pip-green-dim);
@@ -1930,10 +2364,11 @@ HTML_PAGE = r"""<!DOCTYPE html>
     transition: all 0.15s ease;
   }
   .map-mode-btn.armed {
-    background: var(--pip-green);
-    color: #031005;
-    border-color: var(--pip-green);
+    background: var(--pip-green) !important;
+    color: #031005 !important;
+    border-color: var(--pip-green) !important;
     box-shadow: 0 0 10px rgba(34, 255, 85, 0.4);
+    text-shadow: none !important;
   }
   .companion-badge {
     font-size: 0.76rem;
@@ -2051,13 +2486,47 @@ HTML_PAGE = r"""<!DOCTYPE html>
           <input type="checkbox" id="chkChimeOnly" onchange="toggleChimeOnly(this.checked)">
           <span>Beep/Chime Only (No Speech)</span>
         </label>
+        <label style="display:flex; align-items:center; gap:5px; cursor:pointer;" title="Play a musical fanfare when collecting Bobbleheads, Magazines, Eddie Winter Tapes, Star Cores, Cappys, or Companion Perks">
+          <input type="checkbox" id="chkFanfare" checked onchange="toggleFanfare(this.checked)">
+          <span>🎉 Collectible Fanfare</span>
+        </label>
       </div>
     </div>
     <button class="amber" onclick="simulateAlert()">
       ⚡ Test Dungeon Alert
     </button>
+    <button onclick="testNextFanfare()" style="border-color:#ffd700; color:#fff0a6; background:rgba(255,215,0,0.14); font-weight:bold;">
+      🎉 Test Fanfare
+    </button>
     <button id="btnFactionToggle" class="amber" style="font-weight:bold; border-color:#e5b8ff; color:#f0d4ff;" onclick="toggleFactionGuide()">
       ⚔️ Faction Quests & Cutoffs
+    </button>
+    <button onclick="jumpToTab('tabQuests', 'quests_tracker')" style="border-color:#5ce1e6; color:#d0f8ff; background:rgba(92,225,230,0.16); font-weight:bold;">
+      📜 Quest Tracker
+    </button>
+    <button onclick="jumpToTab('tabCompanions', 'companions')" style="border-color:#ff79c6; color:#ffd6ee; background:rgba(255,121,198,0.16); font-weight:bold;">
+      🤝 Companion Perks
+    </button>
+    <button onclick="jumpToTab('tabBobble', 'bobblehead')" style="border-color:#ffd700; color:#fff0a6; background:rgba(255,215,0,0.14); font-weight:bold;">
+      🎯 Bobbleheads
+    </button>
+    <button onclick="jumpToTab('tabMagazines', 'magazine')" style="border-color:#00e5ff; color:#bdf7ff; background:rgba(0,229,255,0.14); font-weight:bold;">
+      📚 Skill Magazines
+    </button>
+    <button onclick="jumpToTab('tabEddieWinter', 'eddie_winter')" style="border-color:#ffb82b; color:#ffe8b3; background:rgba(255,184,43,0.15); font-weight:bold;">
+      📼 Eddie Winter Tapes
+    </button>
+    <button onclick="jumpToTab('tabStarCores', 'star_cores')" style="border-color:#66d9ff; color:#ccf2ff; background:rgba(102,217,255,0.14); font-weight:bold;">
+      ⭐ Star Cores
+    </button>
+    <button onclick="jumpToTab('tabHiddenCappys', 'hidden_cappys')" style="border-color:#ff6b6b; color:#ffd6d6; background:rgba(255,107,107,0.14); font-weight:bold;">
+      🤠 Hidden Cappys
+    </button>
+    <button onclick="jumpToTab('tabOverdueBooks', 'overdue_books')" style="border-color:#ffa94d; color:#ffe3c2; background:rgba(255,169,77,0.14); font-weight:bold;">
+      📖 Overdue Books
+    </button>
+    <button id="btnCollapseAll" onclick="toggleAllPanels()" style="border-color:var(--pip-green); color:#d8ffe0; font-weight:bold;">
+      📂 Collapse All
     </button>
   </div>
 
@@ -2075,8 +2544,9 @@ HTML_PAGE = r"""<!DOCTYPE html>
   <div class="panel" id="factionGuidePanel">
     <div class="panel-title">
       <span>⚔️ FACTION QUESTLINES & POINT OF NO RETURN RADAR</span>
-      <div style="display:flex; gap:6px; align-items:center;">
+      <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
         <span style="font-size:0.8rem; color:#9effb5;">Live Save Sync</span>
+        <button style="padding:4px 9px; font-size:0.75rem; border-color:#5ce1e6; color:#d0f8ff;" onclick="jumpToTab('tabQuests', 'quests_tracker')">📜 Full Quest Tracker</button>
         <button style="padding:4px 9px; font-size:0.75rem;" onclick="toggleFactionGuide()">Hide Panel</button>
       </div>
     </div>
@@ -2125,10 +2595,8 @@ HTML_PAGE = r"""<!DOCTYPE html>
         <button style="padding:5px 10px; font-size:0.78rem;" onclick="zoomMap(1.35)">➕ Zoom In</button>
         <button style="padding:5px 10px; font-size:0.78rem;" onclick="zoomMap(0.74)">➖ Zoom Out</button>
         <button style="padding:5px 10px; font-size:0.78rem;" onclick="resetMapView()">🗺️ Full Map</button>
-        <button id="btnPAMarkers" class="armed" style="padding:5px 10px; font-size:0.78rem;" onclick="togglePAMapMarkers()">🛡️ Power Armors: ON</button>
-        <button id="btnUnmarkedSecrets" class="armed" style="padding:5px 10px; font-size:0.78rem; border-color:#00e5ff; color:#b3f7ff;" onclick="toggleUnmarkedSecrets()">👁️ Unmarked Secrets: ON</button>
-        <button id="btnLocalOverlays" class="armed" style="padding:5px 10px; font-size:0.78rem; border-color:#22ff55; color:#ffffff; background:rgba(34,255,85,0.18);" onclick="toggleLocalMapOverlays()">🔍 Local Automap Overlays: ON</button>
-        <button id="btnAllMarkers" class="armed" style="padding:5px 10px; font-size:0.78rem;" onclick="toggleAllMapMarkers()">⚪ All 314 Locations: ON</button>
+        <button style="padding:5px 10px; font-size:0.78rem; border-color:#ffb82b; color:#ffe8b3;" onclick="setMapLayerPreset('clean')" title="Turn off map clutter and show only You, Active Quests, and Bobbleheads">🧹 Clean Map</button>
+        <button style="padding:5px 10px; font-size:0.78rem; border-color:#22ff55; color:#d8ffe0;" onclick="setMapLayerPreset('all')" title="Turn on all Commonwealth map layers">👁️ Show All Layers</button>
       </div>
       <div id="localMapControls" style="display:none; gap:6px; flex-wrap:wrap;">
         <button style="padding:5px 10px; font-size:0.78rem; border-color:#22ff55; color:#ffffff; background:rgba(34,255,85,0.22); cursor:pointer;" onclick="requestLiveLocalMap()">📸 Request Game Snapshot</button>
@@ -2149,20 +2617,37 @@ HTML_PAGE = r"""<!DOCTYPE html>
       </div>
     </div>
 
+    <!-- Dedicated Map Layer Toggles Bar -->
+    <div id="worldMapLayerToggles" style="display:flex; gap:6px; flex-wrap:wrap; align-items:center; margin-bottom:8px; padding:7px 10px; background:rgba(4, 18, 8, 0.85); border:1px solid rgba(34, 255, 85, 0.32); border-radius:6px;">
+      <span style="font-size:0.76rem; font-weight:bold; color:#9effb5; margin-right:2px;">🗺️ MAP LAYERS:</span>
+      <button id="btnLayerBobble" class="armed" style="padding:4px 9px; font-size:0.75rem; border-color:#ffd700; color:#fff0a6;" onclick="toggleMapLayer('bobble')">🎯 Bobbleheads: ON</button>
+      <button id="btnLayerCollectibles" class="armed" style="padding:4px 9px; font-size:0.75rem; border-color:#22ff55; color:#d8ffe0;" onclick="toggleMapLayer('collectibles')">📚 Mags &amp; Gear: ON</button>
+      <button id="btnLayerLocks" class="armed" style="padding:4px 9px; font-size:0.75rem; border-color:#ff5c5c; color:#ffb8b8;" onclick="toggleMapLayer('locks')">🔐 Locks &amp; Terminals: ON</button>
+      <button id="btnPAMarkers" class="armed" style="padding:4px 9px; font-size:0.75rem; border-color:#c466ff; color:#e9c7ff;" onclick="togglePAMapMarkers()">🛡️ Power Armors: ON</button>
+      <button id="btnUnmarkedSecrets" class="armed" style="padding:4px 9px; font-size:0.75rem; border-color:#00e5ff; color:#b3f7ff;" onclick="toggleUnmarkedSecrets()">👁️ Unmarked Secrets: ON</button>
+      <button id="btnLayerSettlements" class="armed" style="padding:4px 9px; font-size:0.75rem; border-color:#22ff55; color:#b8ffc9;" onclick="toggleMapLayer('settlements')">🏠 Settlements: ON</button>
+      <button id="btnLayerActiveQuests" class="armed" style="padding:4px 9px; font-size:0.75rem; border-color:#ffb82b; color:#ffe8b3;" onclick="toggleMapLayer('active_quests')">⚡ Active Quests: ON</button>
+      <button id="btnLayerAllQuests" style="padding:4px 9px; font-size:0.75rem; border-color:#5ce1e6; color:#d0f8ff;" onclick="toggleMapLayer('all_quests')">📜 Unstarted Quests: OFF</button>
+      <button id="btnLocalOverlays" class="armed" style="padding:4px 9px; font-size:0.75rem; border-color:#22ff55; color:#ffffff;" onclick="toggleLocalMapOverlays()">🔍 Local Automap Overlays: ON</button>
+      <button id="btnAllMarkers" class="armed" style="padding:4px 9px; font-size:0.75rem;" onclick="toggleAllMapMarkers()">⚪ All 314 POIs: ON</button>
+      <button id="btnLayerLabels" class="armed" style="padding:4px 9px; font-size:0.75rem; border-color:#ffd700; color:#fff2b2;" onclick="cycleMapLabelsMode()">🏷️ Labels: SMART</button>
+    </div>
+
     <!-- Subtitle legend for World Map -->
     <div id="worldMapLegend" style="font-size:0.8rem; color:#9effb5; margin-bottom:8px; display:flex; flex-wrap:wrap; gap:12px;">
       <span>🔵 <b>YOU (with 100m / 300m radar)</b></span>
+      <span>🟠 <b>Active Quest</b></span>
       <span>🟡 <b>Bobblehead uncollected</b></span>
       <span>🟢 <b>Magazine / Unique uncollected</b></span>
       <span>🟣 <b>Power Armor (unclaimed)</b></span>
-      <span>🔷 <b>Unmarked Secret (X-01, Gainer, Gold...)</b></span>
+      <span>🔷 <b>Unmarked Secret / Quest</b></span>
       <span>🏠 <b>Your Settlements</b></span>
       <span>🔴 <b>Locked Safe / Terminal</b></span>
-      <span><i>(Drag to pan • <b>Pinch with two fingers to zoom</b> • Tap any marker for field guide!)</i></span>
+      <span><i>(Drag to pan • <b>Pinch or Scroll to zoom</b> • Drag bottom-right corner to resize height!)</i></span>
     </div>
 
     <!-- World Map Container -->
-    <div id="worldMapWrap" style="position:relative; width:100%; height:480px; border:1.5px solid var(--pip-green); border-radius:6px; overflow:hidden; background:#030b04; touch-action:none;">
+    <div id="worldMapWrap" style="position:relative; width:100%; height:820px; min-height:480px; resize:vertical; border:1.5px solid var(--pip-green); border-radius:6px; overflow:hidden; background:#030b04; touch-action:none;">
       <canvas id="pipboyMapCanvas" style="width:100%; height:100%; display:block; cursor:grab;"></canvas>
     </div>
 
@@ -2179,28 +2664,43 @@ HTML_PAGE = r"""<!DOCTYPE html>
           <button style="padding:5px 10px; font-size:0.76rem; border-color:#22ff55; color:#ffffff; background:rgba(34,255,85,0.22); cursor:pointer;" onclick="centerAutomapOnPlayer()">🎯 Center on You</button>
           <button style="padding:5px 10px; font-size:0.76rem; border-color:#22ff55; color:#ffffff; background:rgba(34,255,85,0.22); cursor:pointer;" onclick="requestLiveLocalMap()">📸 Capture Fresh Snapshot</button>
           <button style="padding:5px 10px; font-size:0.76rem; border-color:#ffb82b; color:#ffe8b3; background:rgba(255,184,43,0.18); cursor:pointer;" onclick="exportAutomapComposite()">💾 Export High-Res PNG</button>
-          <button style="padding:5px 10px; font-size:0.76rem; border-color:#22ff55; color:#22ff55; background:rgba(34,255,85,0.14); cursor:pointer;" onclick="consolidateCurrentAutomapCell()" title="Slår ihop alla sparade sektioner för denna zon till 1 enda master-karta och städar bort alla lösa filer från hårddisken">📦 Konsolidera till 1 fil</button>
+          <button style="padding:5px 10px; font-size:0.76rem; border-color:#22ff55; color:#22ff55; background:rgba(34,255,85,0.14); cursor:pointer;" onclick="consolidateCurrentAutomapCell()" title="Merge all saved map sections into one composite PNG per floor level and clean up loose tile files">📦 Consolidate per Floor</button>
           <button style="padding:5px 10px; font-size:0.76rem; border-color:var(--pip-green-dim); color:var(--pip-green); cursor:pointer;" onclick="toggleAutomapFullscreen()">⛶ Fullscreen</button>
-          <button style="padding:5px 9px; font-size:0.72rem; border-color:rgba(255,92,92,0.4); color:#ff9999; background:rgba(20,5,5,0.5); cursor:pointer; opacity:0.85;" onclick="clearAutomapTiles()" title="Nollställer sparade kartbitar från hårddisken för vald zon">🗑️ Nollställ Zon-minne</button>
+          <button style="padding:5px 9px; font-size:0.72rem; border-color:rgba(255,92,92,0.4); color:#ff9999; background:rgba(20,5,5,0.5); cursor:pointer; opacity:0.85;" onclick="clearAutomapTiles()" title="Permanently delete saved local map sections for the selected zone">🗑️ Clear Zone Memory</button>
         </div>
       </div>
 
-      <div id="localAutomapCanvasWrap" style="position:relative; width:100%; height:640px; border:1.5px solid rgba(34,255,85,0.45); border-radius:6px; overflow:hidden; background:#020a03; touch-action:none; margin-bottom:14px;">
+      <!-- Indoor Marker Overlay Toggle Bar -->
+      <div id="automapOverlayBar" style="display:flex; gap:6px; align-items:center; flex-wrap:wrap; margin-bottom:8px; padding:6px 10px; background:rgba(2,20,8,0.85); border:1px solid rgba(34,255,85,0.32); border-radius:4px;">
+        <span style="font-size:0.72rem; color:#88d89e; font-weight:bold; margin-right:2px;">📍 INDOOR OVERLAYS:</span>
+        <button id="btnIntCollectibles" onclick="toggleAutomapLayer('collectibles')" style="padding:3px 9px; font-size:0.72rem; border-color:#ffd700; color:#fff2a8; background:rgba(255,215,0,0.18); border-radius:3px; cursor:pointer; font-weight:bold;">🎯 Collectibles &amp; Uniques: ON</button>
+        <button id="btnIntBooks" onclick="toggleAutomapLayer('books')" style="padding:3px 9px; font-size:0.72rem; border-color:#ffa94d; color:#ffe0b8; background:rgba(255,169,77,0.18); border-radius:3px; cursor:pointer; font-weight:bold;">📖 Overdue Books &amp; Terminals: ON</button>
+        <button id="btnIntLocks" onclick="toggleAutomapLayer('locks')" style="padding:3px 9px; font-size:0.72rem; border-color:#ff5c5c; color:#ffb8b8; background:rgba(255,92,92,0.18); border-radius:3px; cursor:pointer; font-weight:bold;">🔐 Locks &amp; Terminals: ON</button>
+        <button id="btnIntPA" onclick="toggleAutomapLayer('pa')" style="padding:3px 9px; font-size:0.72rem; border-color:#bb86fc; color:#e9d6ff; background:rgba(187,134,252,0.18); border-radius:3px; cursor:pointer; font-weight:bold;">🛡️ Power Armor: ON</button>
+        <button id="btnIntHideDone" onclick="toggleAutomapLayer('hideDone')" style="padding:3px 9px; font-size:0.72rem; border-color:rgba(34,255,85,0.45); color:#88d89e; background:rgba(10,30,14,0.65); border-radius:3px; cursor:pointer;">✅ Hide Done: OFF</button>
+        <span id="automapMarkerSummary" style="margin-left:auto; font-size:0.72rem; color:#9effb5;">0 markers mapped in cell</span>
+      </div>
+
+      <div id="localAutomapCanvasWrap" style="position:relative; width:100%; height:760px; min-height:480px; resize:vertical; border:1.5px solid rgba(34,255,85,0.45); border-radius:6px; overflow:hidden; background:#020a03; touch-action:none; margin-bottom:14px;">
         <canvas id="localAutomapCanvas" style="width:100%; height:100%; display:block; cursor:grab; image-rendering:pixelated; image-rendering:crisp-edges;"></canvas>
 
+        <!-- Floating Hover Tooltip for Indoor Markers -->
+        <div id="automapMarkerTooltip" style="display:none; position:absolute; z-index:25; pointer-events:none; max-width:300px; background:rgba(2,14,6,0.96); border:1.5px solid #ffd700; border-radius:5px; padding:8px 11px; box-shadow:0 4px 18px rgba(0,0,0,0.8); font-size:0.74rem; line-height:1.35; color:#d8ffe0;"></div>
+
         <!-- Floating HUD Status (Top Left) -->
-        <div id="automapStatsPill" style="position:absolute; top:12px; left:12px; background:rgba(2,16,7,0.92); border:1px solid var(--pip-green); border-radius:4px; padding:6px 14px; font-size:0.78rem; color:#9effb5; pointer-events:none; z-index:10; box-shadow:0 0 10px rgba(34,255,85,0.25); max-width:calc(65% - 24px); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+        <div id="automapStatsPill" style="position:absolute; top:12px; left:12px; background:rgba(2,16,7,0.92); border:1px solid var(--pip-green); border-radius:4px; padding:6px 14px; font-size:0.78rem; color:#9effb5; pointer-events:none; z-index:10; box-shadow:0 0 10px rgba(34,255,85,0.25); max-width:calc(52% - 24px); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
           <span>🗺️ Stitched Sections: <b id="automapTileCount" style="color:#ffffff;">0</b></span> • <span id="automapAreaSpan" style="color:#22ff55;">Waiting for engine stream...</span>
         </div>
 
         <!-- Floating Multi-Level Floor / Elevation Selector (Top Right) -->
-        <div style="position:absolute; top:12px; right:12px; display:flex; gap:5px; align-items:center; z-index:10; background:rgba(2,16,7,0.94); border:1px solid rgba(34,255,85,0.45); border-radius:4px; padding:4px 8px; box-shadow:0 0 12px rgba(34,255,85,0.22);">
-          <span style="font-size:0.72rem; color:#88d89e; font-weight:bold;">🛗 PLAN:</span>
-          <button style="padding:3px 7px; font-size:0.70rem; background:rgba(20,5,5,0.7); border:1px solid #22ff55; color:#ffffff; cursor:pointer; border-radius:3px;" onclick="stepAutomapFloor(1)" title="Stega upp (eller Ctrl + Scroll upp)">▲</button>
+        <div style="position:absolute; top:12px; right:12px; display:flex; gap:5px; align-items:center; flex-wrap:wrap; max-width:46%; justify-content:flex-end; z-index:10; background:rgba(2,16,7,0.94); border:1px solid rgba(34,255,85,0.45); border-radius:4px; padding:4px 8px; box-shadow:0 0 12px rgba(34,255,85,0.22);">
+          <span style="font-size:0.72rem; color:#88d89e; font-weight:bold;">🛗 FLOOR:</span>
+          <button style="padding:3px 7px; font-size:0.70rem; background:rgba(20,5,5,0.7); border:1px solid #22ff55; color:#ffffff; cursor:pointer; border-radius:3px;" onclick="stepAutomapFloor(1)" title="Step up one floor (or Ctrl + Scroll Up)">▲</button>
           <span id="automapFloorBadge" style="font-family:Consolas,monospace; font-weight:bold; color:#22ff55; font-size:0.75rem; padding:2px 7px; border:1px solid #22ff55; background:rgba(34,255,85,0.15); border-radius:3px;">● AUTO</span>
-          <button style="padding:3px 7px; font-size:0.70rem; background:rgba(20,5,5,0.7); border:1px solid #22ff55; color:#ffffff; cursor:pointer; border-radius:3px;" onclick="stepAutomapFloor(-1)" title="Stega ner (eller Ctrl + Scroll ner)">▼</button>
-          <button id="btnFloorAuto" style="padding:3px 7px; font-size:0.70rem; background:rgba(34,255,85,0.25); border:1px solid #22ff55; color:#22ff55; cursor:pointer; border-radius:3px;" onclick="setAutomapFloor('auto')" title="Följ spelarens aktiva våningsplan automatiskt">AUTO</button>
-          <button id="btnFloorAll" style="padding:3px 7px; font-size:0.70rem; background:rgba(20,5,5,0.7); border:1px solid rgba(34,255,85,0.4); color:#88d89e; cursor:pointer; border-radius:3px;" onclick="setAutomapFloor('all')" title="Visa alla våningsplan samtidigt">ALLA</button>
+          <button style="padding:3px 7px; font-size:0.70rem; background:rgba(20,5,5,0.7); border:1px solid #22ff55; color:#ffffff; cursor:pointer; border-radius:3px;" onclick="stepAutomapFloor(-1)" title="Step down one floor (or Ctrl + Scroll Down)">▼</button>
+          <div id="automapFloorPills" style="display:flex; gap:3px; align-items:center;"></div>
+          <button id="btnFloorAuto" style="padding:3px 7px; font-size:0.70rem; background:rgba(34,255,85,0.25); border:1px solid #22ff55; color:#22ff55; cursor:pointer; border-radius:3px;" onclick="setAutomapFloor('auto')" title="Automatically track player active floor level">AUTO</button>
+          <button id="btnFloorAll" style="padding:3px 7px; font-size:0.70rem; background:rgba(20,5,5,0.7); border:1px solid rgba(34,255,85,0.4); color:#88d89e; cursor:pointer; border-radius:3px;" onclick="setAutomapFloor('all')" title="Highlight all floors simultaneously with depth tinting">ALL</button>
         </div>
 
         <!-- Floating Scale Bar & Hint (Bottom Left) -->
@@ -2209,17 +2709,17 @@ HTML_PAGE = r"""<!DOCTYPE html>
             <span id="automapScaleText">Scale: ~10 m</span>
           </div>
           <div style="background:rgba(2,16,7,0.78); border:1px solid rgba(34,255,85,0.3); border-radius:3px; padding:4px 10px; font-size:0.72rem; color:#88d89e;">
-            <span>🖱️ Drag: panora • Scroll: zooma • <b>Ctrl+Scroll: byt våning</b></span>
+            <span>🖱️ Drag: pan • Scroll: zoom • <b>Ctrl+Scroll: switch floor</b></span>
           </div>
         </div>
 
         <!-- Floating HUD On-Canvas Controls (Bottom Right - Completely Separated from Top Status!) -->
         <div style="position:absolute; bottom:12px; right:12px; display:flex; gap:6px; align-items:center; flex-wrap:wrap; z-index:10;">
-          <button style="padding:6px 11px; font-size:0.78rem; background:rgba(2,16,7,0.92); border:1px solid #22ff55; color:#ffffff; cursor:pointer; box-shadow:0 0 8px rgba(34,255,85,0.25); border-radius:3px;" onclick="centerAutomapOnPlayer()" title="Centrera vyn på din position">🎯 Center</button>
-          <button style="padding:6px 11px; font-size:0.78rem; background:rgba(2,16,7,0.92); border:1px solid #22ff55; color:#ffffff; cursor:pointer; box-shadow:0 0 8px rgba(34,255,85,0.25); border-radius:3px;" onclick="toggleAutomapCrispMode()" id="automapCrispBtn" title="Växla mellan knivskarp pixelgrafik (CRT) och mjuk filtrering">🔍 Skarp CRT: PÅ</button>
-          <button style="padding:6px 11px; font-size:0.78rem; background:rgba(2,16,7,0.92); border:1px solid #22ff55; color:#ffffff; cursor:pointer; box-shadow:0 0 8px rgba(34,255,85,0.25); border-radius:3px;" onclick="zoomAutomap(1.35)" title="Zooma in">➕ Zoom In</button>
-          <button style="padding:6px 11px; font-size:0.78rem; background:rgba(2,16,7,0.92); border:1px solid #22ff55; color:#ffffff; cursor:pointer; box-shadow:0 0 8px rgba(34,255,85,0.25); border-radius:3px;" onclick="zoomAutomap(0.74)" title="Zooma ut">➖ Zoom Out</button>
-          <button style="padding:6px 11px; font-size:0.78rem; background:rgba(2,16,7,0.92); border:1px solid #22ff55; color:#ffffff; cursor:pointer; box-shadow:0 0 8px rgba(34,255,85,0.25); border-radius:3px;" onclick="fitAllAutomapTiles()" title="Passa in alla sektioner">🔄 Fit All</button>
+          <button style="padding:6px 11px; font-size:0.78rem; background:rgba(2,16,7,0.92); border:1px solid #22ff55; color:#ffffff; cursor:pointer; box-shadow:0 0 8px rgba(34,255,85,0.25); border-radius:3px;" onclick="centerAutomapOnPlayer()" title="Center view on your position">🎯 Center</button>
+          <button style="padding:6px 11px; font-size:0.78rem; background:rgba(2,16,7,0.92); border:1px solid #22ff55; color:#ffffff; cursor:pointer; box-shadow:0 0 8px rgba(34,255,85,0.25); border-radius:3px;" onclick="toggleAutomapCrispMode()" id="automapCrispBtn" title="Toggle between crisp CRT pixel rendering and smooth filtering">🔍 Crisp CRT: ON</button>
+          <button style="padding:6px 11px; font-size:0.78rem; background:rgba(2,16,7,0.92); border:1px solid #22ff55; color:#ffffff; cursor:pointer; box-shadow:0 0 8px rgba(34,255,85,0.25); border-radius:3px;" onclick="zoomAutomap(1.35)" title="Zoom in">➕ Zoom In</button>
+          <button style="padding:6px 11px; font-size:0.78rem; background:rgba(2,16,7,0.92); border:1px solid #22ff55; color:#ffffff; cursor:pointer; box-shadow:0 0 8px rgba(34,255,85,0.25); border-radius:3px;" onclick="zoomAutomap(0.74)" title="Zoom out">➖ Zoom Out</button>
+          <button style="padding:6px 11px; font-size:0.78rem; background:rgba(2,16,7,0.92); border:1px solid #22ff55; color:#ffffff; cursor:pointer; box-shadow:0 0 8px rgba(34,255,85,0.25); border-radius:3px;" onclick="fitAllAutomapTiles()" title="Fit all sections in view">🔄 Fit All</button>
         </div>
       </div>
 
@@ -2255,12 +2755,18 @@ HTML_PAGE = r"""<!DOCTYPE html>
       <button id="tabAdvisorWait" onclick="setFilter('advisor_wait')">⏳ Wait (Future Quests)</button>
       <button id="tabAdvisorActive" onclick="setFilter('advisor_active')">⚡ Active Quests</button>
       <button id="tabAdvisorLocal" onclick="setFilter('advisor_local')">⭐ Local Quests</button>
-      <button id="tabUnmarkedSecrets" onclick="setFilter('unmarked_secrets')">👁️ Unmarked Secrets (15)</button>
+      <button id="tabUnmarkedSecrets" onclick="setFilter('unmarked_secrets')">👁️ Unmarked Secrets (<span id="unmarkedTabCount">13</span>)</button>
       <button id="tabPowerArmor" onclick="setFilter('power_armor')">🛡️ Power Armors (27)</button>
       <button id="tabPoiLore" onclick="setFilter('poi_lore')">📜 Field Guide (314 POIs)</button>
       <button id="tabLocks" onclick="setFilter('locks')">🔐 Has Locked Safes / Terminals</button>
-      <button id="tabBobble" onclick="setFilter('bobblehead')">🎯 Bobbleheads (20)</button>
+      <button id="tabBobble" style="border-color:#ffd700; color:#fff0a6; background:rgba(255,215,0,0.12); font-weight:bold;" onclick="setFilter('bobblehead')">🎯 Bobbleheads (<span id="bobbleTabCount">0/20</span>)</button>
+      <button id="tabMagazines" style="border-color:#00e5ff; color:#bdf7ff; background:rgba(0,229,255,0.12); font-weight:bold;" onclick="setFilter('magazine')">📚 Skill Magazines (<span id="magTabCount">0/125</span>)</button>
+      <button id="tabUniques" style="border-color:#c466ff; color:#e9c7ff; background:rgba(196,102,255,0.12); font-weight:bold;" onclick="setFilter('unique')">⚔️ Unique Gear (<span id="uniqueTabCount">0/26</span>)</button>
       <button id="tabEddieWinter" style="border-color:#ffb82b; color:#ffe8b3; background:rgba(255,184,43,0.15); font-weight:bold;" onclick="setFilter('eddie_winter')">📼 Eddie Winter Tapes (<span id="eddieTabCount">0/10</span>)</button>
+      <button id="tabStarCores" style="border-color:#66d9ff; color:#ccf2ff; background:rgba(102,217,255,0.13); font-weight:bold;" onclick="setFilter('star_cores')">⭐ Star Cores (<span id="starCoreTabCount">0/35</span>)</button>
+      <button id="tabHiddenCappys" style="border-color:#ff6b6b; color:#ffd6d6; background:rgba(255,107,107,0.13); font-weight:bold;" onclick="setFilter('hidden_cappys')">🤠 Hidden Cappys (<span id="cappyTabCount">0/10</span>)</button>
+      <button id="tabOverdueBooks" style="border-color:#ffa94d; color:#ffe3c2; background:rgba(255,169,77,0.13); font-weight:bold;" onclick="setFilter('overdue_books')">📖 Overdue Books (<span id="overdueTabCount">0/114</span>)</button>
+      <button id="tabQuests" style="border-color:#5ce1e6; color:#d0f8ff; background:rgba(92,225,230,0.14); font-weight:bold;" onclick="setFilter('quests_tracker')">📜 Quest Tracker (<span id="questTabCount">0/135</span>)</button>
       <button id="tabCompanions" style="border-color:#ff79c6; color:#ffd6ee; background:rgba(255,121,198,0.13); font-weight:bold;" onclick="setFilter('companions')">🤝 Companion Perks (<span id="compTabCount">0/14</span>)</button>
       <button id="tabAll" onclick="setFilter('all')">🗺️ All Locations with Loot</button>
     </div>
@@ -2285,7 +2791,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
       <span id="discoverResult" style="font-size:0.82rem; color:#ffe066;"></span>
     </div>
     <div style="font-size:0.78rem; color:#8cd89e; margin-top:4px; line-height:1.45; border-top:1px dashed rgba(34,255,85,0.25); padding-top:6px;">
-      💡 <b>För PlayStation / Xbox:</b> Gå till <i>Inställningar ➔ Gameplay ➔ Pip-Boy App Enabled: [ON]</i> på konsolen och starta om Fallout 4. Se till att konsolen och denna enhet är på samma Wi-Fi, ange konsolens IP ovan (eller klicka <b>Auto-Discover</b>) för realtidskarta &amp; GPS!
+      💡 <b>For PlayStation / Xbox:</b> Open <i>Settings ➔ Gameplay ➔ Pip-Boy App Enabled: [ON]</i> on your console and restart Fallout 4. Make sure the console and this device are on the same Wi-Fi, enter the console IP above (or click <b>Auto-Discover</b>) for live map &amp; GPS!
     </div>
   </div>
 
@@ -2361,28 +2867,136 @@ let allMarkersData = [];
 let showAll314Markers = true;
 let showPAMarkers = true;
 let showUnmarkedSecrets = true;
+let showBobbleMarkers = true;
+let showCollectibleMarkers = true;
+let showLockMarkers = true;
+let showSettlementMarkers = true;
+let showActiveQuestMarkers = true;
+let showAllQuestMarkers = false;
+let mapLabelsMode = 'smart'; // 'smart', 'hover', 'off'
+let selectedMapQuestId = null;
+
+function saveMapLayerPrefs() {
+  try {
+    localStorage.setItem('pipboy_map_layers_v1', JSON.stringify({
+      showAll314Markers,
+      showPAMarkers,
+      showUnmarkedSecrets,
+      showBobbleMarkers,
+      showCollectibleMarkers,
+      showLockMarkers,
+      showSettlementMarkers,
+      showActiveQuestMarkers,
+      showAllQuestMarkers,
+      showLocalMapOverlays,
+      mapLabelsMode
+    }));
+  } catch (e) {}
+}
+
+function syncMapLayerButtons() {
+  const setBtn = (id, on, text) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.className = on ? 'armed' : '';
+    el.innerText = text;
+  };
+  const secretCnt = appData?.unmarked_secrets ? appData.unmarked_secrets.length : 13;
+  setBtn('btnLayerBobble', showBobbleMarkers, `🎯 Bobbleheads: ${showBobbleMarkers ? 'ON' : 'OFF'}`);
+  setBtn('btnLayerCollectibles', showCollectibleMarkers, `📚 Mags & Gear: ${showCollectibleMarkers ? 'ON' : 'OFF'}`);
+  setBtn('btnLayerLocks', showLockMarkers, `🔐 Locks & Terminals: ${showLockMarkers ? 'ON' : 'OFF'}`);
+  setBtn('btnPAMarkers', showPAMarkers, `🛡️ Power Armors: ${showPAMarkers ? 'ON' : 'OFF'}`);
+  setBtn('btnUnmarkedSecrets', showUnmarkedSecrets, `👁️ Unmarked Secrets (${secretCnt}): ${showUnmarkedSecrets ? 'ON' : 'OFF'}`);
+  setBtn('btnLayerSettlements', showSettlementMarkers, `🏠 Settlements: ${showSettlementMarkers ? 'ON' : 'OFF'}`);
+  setBtn('btnLayerActiveQuests', showActiveQuestMarkers, `⚡ Active Quests: ${showActiveQuestMarkers ? 'ON' : 'OFF'}`);
+  setBtn('btnLayerAllQuests', showAllQuestMarkers, `📜 Unstarted Quests: ${showAllQuestMarkers ? 'ON' : 'OFF'}`);
+  setBtn('btnLocalOverlays', showLocalMapOverlays, `🔍 Local Automap Overlays: ${showLocalMapOverlays ? 'ON' : 'OFF'}`);
+  setBtn('btnAllMarkers', showAll314Markers, `⚪ All 314 POIs: ${showAll314Markers ? 'ON' : 'OFF'}`);
+  const lblText = mapLabelsMode === 'smart' ? 'SMART' : (mapLabelsMode === 'hover' ? 'HOVER ONLY' : 'OFF');
+  setBtn('btnLayerLabels', mapLabelsMode !== 'off', `🏷️ Labels: ${lblText}`);
+}
+
+function toggleMapLayer(layer) {
+  if (layer === 'bobble') showBobbleMarkers = !showBobbleMarkers;
+  else if (layer === 'collectibles') showCollectibleMarkers = !showCollectibleMarkers;
+  else if (layer === 'locks') showLockMarkers = !showLockMarkers;
+  else if (layer === 'settlements') showSettlementMarkers = !showSettlementMarkers;
+  else if (layer === 'active_quests') showActiveQuestMarkers = !showActiveQuestMarkers;
+  else if (layer === 'all_quests') showAllQuestMarkers = !showAllQuestMarkers;
+  saveMapLayerPrefs();
+  syncMapLayerButtons();
+  drawPipboyMap();
+}
+
+function cycleMapLabelsMode() {
+  if (mapLabelsMode === 'smart') mapLabelsMode = 'hover';
+  else if (mapLabelsMode === 'hover') mapLabelsMode = 'off';
+  else mapLabelsMode = 'smart';
+  saveMapLayerPrefs();
+  syncMapLayerButtons();
+  drawPipboyMap();
+}
+
+function setMapLayerPreset(preset) {
+  if (preset === 'clean') {
+    showBobbleMarkers = true;
+    showCollectibleMarkers = false;
+    showLockMarkers = false;
+    showPAMarkers = false;
+    showUnmarkedSecrets = false;
+    showSettlementMarkers = false;
+    showActiveQuestMarkers = true;
+    showAllQuestMarkers = false;
+    showAll314Markers = false;
+    mapLabelsMode = 'smart';
+  } else {
+    showBobbleMarkers = true;
+    showCollectibleMarkers = true;
+    showLockMarkers = true;
+    showPAMarkers = true;
+    showUnmarkedSecrets = true;
+    showSettlementMarkers = true;
+    showActiveQuestMarkers = true;
+    showAll314Markers = true;
+    mapLabelsMode = 'smart';
+  }
+  saveMapLayerPrefs();
+  syncMapLayerButtons();
+  drawPipboyMap();
+}
 
 function toggleUnmarkedSecrets() {
   showUnmarkedSecrets = !showUnmarkedSecrets;
-  const btn = document.getElementById('btnUnmarkedSecrets');
-  if (btn) {
-    const count = appData?.unmarked_secrets ? appData.unmarked_secrets.length : 14;
-    btn.className = showUnmarkedSecrets ? 'armed' : '';
-    btn.innerText = showUnmarkedSecrets ? `👁️ Unmarked Secrets (${count}): ON` : `👁️ Unmarked Secrets (${count}): OFF`;
-  }
+  saveMapLayerPrefs();
+  syncMapLayerButtons();
   drawPipboyMap();
 }
 let showAllSettlements = false;
 let showLocalMapOverlays = true;
 let outdoorMapTiles = new Map();
 
+try {
+  const savedLayers = JSON.parse(localStorage.getItem('pipboy_map_layers_v1') || 'null');
+  if (savedLayers) {
+    if (typeof savedLayers.showAll314Markers === 'boolean') showAll314Markers = savedLayers.showAll314Markers;
+    if (typeof savedLayers.showPAMarkers === 'boolean') showPAMarkers = savedLayers.showPAMarkers;
+    if (typeof savedLayers.showUnmarkedSecrets === 'boolean') showUnmarkedSecrets = savedLayers.showUnmarkedSecrets;
+    if (typeof savedLayers.showBobbleMarkers === 'boolean') showBobbleMarkers = savedLayers.showBobbleMarkers;
+    if (typeof savedLayers.showCollectibleMarkers === 'boolean') showCollectibleMarkers = savedLayers.showCollectibleMarkers;
+    if (typeof savedLayers.showLockMarkers === 'boolean') showLockMarkers = savedLayers.showLockMarkers;
+    if (typeof savedLayers.showSettlementMarkers === 'boolean') showSettlementMarkers = savedLayers.showSettlementMarkers;
+    if (typeof savedLayers.showActiveQuestMarkers === 'boolean') showActiveQuestMarkers = savedLayers.showActiveQuestMarkers;
+    if (typeof savedLayers.showAllQuestMarkers === 'boolean') showAllQuestMarkers = savedLayers.showAllQuestMarkers;
+    if (typeof savedLayers.showLocalMapOverlays === 'boolean') showLocalMapOverlays = savedLayers.showLocalMapOverlays;
+    if (savedLayers.mapLabelsMode) mapLabelsMode = savedLayers.mapLabelsMode;
+  }
+} catch (e) {}
+setTimeout(syncMapLayerButtons, 0);
+
 function toggleLocalMapOverlays() {
   showLocalMapOverlays = !showLocalMapOverlays;
-  const btn = document.getElementById('btnLocalOverlays');
-  if (btn) {
-    btn.className = showLocalMapOverlays ? 'armed' : '';
-    btn.innerText = `🔍 Local Automap Overlays: ${showLocalMapOverlays ? 'ON' : 'OFF'}`;
-  }
+  saveMapLayerPrefs();
+  syncMapLayerButtons();
   drawPipboyMap();
 }
 
@@ -2395,7 +3009,7 @@ function loadCommonwealthOutdoorTiles() {
           if (!outdoorMapTiles.has(t.id)) {
             const img = new Image();
             img.onload = () => { drawPipboyMap(); };
-            img.src = '/api/local_map/tile/Commonwealth/' + t.id;
+            img.src = '/api/local_map/tile/Commonwealth/' + t.id + '?v=' + encodeURIComponent(t.timestamp || '1');
             outdoorMapTiles.set(t.id, { ...t, img });
           }
         }
@@ -2539,32 +3153,45 @@ function setAutomapFloor(fl) {
 }
 
 function stepAutomapFloor(delta) {
-  const floors = getAvailableAutomapFloors();
+  const floors = getAvailableAutomapFloors(); // Sorted highest floor first e.g. [1, 0, -1]
   if (floors.length === 0) return;
-  
+
   let current = (automapSelectedFloor === 'auto' || automapSelectedFloor === 'all') ? automapPlayerFloor : automapSelectedFloor;
   let idx = floors.indexOf(current);
   if (idx === -1) idx = 0;
-  
-  let nextIdx = idx + delta;
+
+  // delta > 0 means step UP (toward smaller index in descending list); delta < 0 means step DOWN
+  let nextIdx = idx - delta;
   if (nextIdx < 0) nextIdx = 0;
   if (nextIdx >= floors.length) nextIdx = floors.length - 1;
-  
+
   setAutomapFloor(floors[nextIdx]);
 }
 
 function getAvailableAutomapFloors() {
-  const set = new Set([0]);
+  const set = new Set();
   for (const t of automapTiles.values()) {
     set.add((typeof t.floor === 'number') ? t.floor : 0);
   }
+  if (set.size === 0) set.add(0);
   return Array.from(set).sort((a, b) => b - a); // Highest floor first
+}
+
+function getEffectiveAutomapFloor() {
+  if (automapSelectedFloor === 'all') return automapPlayerFloor;
+  if (automapSelectedFloor !== 'auto') return automapSelectedFloor;
+  const avail = getAvailableAutomapFloors();
+  if (avail.includes(automapPlayerFloor)) return automapPlayerFloor;
+  return avail.includes(0) ? 0 : avail[0];
 }
 
 function updateFloorControlsUI() {
   const badge = document.getElementById('automapFloorBadge');
   const btnAuto = document.getElementById('btnFloorAuto');
   const btnAll = document.getElementById('btnFloorAll');
+  const pillsEl = document.getElementById('automapFloorPills');
+  const effectiveFloor = getEffectiveAutomapFloor();
+
   if (btnAuto) {
     btnAuto.style.background = (automapSelectedFloor === 'auto') ? 'rgba(34,255,85,0.3)' : 'rgba(20,5,5,0.6)';
     btnAuto.style.color = (automapSelectedFloor === 'auto') ? '#ffffff' : '#88d89e';
@@ -2575,17 +3202,37 @@ function updateFloorControlsUI() {
   }
   if (badge) {
     if (automapSelectedFloor === 'all') {
-      badge.innerText = '👁️ ALLA';
+      badge.innerText = '👁️ ALL FLOORS';
       badge.style.color = '#ffb82b';
       badge.style.borderColor = '#ffb82b';
     } else if (automapSelectedFloor === 'auto') {
-      badge.innerText = `● AUTO (${automapPlayerFloor})`;
+      badge.innerText = `● AUTO (F${effectiveFloor})`;
       badge.style.color = '#22ff55';
       badge.style.borderColor = '#22ff55';
     } else {
-      badge.innerText = `🛗 PLAN ${automapSelectedFloor}`;
+      badge.innerText = `🛗 FLOOR ${automapSelectedFloor}`;
       badge.style.color = '#00ffff';
       badge.style.borderColor = '#00ffff';
+    }
+  }
+  if (pillsEl) {
+    const floors = getAvailableAutomapFloors();
+    const sig = floors.join(',') + '|' + automapSelectedFloor + '|' + effectiveFloor + '|' + automapPlayerFloor;
+    if (pillsEl.dataset.sig !== sig) {
+      pillsEl.dataset.sig = sig;
+      if (floors.length <= 1 && floors[0] === 0) {
+        pillsEl.innerHTML = '';
+      } else {
+        pillsEl.innerHTML = floors.map(fl => {
+          const isSelected = (automapSelectedFloor !== 'all') && (fl === effectiveFloor);
+          const isPlayer = (fl === automapPlayerFloor);
+          const bg = isSelected ? 'rgba(34,255,85,0.28)' : 'rgba(4,28,36,0.75)';
+          const bd = isSelected ? '#22ff55' : 'rgba(56,214,232,0.55)';
+          const col = isSelected ? '#ffffff' : '#7ae7f5';
+          const lbl = `F${fl >= 0 ? fl : fl}${isPlayer ? '•' : ''}`;
+          return `<button onclick="setAutomapFloor(${fl})" title="Highlight Floor ${fl}${isPlayer ? ' (Current Player Floor)' : ''}" style="padding:2px 6px; font-size:0.68rem; font-family:Consolas,monospace; font-weight:bold; background:${bg}; border:1px solid ${bd}; color:${col}; cursor:pointer; border-radius:3px;">${lbl}</button>`;
+        }).join('');
+      }
     }
   }
 }
@@ -2593,8 +3240,190 @@ function updateFloorControlsUI() {
 function toggleAutomapCrispMode() {
   automapCrispMode = !automapCrispMode;
   const btn = document.getElementById('automapCrispBtn');
-  if (btn) btn.innerText = automapCrispMode ? '🔍 Skarp CRT: PÅ' : '💧 Mjuk bild: PÅ';
+  if (btn) btn.innerText = automapCrispMode ? '🔍 Crisp CRT: ON' : '💧 Smooth Filter: ON';
+  const canvas = document.getElementById('localAutomapCanvas');
+  if (canvas) {
+    canvas.style.imageRendering = automapCrispMode ? 'pixelated' : 'auto';
+  }
   drawAutomapCanvas();
+}
+
+// Indoor Overlay State & Helpers
+let showIntCollectibles = true;
+let showIntBooks = true;
+let showIntLocks = true;
+let showIntPA = true;
+let hideIntDone = false;
+const automapMarkersCache = new Map(); // cell_id -> array of markers
+let automapMarkerHitboxes = [];        // [{ marker, floorRel, dzM, sx, sy, r }]
+let hoveredAutomapMarkerKey = null;    // string key of hovered marker
+let automapDownX = 0, automapDownY = 0;
+let automapWasDragged = false;
+
+function getAutomapMarkerKey(m) {
+  return `${m.kind}:${m.id || ''}:${m.refr_fid || ''}:${Math.round(m.x)}:${Math.round(m.y)}`;
+}
+
+function getEffectiveAutomapCellId() {
+  if (viewedAutomapCellId && viewedAutomapCellId !== 'auto') return viewedAutomapCellId;
+  return (appData && appData.companion && appData.companion.active_cell_id) || '';
+}
+
+function getActiveAutomapMarkers() {
+  const cid = getEffectiveAutomapCellId();
+  if (!cid) return [];
+  const liveCid = appData?.companion?.active_cell_id || '';
+  if (cid.toLowerCase() === liveCid.toLowerCase() && Array.isArray(appData?.active_interior_markers)) {
+    return appData.active_interior_markers;
+  }
+  return automapMarkersCache.get(cid) || [];
+}
+
+async function fetchAutomapMarkers(cellId) {
+  if (!cellId || cellId === 'auto') return;
+  try {
+    const res = await fetch('/api/local_map/markers/' + encodeURIComponent(cellId));
+    const data = await res.json();
+    if (data && Array.isArray(data.markers)) {
+      automapMarkersCache.set(cellId, data.markers);
+      if (currentMapMode === 'local') drawAutomapCanvas();
+    }
+  } catch (e) {}
+}
+
+function toggleAutomapLayer(layer) {
+  if (layer === 'collectibles') showIntCollectibles = !showIntCollectibles;
+  else if (layer === 'books') showIntBooks = !showIntBooks;
+  else if (layer === 'locks') showIntLocks = !showIntLocks;
+  else if (layer === 'pa') showIntPA = !showIntPA;
+  else if (layer === 'hideDone') hideIntDone = !hideIntDone;
+  updateAutomapOverlayButtonsUI();
+  drawAutomapCanvas();
+}
+
+function updateAutomapOverlayButtonsUI() {
+  const setBtn = (id, active, onText, offText, onBg, onCol, onBorder) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.innerText = active ? onText : offText;
+    el.style.background = active ? onBg : 'rgba(10,20,12,0.55)';
+    el.style.color = active ? onCol : '#6c9c78';
+    el.style.borderColor = active ? onBorder : 'rgba(34,255,85,0.28)';
+  };
+  setBtn('btnIntCollectibles', showIntCollectibles, '🎯 Collectibles & Uniques: ON', '🎯 Collectibles & Uniques: OFF', 'rgba(255,215,0,0.18)', '#fff2a8', '#ffd700');
+  setBtn('btnIntBooks', showIntBooks, '📖 Overdue Books & Terminals: ON', '📖 Overdue Books & Terminals: OFF', 'rgba(255,169,77,0.18)', '#ffe0b8', '#ffa94d');
+  setBtn('btnIntLocks', showIntLocks, '🔐 Locks & Terminals: ON', '🔐 Locks & Terminals: OFF', 'rgba(255,92,92,0.18)', '#ffb8b8', '#ff5c5c');
+  setBtn('btnIntPA', showIntPA, '🛡️ Power Armor: ON', '🛡️ Power Armor: OFF', 'rgba(187,134,252,0.18)', '#e9d6ff', '#bb86fc');
+  setBtn('btnIntHideDone', hideIntDone, '✅ Hide Done: ON', '✅ Hide Done: OFF', 'rgba(34,255,85,0.25)', '#ffffff', '#22ff55');
+}
+
+function isAutomapMarkerVisible(m) {
+  if (hideIntDone && m.done) return false;
+  const k = m.kind;
+  if (k === 'bobblehead' || k === 'magazine' || k === 'unique' || k === 'special' || k === 'eddie_tape' || k === 'star_core') {
+    return showIntCollectibles;
+  }
+  if (k === 'overdue_book' || k === 'book_machine') return showIntBooks;
+  if (k === 'lock') return showIntLocks;
+  if (k === 'power_armor') return showIntPA;
+  return true;
+}
+
+function isAutomapMarkerToggleable(m) {
+  if (!m || !m.id) return false;
+  if (m.kind === 'lock' || m.kind === 'power_armor' || m.kind === 'book_machine') return false;
+  if (m.id.startsWith('star_core_int_')) return false;
+  return true;
+}
+
+function buildAutomapFloorZMap() {
+  const sums = new Map();
+  for (const t of automapTiles.values()) {
+    if (typeof t.z !== 'number' || isNaN(t.z)) continue;
+    const fl = (typeof t.floor === 'number') ? t.floor : 0;
+    const rec = sums.get(fl) || { total: 0, count: 0 };
+    rec.total += t.z;
+    rec.count += 1;
+    sums.set(fl, rec);
+  }
+  const res = new Map();
+  for (const [fl, rec] of sums.entries()) {
+    res.set(fl, rec.total / rec.count);
+  }
+  return res;
+}
+
+function getAutomapMarkerStyle(m) {
+  switch (m.kind) {
+    case 'bobblehead': return { color: '#ffd700', fill: '#332800', icon: '★', shape: 'circle', label: 'Bobblehead', priority: 1 };
+    case 'magazine':   return { color: '#00f0ff', fill: '#002c33', icon: '📖', shape: 'diamond', label: 'Skill Magazine', priority: 2 };
+    case 'unique':     return { color: '#c77dff', fill: '#260d3d', icon: '⚔', shape: 'diamond', label: 'Unique Item', priority: 2 };
+    case 'special':    return { color: '#9eff3b', fill: '#183300', icon: '✦', shape: 'circle', label: 'Special Gear', priority: 2 };
+    case 'eddie_tape': return { color: '#ffb82b', fill: '#332000', icon: '📼', shape: 'circle', label: 'Eddie Holotape', priority: 2 };
+    case 'star_core':  return { color: '#66d9ff', fill: '#002636', icon: '⭐', shape: 'circle', label: 'Star Core', priority: 2 };
+    case 'overdue_book': return { color: '#ffa94d', fill: '#331c00', icon: 'B', shape: 'square', label: 'Overdue Book', priority: 3 };
+    case 'book_machine': return { color: '#38d6e8', fill: '#002a33', icon: '▤', shape: 'square', label: 'Book Return Terminal', priority: 2 };
+    case 'power_armor':  return { color: '#bb86fc', fill: '#240f3d', icon: '🛡', shape: 'shield', label: 'Power Armor', priority: 2 };
+    case 'lock': {
+      const isTerm = (m.lock_kind || '').toLowerCase().includes('terminal');
+      return { color: '#ff5c5c', fill: '#330808', icon: isTerm ? '⌘' : '🔒', shape: 'square', label: `${m.lock_level || 'Locked'} ${m.lock_kind || 'Lock'}`, priority: 4 };
+    }
+    default: return { color: '#22ff55', fill: '#06260d', icon: '•', shape: 'circle', label: 'Marker', priority: 5 };
+  }
+}
+
+function updateAutomapTooltipDOM(hit, mouseCssX, mouseCssY, wrapRect) {
+  const tip = document.getElementById('automapMarkerTooltip');
+  if (!tip) return;
+  if (!hit) {
+    tip.style.display = 'none';
+    return;
+  }
+  const m = hit.marker;
+  const st = getAutomapMarkerStyle(m);
+  const doneBadge = m.done
+    ? `<span style="color:#22ff55; font-weight:bold;">✓ ${m.kind === 'lock' ? 'UNLOCKED' : (m.kind === 'power_armor' ? 'CLAIMED' : 'COLLECTED')}</span>`
+    : `<span style="color:${st.color}; font-weight:bold;">● ${m.kind === 'lock' ? 'LOCKED' : (m.kind === 'book_machine' ? 'BOOK RETURN TERMINAL' : 'UNCOLLECTED')}</span>`;
+  let elevText = '<span style="color:#9effb5;">● Same Floor Level</span>';
+  if (hit.floorRel > 0) elevText = `<span style="color:#ffd166;">▲ +${Math.max(1, Math.round(hit.dzM))}m Upstairs</span>`;
+  else if (hit.floorRel < 0) elevText = `<span style="color:#7ae7f5;">▼ -${Math.max(1, Math.round(Math.abs(hit.dzM)))}m Downstairs</span>`;
+
+  const subHtml = m.subtitle ? `<div style="color:#aef5be; margin-top:3px;">${m.subtitle}</div>` : '';
+  const whereHtml = (m.where && m.where !== m.subtitle) ? `<div style="color:#7fc490; margin-top:3px; font-size:0.70rem;">${m.where}</div>` : '';
+  const actionHint = isAutomapMarkerToggleable(m)
+    ? `<div style="color:#ffe88a; margin-top:4px; font-size:0.68rem; border-top:1px solid rgba(255,255,255,0.12); padding-top:3px;">Click marker to toggle collected state</div>`
+    : '';
+
+  tip.style.borderColor = m.done ? '#22ff55' : st.color;
+  tip.innerHTML = `
+    <div style="display:flex; justify-content:space-between; gap:8px; align-items:center;">
+      <span style="color:${st.color}; font-weight:bold; text-transform:uppercase; font-size:0.68rem;">${st.label}</span>
+      ${doneBadge}
+    </div>
+    <div style="color:#ffffff; font-weight:bold; font-size:0.82rem; margin-top:2px;">${m.title}</div>
+    <div style="margin-top:2px; font-size:0.70rem;">${elevText}</div>
+    ${subHtml}
+    ${whereHtml}
+    ${actionHint}
+  `;
+  tip.style.display = 'block';
+  const leftPos = Math.min(Math.max(10, mouseCssX + 14), Math.max(10, wrapRect.width - 315));
+  const topPos = Math.min(Math.max(10, mouseCssY - 12), Math.max(10, wrapRect.height - 135));
+  tip.style.left = leftPos + 'px';
+  tip.style.top = topPos + 'px';
+}
+
+function hitTestAutomapMarker(cssX, cssY) {
+  let best = null;
+  let bestDist = Infinity;
+  for (const h of automapMarkerHitboxes) {
+    const d = Math.hypot(cssX - h.sx, cssY - h.sy);
+    if (d <= h.r && d < bestDist) {
+      best = h;
+      bestDist = d;
+    }
+  }
+  return best;
 }
 
 function initAutomapEvents() {
@@ -2607,26 +3436,75 @@ function initAutomapEvents() {
     isDraggingAutomap = true;
     automapDragStartX = e.clientX;
     automapDragStartY = e.clientY;
+    automapDownX = e.clientX;
+    automapDownY = e.clientY;
+    automapWasDragged = false;
     canvas.style.cursor = 'grabbing';
   });
 
   window.addEventListener('mousemove', e => {
-    if (!isDraggingAutomap) return;
-    const dx = e.clientX - automapDragStartX;
-    const dy = e.clientY - automapDragStartY;
-    automapDragStartX = e.clientX;
-    automapDragStartY = e.clientY;
+    if (isDraggingAutomap) {
+      const dx = e.clientX - automapDragStartX;
+      const dy = e.clientY - automapDragStartY;
+      if (Math.hypot(e.clientX - automapDownX, e.clientY - automapDownY) > 5) {
+        automapWasDragged = true;
+      }
+      automapDragStartX = e.clientX;
+      automapDragStartY = e.clientY;
 
-    automapCenterWx -= dx / automapZoom;
-    automapCenterWy += dy / automapZoom;
-    drawAutomapCanvas();
+      automapCenterWx -= dx / automapZoom;
+      automapCenterWy += dy / automapZoom;
+      updateAutomapTooltipDOM(null);
+      drawAutomapCanvas();
+      return;
+    }
+
+    if (currentMapMode === 'local') {
+      const rect = canvas.getBoundingClientRect();
+      if (e.clientX >= rect.left && e.clientX <= rect.right && e.clientY >= rect.top && e.clientY <= rect.bottom) {
+        const cssX = e.clientX - rect.left;
+        const cssY = e.clientY - rect.top;
+        const hit = hitTestAutomapMarker(cssX, cssY);
+        const newKey = hit ? getAutomapMarkerKey(hit.marker) : null;
+        if (newKey !== hoveredAutomapMarkerKey) {
+          hoveredAutomapMarkerKey = newKey;
+          drawAutomapCanvas();
+        }
+        canvas.style.cursor = hit ? 'pointer' : 'grab';
+        updateAutomapTooltipDOM(hit, cssX, cssY, rect);
+      } else if (hoveredAutomapMarkerKey !== null) {
+        hoveredAutomapMarkerKey = null;
+        updateAutomapTooltipDOM(null);
+        drawAutomapCanvas();
+      }
+    }
   });
 
-  window.addEventListener('mouseup', () => {
-    if (isDraggingAutomap) {
-      isDraggingAutomap = false;
-      const c = document.getElementById('localAutomapCanvas');
-      if (c) c.style.cursor = 'grab';
+  canvas.addEventListener('mouseleave', () => {
+    if (!isDraggingAutomap && hoveredAutomapMarkerKey !== null) {
+      hoveredAutomapMarkerKey = null;
+      updateAutomapTooltipDOM(null);
+      drawAutomapCanvas();
+    }
+  });
+
+  window.addEventListener('mouseup', e => {
+    if (!isDraggingAutomap) return;
+    isDraggingAutomap = false;
+    const c = document.getElementById('localAutomapCanvas');
+    if (c) c.style.cursor = 'grab';
+    if (!automapWasDragged && currentMapMode === 'local') {
+      const rect = canvas.getBoundingClientRect();
+      const cssX = e.clientX - rect.left;
+      const cssY = e.clientY - rect.top;
+      const hit = hitTestAutomapMarker(cssX, cssY);
+      if (hit && isAutomapMarkerToggleable(hit.marker)) {
+        const mId = hit.marker.id;
+        toggleCollectible(mId).then(() => {
+          const cid = getEffectiveAutomapCellId();
+          if (cid) fetchAutomapMarkers(cid);
+        });
+      }
     }
   });
 
@@ -2748,6 +3626,7 @@ function getLocalPlayerPosition() {
         return {
           x: (latestTile.nw.x + latestTile.ne.x) / 2,
           y: (latestTile.nw.y + latestTile.sw.y) / 2,
+          floor: (typeof latestTile.floor === 'number') ? latestTile.floor : 0,
           heading: 0,
           source: 'tile_center',
           cell_id: currentCell
@@ -2863,8 +3742,8 @@ function fitAllAutomapTiles() {
 }
 
 async function clearAutomapTiles() {
-  const cellName = (viewedAutomapCellId && viewedAutomapCellId !== 'auto') ? viewedAutomapCellId : (appData?.companion?.active_cell_name || 'aktuell zon');
-  const ok = confirm(`⚠️ VARNING: Detta raderar ALLA sparade kartsektioner permanent från hårddisken för '${cellName}'.\n\nÄr du helt säker på att du vill nollställa kartan för denna zon?`);
+  const cellName = (viewedAutomapCellId && viewedAutomapCellId !== 'auto') ? viewedAutomapCellId : (appData?.companion?.active_cell_name || 'current zone');
+  const ok = confirm(`⚠️ WARNING: This permanently deletes ALL saved local map sections from disk for '${cellName}'.\n\nAre you sure you want to reset the map for this zone?`);
   if (!ok) return;
   await fetch('/api/local_map/clear', {
     method: 'POST',
@@ -2873,18 +3752,19 @@ async function clearAutomapTiles() {
   });
   automapTiles.clear();
   automapInitialFitted = false;
+  updateFloorControlsUI();
   drawAutomapCanvas();
   const tc = document.getElementById('automapTileCount');
   if (tc) tc.innerText = '0';
   const as = document.getElementById('automapAreaSpan');
-  if (as) as.innerText = 'Zon-kartor rensade. Väntar på ny data...';
+  if (as) as.innerText = 'Zone maps cleared. Waiting for new data...';
 }
 
 async function consolidateCurrentAutomapCell() {
   const cellId = (viewedAutomapCellId && viewedAutomapCellId !== 'auto') ? viewedAutomapCellId : (appData?.companion?.active_cell_id || 'Commonwealth');
-  const cellName = (viewedAutomapCellId && viewedAutomapCellId !== 'auto') ? viewedAutomapCellId : (appData?.companion?.active_cell_name || 'aktuell zon');
+  const cellName = (viewedAutomapCellId && viewedAutomapCellId !== 'auto') ? viewedAutomapCellId : (appData?.companion?.active_cell_name || 'current zone');
   const as = document.getElementById('automapAreaSpan');
-  if (as) as.innerHTML = '<span style="color:#ffcc00;">⏳ Konsoliderar och slår ihop sektioner till 1 master-fil...</span>';
+  if (as) as.innerHTML = '<span style="color:#ffcc00;">⏳ Consolidating map sections per floor level...</span>';
   try {
     const res = await fetch('/api/local_map/consolidate', {
       method: 'POST',
@@ -2894,16 +3774,20 @@ async function consolidateCurrentAutomapCell() {
     const d = await res.json();
     if (d && d.ok) {
       if (d.already_consolidated) {
-        alert(`Zonen '${cellName}' är redan konsoliderad till 1 master-fil.`);
+        alert(`Zone '${cellName}' is already consolidated per floor (${d.tile_count} floor composite${d.tile_count === 1 ? '' : 's'}).`);
       } else {
-        alert(`✨ Konsolidering klar!\n\n${d.processed_tiles} kartsektioner slogs ihop till en enda master-karta (composite.png, ${d.composite_size_kb} KB).\n${d.deleted_files} lösa .png-filer städades bort från hårddisken!`);
+        alert(
+          `✨ Per-floor consolidation complete!\n\n` +
+          `${d.processed_tiles} map sections stitched into ${d.floor_count} per-floor composite PNG(s) (${d.composite_size_kb} KB total).\n` +
+          `${d.deleted_files} loose tile file(s) cleaned up from disk!`
+        );
       }
       await switchAutomapFacility(cellId);
     } else {
-      alert("Kunde inte konsolidera: " + (d?.reason || "Okänt fel"));
+      alert('Could not consolidate: ' + (d?.reason || 'Unknown error'));
     }
   } catch (e) {
-    alert("Nätverksfel vid konsolidering: " + e);
+    alert('Network error while consolidating: ' + e);
   }
 }
 
@@ -2912,8 +3796,11 @@ async function switchAutomapFacility(cellId) {
   viewedAutomapCellId = cellId;
   automapTiles.clear();
   automapInitialFitted = false;
+  hoveredAutomapMarkerKey = null;
+  updateAutomapTooltipDOM(null);
 
   const targetCell = (cellId === 'auto') ? (appData?.companion?.active_cell_id || 'Commonwealth') : cellId;
+  fetchAutomapMarkers(targetCell);
 
   try {
     const res = await fetch('/api/local_map/tiles/' + encodeURIComponent(targetCell));
@@ -2929,13 +3816,15 @@ async function switchAutomapFacility(cellId) {
             fitAllAutomapTiles();
           }
         };
-        img.src = '/api/local_map/tile/' + encodeURIComponent(targetCell) + '/' + m.id;
+        const ver = encodeURIComponent(m.timestamp || m.original_sections || '1');
+        img.src = '/api/local_map/tile/' + encodeURIComponent(targetCell) + '/' + m.id + '?v=' + ver;
         const b = (m.nw && m.ne && m.sw) ? computeTileBounds(m.nw, m.ne, m.sw) : null;
         automapTiles.set(m.id, { ...m, ...(b || {}), img });
       }
     }
   } catch (e) {}
 
+  updateFloorControlsUI();
   drawAutomapCanvas();
   setTimeout(fitAllAutomapTiles, 150);
 }
@@ -2946,10 +3835,19 @@ function exportAutomapComposite() {
     return;
   }
 
+  const isAll = (automapSelectedFloor === 'all');
+  const effFloor = getEffectiveAutomapFloor();
+  const exportList = Array.from(automapTiles.values()).filter(t => {
+    if (isAll) return true;
+    const fl = (typeof t.floor === 'number') ? t.floor : 0;
+    return fl === effFloor;
+  });
+  const tilesToDraw = exportList.length > 0 ? exportList : Array.from(automapTiles.values());
+
   let minX = Infinity, maxX = -Infinity;
   let minY = Infinity, maxY = -Infinity;
 
-  for (const t of automapTiles.values()) {
+  for (const t of tilesToDraw) {
     if (t.min_x < minX) minX = t.min_x;
     if (t.max_x > maxX) maxX = t.max_x;
     if (t.min_y < minY) minY = t.min_y;
@@ -2975,7 +3873,7 @@ function exportAutomapComposite() {
   offCtx.fillStyle = '#020904';
   offCtx.fillRect(0, 0, outW, outH);
 
-  for (const t of automapTiles.values()) {
+  for (const t of tilesToDraw) {
     if (t.img && t.img.complete && t.img.naturalWidth > 0) {
       if (t.nw && t.ne && t.sw) {
         const nw_ox = (t.nw.x - minX) * exportScale;
@@ -3007,7 +3905,8 @@ function exportAutomapComposite() {
   }
 
   const link = document.createElement('a');
-  link.download = `Fallout4_Stitched_Map_${Date.now()}.png`;
+  const floorTag = isAll ? 'AllFloors' : `Floor${effFloor}`;
+  link.download = `Fallout4_Stitched_Map_${floorTag}_${Date.now()}.png`;
   link.href = offCanvas.toDataURL('image/png');
   link.click();
 }
@@ -3070,10 +3969,11 @@ function drawAutomapCanvas() {
     ctx.stroke();
   }
 
-  // 2. Draw all stitched tiles (Two-pass Z-Floor rendering: Pass 1 ghost blueprints, Pass 2 active floor)
+  // 2. Draw all stitched tiles (Two-pass Z-Floor rendering: Pass 1 cyan ghost blueprints, Pass 2 active emerald floor)
   let loadedCount = 0;
   let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
-  const effectiveFloor = (automapSelectedFloor === 'auto') ? automapPlayerFloor : automapSelectedFloor;
+  const effectiveFloor = getEffectiveAutomapFloor();
+  const isAllFloorsMode = (automapSelectedFloor === 'all');
 
   for (let pass = 1; pass <= 2; pass++) {
     for (const tile of automapTiles.values()) {
@@ -3112,18 +4012,23 @@ function drawAutomapCanvas() {
         if (max_sx < -50 || min_sx > W + 50 || max_sy < -50 || min_sy > H + 50) continue;
 
         const tileFloor = (typeof tile.floor === 'number') ? tile.floor : 0;
-        const isFloorActive = (automapSelectedFloor === 'all') || (tileFloor === effectiveFloor);
+        const isCurrentFloor = (tileFloor === effectiveFloor);
 
-        // Pass 1 draws inactive floors (or everything if 'all'); Pass 2 draws active floor on top
-        if (pass === 1 && isFloorActive && automapSelectedFloor !== 'all') continue;
-        if (pass === 2 && !isFloorActive) continue;
+        // Pass 1 renders non-active floors underneath in steel-cyan tint; Pass 2 renders active floor bright emerald on top
+        if (pass === 1 && isCurrentFloor) continue;
+        if (pass === 2 && !isCurrentFloor) continue;
 
         ctx.save();
-        if (isFloorActive) {
+        if (isCurrentFloor) {
           ctx.globalAlpha = 1.0;
+          if ('filter' in ctx) ctx.filter = 'none';
         } else {
-          // Super diffuse, transparent ghost blueprint (14% opacity)
-          ctx.globalAlpha = 0.14;
+          ctx.globalAlpha = isAllFloorsMode ? 0.56 : 0.24;
+          if ('filter' in ctx) {
+            ctx.filter = isAllFloorsMode
+              ? 'hue-rotate(92deg) saturate(0.85) brightness(0.95)'
+              : 'hue-rotate(92deg) saturate(0.75) brightness(0.82)';
+          }
         }
 
         ctx.save();
@@ -3138,39 +4043,218 @@ function drawAutomapCanvas() {
         );
         ctx.drawImage(tile.img, 0, 0);
         ctx.restore();
+        if ('filter' in ctx) ctx.filter = 'none';
 
-        // Section boundary dashed frame in screen space
-        if (isFloorActive) {
-          ctx.strokeStyle = 'rgba(34, 255, 85, 0.25)';
-          ctx.setLineDash([4, 6]);
-        } else {
-          ctx.strokeStyle = 'rgba(34, 255, 85, 0.05)';
-          ctx.setLineDash([2, 8]);
+        // Only draw sector border frame for live un-consolidated sections (keep composites borderless)
+        const isCompTile = Boolean(tile.is_composite || (tile.id && tile.id.startsWith('composite')));
+        if (!isCompTile) {
+          if (isCurrentFloor) {
+            ctx.strokeStyle = 'rgba(34, 255, 85, 0.18)';
+            ctx.setLineDash([4, 6]);
+          } else {
+            ctx.strokeStyle = 'rgba(56, 214, 232, 0.08)';
+            ctx.setLineDash([2, 8]);
+          }
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(nw_sx, nw_sy);
+          ctx.lineTo(nw_sx + u_sx, nw_sy + u_sy);
+          ctx.lineTo(nw_sx + u_sx + v_sx, nw_sy + u_sy + v_sy);
+          ctx.lineTo(nw_sx + v_sx, nw_sy + v_sy);
+          ctx.closePath();
+          ctx.stroke();
+          ctx.setLineDash([]);
         }
-        ctx.lineWidth = 1;
-        ctx.beginPath();
-        ctx.moveTo(nw_sx, nw_sy);
-        ctx.lineTo(nw_sx + u_sx, nw_sy + u_sy);
-        ctx.lineTo(nw_sx + u_sx + v_sx, nw_sy + u_sy + v_sy);
-        ctx.lineTo(nw_sx + v_sx, nw_sy + v_sy);
-        ctx.closePath();
-        ctx.stroke();
-        ctx.setLineDash([]);
         ctx.restore();
       }
     }
   }
 
-  // 3. If no tiles loaded yet, show waiting banner
+  // 3. Collect & classify indoor markers for active cell, render off-floor markers before player chevron
+  const allCellMarkers = getActiveAutomapMarkers();
+  const visibleMarkers = allCellMarkers.filter(isAutomapMarkerVisible);
+  const floorZMap = buildAutomapFloorZMap();
+  const curFloorZ = floorZMap.get(effectiveFloor);
+  const Z_FLOOR_TOL = 145;
+  automapMarkerHitboxes = [];
+
+  const preparedMarkers = visibleMarkers.map(m => {
+    let floorRel = 0;
+    let dzM = 0;
+    if (!isAllFloorsMode && typeof curFloorZ === 'number' && typeof m.z === 'number') {
+      const dz = m.z - curFloorZ;
+      dzM = dz / 70.0;
+      if (dz > Z_FLOOR_TOL) floorRel = 1;
+      else if (dz < -Z_FLOOR_TOL) floorRel = -1;
+    }
+    const sx = W / 2 + (m.x - automapCenterWx) * automapZoom;
+    const sy = H / 2 - (m.y - automapCenterWy) * automapZoom;
+    return { marker: m, floorRel, dzM, sx, sy, style: getAutomapMarkerStyle(m) };
+  }).sort((a, b) => {
+    // Draw dimmed/done/off-floor first, active uncollected collectibles last on top
+    const sa = (a.floorRel === 0 ? 10 : 0) + (!a.marker.done ? 5 : 0) - a.style.priority;
+    const sb = (b.floorRel === 0 ? 10 : 0) + (!b.marker.done ? 5 : 0) - b.style.priority;
+    return sa - sb;
+  });
+
+  function drawSingleAutomapMarker(item) {
+    const { marker: m, floorRel, sx, sy, style } = item;
+    if (sx < -60 || sx > W + 60 || sy < -60 || sy > H + 60) return;
+
+    const isHovered = (hoveredAutomapMarkerKey === getAutomapMarkerKey(m));
+    const onFloor = (floorRel === 0 || isAllFloorsMode);
+    let alpha = 1.0;
+    if (m.done) {
+      alpha = onFloor ? 0.42 : 0.22;
+    } else if (!onFloor) {
+      alpha = 0.50;
+    }
+    if (isHovered) alpha = 1.0;
+
+    const radius = isHovered ? 13 : (m.kind === 'lock' ? 9 : 11);
+    const strokeCol = m.done ? '#22ff55' : style.color;
+    const fillCol = m.done ? '#06200b' : style.fill;
+
+    ctx.save();
+    ctx.globalAlpha = alpha;
+
+    // Outer pulse / highlight ring on uncollected priority markers on active floor
+    if (!m.done && onFloor && m.kind !== 'lock') {
+      const pulse = 0.5 + 0.5 * Math.sin(Date.now() / 360 + sx * 0.02);
+      ctx.strokeStyle = style.color;
+      ctx.lineWidth = isHovered ? 2.5 : 1.3;
+      ctx.globalAlpha = alpha * (isHovered ? 0.95 : (0.28 + 0.35 * pulse));
+      ctx.beginPath();
+      ctx.arc(sx, sy, radius + (isHovered ? 6 : 3 + pulse * 3), 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.globalAlpha = alpha;
+    }
+
+    // Marker background shape
+    ctx.fillStyle = fillCol;
+    ctx.strokeStyle = isHovered ? '#ffffff' : strokeCol;
+    ctx.lineWidth = isHovered ? 2.4 : 1.7;
+    ctx.beginPath();
+    if (style.shape === 'diamond') {
+      ctx.moveTo(sx, sy - radius);
+      ctx.lineTo(sx + radius, sy);
+      ctx.lineTo(sx, sy + radius);
+      ctx.lineTo(sx - radius, sy);
+      ctx.closePath();
+    } else if (style.shape === 'square') {
+      const r = radius * 0.86;
+      ctx.rect(sx - r, sy - r, r * 2, r * 2);
+    } else {
+      ctx.arc(sx, sy, radius, 0, Math.PI * 2);
+    }
+    ctx.fill();
+    ctx.stroke();
+
+    // Inner symbol or checkmark
+    ctx.fillStyle = m.done ? '#22ff55' : '#ffffff';
+    ctx.font = m.kind === 'lock' ? 'bold 10px Consolas, sans-serif' : 'bold 11px Consolas, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(m.done ? '✓' : style.icon, sx, sy + 0.5);
+
+    // Elevation arrow badge (upstairs / downstairs) when not on active floor
+    if (floorRel !== 0) {
+      ctx.fillStyle = floorRel > 0 ? '#ffd166' : '#7ae7f5';
+      ctx.font = 'bold 10px Consolas, monospace';
+      ctx.fillText(floorRel > 0 ? '▲' : '▼', sx + radius + 5, sy - radius + 2);
+    }
+
+    ctx.restore();
+    automapMarkerHitboxes.push({ marker: m, floorRel, dzM: item.dzM, sx, sy, r: radius + 6 });
+  }
+
+  // Draw off-floor markers first so active floor + player sit cleanly on top
+  for (const item of preparedMarkers) {
+    if (item.floorRel !== 0) drawSingleAutomapMarker(item);
+  }
+
+  // If no tiles loaded yet, show helpful status banner (still allow markers on grid!)
   if (loadedCount === 0) {
     ctx.fillStyle = '#22ff55';
     ctx.font = '14px Consolas, monospace';
     ctx.textAlign = 'center';
-    ctx.fillText('📡 AWAITING LOCAL MAP SNAPSHOT FROM FALLOUT 4...', W / 2, H / 2 - 10);
+    ctx.fillText(
+      preparedMarkers.length > 0
+        ? '📍 INDOOR MARKERS LOADED • AWAITING ENGINE AUTOMAP TILES...'
+        : '📡 AWAITING LOCAL MAP SNAPSHOT FROM FALLOUT 4...',
+      W / 2,
+      H / 2 - 10
+    );
     ctx.fillStyle = '#88d89e';
     ctx.font = '12px Consolas, monospace';
-    ctx.fillText('Connected over TCP Port 27000. Snapshots will stitch automatically as you explore!', W / 2, H / 2 + 15);
+    ctx.fillText('Connected over TCP Port 27000. Snapshots stitch automatically as you move!', W / 2, H / 2 + 15);
     ctx.textAlign = 'left';
+  }
+
+  // Draw active-floor markers
+  for (const item of preparedMarkers) {
+    if (item.floorRel === 0) drawSingleAutomapMarker(item);
+  }
+
+  // Draw non-overlapping compact label pills for uncollected priority items on current floor (or hovered)
+  const placedLabelRects = [];
+  for (const item of preparedMarkers) {
+    const { marker: m, floorRel, sx, sy, style } = item;
+    if (sx < -40 || sx > W + 40 || sy < -40 || sy > H + 40) continue;
+    const isHovered = (hoveredAutomapMarkerKey === getAutomapMarkerKey(m));
+    const isPriorityLabel = !m.done && (floorRel === 0 || isAllFloorsMode) && m.kind !== 'lock';
+    if (!isHovered && !isPriorityLabel) continue;
+    if (!isHovered && automapZoom < 0.06 && m.kind === 'overdue_book') continue;
+
+    const shortTitle = m.title.length > 28 ? (m.title.slice(0, 26) + '..') : m.title;
+    const prefix = floorRel > 0 ? '▲ ' : (floorRel < 0 ? '▼ ' : '');
+    const txt = prefix + shortTitle;
+    ctx.save();
+    ctx.font = 'bold 10px Consolas, monospace';
+    const tw = ctx.measureText(txt).width;
+    const bw = tw + 10;
+    const bh = 16;
+    const bx = sx + 14;
+    const by = sy - bh / 2;
+
+    // Simple vertical overlap check unless hovered
+    let overlaps = false;
+    if (!isHovered) {
+      for (const r of placedLabelRects) {
+        if (bx < r.x + r.w + 3 && bx + bw + 3 > r.x && by < r.y + r.h + 2 && by + bh + 2 > r.y) {
+          overlaps = true;
+          break;
+        }
+      }
+    }
+    if (!overlaps) {
+      placedLabelRects.push({ x: bx, y: by, w: bw, h: bh });
+      ctx.fillStyle = 'rgba(2, 14, 6, 0.90)';
+      ctx.strokeStyle = isHovered ? '#ffffff' : (m.done ? '#22ff55' : style.color);
+      ctx.lineWidth = isHovered ? 1.5 : 1;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+      ctx.fillStyle = m.done ? '#88d89e' : '#ffffff';
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(txt, bx + 5, by + bh / 2 + 0.5);
+    }
+    ctx.restore();
+  }
+
+  // Update summary pill in overlay bar
+  const msEl = document.getElementById('automapMarkerSummary');
+  if (msEl) {
+    const cidNow = getEffectiveAutomapCellId() || 'Zone';
+    const remCol = allCellMarkers.filter(m => !m.done && m.kind !== 'lock' && m.kind !== 'book_machine').length;
+    const lockCount = allCellMarkers.filter(m => !m.done && m.kind === 'lock').length;
+    if (allCellMarkers.length === 0) {
+      msEl.innerText = `No indoor markers in ${cidNow}`;
+      msEl.style.color = '#7aa885';
+    } else {
+      msEl.innerText = `📍 ${cidNow}: ${remCol} collectible${remCol === 1 ? '' : 's'} left • ${lockCount} lock${lockCount === 1 ? '' : 's'}`;
+      msEl.style.color = remCol > 0 ? '#ffd700' : '#9effb5';
+    }
   }
 
   // 3b. Draw Pip-Boy Local Map Player Arrow / Chevron Cursor
@@ -3280,13 +4364,26 @@ function drawAutomapCanvas() {
 
   // 4. Update HUD pill & Scale bar
   const tc = document.getElementById('automapTileCount');
-  const isConsolidated = automapTiles.has('composite');
-  if (tc) {
-    if (isConsolidated) {
-      const orig = automapTiles.get('composite')?.original_sections;
-      tc.innerText = orig ? `1 master-karta (${orig} sektioner)` : '1 sammanslagen master-karta';
+  let compositeCount = 0;
+  let origSectionTotal = 0;
+  let rawCount = 0;
+  for (const t of automapTiles.values()) {
+    if (t.is_composite || (t.id && t.id.startsWith('composite'))) {
+      compositeCount++;
+      origSectionTotal += (t.original_sections || 1);
     } else {
-      tc.innerText = `${loadedCount} ${loadedCount === 1 ? 'sektion' : 'sektioner'}`;
+      rawCount++;
+    }
+  }
+  const allConsolidated = (loadedCount > 0 && rawCount === 0 && compositeCount > 0);
+  const availFloors = getAvailableAutomapFloors();
+  if (tc) {
+    if (allConsolidated) {
+      tc.innerText = `${compositeCount} floor composite${compositeCount === 1 ? '' : 's'} (${origSectionTotal} sections)`;
+    } else if (compositeCount > 0) {
+      tc.innerText = `${compositeCount} composite${compositeCount === 1 ? '' : 's'} + ${rawCount} live section${rawCount === 1 ? '' : 's'}`;
+    } else {
+      tc.innerText = `${loadedCount} ${loadedCount === 1 ? 'section' : 'sections'}`;
     }
   }
 
@@ -3294,7 +4391,9 @@ function drawAutomapCanvas() {
   if (as && minX !== Infinity) {
     const wm = Math.round((maxX - minX) / 70.0);
     const hm = Math.round((maxY - minY) / 70.0);
-    as.innerText = `Area: ${wm}m × ${hm}m • ${isConsolidated ? 'Konsoliderad till 1 fil' : 'Live Stream ACTIVE'}`;
+    const flLabel = availFloors.length > 1 ? ` • ${availFloors.length} Floors` : '';
+    const stateLabel = allConsolidated ? 'Consolidated per Floor' : 'Live Stream ACTIVE';
+    as.innerText = `Area: ${wm}m × ${hm}m${flLabel} • ${stateLabel}`;
   }
 
   const sb = document.getElementById('automapScaleText');
@@ -3499,8 +4598,9 @@ function centerOnPlayer(z) {
   drawPipboyMap();
 }
 
-function centerOnCoords(wx, wy, z) {
+function centerOnCoords(wx, wy, z, questId) {
   if (z) mapZoom = z;
+  if (questId) selectedMapQuestId = questId;
   const uv = worldToUV(wx, wy);
   mapCenterU = uv.u;
   mapCenterV = uv.v;
@@ -3522,17 +4622,15 @@ function resetMapView() {
 
 function togglePAMapMarkers() {
   showPAMarkers = !showPAMarkers;
-  const btn = document.getElementById('btnPAMarkers');
-  btn.className = showPAMarkers ? 'armed' : '';
-  btn.innerText = showPAMarkers ? '🛡️ Power Armors: ON' : '🛡️ Power Armors: OFF';
+  saveMapLayerPrefs();
+  syncMapLayerButtons();
   drawPipboyMap();
 }
 
 function toggleAllMapMarkers() {
   showAll314Markers = !showAll314Markers;
-  const btn = document.getElementById('btnAllMarkers');
-  btn.className = showAll314Markers ? 'armed' : '';
-  btn.innerText = showAll314Markers ? '⚪ All 314 Locations: ON' : '⚪ All 314 Locations: OFF';
+  saveMapLayerPrefs();
+  syncMapLayerButtons();
   drawPipboyMap();
 }
 
@@ -3693,7 +4791,7 @@ function drawPipboyMap() {
   }
 
   // 2. Draw owned Settlements as distinct house squares
-  if (appData && appData.settlements) {
+  if (showSettlementMarkers && appData && appData.settlements) {
     for (const st of appData.settlements) {
       if (!st.owned && !showAllSettlements) continue;
       const uv = worldToUV(st.x, st.y);
@@ -3802,7 +4900,7 @@ function drawPipboyMap() {
   }
 
   // 5. Draw collectible & lock locations
-  if (appData && appData.locations) {
+  if (appData && appData.locations && (showBobbleMarkers || showCollectibleMarkers || showLockMarkers)) {
     for (const loc of appData.locations) {
       if (!loc.coords) continue;
       const uv = worldToUV(loc.coords.x, loc.coords.y);
@@ -3810,10 +4908,12 @@ function drawPipboyMap() {
       const sy = originY + uv.v * side;
       if (sx < -40 || sx > W + 40 || sy < -40 || sy > H + 40) continue;
 
-      const hasUncolBobble = loc.items.some(i => i.type === 'bobblehead' && !i.collected);
-      const hasUncolOther = loc.remaining_count > 0;
-      const hasLocked = loc.locked_count > 0;
+      const hasUncolBobble = showBobbleMarkers && loc.items.some(i => i.type === 'bobblehead' && !i.collected);
+      const hasUncolOther = showCollectibleMarkers && loc.items.some(i => i.type !== 'bobblehead' && !i.collected);
+      const hasLocked = showLockMarkers && (loc.locked_count > 0);
       const isSelected = (selectedMapLocId === loc.id) || (appData.active_location && appData.active_location.id === loc.id);
+
+      if (!hasUncolBobble && !hasUncolOther && !hasLocked && !isSelected) continue;
 
       let color = '#14882e';
       let radius = 4.5;
@@ -3845,7 +4945,7 @@ function drawPipboyMap() {
       ctx.stroke();
 
       if (mapZoom >= 1.8 || hasUncolBobble || isSelected) {
-        const prefix = hasUncolBobble ? '🎯 ' : (loc.remaining_count > 0 ? '⭐ ' : '📍 ');
+        const prefix = hasUncolBobble ? '🎯 ' : (hasUncolOther ? '⭐ ' : '🔐 ');
         labelCandidates.push({
           id: loc.id,
           name: loc.name,
@@ -3926,6 +5026,192 @@ function drawPipboyMap() {
           priority: 98,
           kind: 'eddie_bunker',
           raw: ew.bunker
+        });
+      }
+    }
+  }
+
+  // 5c. Highlight Overdue Book locations & Book Return Terminals when Overdue Books tab is active
+  if (currentFilter === 'overdue_books' && appData?.overdue_books) {
+    const ob = appData.overdue_books;
+    for (const grp of (ob.groups || [])) {
+      if (grp.x === null || grp.x === undefined || grp.y === null || grp.y === undefined) continue;
+      if (typeof overdueZoneFilter !== 'undefined' && overdueZoneFilter !== 'ALL' && grp.zone !== overdueZoneFilter) continue;
+      const uv = worldToUV(grp.x, grp.y);
+      const sx = originX + uv.u * side;
+      const sy = originY + uv.v * side;
+      if (sx < -40 || sx > W + 40 || sy < -40 || sy > H + 40) continue;
+
+      const isCleared = (grp.remaining_count === 0);
+      const r = isCleared ? 5 : 7.5;
+      ctx.strokeStyle = isCleared ? '#22ff55' : '#ffa94d';
+      ctx.lineWidth = isCleared ? 1.5 : 2.5;
+      ctx.beginPath();
+      ctx.arc(sx, sy, r + 3, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.fillStyle = isCleared ? 'rgba(34, 255, 85, 0.35)' : '#ffa94d';
+      ctx.beginPath();
+      ctx.arc(sx, sy, r, 0, Math.PI * 2);
+      ctx.fill();
+
+      if (!isCleared || mapZoom >= 2.2) {
+        labelCandidates.push({
+          id: grp.id,
+          name: grp.name,
+          displayTitle: `${isCleared ? '✓ ' : '📖 '}${grp.name} (${grp.collected_count}/${grp.total_count})`,
+          sx: sx,
+          sy: sy,
+          color: isCleared ? '#a8ffbe' : '#ffe3c2',
+          isSelected: false,
+          priority: isCleared ? 70 : 94,
+          kind: 'overdue_group',
+          raw: grp
+        });
+      }
+    }
+
+    for (const mach of (ob.machines || [])) {
+      if (mach.x === null || mach.x === undefined || mach.y === null || mach.y === undefined) continue;
+      const uv = worldToUV(mach.x, mach.y);
+      const msx = originX + uv.u * side;
+      const msy = originY + uv.v * side;
+      if (msx < -40 || msx > W + 40 || msy < -40 || msy > H + 40) continue;
+
+      const hasFixed = (mach.fixed_prizes && mach.fixed_prizes.length > 0);
+      const dr = hasFixed ? 9 : 7;
+      ctx.save();
+      ctx.translate(msx, msy);
+      ctx.rotate(Math.PI / 4);
+      ctx.fillStyle = hasFixed ? '#00e5ff' : '#9be8ff';
+      ctx.fillRect(-dr * 0.7, -dr * 0.7, dr * 1.4, dr * 1.4);
+      ctx.strokeStyle = '#072a12';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(-dr * 0.7, -dr * 0.7, dr * 1.4, dr * 1.4);
+      ctx.restore();
+
+      if (hasFixed || mapZoom >= 2.0) {
+        labelCandidates.push({
+          id: mach.id,
+          name: mach.name,
+          displayTitle: `🏧 ${mach.name}`,
+          sx: msx,
+          sy: msy - 6,
+          color: hasFixed ? '#9ef5ff' : '#ccf5ff',
+          isSelected: Boolean(mach.highlight),
+          priority: mach.highlight ? 97 : 88,
+          kind: 'overdue_machine',
+          raw: mach
+        });
+      }
+    }
+  }
+
+  // 5d. Highlight Quest Giver & Starting Locations (Active Quests + optional Unstarted Quests)
+  if (appData?.quests_tracker && (showActiveQuestMarkers || showAllQuestMarkers || selectedMapQuestId)) {
+    const qt = appData.quests_tracker;
+    const unstartedGroupsByCoord = new Map();
+    for (const qItem of (qt.items || [])) {
+      if (qItem.x === null || qItem.x === undefined || qItem.y === null || qItem.y === undefined) continue;
+      const isSelectedQuest = (selectedMapQuestId === qItem.id);
+      const isAct = (qItem.status === 'active');
+      const isDone = (qItem.status === 'completed' || qItem.status === 'failed');
+
+      if (!isSelectedQuest) {
+        if (isAct && !showActiveQuestMarkers) continue;
+        if (!isAct && !showAllQuestMarkers) continue;
+        if (currentFilter === 'quests_tracker') {
+          if (typeof questCategoryFilter !== 'undefined' && questCategoryFilter !== 'ALL' && qItem.category !== questCategoryFilter) continue;
+          if (typeof questStatusFilter !== 'undefined') {
+            if (questStatusFilter === 'ACTIVE' && qItem.status !== 'active') continue;
+            if (questStatusFilter === 'AVAILABLE' && qItem.status !== 'not_started') continue;
+            if (questStatusFilter === 'COMPLETED' && !isDone) continue;
+          }
+        } else if (!isAct) {
+          continue;
+        }
+      }
+
+      if (!isAct && !isSelectedQuest) {
+        const coordKey = `${Math.round(qItem.x / 500)},${Math.round(qItem.y / 500)}`;
+        if (!unstartedGroupsByCoord.has(coordKey)) {
+          unstartedGroupsByCoord.set(coordKey, []);
+        }
+        unstartedGroupsByCoord.get(coordKey).push(qItem);
+        continue;
+      }
+
+      const uv = worldToUV(qItem.x, qItem.y);
+      const sx = originX + uv.u * side;
+      const sy = originY + uv.v * side;
+      if (sx < -40 || sx > W + 40 || sy < -40 || sy > H + 40) continue;
+
+      const r = isSelectedQuest ? 9.5 : 8.5;
+      const col = isSelectedQuest ? '#ffffff' : '#ffb82b';
+
+      ctx.strokeStyle = col;
+      ctx.lineWidth = 3.0;
+      ctx.beginPath();
+      ctx.arc(sx, sy, r + 3, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.fillStyle = isAct ? '#ffb82b' : '#5ce1e6';
+      ctx.beginPath();
+      ctx.arc(sx, sy, r, 0, Math.PI * 2);
+      ctx.fill();
+
+      labelCandidates.push({
+        id: `q_${qItem.id}`,
+        name: qItem.name,
+        displayTitle: `${isAct ? '⚡ ' : '📜 '}${qItem.name} (${qItem.giver})`,
+        sx: sx,
+        sy: sy,
+        color: isSelectedQuest ? '#ffffff' : '#ffe8b3',
+        isSelected: isSelectedQuest || isAct,
+        priority: isSelectedQuest ? 99 : 97,
+        kind: 'quest_marker',
+        raw: qItem
+      });
+    }
+
+    // Draw grouped unstarted/completed quest pins per coordinate so hubs (Old North Church, Prydwen, etc.) stay clean
+    for (const qGroup of unstartedGroupsByCoord.values()) {
+      const firstQ = qGroup[0];
+      const uv = worldToUV(firstQ.x, firstQ.y);
+      const sx = originX + uv.u * side;
+      const sy = originY + uv.v * side;
+      if (sx < -40 || sx > W + 40 || sy < -40 || sy > H + 40) continue;
+
+      const allDone = qGroup.every(q => q.status === 'completed' || q.status === 'failed');
+      const r = allDone ? 5 : 6.8;
+      const col = allDone ? '#22ff55' : '#5ce1e6';
+
+      ctx.strokeStyle = col;
+      ctx.lineWidth = allDone ? 1.5 : 2.2;
+      ctx.beginPath();
+      ctx.arc(sx, sy, r + 2.5, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.fillStyle = allDone ? 'rgba(34, 255, 85, 0.35)' : col;
+      ctx.beginPath();
+      ctx.arc(sx, sy, r, 0, Math.PI * 2);
+      ctx.fill();
+
+      if (mapZoom >= 1.9 || qGroup.length === 1) {
+        const titleTxt = qGroup.length > 1
+          ? `📜 ${firstQ.location}: ${firstQ.name} (+${qGroup.length - 1} Quests)`
+          : `${allDone ? '✓ ' : '📜 '}${firstQ.name} (${firstQ.giver})`;
+        labelCandidates.push({
+          id: `qg_${firstQ.id}`,
+          name: firstQ.name,
+          displayTitle: titleTxt,
+          sx: sx,
+          sy: sy,
+          color: allDone ? '#a8ffbe' : '#d0f8ff',
+          isSelected: false,
+          priority: allDone ? 62 : 84,
+          kind: 'quest_marker',
+          raw: firstQ
         });
       }
     }
@@ -4063,6 +5349,11 @@ function drawPipboyMap() {
     if (cluster.length === 1) {
       // Single uncrowded marker
       const item = cluster[0];
+      const nearSingle = (!isActivelyDragging && mouseMapX !== null && mouseMapY !== null &&
+        Math.hypot(mouseMapX - item.sx, mouseMapY - item.sy) < 36);
+      if (mapLabelsMode === 'off' && item.kind !== 'player' && !item.isSelected) continue;
+      if (mapLabelsMode === 'hover' && item.kind !== 'player' && !item.isSelected && !nearSingle) continue;
+
       ctx.font = item.isSelected ? 'bold 12px Consolas, monospace' : '11px Consolas, monospace';
       const tw = ctx.measureText(item.displayTitle).width;
       const pillW = tw + 14;
@@ -4101,17 +5392,22 @@ function drawPipboyMap() {
 
     } else {
       // Cluster with multiple markers (Spiderifier)
+      if (mapLabelsMode === 'off' && !cluster.some(m => m.kind === 'player' || m.isSelected)) continue;
       const N = cluster.length;
-      const R = Math.max(62, 36 + N * 20);
+      const R = Math.min(145, Math.max(58, 34 + Math.min(N, 8) * 14));
       const distToCenter = (mouseMapX !== null && mouseMapY !== null) ? Math.hypot(mouseMapX - cx, mouseMapY - cy) : 999999;
+      if (mapLabelsMode === 'hover' && distToCenter > 42 && !cluster.some(m => m.kind === 'player' || m.isSelected)) continue;
 
-      // 1. Precalculate geometry of all fanned-out exploded pills
+      // 1. Precalculate geometry of all fanned-out exploded pills (supports 2 concentric rings for large clusters)
       const pills = [];
       for (let k = 0; k < N; k++) {
         const item = cluster[k];
-        const angle = (k / N) * 2 * Math.PI - Math.PI / 2;
-        let fx = cx + Math.cos(angle) * R;
-        let fy = cy + Math.sin(angle) * R;
+        const ringRadius = (N > 8 && k >= 8) ? (R + 52) : R;
+        const ringCount = (N > 8) ? (k < 8 ? 8 : (N - 8)) : N;
+        const ringIdx = (N > 8 && k >= 8) ? (k - 8) : k;
+        const angle = (ringIdx / ringCount) * 2 * Math.PI - Math.PI / 2;
+        let fx = cx + Math.cos(angle) * ringRadius;
+        let fy = cy + Math.sin(angle) * ringRadius;
 
         ctx.font = 'bold 11px Consolas, monospace';
         const tw = ctx.measureText(item.displayTitle).width;
@@ -4267,6 +5563,17 @@ function drawPipboyMap() {
 function initMapInteractions() {
   const canvas = document.getElementById('pipboyMapCanvas');
   if (!canvas) return;
+
+  if (typeof ResizeObserver !== 'undefined') {
+    const ro = new ResizeObserver(() => {
+      drawPipboyMap();
+      if (typeof drawAutomapCanvas === 'function') drawAutomapCanvas();
+    });
+    const wWrap = document.getElementById('worldMapWrap');
+    const lWrap = document.getElementById('localAutomapCanvasWrap');
+    if (wWrap) ro.observe(wWrap);
+    if (lWrap) ro.observe(lWrap);
+  }
 
   let isPinching = false;
   let startPinchDist = 0;
@@ -4640,6 +5947,210 @@ function playPipBoyChime() {
   } catch (e) {}
 }
 
+let fanfareEnabled = true;
+try {
+  const savedFanfare = localStorage.getItem('pipboy_fanfare');
+  if (savedFanfare !== null) fanfareEnabled = (savedFanfare === '1');
+} catch (e) {}
+
+function toggleFanfare(val) {
+  fanfareEnabled = !!val;
+  try { localStorage.setItem('pipboy_fanfare', fanfareEnabled ? '1' : '0'); } catch (e) {}
+  if (fanfareEnabled) {
+    initAudioContextOnUserGesture();
+    playCollectibleFanfare('bobblehead');
+  }
+}
+
+function playCollectibleFanfare(category = 'magazine') {
+  if (!fanfareEnabled) return;
+  initAudioContextOnUserGesture();
+  if (!audioCtx) return;
+  if (audioCtx.state === 'suspended') {
+    audioCtx.resume().catch(() => {});
+  }
+  const vol = Math.max(0.18, voiceVolume || 0.35);
+  const presets = {
+    bobblehead: {
+      wave: 'sawtooth',
+      notes: [
+        { f: 523.25, t: 0.00, d: 0.14 },
+        { f: 659.25, t: 0.11, d: 0.14 },
+        { f: 783.99, t: 0.22, d: 0.14 },
+        { f: 1046.50, t: 0.34, d: 0.38 },
+        { f: 1318.51, t: 0.46, d: 0.48 }
+      ]
+    },
+    magazine: {
+      wave: 'triangle',
+      notes: [
+        { f: 587.33, t: 0.00, d: 0.11 },
+        { f: 739.99, t: 0.09, d: 0.11 },
+        { f: 880.00, t: 0.18, d: 0.12 },
+        { f: 1174.66, t: 0.28, d: 0.38 }
+      ]
+    },
+    eddie_winter: {
+      wave: 'triangle',
+      notes: [
+        { f: 392.00, t: 0.00, d: 0.15 },
+        { f: 466.16, t: 0.13, d: 0.15 },
+        { f: 587.33, t: 0.26, d: 0.15 },
+        { f: 739.99, t: 0.39, d: 0.18 },
+        { f: 783.99, t: 0.54, d: 0.46 }
+      ]
+    },
+    companion: {
+      wave: 'sine',
+      notes: [
+        { f: 440.00, t: 0.00, d: 0.16 },
+        { f: 554.37, t: 0.12, d: 0.16 },
+        { f: 659.25, t: 0.24, d: 0.16 },
+        { f: 880.00, t: 0.36, d: 0.34 },
+        { f: 1108.73, t: 0.48, d: 0.50 }
+      ]
+    },
+    star_core: {
+      wave: 'sine',
+      notes: [
+        { f: 659.25, t: 0.00, d: 0.10 },
+        { f: 880.00, t: 0.08, d: 0.10 },
+        { f: 1174.66, t: 0.16, d: 0.11 },
+        { f: 1567.98, t: 0.25, d: 0.14 },
+        { f: 2093.00, t: 0.35, d: 0.40 }
+      ]
+    },
+    cappy: {
+      wave: 'square',
+      notes: [
+        { f: 523.25, t: 0.00, d: 0.10 },
+        { f: 659.25, t: 0.10, d: 0.10 },
+        { f: 587.33, t: 0.20, d: 0.10 },
+        { f: 783.99, t: 0.30, d: 0.12 },
+        { f: 1046.50, t: 0.42, d: 0.36 }
+      ]
+    },
+    unique: {
+      wave: 'sawtooth',
+      notes: [
+        { f: 261.63, t: 0.00, d: 0.22 },
+        { f: 523.25, t: 0.10, d: 0.16 },
+        { f: 659.25, t: 0.22, d: 0.16 },
+        { f: 783.99, t: 0.34, d: 0.16 },
+        { f: 1046.50, t: 0.46, d: 0.45 }
+      ]
+    },
+    overdue_book: {
+      wave: 'triangle',
+      notes: [
+        { f: 440.00, t: 0.00, d: 0.10 },
+        { f: 554.37, t: 0.09, d: 0.10 },
+        { f: 659.25, t: 0.18, d: 0.12 },
+        { f: 880.00, t: 0.28, d: 0.26 },
+        { f: 1108.73, t: 0.38, d: 0.32 }
+      ]
+    }
+  };
+  const cfg = presets[category] || presets.magazine;
+  try {
+    const now = audioCtx.currentTime;
+    cfg.notes.forEach(n => {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = cfg.wave;
+      osc.frequency.setValueAtTime(n.f, now + n.t);
+      const peak = (cfg.wave === 'sawtooth' || cfg.wave === 'square') ? 0.10 * vol : 0.20 * vol;
+      gain.gain.setValueAtTime(0.001, now + n.t);
+      gain.gain.linearRampToValueAtTime(peak, now + n.t + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + n.t + n.d);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now + n.t);
+      osc.stop(now + n.t + n.d + 0.02);
+    });
+  } catch (e) {}
+}
+
+function showFanfareToast(header, title, color = '#22ff55') {
+  let box = document.getElementById('fanfareToastContainer');
+  if (!box) {
+    box = document.createElement('div');
+    box.id = 'fanfareToastContainer';
+    box.style.cssText = 'position:fixed; bottom:20px; right:20px; z-index:9999; display:flex; flex-direction:column; gap:8px; max-width:360px; pointer-events:none;';
+    document.body.appendChild(box);
+  }
+  const el = document.createElement('div');
+  el.style.cssText = `background:rgba(6,18,10,0.95); border:2px solid ${color}; border-radius:8px; padding:12px 16px; box-shadow:0 0 18px ${color}55; color:#ffffff; font-family:inherit; transition:opacity 0.4s, transform 0.3s;`;
+  el.innerHTML = `<div style="font-size:0.78rem; font-weight:bold; color:${color}; letter-spacing:0.5px;">${header}</div><div style="font-size:0.96rem; font-weight:bold; margin-top:3px;">${title}</div>`;
+  box.appendChild(el);
+  setTimeout(() => { el.style.opacity = '0'; el.style.transform = 'translateY(8px)'; }, 4000);
+  setTimeout(() => { if (el.parentNode) el.parentNode.removeChild(el); }, 4500);
+}
+
+let testFanfareIdx = 0;
+function testNextFanfare() {
+  const demos = [
+    { cat: 'eddie_winter', hdr: '📼 EDDIE WINTER TAPE FOUND!', title: 'Eddie Winter Holotape (Noir Sting)', col: '#ffb82b' },
+    { cat: 'bobblehead', hdr: '🎯 BOBBLEHEAD COLLECTED!', title: 'Vault-Tec Bobblehead (Heroic Brass)', col: '#ffd700' },
+    { cat: 'magazine', hdr: '📚 SKILL MAGAZINE COLLECTED!', title: 'Perk Magazine Issue (Retro Synth)', col: '#00e5ff' },
+    { cat: 'star_core', hdr: '⭐ STAR CORE INSTALLED!', title: 'Galactic Zone Star Core (Sci-Fi)', col: '#66d9ff' },
+    { cat: 'cappy', hdr: '🤠 HIDDEN CAPPY FOUND!', title: 'Cappy in a Haystack Clue (Carnival)', col: '#ff6b6b' },
+    { cat: 'overdue_book', hdr: '📖 OVERDUE BOOK COLLECTED!', title: 'Boston Library Overdue Book (+5 Tokens)', col: '#ffa94d' },
+    { cat: 'companion', hdr: '🤝 COMPANION PERK UNLOCKED!', title: 'Max Affinity Companion Perk', col: '#ff79c6' },
+    { cat: 'unique', hdr: '⚔️ UNIQUE GEAR COLLECTED!', title: 'Iconic Wasteland Loot', col: '#c466ff' }
+  ];
+  const d = demos[testFanfareIdx % demos.length];
+  testFanfareIdx++;
+  playCollectibleFanfare(d.cat);
+  showFanfareToast(d.hdr, d.title, d.col);
+}
+
+function resolveCollectibleMeta(id, data) {
+  if (id.startsWith('ob_')) {
+    for (const grp of (data.overdue_books && data.overdue_books.groups || [])) {
+      const bk = (grp.books || []).find(b => b.id === id);
+      if (bk) {
+        return {
+          cat: 'overdue_book',
+          hdr: '📖 OVERDUE BOOK COLLECTED!',
+          title: `${bk.label} (${grp.name} • +5 Tokens)`,
+          col: '#ffa94d'
+        };
+      }
+    }
+    return { cat: 'overdue_book', hdr: '📖 OVERDUE BOOK COLLECTED!', title: id, col: '#ffa94d' };
+  }
+  if (id.startsWith('holotape_eddie_')) {
+    const t = (data.eddie_winter && data.eddie_winter.tapes || []).find(x => x.id === id);
+    return { cat: 'eddie_winter', hdr: '📼 EDDIE WINTER TAPE FOUND!', title: t ? `Eddie Winter Holotape ${t.number} (${t.loc_name})` : id, col: '#ffb82b' };
+  }
+  if (id.startsWith('star_core_')) {
+    const sc = (typeof NUKA_STAR_CORES !== 'undefined') ? NUKA_STAR_CORES.find(x => x.id === id) : null;
+    return { cat: 'star_core', hdr: '⭐ STAR CORE INSTALLED!', title: sc ? `${sc.name} (${sc.zone})` : id, col: '#66d9ff' };
+  }
+  if (id.startsWith('cappy_')) {
+    const cp = (typeof NUKA_HIDDEN_CAPPYS !== 'undefined') ? NUKA_HIDDEN_CAPPYS.find(x => x.id === id) : null;
+    return { cat: 'cappy', hdr: '🤠 HIDDEN CAPPY FOUND!', title: cp ? `${cp.name} [Clue: ${cp.letter}]` : id, col: '#ff6b6b' };
+  }
+  if (id.startsWith('quest_')) {
+    const qid = id.slice(6);
+    const qObj = (data.quests_tracker?.items || []).find(x => x.id === qid);
+    return { cat: 'unique', hdr: '📜 QUEST COMPLETED!', title: qObj ? `${qObj.name} (${qObj.sub_group})` : id, col: '#5ce1e6' };
+  }
+  for (const loc of (data.locations || [])) {
+    const it = (loc.items || []).find(x => x.id === id);
+    if (it) {
+      if (it.type === 'bobblehead') return { cat: 'bobblehead', hdr: '🎯 BOBBLEHEAD COLLECTED!', title: `${it.title} (${loc.name})`, col: '#ffd700' };
+      if (it.type === 'magazine') return { cat: 'magazine', hdr: '📚 SKILL MAGAZINE COLLECTED!', title: `${it.title} (${loc.name})`, col: '#00e5ff' };
+      return { cat: 'unique', hdr: '⚔️ UNIQUE GEAR COLLECTED!', title: `${it.title} (${loc.name})`, col: '#c466ff' };
+    }
+  }
+  return { cat: 'unique', hdr: '🎉 COLLECTIBLE FOUND!', title: id, col: '#22ff55' };
+}
+
+let prevCollectedIds = null;
+let prevUnlockedCompanions = null;
+
 function speakSwedish(text, force = false) {
   if (!('speechSynthesis' in window)) return;
   // If voice is muted or chime only is selected, silence immediately unless explicitly forced by button click
@@ -4710,11 +6221,21 @@ function renderLocksBar(locks) {
 }
 
 async function toggleCollectible(itemId) {
-  const charName = appData?.latest_save?.player_name || 'Daisy';
+  const charName = appData?.latest_save?.player_name || appData?.stats?.character || 'Daisy';
   await fetch('/api/toggle', {
     method: 'POST',
     headers: {'Content-Type': 'application/json'},
     body: JSON.stringify({character: charName, item_id: itemId})
+  });
+  await fetchStatus();
+}
+
+async function toggleOverdueGroup(itemIds, markCollected) {
+  const charName = appData?.latest_save?.player_name || appData?.stats?.character || 'Daisy';
+  await fetch('/api/toggle_batch', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({character: charName, item_ids: itemIds, collected: markCollected})
   });
   await fetchStatus();
 }
@@ -4777,6 +6298,20 @@ async function discoverConsoles() {
   }
 }
 
+function jumpToTab(tabId, filterName) {
+  const tab = document.getElementById(tabId);
+  if (tab) {
+    const panel = tab.closest('.panel');
+    if (panel && panel.classList.contains('collapsed')) {
+      panel.classList.remove('collapsed');
+      if (typeof saveCollapsedState === 'function') saveCollapsedState();
+      if (typeof updateCollapseAllButton === 'function') updateCollapseAllButton();
+    }
+    setFilter(filterName);
+    tab.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+}
+
 function setFilter(f) {
   currentFilter = f;
   const tabs = {
@@ -4791,7 +6326,13 @@ function setFilter(f) {
     'poi_lore': 'tabPoiLore',
     'locks': 'tabLocks',
     'bobblehead': 'tabBobble',
+    'magazine': 'tabMagazines',
+    'unique': 'tabUniques',
     'eddie_winter': 'tabEddieWinter',
+    'star_cores': 'tabStarCores',
+    'hidden_cappys': 'tabHiddenCappys',
+    'overdue_books': 'tabOverdueBooks',
+    'quests_tracker': 'tabQuests',
     'companions': 'tabCompanions',
     'all': 'tabAll'
   };
@@ -4800,6 +6341,7 @@ function setFilter(f) {
     if (el) el.className = (k === f) ? 'armed' : '';
   });
   renderLocationsList();
+  if (typeof drawPipboyMap === 'function') drawPipboyMap();
 }
 
 function renderSettlementsList() {
@@ -4935,13 +6477,35 @@ function renderActiveDungeon() {
   const threatBadge = loc.threat ? `<span class="badge" style="background:rgba(255,170,0,0.14); border:1px solid rgba(255,170,0,0.4); color:var(--pip-amber);">⚠️ Threat: ${loc.threat}</span>` : '';
   const enemyBadge = loc.enemies ? `<span class="badge" style="background:rgba(255,80,80,0.14); border:1px solid rgba(255,80,80,0.35); color:#ff9999;">💀 Enemies: ${loc.enemies}</span>` : '';
 
+  let matchedSettlement = null;
+  if (appData?.settlements && appData.settlements.length > 0) {
+    const norm = (s) => (s || '').toLowerCase().replace(/[-_']/g, ' ').replace(/\s+/g, ' ').trim();
+    const locNorm = norm(loc.name);
+    const lx = loc.coords ? loc.coords.x : (loc.x !== undefined ? loc.x : null);
+    const ly = loc.coords ? loc.coords.y : (loc.y !== undefined ? loc.y : null);
+    matchedSettlement = appData.settlements.find(s => {
+      const sn = norm(s.name);
+      if (sn && locNorm && (sn === locNorm || locNorm.startsWith(sn + ' ') || sn.startsWith(locNorm + ' '))) return true;
+      if (lx !== null && ly !== null && s.x !== undefined && s.y !== undefined) {
+        return Math.hypot(lx - s.x, ly - s.y) < 4500;
+      }
+      return false;
+    }) || null;
+  }
+
+  const settlementBadge = matchedSettlement
+    ? (matchedSettlement.owned
+        ? `<span class="badge" style="background:rgba(34,255,85,0.2); border:1px solid #22ff55; color:#a8ffbe;">🏠 Your Settlement</span>`
+        : `<span class="badge" style="background:rgba(255,184,43,0.18); border:1px solid #ffb82b; color:#ffe08a;">🏠 Claimable Settlement</span>`)
+    : '';
+
   const hasFloorplan = (appData?.floorplans && (appData.floorplans[loc.id] || Object.values(appData.floorplans).find(f => f.cell_id === loc.id || f.name.toLowerCase() === (loc.name || '').toLowerCase()))) ? true : false;
   const fpTargetId = hasFloorplan ? (appData.floorplans[loc.id] ? loc.id : Object.keys(appData.floorplans).find(k => appData.floorplans[k].cell_id === loc.id || appData.floorplans[k].name.toLowerCase() === (loc.name || '').toLowerCase())) : null;
   const enterInteriorBtn = `<button style="padding:4px 10px; font-size:0.75rem; border-color:#00e5ff; color:#b3f7ff; background:rgba(0,229,255,0.18); font-weight:bold; cursor:pointer;" onclick="enterInteriorFromWorld('${fpTargetId || loc.id}')">🏢 Enter Interior Map &amp; Blueprint</button>`;
 
   regionEl.innerHTML = `
     <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
-      ${catBadge} ${threatBadge} ${enemyBadge}
+      ${settlementBadge} ${catBadge} ${threatBadge} ${enemyBadge}
       <button style="padding:4px 9px; font-size:0.75rem; margin-left:4px;" onclick="readPoiLore('${loc.id}')">🔊 Read Field Guide</button>
       ${enterInteriorBtn}
     </div>
@@ -5022,7 +6586,34 @@ function renderActiveDungeon() {
     `;
   }
 
-  container.innerHTML = floorplanBanner + advHtml + loreHtml + itemsHtml + locksHtml;
+  let settlementBanner = '';
+  if (matchedSettlement) {
+    const st = matchedSettlement;
+    if (st.owned) {
+      settlementBanner = `
+        <div style="margin-bottom:12px; padding:10px 14px; background:rgba(14,42,20,0.85); border:1.5px solid #22ff55; border-radius:6px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <div>
+            <div style="font-weight:bold; color:#a8ffbe; font-size:0.92rem;">🏠 YOUR SETTLEMENT (CLAIMED)</div>
+            <div style="font-size:0.82rem; color:#d8ffd9; margin-top:2px;">
+              👥 ${st.population} settlers &bull; 😊 ${st.happiness}% happiness &bull; 🛏️ ${st.beds} beds &bull; 🌽 ${Math.round(st.food)} food &bull; 💧 ${Math.round(st.water)} water &bull; 🛡️ ${Math.round(st.safety)} defense
+            </div>
+          </div>
+          ${st.warnings && st.warnings.length > 0 ? `<span class="badge" style="background:rgba(255,184,43,0.18); border:1px solid #ffb82b; color:#ffe08a;">⚠️ ${st.warnings.join(', ')}</span>` : ''}
+        </div>
+      `;
+    } else {
+      settlementBanner = `
+        <div style="margin-bottom:12px; padding:10px 14px; background:rgba(42,30,8,0.75); border:1.5px solid #ffb82b; border-radius:6px;">
+          <div style="font-weight:bold; color:#ffe08a; font-size:0.92rem;">🏠 CLAIMABLE SETTLEMENT (WORKSHOP AVAILABLE!)</div>
+          <div style="font-size:0.83rem; color:#fff2cc; margin-top:3px; line-height:1.42;">
+            This location can be claimed as a <b>Settlement</b>! Clear out any enemies in the area (or complete the settlers' quest) and then activate the red <b>Workshop</b> to start building.
+          </div>
+        </div>
+      `;
+    }
+  }
+
+  container.innerHTML = floorplanBanner + settlementBanner + advHtml + loreHtml + itemsHtml + locksHtml;
 }
 
 function speakEddieTape(num) {
@@ -5189,22 +6780,22 @@ function renderCompanionsSection() {
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
         <div style="font-size:1.1rem; font-weight:bold; color:#ff9ed5;">🤝 COMPANION PERKS &amp; AFFINITY TRACKER</div>
         <span class="badge" style="background:rgba(255,121,198,0.2); border:1px solid #ff79c6; color:#ffd6ee; font-size:0.86rem;">
-          ${compData.unlocked_count} / ${compData.total_count} Upplåsta (${progressPct}%)
+          ${compData.unlocked_count} / ${compData.total_count} Unlocked (${progressPct}%)
         </span>
       </div>
       <div style="background:#071209; border:1px solid rgba(255,121,198,0.5); border-radius:4px; height:12px; margin:10px 0; overflow:hidden;">
         <div style="background:linear-gradient(90deg, #ff79c6, #22ff55); height:100%; width:${progressPct}%; transition:width 0.3s;"></div>
       </div>
       <div style="font-size:0.82rem; color:#ffe6f4; line-height:1.45;">
-        <b>Affinity-steg i Fallout 4:</b> 0–249 <b>Neutral</b> &bull; 250 <b>Liked</b> &bull; 500 <b>Admired</b> &bull; 750 <b>Idolized</b> &bull; 1000 <b>Max (Perk Unlocked!)</b>.<br>
-        <span style="color:#a8ffbe;">⚡ Base-game följeslagare läses live direkt från din senaste <code>.fos</code>-sparfil (både Affinity och om Perken redan är upplåst).</span>
-        <span style="color:#ffd180;">💡 Obs: Dogmeat &amp; Ada har ingen Affinity-perk (Dogmeat använder istället vanliga <i>Attack Dog</i>-perken).</span>
+        <b>Affinity Tiers in Fallout 4:</b> 0–249 <b>Neutral</b> &bull; 250 <b>Liked</b> &bull; 500 <b>Admired</b> &bull; 750 <b>Idolized</b> &bull; 1000 <b>Max (Perk Unlocked!)</b>.<br>
+        <span style="color:#a8ffbe;">⚡ Base-game companions are synced live from your latest <code>.fos</code> save file (both Affinity and Perk unlock status).</span>
+        <span style="color:#ffd180;">💡 Note: Dogmeat &amp; Ada have no Affinity perk (Dogmeat uses the standard <i>Attack Dog</i> perk instead).</span>
       </div>
     </div>
   `;
 
   if (items.length === 0) {
-    listEl.innerHTML = headerHtml + '<div style="padding:12px; color:#ffd6ee;">Inga companions matchade din sökning.</div>';
+    listEl.innerHTML = headerHtml + '<div style="padding:12px; color:#ffd6ee;">No companions matched your search.</div>';
     return;
   }
 
@@ -5216,10 +6807,10 @@ function renderCompanionsSection() {
       ? `<span class="badge" style="background:rgba(160,120,255,0.18); border:1px solid #a078ff; color:#dfd1ff; font-size:0.72rem;">📦 ${c.dlc}</span>`
       : '';
     const statusBadge = isUnlocked
-      ? `<span class="badge" style="background:rgba(34,255,85,0.2); border:1px solid #22ff55; color:#a8ffbe;">✅ PERK UPPLÅST</span>`
+      ? `<span class="badge" style="background:rgba(34,255,85,0.2); border:1px solid #22ff55; color:#a8ffbe;">✅ PERK UNLOCKED</span>`
       : `<span class="badge" style="background:rgba(255,184,43,0.16); border:1px solid #ffb82b; color:#ffe08a;">📊 ${c.tier} (${Math.round(c.affinity)} / 1000)</span>`;
     const toggleBtn = !c.auto_tracked
-      ? `<button style="padding:4px 9px; font-size:0.74rem;" onclick="toggleItem('${c.id}')">${isUnlocked ? '✓ Upplåst (Ångra)' : 'Markera upplåst'}</button>`
+      ? `<button style="padding:4px 9px; font-size:0.74rem;" onclick="toggleItem('${c.id}')">${isUnlocked ? '✓ Unlocked (Undo)' : 'Mark Unlocked'}</button>`
       : '';
     const barFill = isUnlocked ? 'linear-gradient(90deg, #22ff55, #69ff94)' : 'linear-gradient(90deg, #ff79c6, #ffb82b)';
 
@@ -5230,7 +6821,7 @@ function renderCompanionsSection() {
             <div style="font-size:1.0rem; font-weight:bold; color:#ffffff;">
               👤 ${c.companion} <span style="color:#ff9ed5;">➔ 🏆 ${c.perk_name}</span> ${dlcBadge}
             </div>
-            <div style="font-size:0.78rem; color:#9effb5; margin-top:2px;">📍 Hittas: ${c.location}</div>
+            <div style="font-size:0.78rem; color:#9effb5; margin-top:2px;">📍 Location: ${c.location}</div>
           </div>
           <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
             ${statusBadge}
@@ -5239,7 +6830,7 @@ function renderCompanionsSection() {
         </div>
 
         <div style="margin:8px 0; padding:8px 10px; background:rgba(0,0,0,0.32); border-left:3px solid ${borderCol}; border-radius:3px; font-size:0.86rem; color:#eaffef;">
-          <b>Effekt:</b> ${c.effect}
+          <b>Effect:</b> ${c.effect}
         </div>
 
         <div style="margin:8px 0 6px 0;">
@@ -5253,13 +6844,929 @@ function renderCompanionsSection() {
         </div>
 
         <div style="font-size:0.78rem; line-height:1.45; color:#c8ffd4; margin-top:6px;">
-          <span style="color:#69ff94;">👍 <b>Gillar:</b></span> ${c.likes}<br>
-          <span style="color:#ff8f8f;">👎 <b>Ogillar:</b></span> ${c.dislikes}
-          ${c.quest_note ? `<br><span style="color:#ffd180;">⚠️ <b>Krav:</b> ${c.quest_note}</span>` : ''}
+          <span style="color:#69ff94;">👍 <b>Likes:</b></span> ${c.likes}<br>
+          <span style="color:#ff8f8f;">👎 <b>Dislikes:</b></span> ${c.dislikes}
+          ${c.quest_note ? `<br><span style="color:#ffd180;">⚠️ <b>Requirement:</b> ${c.quest_note}</span>` : ''}
         </div>
       </div>
     `;
   }).join('');
+
+  listEl.innerHTML = headerHtml + cardsHtml;
+}
+
+let activeMagazineSeries = 'ALL';
+
+function getMagazineSeriesName(title) {
+  if (!title) return 'Other';
+  let s = title.replace(/\s+#\d+.*$/, '').replace(/\s+\(.*\)$/, '').trim();
+  if (s.startsWith('Astoundingly Awesome Tales')) return 'Astoundingly Awesome Tales';
+  if (s.startsWith('Grognak the Barbarian')) return 'Grognak the Barbarian';
+  if (s.startsWith('Guns and Bullets')) return 'Guns and Bullets';
+  if (s.startsWith('Massachusetts Surgical Journal')) return 'Massachusetts Surgical Journal';
+  if (s.startsWith('Tales of a Junktown Jerky Vendor')) return 'Tales of a Junktown Jerky Vendor';
+  if (s.startsWith('U.S. Covert Operations Manual')) return 'U.S. Covert Operations Manual';
+  if (s.startsWith('Wasteland Survival Guide')) return 'Wasteland Survival Guide';
+  if (s.startsWith('Tesla Science Magazine')) return 'Tesla Science Magazine';
+  if (s.startsWith('Tumblers Today')) return 'Tumblers Today';
+  if (s.startsWith('Live & Love')) return 'Live & Love';
+  if (s.startsWith('Picket Fences')) return 'Picket Fences';
+  if (s.startsWith('Unstoppables')) return 'Unstoppables';
+  if (s.startsWith('Hot Rodder')) return 'Hot Rodder';
+  if (s.startsWith('La Coiffe')) return 'La Coiffe';
+  if (s.startsWith('Total Hack')) return 'Total Hack';
+  if (s.startsWith('RobCo Fun')) return 'RobCo Fun (Games)';
+  if (s.startsWith('SCAV!')) return 'SCAV! (Nuka-World)';
+  if (s.startsWith("Islander's Almanac")) return "Islander's Almanac (Far Harbor)";
+  if (s.startsWith('Vim!')) return 'Vim! Recipes & Paint (Far Harbor)';
+  return s;
+}
+
+function collectFlatItemsByTypes(types) {
+  const out = [];
+  if (!appData || !appData.locations) return out;
+  appData.locations.forEach(loc => {
+    (loc.items || []).forEach(it => {
+      if (types.includes(it.type)) {
+        out.push({
+          ...it,
+          loc_id: loc.id,
+          loc_name: loc.name,
+          region: loc.region,
+          dist_m: loc.dist_m,
+          direction: loc.direction,
+          coords: loc.coords
+        });
+      }
+    });
+  });
+  return out;
+}
+
+function renderCollectibleCards(items, accentColor, emptyMsg) {
+  if (items.length === 0) {
+    return `<div style="padding:12px; color:#c8ffd4;">${emptyMsg}</div>`;
+  }
+  return items.map(it => {
+    const isCol = !!it.collected;
+    const borderCol = isCol ? '#22ff55' : accentColor;
+    const bgCol = isCol ? 'rgba(14, 34, 18, 0.65)' : 'rgba(10, 18, 14, 0.78)';
+    const statusBadge = isCol
+      ? `<span class="badge" style="background:rgba(34,255,85,0.2); border:1px solid #22ff55; color:#a8ffbe;">✅ COLLECTED</span>`
+      : `<span class="badge" style="background:rgba(255,184,43,0.16); border:1px solid #ffb82b; color:#ffe08a;">⏳ UNCOLLECTED</span>`;
+    const distBadge = (it.dist_m !== null && it.dist_m !== undefined)
+      ? `<span class="dist-pill">🧭 ${it.dist_m} m ${it.direction || ''}</span>`
+      : '';
+    const mapBtn = (it.coords && it.coords.x !== null && it.coords.x !== undefined)
+      ? `<button style="padding:4px 9px; font-size:0.74rem; border-color:${accentColor}; color:#ffffff;" onclick="centerOnCoords(${it.coords.x}, ${it.coords.y}, 3.4); selectedMapLocId='${it.loc_id}'; renderActiveDungeon();">🗺️ Show on Map</button>`
+      : '';
+    const toggleBtn = `<button style="padding:4px 9px; font-size:0.74rem;" onclick="toggleItem('${it.id}')">${isCol ? '✓ Collected (Undo)' : 'Mark Collected'}</button>`;
+
+    return `
+      <div style="border:1px solid ${borderCol}; border-radius:7px; padding:11px; background:${bgCol}; margin-bottom:8px; ${isCol ? 'opacity:0.72;' : ''}">
+        <div class="loc-header" style="align-items:flex-start;">
+          <div>
+            <div style="font-size:0.98rem; font-weight:bold; color:#ffffff;">${it.title}</div>
+            <div style="font-size:0.78rem; color:#9effb5; margin-top:2px;">📍 ${it.loc_name} <span style="opacity:0.75;">(${it.region})</span></div>
+          </div>
+          <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+            ${distBadge}
+            ${statusBadge}
+            ${mapBtn}
+            ${toggleBtn}
+          </div>
+        </div>
+        ${it.effect ? `<div style="margin:7px 0 5px 0; padding:6px 10px; background:rgba(0,0,0,0.32); border-left:3px solid ${borderCol}; border-radius:3px; font-size:0.84rem; color:#eaffef;"><b>Effect:</b> ${it.effect}</div>` : ''}
+        ${it.where ? `<div style="font-size:0.80rem; color:#c8ffd4; line-height:1.4; margin-top:4px;">🔎 <b>Where:</b> ${it.where}</div>` : ''}
+      </div>
+    `;
+  }).join('');
+}
+
+function renderBobbleheadsSection() {
+  const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+  const listEl = document.getElementById('locationsList');
+  const all = collectFlatItemsByTypes(['bobblehead']);
+  const collectedCount = all.filter(i => i.collected).length;
+  const totalCount = all.length;
+  const pct = totalCount ? Math.round((collectedCount / totalCount) * 100) : 0;
+
+  const filtered = all
+    .filter(it => {
+      if (!q) return true;
+      return (it.title + ' ' + (it.effect || '') + ' ' + (it.where || '') + ' ' + it.loc_name + ' ' + it.region).toLowerCase().includes(q);
+    })
+    .sort((a, b) => {
+      if (!!a.collected !== !!b.collected) return a.collected ? 1 : -1;
+      const da = (a.dist_m !== null && a.dist_m !== undefined) ? a.dist_m : 999999;
+      const db = (b.dist_m !== null && b.dist_m !== undefined) ? b.dist_m : 999999;
+      if (da !== db) return da - db;
+      return a.title.localeCompare(b.title);
+    });
+
+  const headerHtml = `
+    <div style="border:2px solid #ffd700; border-radius:8px; padding:14px; background:rgba(34, 28, 8, 0.85); margin-bottom:12px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <div style="font-size:1.1rem; font-weight:bold; color:#ffe66d;">🎯 VAULT-TEC BOBBLEHEADS</div>
+        <span class="badge" style="background:rgba(255,215,0,0.2); border:1px solid #ffd700; color:#fff5b8; font-size:0.86rem;">
+          ${collectedCount} / ${totalCount} Collected (${pct}%)
+        </span>
+      </div>
+      <div style="background:#071209; border:1px solid rgba(255,215,0,0.5); border-radius:4px; height:12px; margin:10px 0; overflow:hidden;">
+        <div style="background:linear-gradient(90deg, #ffb82b, #22ff55); height:100%; width:${pct}%; transition:width 0.3s;"></div>
+      </div>
+      <div style="font-size:0.82rem; color:#fff4cc; line-height:1.45;">
+        Includes all <b>7 S.P.E.C.I.A.L.</b> Bobbleheads (+1 permanent stat, even past 10 if picked up at 10!) and <b>13 Skill</b> Bobbleheads. Synced live from your <code>.fos</code> save file.
+      </div>
+    </div>
+  `;
+
+  listEl.innerHTML = headerHtml + renderCollectibleCards(filtered, '#ffd700', 'No Bobbleheads matched your search.');
+}
+
+function renderMagazinesSection() {
+  const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+  const listEl = document.getElementById('locationsList');
+  const all = collectFlatItemsByTypes(['magazine']);
+  const collectedCount = all.filter(i => i.collected).length;
+  const totalCount = all.length;
+  const pct = totalCount ? Math.round((collectedCount / totalCount) * 100) : 0;
+
+  // Build series breakdown
+  const seriesStats = {};
+  all.forEach(it => {
+    const s = getMagazineSeriesName(it.title);
+    if (!seriesStats[s]) seriesStats[s] = { total: 0, collected: 0 };
+    seriesStats[s].total++;
+    if (it.collected) seriesStats[s].collected++;
+  });
+  const seriesNames = Object.keys(seriesStats).sort();
+  if (activeMagazineSeries !== 'ALL' && !seriesStats[activeMagazineSeries]) {
+    activeMagazineSeries = 'ALL';
+  }
+
+  const seriesPillsHtml = `
+    <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:10px;">
+      <button style="padding:4px 9px; font-size:0.74rem; border-color:${activeMagazineSeries === 'ALL' ? '#22ff55' : '#00e5ff'}; background:${activeMagazineSeries === 'ALL' ? 'rgba(34,255,85,0.22)' : 'rgba(0,229,255,0.1)'}; color:#ffffff;" onclick="activeMagazineSeries='ALL'; renderMagazinesSection();">
+        All Series (${collectedCount}/${totalCount})
+      </button>
+      ${seriesNames.map(s => {
+        const st = seriesStats[s];
+        const done = st.collected === st.total;
+        const active = activeMagazineSeries === s;
+        return `<button style="padding:4px 9px; font-size:0.74rem; border-color:${active ? '#22ff55' : (done ? '#69ff94' : 'rgba(0,229,255,0.55)')}; background:${active ? 'rgba(34,255,85,0.22)' : (done ? 'rgba(34,255,85,0.1)' : 'rgba(0,229,255,0.08)')}; color:${done ? '#a8ffbe' : '#d8faff'};" onclick="activeMagazineSeries='${s.replace(/'/g, "\\'")}'; renderMagazinesSection();">${done ? '✅ ' : ''}${s} (${st.collected}/${st.total})</button>`;
+      }).join('')}
+    </div>
+  `;
+
+  const filtered = all
+    .filter(it => {
+      if (activeMagazineSeries !== 'ALL' && getMagazineSeriesName(it.title) !== activeMagazineSeries) return false;
+      if (!q) return true;
+      return (it.title + ' ' + (it.effect || '') + ' ' + (it.where || '') + ' ' + it.loc_name + ' ' + it.region).toLowerCase().includes(q);
+    })
+    .sort((a, b) => {
+      if (!!a.collected !== !!b.collected) return a.collected ? 1 : -1;
+      const da = (a.dist_m !== null && a.dist_m !== undefined) ? a.dist_m : 999999;
+      const db = (b.dist_m !== null && b.dist_m !== undefined) ? b.dist_m : 999999;
+      if (da !== db) return da - db;
+      return a.title.localeCompare(b.title);
+    });
+
+  const headerHtml = `
+    <div style="border:2px solid #00e5ff; border-radius:8px; padding:14px; background:rgba(6, 28, 34, 0.86); margin-bottom:12px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <div style="font-size:1.1rem; font-weight:bold; color:#80f3ff;">📚 SKILL MAGAZINES &amp; PERK ISSUES</div>
+        <span class="badge" style="background:rgba(0,229,255,0.2); border:1px solid #00e5ff; color:#d4fbff; font-size:0.86rem;">
+          ${collectedCount} / ${totalCount} Collected (${pct}%)
+        </span>
+      </div>
+      <div style="background:#071209; border:1px solid rgba(0,229,255,0.5); border-radius:4px; height:12px; margin:10px 0; overflow:hidden;">
+        <div style="background:linear-gradient(90deg, #00e5ff, #22ff55); height:100%; width:${pct}%; transition:width 0.3s;"></div>
+      </div>
+      <div style="font-size:0.82rem; color:#d8faff; line-height:1.45;">
+        Filter by magazine series below! Every issue grants a permanent perk or settlement/paint unlock (including <b>RobCo Fun</b> holotape mini-games).
+      </div>
+      ${seriesPillsHtml}
+    </div>
+  `;
+
+  listEl.innerHTML = headerHtml + renderCollectibleCards(filtered, '#00e5ff', 'No Skill Magazines matched your filter.');
+}
+
+function renderUniquesSection() {
+  const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+  const listEl = document.getElementById('locationsList');
+  const all = collectFlatItemsByTypes(['unique', 'special']);
+  const collectedCount = all.filter(i => i.collected).length;
+  const totalCount = all.length;
+  const pct = totalCount ? Math.round((collectedCount / totalCount) * 100) : 0;
+
+  const filtered = all
+    .filter(it => {
+      if (!q) return true;
+      return (it.title + ' ' + (it.effect || '') + ' ' + (it.where || '') + ' ' + it.loc_name + ' ' + it.region).toLowerCase().includes(q);
+    })
+    .sort((a, b) => {
+      if (!!a.collected !== !!b.collected) return a.collected ? 1 : -1;
+      const da = (a.dist_m !== null && a.dist_m !== undefined) ? a.dist_m : 999999;
+      const db = (b.dist_m !== null && b.dist_m !== undefined) ? b.dist_m : 999999;
+      if (da !== db) return da - db;
+      return a.title.localeCompare(b.title);
+    });
+
+  const headerHtml = `
+    <div style="border:2px solid #c466ff; border-radius:8px; padding:14px; background:rgba(24, 12, 34, 0.86); margin-bottom:12px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <div style="font-size:1.1rem; font-weight:bold; color:#e5b8ff;">⚔️ UNIQUE WEAPONS, GEAR &amp; SPECIAL ITEMS</div>
+        <span class="badge" style="background:rgba(196,102,255,0.2); border:1px solid #c466ff; color:#f0d6ff; font-size:0.86rem;">
+          ${collectedCount} / ${totalCount} Collected (${pct}%)
+        </span>
+      </div>
+      <div style="background:#071209; border:1px solid rgba(196,102,255,0.5); border-radius:4px; height:12px; margin:10px 0; overflow:hidden;">
+        <div style="background:linear-gradient(90deg, #c466ff, #22ff55); height:100%; width:${pct}%; transition:width 0.3s;"></div>
+      </div>
+      <div style="font-size:0.82rem; color:#f0d6ff; line-height:1.45;">
+        Iconic unique weapons, armor, and special collectibles (such as <b>You're SPECIAL!</b>, <b>Cryolator</b>, <b>Deliverer</b>, <b>Kremvh's Tooth</b>, and <b>Grognak's Axe</b>).
+      </div>
+    </div>
+  `;
+
+  listEl.innerHTML = headerHtml + renderCollectibleCards(filtered, '#c466ff', 'No unique items matched your search.');
+}
+
+const NUKA_STAR_CORES = [
+  { id: 'star_core_01', zone: 'Galactic Zone & Starport Nuka', name: 'Star Control Mainframe', where: 'Inside the central Star Control chamber (plugged into / next to the mainframe console).' },
+  { id: 'star_core_02', zone: 'Galactic Zone & Starport Nuka', name: 'Starport Nuka (Ground Floor)', where: 'On a desk near a dead body on the ground floor of Starport Nuka.' },
+  { id: 'star_core_03', zone: 'Galactic Zone & Starport Nuka', name: 'Starport Nuka (Upper Level)', where: 'Locked inside a glass display case on the 2nd floor of Starport Nuka (hack nearby terminal).' },
+  { id: 'star_core_04', zone: 'Galactic Zone & Starport Nuka', name: 'Behind Star Control', where: 'In the dumpster / maintenance area directly behind the Star Control building.' },
+  { id: 'star_core_05', zone: 'Galactic Zone & Starport Nuka', name: 'Star Walk (Outer Area)', where: 'Inside a small metal cage enclosure at the start/bottom of the outdoor Star Walk path.' },
+  { id: 'star_core_06', zone: 'Galactic Zone & Starport Nuka', name: 'Arcjet G-Force (Outer Area)', where: 'Sitting near the Arcjet G-Force ride control booth/panel.' },
+  { id: 'star_core_07', zone: 'Galactic Zone & Starport Nuka', name: 'Splashdown (Outer Area)', where: 'Inside the Splashdown ride ticket / control booth.' },
+
+  { id: 'star_core_08', zone: 'RobCo Battlezone', name: 'Main Stage (Left)', where: 'On the main arena staging area floor near the left-side terminals.' },
+  { id: 'star_core_09', zone: 'RobCo Battlezone', name: 'Main Stage (Right)', where: 'On the right side of the main arena staging area.' },
+  { id: 'star_core_10', zone: 'RobCo Battlezone', name: 'Control Room', where: 'In the elevated control room overlooking the arena behind the stands.' },
+  { id: 'star_core_11', zone: 'RobCo Battlezone', name: 'Control Room Back Office', where: 'In the back office section behind the Battlezone control room.' },
+  { id: 'star_core_12', zone: 'RobCo Battlezone', name: 'Robot Maintenance', where: 'In the backstage robot maintenance and repair tunnels.' },
+  { id: 'star_core_13', zone: 'RobCo Battlezone', name: 'Gift Shop', where: 'Sitting on a shelf inside the RobCo Battlezone gift shop.' },
+
+  { id: 'star_core_14', zone: 'Nuka-Galaxy', name: 'Boarding Area', where: 'In the main queue / boarding room before entering the Nuka-Galaxy roller coaster.' },
+  { id: 'star_core_15', zone: 'Nuka-Galaxy', name: 'Employee Area (Lower)', where: 'In the employee-only sector past the initial loading zone.' },
+  { id: 'star_core_16', zone: 'Nuka-Galaxy', name: 'Employee Area (Upper)', where: 'Further inside the upper employee locker / break rooms.' },
+  { id: 'star_core_17', zone: 'Nuka-Galaxy', name: 'Asteroid Corridor', where: 'Along the space-themed corridor section featuring floating asteroids.' },
+  { id: 'star_core_18', zone: 'Nuka-Galaxy', name: 'Battle Scene', where: 'Out in the open near the large robot battle diorama room.' },
+  { id: 'star_core_19', zone: 'Nuka-Galaxy', name: 'Terminal Turn-off', where: 'Tucked into a corner near a sharp right-turn computer terminal.' },
+  { id: 'star_core_20', zone: 'Nuka-Galaxy', name: "Ride's End Controls", where: "Right next to the Nuka-Galaxy ride's exit maintenance controls." },
+
+  { id: 'star_core_21', zone: 'Vault-Tec: Among the Stars', name: 'Planetscape Room', where: 'In the initial walkthrough diorama room with the model planets.' },
+  { id: 'star_core_22', zone: 'Vault-Tec: Among the Stars', name: 'Living Space Office', where: 'In the mock-up Vault living quarters office space.' },
+  { id: 'star_core_23', zone: 'Vault-Tec: Among the Stars', name: 'Observation Room A', where: 'Inside the first main viewing / observation room.' },
+  { id: 'star_core_24', zone: 'Vault-Tec: Among the Stars', name: 'Observation Room B', where: 'In the second adjacent observation area.' },
+  { id: 'star_core_25', zone: 'Vault-Tec: Among the Stars', name: 'Observation Room C', where: 'In the third connected observation section.' },
+  { id: 'star_core_26', zone: 'Vault-Tec: Among the Stars', name: 'Reactor Room', where: 'Down in the simulated Vault reactor maintenance chamber.' },
+
+  { id: 'star_core_27', zone: 'Starlight Interstellar Theater', name: 'Snack Bar', where: "On the counter / shelf of the theater's snack bar area." },
+  { id: 'star_core_28', zone: 'Starlight Interstellar Theater', name: 'Restrooms', where: 'Inside the customer restroom facilities.' },
+  { id: 'star_core_29', zone: 'Starlight Interstellar Theater', name: 'Kitchen Pantry', where: 'In the food storage pantry behind the concession stands.' },
+  { id: 'star_core_30', zone: 'Starlight Interstellar Theater', name: 'Projector Booth', where: 'Up in the main theater projection and control booth.' },
+
+  { id: 'star_core_31', zone: 'Outside Galactic Zone', name: 'Nuka-Town U.S.A. Market', where: 'Inside the covered Nuka-Town Market on a shelf near the back vendors.' },
+  { id: 'star_core_32', zone: 'Outside Galactic Zone', name: 'Nuka-Cade', where: 'In the back utility / storage room of the Nuka-Cade arcade.' },
+  { id: 'star_core_33', zone: 'Outside Galactic Zone', name: 'Nuka-World Junkyard', where: 'Inside the main metal warehouse building in the Junkyard west of the park (Note: this core respawns over time!).' },
+  { id: 'star_core_34', zone: 'Outside Galactic Zone', name: 'Dry Rock Gulch', where: 'Near the collapsed wooden roller coaster tracks / staging area.' },
+  { id: 'star_core_35', zone: 'Outside Galactic Zone', name: 'World of Refreshment (Bottling Plant)', where: 'Inside the Nuka-Cola Bottling Plant near the Quantum mixing vats / machinery.' }
+];
+
+const NUKA_HIDDEN_CAPPYS = [
+  { id: 'cappy_01', zone: 'Nuka-Town U.S.A.', letter: 'G', name: 'Behind Nuka-Cade', where: 'Head behind the Nuka-Cade; check the exterior back wall/alley near the dumpsters and wooden fencing.' },
+  { id: 'cappy_02', zone: 'Galactic Zone', letter: 'S', name: 'Nuka-Galaxy Exterior', where: 'Facing Nuka-Galaxy in the main plaza, check the outer right-hand wall/pylon near the queue ramp.' },
+  { id: 'cappy_03', zone: 'Galactic Zone', letter: 'R', name: 'Behind Star Control', where: 'Go behind the Star Control hub; check the back exterior maintenance wall near doors facing the robot arena.' },
+  { id: 'cappy_04', zone: 'Dry Rock Gulch', letter: 'E', name: "Mad Mulligan's Mine / Jailhouse", where: "Near Bloodworm Gallery / western theater area, check the back exterior wooden wall of Mad Mulligan's Mine or nearby shacks." },
+  { id: 'cappy_05', zone: 'Dry Rock Gulch', letter: 'H', name: 'Employee Area Hedges', where: "Head north toward the employee house; before entering, turn right and check the wall/fence panel behind the outer bushes." },
+  { id: 'cappy_06', zone: 'Safari Adventure', letter: 'N', name: 'Primate House (Interior)', where: 'Walk inside the main Primate House and check the central keeper/exhibit displays and back interior walls.' },
+  { id: 'cappy_07', zone: 'Safari Adventure', letter: 'E', name: "Dr. Hein's Treehouse", where: 'Climb the treehouse walkways at the back of Safari Adventure and check the exterior wall near the main terminal door.' },
+  { id: 'cappy_08', zone: 'World of Refreshment', letter: 'R', name: 'Bottling Plant Boat Ride', where: 'Inside the Nuka-Cola Bottling Plant boat ride area, look near the Nuka-Wild billboard close to the Quantum boat dock.' },
+  { id: 'cappy_09', zone: 'Kiddie Kingdom', letter: 'I', name: 'Funhouse Entrance', where: 'In the central plaza of Kiddie Kingdom, check near the ticket windows / wall right outside the Funhouse entrance.' },
+  { id: 'cappy_10', zone: 'Kiddie Kingdom', letter: 'F', name: 'King Cola Castle / Red Tower', where: "Near the Theater / Castle ruins close to Oswald's arena, search the lower brick walls near the broken red clocktower." }
+];
+
+let activeStarCoreZone = 'ALL';
+
+function renderStarCoresSection() {
+  const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+  const listEl = document.getElementById('locationsList');
+  const colSet = new Set((appData && appData.collected_ids) || []);
+
+  const zoneStats = {};
+  let collectedCount = 0;
+  NUKA_STAR_CORES.forEach(sc => {
+    const done = colSet.has(sc.id);
+    if (done) collectedCount++;
+    if (!zoneStats[sc.zone]) zoneStats[sc.zone] = { total: 0, collected: 0 };
+    zoneStats[sc.zone].total++;
+    if (done) zoneStats[sc.zone].collected++;
+  });
+  const totalCount = NUKA_STAR_CORES.length;
+  const pct = Math.round((collectedCount / totalCount) * 100);
+  const zones = Object.keys(zoneStats);
+
+  const zonePills = `
+    <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:10px;">
+      <button style="padding:4px 9px; font-size:0.74rem; border-color:${activeStarCoreZone === 'ALL' ? '#22ff55' : '#66d9ff'}; background:${activeStarCoreZone === 'ALL' ? 'rgba(34,255,85,0.22)' : 'rgba(102,217,255,0.1)'}; color:#ffffff;" onclick="activeStarCoreZone='ALL'; renderStarCoresSection();">
+        All Zones (${collectedCount}/${totalCount})
+      </button>
+      ${zones.map(z => {
+        const st = zoneStats[z];
+        const done = st.collected === st.total;
+        const active = activeStarCoreZone === z;
+        return `<button style="padding:4px 9px; font-size:0.74rem; border-color:${active ? '#22ff55' : (done ? '#69ff94' : 'rgba(102,217,255,0.55)')}; background:${active ? 'rgba(34,255,85,0.22)' : 'rgba(102,217,255,0.08)'}; color:${done ? '#a8ffbe' : '#ccf2ff'};" onclick="activeStarCoreZone='${z.replace(/'/g, "\\'")}'; renderStarCoresSection();">${done ? '✅ ' : ''}${z} (${st.collected}/${st.total})</button>`;
+      }).join('')}
+    </div>
+  `;
+
+  const filtered = NUKA_STAR_CORES
+    .filter(sc => {
+      if (activeStarCoreZone !== 'ALL' && sc.zone !== activeStarCoreZone) return false;
+      if (!q) return true;
+      return (sc.name + ' ' + sc.zone + ' ' + sc.where).toLowerCase().includes(q);
+    })
+    .sort((a, b) => Number(colSet.has(a.id)) - Number(colSet.has(b.id)));
+
+  const headerHtml = `
+    <div style="border:2px solid #66d9ff; border-radius:8px; padding:14px; background:rgba(8, 24, 36, 0.86); margin-bottom:12px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <div style="font-size:1.1rem; font-weight:bold; color:#9ee8ff;">⭐ NUKA-WORLD STAR CORES (GALACTIC ZONE)</div>
+        <span class="badge" style="background:rgba(102,217,255,0.2); border:1px solid #66d9ff; color:#e0f7ff; font-size:0.86rem;">
+          ${collectedCount} / ${totalCount} Installed (${pct}%)
+        </span>
+      </div>
+      <div style="background:#071209; border:1px solid rgba(102,217,255,0.5); border-radius:4px; height:12px; margin:10px 0; overflow:hidden;">
+        <div style="background:linear-gradient(90deg, #66d9ff, #22ff55); height:100%; width:${pct}%; transition:width 0.3s;"></div>
+      </div>
+      <div style="font-size:0.82rem; color:#d8f5ff; line-height:1.45;">
+        <b>Milestones:</b> <b>20 Cores</b> = Shut down Galactic Zone defense robots &bull; <b>35 Cores</b> = Unlock the <b>Quantum X-01 Power Armor</b> display case in Star Control!
+        <span style="color:#ffe08a;">(Tip: The Nuka-World Junkyard Star Core respawns over time.)</span>
+      </div>
+      ${zonePills}
+    </div>
+  `;
+
+  const cardsHtml = filtered.length === 0
+    ? '<div style="padding:12px; color:#ccf2ff;">No Star Cores matched your search.</div>'
+    : filtered.map(sc => {
+        const done = colSet.has(sc.id);
+        return `
+          <div style="border:1px solid ${done ? '#22ff55' : '#66d9ff'}; border-radius:7px; padding:11px; background:${done ? 'rgba(14,34,18,0.65)' : 'rgba(8,18,26,0.78)'}; margin-bottom:8px; ${done ? 'opacity:0.72;' : ''}">
+            <div class="loc-header" style="align-items:flex-start;">
+              <div>
+                <div style="font-size:0.96rem; font-weight:bold; color:#ffffff;">⭐ ${sc.name}</div>
+                <div style="font-size:0.78rem; color:#9ee8ff; margin-top:2px;">📍 Zone: ${sc.zone}</div>
+              </div>
+              <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+                <span class="badge" style="background:${done ? 'rgba(34,255,85,0.2)' : 'rgba(255,184,43,0.16)'}; border:1px solid ${done ? '#22ff55' : '#ffb82b'}; color:${done ? '#a8ffbe' : '#ffe08a'};">${done ? '✅ COLLECTED' : '⏳ MISSING'}</span>
+                <button style="padding:4px 9px; font-size:0.74rem;" onclick="toggleItem('${sc.id}')">${done ? '✓ Collected (Undo)' : 'Mark Collected'}</button>
+              </div>
+            </div>
+            <div style="font-size:0.81rem; color:#d8f5ff; margin-top:6px; line-height:1.4;">🔎 <b>Where:</b> ${sc.where}</div>
+          </div>
+        `;
+      }).join('');
+
+  listEl.innerHTML = headerHtml + cardsHtml;
+}
+
+function renderHiddenCappysSection() {
+  const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+  const listEl = document.getElementById('locationsList');
+  const colSet = new Set((appData && appData.collected_ids) || []);
+
+  const collectedCount = NUKA_HIDDEN_CAPPYS.filter(c => colSet.has(c.id)).length;
+  const totalCount = NUKA_HIDDEN_CAPPYS.length;
+  const pct = Math.round((collectedCount / totalCount) * 100);
+
+  const filtered = NUKA_HIDDEN_CAPPYS
+    .filter(c => {
+      if (!q) return true;
+      return (c.name + ' ' + c.zone + ' ' + c.letter + ' ' + c.where).toLowerCase().includes(q);
+    })
+    .sort((a, b) => Number(colSet.has(a.id)) - Number(colSet.has(b.id)));
+
+  const headerHtml = `
+    <div style="border:2px solid #ff6b6b; border-radius:8px; padding:14px; background:rgba(36, 12, 14, 0.86); margin-bottom:12px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <div style="font-size:1.1rem; font-weight:bold; color:#ffb3b3;">🤠 HIDDEN CAPPYS (CAPPY IN A HAYSTACK)</div>
+        <span class="badge" style="background:rgba(255,107,107,0.2); border:1px solid #ff6b6b; color:#ffd6d6; font-size:0.86rem;">
+          ${collectedCount} / ${totalCount} Found (${pct}%)
+        </span>
+      </div>
+      <div style="background:#071209; border:1px solid rgba(255,107,107,0.5); border-radius:4px; height:12px; margin:10px 0; overflow:hidden;">
+        <div style="background:linear-gradient(90deg, #ff6b6b, #22ff55); height:100%; width:${pct}%; transition:width 0.3s;"></div>
+      </div>
+      <div style="font-size:0.82rem; color:#ffe6e6; line-height:1.45;">
+        <b>Important:</b> You <b>must wear the Cappy Glasses</b> (from Sierra Petrovita in Nuka-Town USA) and remove any Power Armor helmet to see and scan the clues!
+        Completing all 10 reveals the vault password <b>B-R-A-D-B-E-R-T-O-N</b> beneath the Bottling Plant (rewards <b>Nuka-Nuke Launcher</b> + Nuka-Cola Jumpsuit).
+      </div>
+    </div>
+  `;
+
+  const cardsHtml = filtered.length === 0
+    ? '<div style="padding:12px; color:#ffd6d6;">No Hidden Cappys matched your search.</div>'
+    : filtered.map(c => {
+        const done = colSet.has(c.id);
+        return `
+          <div style="border:1px solid ${done ? '#22ff55' : '#ff6b6b'}; border-radius:7px; padding:11px; background:${done ? 'rgba(14,34,18,0.65)' : 'rgba(28,12,14,0.78)'}; margin-bottom:8px; ${done ? 'opacity:0.72;' : ''}">
+            <div class="loc-header" style="align-items:flex-start;">
+              <div>
+                <div style="font-size:0.96rem; font-weight:bold; color:#ffffff;">🤠 ${c.name} <span class="badge" style="background:rgba(255,184,43,0.18); border:1px solid #ffb82b; color:#ffe08a; font-size:0.72rem;">Clue: ${c.letter}</span></div>
+                <div style="font-size:0.78rem; color:#ffb3b3; margin-top:2px;">📍 Zone: ${c.zone}</div>
+              </div>
+              <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+                <span class="badge" style="background:${done ? 'rgba(34,255,85,0.2)' : 'rgba(255,184,43,0.16)'}; border:1px solid ${done ? '#22ff55' : '#ffb82b'}; color:${done ? '#a8ffbe' : '#ffe08a'};">${done ? '✅ FOUND' : '⏳ MISSING'}</span>
+                <button style="padding:4px 9px; font-size:0.74rem;" onclick="toggleItem('${c.id}')">${done ? '✓ Found (Undo)' : 'Mark Found'}</button>
+              </div>
+            </div>
+            <div style="font-size:0.81rem; color:#ffe6e6; margin-top:6px; line-height:1.4;">🔎 <b>Where:</b> ${c.where}</div>
+          </div>
+        `;
+      }).join('');
+
+  listEl.innerHTML = headerHtml + cardsHtml;
+}
+
+let overdueZoneFilter = 'ALL';
+let overdueHideCleared = false;
+let overdueShowMachines = true;
+let overdueShowPrizePool = false;
+
+function toggleOverdueGroupById(groupId, markCollected) {
+  const grp = (appData?.overdue_books?.groups || []).find(g => g.id === groupId);
+  if (!grp) return;
+  const ids = (grp.books || []).map(b => b.id);
+  if (ids.length > 0) toggleOverdueGroup(ids, markCollected);
+}
+
+function renderOverdueBooksSection() {
+  const ob = appData && appData.overdue_books;
+  const listEl = document.getElementById('locationsList');
+  if (!ob) {
+    listEl.innerHTML = '<div style="padding:12px; color:#ffe3c2;">Loading Overdue Books data...</div>';
+    return;
+  }
+
+  const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+  const groups = ob.groups || [];
+  const machines = ob.machines || [];
+  const prizePool = ob.prize_pool || [];
+  const totalCount = ob.total_count || 0;
+  const collectedCount = ob.collected_count || 0;
+  const pct = totalCount > 0 ? Math.round((collectedCount / totalCount) * 100) : 0;
+
+  const heldBooks = ob.held_books || 0;
+  const heldBookValue = heldBooks * (ob.tokens_per_book || 5);
+  const heldTokens = ob.held_tokens;
+  const termTokens = ob.terminal_token_count;
+  const totalReturned = ob.total_returned;
+  const availableTokens = Math.max(heldTokens ?? 0, termTokens ?? 0);
+  const combinedPotential = availableTokens + heldBookValue;
+
+  const zoneOrder = ['Commonwealth', 'Far Harbor', 'Nuka-World', 'Automatron', 'Vault-Tec Workshop'];
+  const zoneStats = {};
+  groups.forEach(g => {
+    if (!zoneStats[g.zone]) zoneStats[g.zone] = { total: 0, collected: 0 };
+    zoneStats[g.zone].total += (g.total_count || 0);
+    zoneStats[g.zone].collected += (g.collected_count || 0);
+  });
+  const activeZones = zoneOrder.filter(z => zoneStats[z]);
+
+  const zonePills = `
+    <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; align-items:center;">
+      <button style="padding:4px 9px; font-size:0.74rem; border-color:${overdueZoneFilter === 'ALL' ? '#22ff55' : '#ffa94d'}; background:${overdueZoneFilter === 'ALL' ? 'rgba(34,255,85,0.22)' : 'rgba(255,169,77,0.12)'}; color:#ffffff;" onclick="overdueZoneFilter='ALL'; renderLocationsList(); if(typeof drawPipboyMap==='function') drawPipboyMap();">
+        All Zones (${collectedCount}/${totalCount})
+      </button>
+      ${activeZones.map(z => {
+        const st = zoneStats[z];
+        const done = st.collected === st.total;
+        const active = overdueZoneFilter === z;
+        const label = z === 'Vault-Tec Workshop' ? 'Vault 88' : z;
+        return `<button style="padding:4px 9px; font-size:0.74rem; border-color:${active ? '#22ff55' : (done ? '#69ff94' : 'rgba(255,169,77,0.55)')}; background:${active ? 'rgba(34,255,85,0.22)' : 'rgba(255,169,77,0.08)'}; color:${done ? '#a8ffbe' : '#ffe3c2'};" onclick="overdueZoneFilter='${z.replace(/'/g, "\\'")}'; renderLocationsList(); if(typeof drawPipboyMap==='function') drawPipboyMap();">${done ? '✅ ' : ''}${label} (${st.collected}/${st.total})</button>`;
+      }).join('')}
+      <button style="padding:4px 9px; font-size:0.74rem; margin-left:auto; border-color:${overdueHideCleared ? '#22ff55' : '#ffa94d'}; background:${overdueHideCleared ? 'rgba(34,255,85,0.2)' : 'rgba(255,169,77,0.08)'}; color:#ffe3c2;" onclick="overdueHideCleared=!overdueHideCleared; renderLocationsList();">
+        ${overdueHideCleared ? '👁️ Showing Missing Only' : '👁️ Hide Cleared Locations'}
+      </button>
+    </div>
+  `;
+
+  const statusBadges = `
+    <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:8px;">
+      <span class="badge" style="background:rgba(255,169,77,0.18); border:1px solid #ffa94d; color:#ffe3c2; font-size:0.76rem;">
+        📖 Books Carried: <b>${heldBooks}</b> (+${heldBookValue} Tokens)
+      </span>
+      <span class="badge" style="background:rgba(0,229,255,0.16); border:1px solid #00e5ff; color:#ccf5ff; font-size:0.76rem;">
+        🎟️ Tokens Carried: <b>${heldTokens !== null && heldTokens !== undefined ? heldTokens : '—'}</b>
+      </span>
+      <span class="badge" style="background:rgba(255,215,0,0.16); border:1px solid #ffd700; color:#fff2b2; font-size:0.76rem;">
+        🏧 Machine Balance: <b>${termTokens !== null && termTokens !== undefined ? termTokens : '—'}</b>
+      </span>
+      ${totalReturned !== null && totalReturned !== undefined ? `
+        <span class="badge" style="background:rgba(34,255,85,0.15); border:1px solid #22ff55; color:#b8ffc9; font-size:0.76rem;">
+          ✅ Books Returned: <b>${totalReturned}</b>
+        </span>
+      ` : ''}
+    </div>
+  `;
+
+  const bplNote = combinedPotential >= 50
+    ? `<div style="margin-top:8px; padding:7px 10px; border-radius:6px; border:1px solid #ffd700; background:rgba(255,215,0,0.12); color:#fff2b2; font-size:0.8rem;">
+         ⭐ <b>Enough for Unique Magazine!</b> With your tokens (${availableTokens}) + carried books (${heldBooks} = ${heldBookValue}), you can afford the <b>Massachusetts Surgical Journal (+2% Limb Damage)</b> for <b>50 Tokens</b> at <b>Boston Public Library (SE Room)</b>!
+       </div>`
+    : '';
+
+  const machinesCardsHtml = machines.map(m => {
+    const hasUnique = (m.fixed_prizes || []).some(p => p.is_unique);
+    const hasFixed = (m.fixed_prizes || []).length > 0;
+    const borderCol = hasUnique ? '#ffd700' : (hasFixed ? '#00e5ff' : 'rgba(155,232,255,0.35)');
+    const distBadge = (m.dist_m !== null && m.dist_m !== undefined)
+      ? `<span class="dist-pill" style="font-size:0.72rem; padding:2px 6px;">🧭 ${m.dist_m} m ${m.direction || ''}</span>`
+      : `<span class="badge" style="font-size:0.72rem;">🌐 ${m.zone}</span>`;
+    const mapBtn = (m.x !== null && m.x !== undefined && m.y !== null && m.y !== undefined)
+      ? `<button style="padding:3px 8px; font-size:0.72rem; border-color:#00e5ff; color:#a6f5ff;" onclick="centerOnCoords(${m.x}, ${m.y}, 4.2)">🗺️ Map</button>`
+      : '';
+    const fixedHtml = hasFixed
+      ? `<div style="display:flex; flex-wrap:wrap; gap:5px; margin-top:6px;">
+          ${m.fixed_prizes.map(p => `
+            <span class="badge" style="font-size:0.71rem; border:1px solid ${p.is_unique ? '#ffd700' : '#00e5ff'}; background:${p.is_unique ? 'rgba(255,215,0,0.18)' : 'rgba(0,229,255,0.12)'}; color:${p.is_unique ? '#fff2b2' : '#ccf5ff'};">
+              ${p.is_unique ? '⭐ UNIQUE: ' : '🎁 '}${p.name}${p.count > 1 ? ` x${p.count}` : ''} &bull; <b>${p.cost} Tokens</b>
+            </span>
+          `).join('')}
+        </div>`
+      : '';
+    return `
+      <div style="border:1px solid ${borderCol}; border-radius:6px; padding:9px 10px; background:${hasUnique ? 'rgba(42,32,10,0.68)' : 'rgba(8,24,28,0.68)'};">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; flex-wrap:wrap;">
+          <div style="font-weight:bold; font-size:0.86rem; color:${hasUnique ? '#ffd700' : '#ccf5ff'};">🏧 ${m.name}</div>
+          <div style="display:flex; gap:6px; align-items:center;">${distBadge}${mapBtn}</div>
+        </div>
+        ${m.highlight ? `<div style="font-size:0.75rem; color:#ffe08a; margin-top:3px;">★ ${m.highlight}</div>` : ''}
+        <div style="font-size:0.74rem; color:#b8e7f0; margin-top:3px; line-height:1.35;">${m.note}</div>
+        ${fixedHtml}
+      </div>
+    `;
+  }).join('');
+
+  const prizePoolHtml = overdueShowPrizePool ? `
+    <div style="margin-top:10px; padding:10px; border-radius:6px; border:1px solid rgba(255,169,77,0.45); background:rgba(16,12,8,0.85);">
+      <div style="font-size:0.82rem; font-weight:bold; color:#ffe3c2; margin-bottom:6px;">
+        🎁 Random Pre-War Prize Pool (${prizePool.length} Possible Items &bull; 5 Slots Rolled per Terminal &bull; Cost = Caps Value / 2)
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(210px, 1fr)); gap:5px;">
+        ${prizePool.map(p => `
+          <div style="display:flex; justify-content:space-between; padding:4px 8px; border-radius:4px; border:1px solid rgba(255,169,77,0.22); background:rgba(34,24,14,0.55); font-size:0.74rem;">
+            <span style="color:#ffe8cc;">${p.name}</span>
+            <span style="color:#ffd700; font-weight:bold;">${p.tokens} Tokens <span style="color:#999; font-weight:normal;">(${p.caps_value}c)</span></span>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  ` : '';
+
+  const machinesPanel = `
+    <div style="border:1px solid #00e5ff; border-radius:8px; padding:11px 13px; background:rgba(8,22,26,0.84); margin-bottom:12px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <div style="font-size:0.95rem; font-weight:bold; color:#9ef5ff;">
+          🏧 BOOK RETURN TERMINALS &amp; TOKEN REWARDS (${machines.length} Locations)
+        </div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button style="padding:4px 9px; font-size:0.74rem; border-color:#ffa94d; color:#ffe3c2;" onclick="overdueShowPrizePool=!overdueShowPrizePool; renderLocationsList();">
+            ${overdueShowPrizePool ? '▾ Hide Prize Pool (26)' : '▸ Show Random Prize Pool (26)'}
+          </button>
+          <button style="padding:4px 9px; font-size:0.74rem; border-color:#00e5ff; color:#ccf5ff;" onclick="overdueShowMachines=!overdueShowMachines; renderLocationsList();">
+            ${overdueShowMachines ? '▾ Collapse Terminals' : '▸ Expand Terminals'}
+          </button>
+        </div>
+      </div>
+      ${overdueShowMachines ? `<div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(310px, 1fr)); gap:8px; margin-top:10px;">${machinesCardsHtml}</div>` : ''}
+      ${prizePoolHtml}
+    </div>
+  `;
+
+  const headerHtml = `
+    <div style="border:2px solid #ffa94d; border-radius:8px; padding:14px; background:rgba(28, 18, 8, 0.88); margin-bottom:12px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <div style="font-size:1.1rem; font-weight:bold; color:#ffe3c2;">📖 OVERDUE BOOKS &amp; BOOK RETURN TERMINALS</div>
+        <span class="badge" style="background:rgba(255,169,77,0.2); border:1px solid #ffa94d; color:#ffe3c2; font-size:0.86rem;">
+          ${collectedCount} / ${totalCount} Collected (${pct}%)
+        </span>
+      </div>
+      <div style="background:#071209; border:1px solid rgba(255,169,77,0.5); border-radius:4px; height:12px; margin:10px 0; overflow:hidden;">
+        <div style="background:linear-gradient(90deg, #ffa94d, #22ff55); height:100%; width:${pct}%; transition:width 0.3s;"></div>
+      </div>
+      <div style="font-size:0.82rem; color:#ffedd6; line-height:1.45;">
+        Return <b>Overdue Books</b> to any Book Return Terminal for <b>+${ob.xp_per_return || 5} XP</b> and <b>+${ob.tokens_per_book || 5} Book Return Tokens</b> each.
+        <b>Best Reward:</b> Spend <b>50 Tokens</b> (10 books) at <b>Boston Public Library (SE Room)</b> for the unique <b>Massachusetts Surgical Journal</b> (+2% Limb Damage)!
+      </div>
+      ${statusBadges}
+      ${bplNote}
+      ${zonePills}
+    </div>
+    ${machinesPanel}
+  `;
+
+  const filteredGroups = groups.filter(grp => {
+    if (overdueZoneFilter !== 'ALL' && grp.zone !== overdueZoneFilter) return false;
+    if (overdueHideCleared && grp.remaining_count === 0) return false;
+    if (!q) return true;
+    const bookTxt = (grp.books || []).map(b => `${b.label} ${b.id}`).join(' ');
+    return `${grp.name} ${grp.zone} ${grp.where} ${bookTxt}`.toLowerCase().includes(q);
+  });
+
+  const cardsHtml = filteredGroups.length === 0
+    ? '<div style="padding:12px; color:#ffe3c2;">No Overdue Book locations matched your current filter or search.</div>'
+    : filteredGroups.map(grp => {
+        const cleared = grp.remaining_count === 0;
+        const distBadge = (grp.dist_m !== null && grp.dist_m !== undefined)
+          ? `<span class="dist-pill" style="font-size:0.74rem; padding:2px 6px;">🧭 ${grp.dist_m} m ${grp.direction || ''}</span>`
+          : '';
+        const mapBtn = (grp.x !== null && grp.x !== undefined && grp.y !== null && grp.y !== undefined)
+          ? `<button style="padding:4px 9px; font-size:0.74rem; border-color:#ffa94d; color:#ffe3c2;" onclick="centerOnCoords(${grp.x}, ${grp.y}, 4.2)">🗺️ Show on Map</button>`
+          : '';
+        const bulkBtn = grp.total_count > 1
+          ? (grp.remaining_count > 0
+              ? `<button style="padding:4px 9px; font-size:0.74rem; border-color:#22ff55; color:#b8ffc9;" onclick="toggleOverdueGroupById('${grp.id}', true)">✓ Mark All Collected</button>`
+              : `<button style="padding:4px 9px; font-size:0.74rem; border-color:#ffb82b; color:#ffe08a;" onclick="toggleOverdueGroupById('${grp.id}', false)">↺ Reset Group</button>`)
+          : '';
+        const booksHtml = (grp.books || []).map(b => `
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:6px 9px; margin-top:5px; border-radius:5px; border:1px solid ${b.collected ? 'rgba(34,255,85,0.4)' : 'rgba(255,169,77,0.35)'}; background:${b.collected ? 'rgba(14,34,18,0.5)' : 'rgba(36,24,12,0.55)'};">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <input type="checkbox" ${b.collected ? 'checked' : ''} onchange="toggleCollectible('${b.id}')" style="cursor:pointer; width:16px; height:16px; accent-color:#ffa94d;">
+              <span style="font-size:0.84rem; color:${b.collected ? '#a8ffbe' : '#ffffff'}; ${b.collected ? 'text-decoration:line-through; opacity:0.8;' : 'font-weight:bold;'}">📖 ${b.label}</span>
+            </div>
+            <span class="badge" style="font-size:0.7rem; background:${b.collected ? 'rgba(34,255,85,0.18)' : 'rgba(255,169,77,0.18)'}; border:1px solid ${b.collected ? '#22ff55' : '#ffa94d'}; color:${b.collected ? '#a8ffbe' : '#ffe3c2'};">
+              ${b.collected ? '✅ COLLECTED' : '+5 Tokens'}
+            </span>
+          </div>
+        `).join('');
+
+        return `
+          <div style="border:1px solid ${cleared ? '#22ff55' : '#ffa94d'}; border-radius:7px; padding:11px; background:${cleared ? 'rgba(14,34,18,0.62)' : 'rgba(26,18,10,0.8)'}; margin-bottom:9px; ${cleared ? 'opacity:0.75;' : ''}">
+            <div class="loc-header" style="align-items:flex-start;">
+              <div>
+                <div style="font-size:0.97rem; font-weight:bold; color:#ffffff; display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                  <span>📖 ${grp.name}</span>
+                  ${distBadge}
+                  <span class="badge" style="font-size:0.71rem; border:1px solid rgba(255,169,77,0.45); color:#ffe3c2;">${grp.zone}</span>
+                  ${grp.has_machine ? '<span class="badge" style="font-size:0.71rem; border:1px solid #00e5ff; background:rgba(0,229,255,0.16); color:#9ef5ff;">🏧 Machine Inside</span>' : ''}
+                </div>
+                <div style="font-size:0.79rem; color:#ffddb8; margin-top:4px; line-height:1.35;">🔎 ${grp.where}</div>
+              </div>
+              <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+                <span class="badge" style="background:${cleared ? 'rgba(34,255,85,0.2)' : 'rgba(255,169,77,0.2)'}; border:1px solid ${cleared ? '#22ff55' : '#ffa94d'}; color:${cleared ? '#a8ffbe' : '#ffe3c2'};">
+                  ${cleared ? `✅ ALL FOUND (${grp.total_count})` : `📖 ${grp.remaining_count}/${grp.total_count} LEFT`}
+                </span>
+                ${mapBtn}
+                ${bulkBtn}
+              </div>
+            </div>
+            ${booksHtml}
+          </div>
+        `;
+      }).join('');
+
+  listEl.innerHTML = headerHtml + cardsHtml;
+}
+
+let questCategoryFilter = 'ALL';
+let questStatusFilter = 'ALL';
+let questSortMode = 'SMART';
+
+function setQuestCategoryFilter(catId) {
+  questCategoryFilter = catId;
+  renderLocationsList();
+  drawPipboyMap();
+}
+
+function setQuestStatusFilter(st) {
+  questStatusFilter = st;
+  renderLocationsList();
+  drawPipboyMap();
+}
+
+function setQuestSortMode(mode) {
+  questSortMode = mode;
+  renderLocationsList();
+}
+
+function renderQuestsTrackerSection() {
+  const listEl = document.getElementById('locationsList');
+  if (!appData || !appData.quests_tracker) {
+    listEl.innerHTML = '<div style="padding:12px;">Loading Quest Tracker...</div>';
+    return;
+  }
+  const qt = appData.quests_tracker;
+  const qSearch = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+  const categories = qt.categories || [];
+  const items = qt.items || [];
+
+  const totalCount = qt.total_count || items.length;
+  const completedCount = qt.completed_count || 0;
+  const activeCount = qt.active_count || 0;
+  const failedCount = qt.failed_count || 0;
+  const notStartedCount = Math.max(0, totalCount - completedCount - activeCount - failedCount);
+  const pct = totalCount > 0 ? Math.round((completedCount / totalCount) * 100) : 0;
+  const actPct = totalCount > 0 ? Math.round((activeCount / totalCount) * 100) : 0;
+
+  const catLookup = {};
+  categories.forEach(c => { catLookup[c.id] = c; });
+
+  const statusPillsHtml = [
+    { id: 'ALL', label: `🌐 All Statuses (${totalCount})`, color: '#5ce1e6' },
+    { id: 'ACTIVE', label: `⚡ Active in Pip-Boy (${activeCount})`, color: '#ffb82b' },
+    { id: 'AVAILABLE', label: `⏳ Not Started (${notStartedCount})`, color: '#b8f2ff' },
+    { id: 'COMPLETED', label: `✅ Completed / Cut Off (${completedCount + failedCount})`, color: '#22ff55' }
+  ].map(st => {
+    const isAct = (questStatusFilter === st.id);
+    return `<button style="padding:5px 11px; font-size:0.78rem; border-color:${isAct ? st.color : 'rgba(92,225,230,0.35)'}; background:${isAct ? 'rgba(92,225,230,0.22)' : 'rgba(8,22,26,0.75)'}; color:${isAct ? '#ffffff' : st.color}; font-weight:${isAct ? 'bold' : 'normal'};" onclick="setQuestStatusFilter('${st.id}')">${st.label}</button>`;
+  }).join('');
+
+  const sortPillsHtml = [
+    { id: 'SMART', label: '📊 Sort: Active First' },
+    { id: 'STORY', label: '📖 Sort: Storyline Order' },
+    { id: 'DISTANCE', label: '🧭 Sort: Nearest Distance' }
+  ].map(sm => {
+    const isSel = (questSortMode === sm.id);
+    return `<button style="padding:4px 9px; font-size:0.74rem; border-color:${isSel ? '#ffd700' : 'rgba(255,215,0,0.35)'}; background:${isSel ? 'rgba(255,215,0,0.2)' : 'rgba(18,16,6,0.75)'}; color:${isSel ? '#ffffff' : '#ffe89e'}; font-weight:${isSel ? 'bold' : 'normal'};" onclick="setQuestSortMode('${sm.id}')">${sm.label}</button>`;
+  }).join('');
+
+  const catPillsHtml = categories.map(cat => {
+    const isSel = (questCategoryFilter === cat.id);
+    const actBadge = cat.active > 0 ? ` <span style="color:#ffb82b; font-weight:bold;">⚡${cat.active}</span>` : '';
+    const catLabel = (cat.icon && cat.name) ? `${cat.icon} ${cat.name}` : (cat.label || cat.name || cat.id);
+    return `<button style="padding:5px 10px; font-size:0.77rem; border-color:${isSel ? cat.color : 'rgba(255,255,255,0.24)'}; background:${isSel ? 'rgba(92,225,230,0.24)' : 'rgba(10,20,24,0.75)'}; color:${isSel ? '#ffffff' : cat.color}; font-weight:${isSel ? 'bold' : 'normal'};" onclick="setQuestCategoryFilter('${cat.id}')">${catLabel} (${cat.completed}/${cat.total})${actBadge}</button>`;
+  }).join('');
+
+  const headerHtml = `
+    <div style="border:2px solid #5ce1e6; border-radius:8px; padding:14px; background:rgba(6, 20, 26, 0.9); margin-bottom:12px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <div>
+          <div style="font-size:1.12rem; font-weight:bold; color:#d0f8ff;">📜 COMMONWEALTH &amp; DLC MASTER QUEST TRACKER</div>
+          <div style="font-size:0.79rem; color:#9be7f2; margin-top:2px;">Live Save-File Detection • Quest Givers, Locations, Prerequisites, Rewards &amp; Faction Cutoffs</div>
+        </div>
+        <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+          ${activeCount > 0 ? `<span class="badge" style="background:rgba(255,184,43,0.22); border:1px solid #ffb82b; color:#ffe8b3; font-size:0.84rem; font-weight:bold;">⚡ ${activeCount} Active Now</span>` : ''}
+          <span class="badge" style="background:rgba(34,255,85,0.18); border:1px solid #22ff55; color:#b8ffc9; font-size:0.84rem;">
+            ✅ ${completedCount} / ${totalCount} Completed (${pct}%)
+          </span>
+          <button style="padding:5px 10px; font-size:0.76rem; border-color:#e5b8ff; color:#f0d4ff; background:rgba(229,184,255,0.15); font-weight:bold;" onclick="toggleFactionGuide()">
+            ⚔️ 3-Faction Peace &amp; Cutoff Guide
+          </button>
+        </div>
+      </div>
+
+      <div style="background:#051114; border:1px solid rgba(92,225,230,0.45); border-radius:4px; height:12px; margin:10px 0; overflow:hidden; display:flex;">
+        <div style="background:linear-gradient(90deg, #19b850, #22ff55); height:100%; width:${pct}%; transition:width 0.3s;" title="Completed: ${completedCount}"></div>
+        <div style="background:#ffb82b; height:100%; width:${actPct}%; transition:width 0.3s;" title="Active in Pip-Boy: ${activeCount}"></div>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-top:8px;">
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          ${statusPillsHtml}
+        </div>
+        <div style="display:flex; gap:5px; flex-wrap:wrap;">
+          ${sortPillsHtml}
+        </div>
+      </div>
+
+      <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:10px; padding-top:9px; border-top:1px dashed rgba(92,225,230,0.28);">
+        ${catPillsHtml}
+      </div>
+    </div>
+  `;
+
+  const filtered = items.filter(qItem => {
+    if (questCategoryFilter !== 'ALL' && qItem.category !== questCategoryFilter) return false;
+    if (questStatusFilter === 'ACTIVE' && qItem.status !== 'active') return false;
+    if (questStatusFilter === 'AVAILABLE' && qItem.status !== 'not_started') return false;
+    if (questStatusFilter === 'COMPLETED' && qItem.status !== 'completed' && qItem.status !== 'failed') return false;
+    if (!qSearch) return true;
+    const hay = `${qItem.name} ${qItem.sub_group} ${qItem.giver} ${qItem.location} ${qItem.prereqs} ${qItem.desc} ${qItem.rewards} ${qItem.id}`.toLowerCase();
+    return hay.includes(qSearch);
+  });
+
+  const statusRank = { 'active': 0, 'not_started': 1, 'failed': 2, 'completed': 3 };
+  filtered.sort((a, b) => {
+    if (questSortMode === 'SMART') {
+      const ra = statusRank[a.status] ?? 1;
+      const rb = statusRank[b.status] ?? 1;
+      if (ra !== rb) return ra - rb;
+      return (a.order_idx || 0) - (b.order_idx || 0);
+    }
+    if (questSortMode === 'DISTANCE') {
+      const da = (a.dist_m !== null && a.dist_m !== undefined) ? a.dist_m : 999999;
+      const db = (b.dist_m !== null && b.dist_m !== undefined) ? b.dist_m : 999999;
+      if (da !== db) return da - db;
+      return (a.order_idx || 0) - (b.order_idx || 0);
+    }
+    return (a.order_idx || 0) - (b.order_idx || 0);
+  });
+
+  const cardsHtml = filtered.length === 0
+    ? '<div style="padding:14px; color:#d0f8ff; border:1px solid rgba(92,225,230,0.35); border-radius:6px;">No quests matched your selected category, status filter, or search text.</div>'
+    : filtered.map(qItem => {
+        const catMeta = catLookup[qItem.category] || { icon: '📜', name: qItem.category, label: qItem.category, color: '#5ce1e6' };
+        const catIcon = catMeta.icon || (catMeta.label ? catMeta.label.split(' ')[0] : '📜');
+        const catName = catMeta.name || catMeta.label || qItem.category;
+        const isDone = (qItem.status === 'completed');
+        const isAct = (qItem.status === 'active');
+        const isFail = (qItem.status === 'failed');
+
+        let statusBadge = '';
+        let borderCol = catMeta.color || '#5ce1e6';
+        let bgCol = 'rgba(8, 20, 26, 0.82)';
+
+        if (isAct) {
+          statusBadge = '<span class="badge" style="background:rgba(255,184,43,0.28); border:1px solid #ffb82b; color:#ffe8b3; font-size:0.75rem; font-weight:bold; animation:pulseBorder 1.8s infinite;">⚡ ACTIVE IN PIP-BOY</span>';
+          borderCol = '#ffb82b';
+          bgCol = 'rgba(34, 24, 8, 0.86)';
+        } else if (isDone) {
+          statusBadge = `<span class="badge" style="background:rgba(34,255,85,0.2); border:1px solid #22ff55; color:#a8ffbe; font-size:0.74rem;">✅ COMPLETED${qItem.manual_completed ? ' (Manual)' : ''}</span>`;
+          borderCol = '#22ff55';
+          bgCol = 'rgba(10, 28, 14, 0.65)';
+        } else if (isFail) {
+          statusBadge = '<span class="badge" style="background:rgba(255,92,92,0.22); border:1px solid #ff5c5c; color:#ffb3b3; font-size:0.74rem;">❌ FAILED / CUT OFF</span>';
+          borderCol = '#ff5c5c';
+          bgCol = 'rgba(30, 10, 12, 0.72)';
+        } else {
+          statusBadge = '<span class="badge" style="background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.25); color:#cfe8ee; font-size:0.73rem;">⏳ NOT STARTED</span>';
+        }
+
+        let tierBadge = '';
+        if (qItem.tier === 'safe') {
+          tierBadge = '<span class="tier-badge tier-safe">🟢 SAFE ZONE</span>';
+        } else if (qItem.tier === 'caution') {
+          tierBadge = '<span class="tier-badge tier-caution">🟡 SWEET SPOT / CAUTION</span>';
+        } else if (qItem.tier === 'danger') {
+          tierBadge = '<span class="tier-badge tier-danger">🔴 POINT OF NO RETURN</span>';
+        } else if (qItem.tier === 'endgame') {
+          tierBadge = '<span class="tier-badge tier-endgame">🏁 ENDGAME</span>';
+        }
+
+        const distBadge = (qItem.dist_m !== null && qItem.dist_m !== undefined)
+          ? `<span class="dist-pill" style="font-size:0.74rem; padding:2px 7px;">🧭 ${qItem.dist_m} m ${qItem.direction || ''}</span>`
+          : '';
+        const mapBtn = (qItem.x !== null && qItem.x !== undefined && qItem.y !== null && qItem.y !== undefined)
+          ? `<button style="padding:4px 9px; font-size:0.74rem; border-color:#5ce1e6; color:#d0f8ff;" onclick="centerOnCoords(${qItem.x}, ${qItem.y}, 4.2, '${qItem.id}')">🗺️ Show on Map</button>`
+          : '';
+
+        const cutoffHtml = qItem.cutoff_warning
+          ? `<div style="margin-top:8px; padding:7px 10px; border-radius:5px; border:1px solid #ff5c5c; background:rgba(255,60,60,0.16); color:#ffd6d6; font-size:0.8rem; font-weight:bold;">⚠️ ${qItem.cutoff_warning}</div>`
+          : '';
+
+        return `
+          <div style="border:1.5px solid ${borderCol}; border-radius:7px; padding:12px; background:${bgCol}; margin-bottom:9px; ${isDone ? 'opacity:0.82;' : ''}">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; flex-wrap:wrap;">
+              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                <input type="checkbox" ${isDone ? 'checked' : ''} onchange="toggleCollectible('${qItem.toggle_id}')" title="Click to toggle manual quest completion" style="cursor:pointer; width:17px; height:17px; accent-color:#22ff55;">
+                <span style="font-size:1.0rem; font-weight:bold; color:${isAct ? '#ffd700' : (isDone ? '#a8ffbe' : '#ffffff')}; ${isDone ? 'text-decoration:line-through;' : ''}">
+                  ${qItem.name}
+                </span>
+                <span class="badge" style="font-size:0.72rem; border:1px solid ${catMeta.color}; color:${catMeta.color}; background:rgba(0,0,0,0.35);">
+                  ${catIcon} ${qItem.sub_group || catName}
+                </span>
+                ${tierBadge}
+              </div>
+              <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+                ${distBadge}
+                ${statusBadge}
+                ${mapBtn}
+              </div>
+            </div>
+
+            <div style="font-size:0.83rem; color:#d8f5fa; margin-top:7px; line-height:1.4;">
+              ${qItem.desc}
+            </div>
+
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:7px; margin-top:9px; padding-top:8px; border-top:1px dashed rgba(255,255,255,0.14); font-size:0.79rem;">
+              <div style="background:rgba(0,0,0,0.28); padding:5px 8px; border-radius:4px; border-left:2.5px solid #ffd700;">
+                <span style="color:#ffe599; font-weight:bold;">👤 Quest Giver:</span>
+                <span style="color:#ffffff;"> ${qItem.giver || 'Automatic / N/A'}</span>
+              </div>
+              <div style="background:rgba(0,0,0,0.28); padding:5px 8px; border-radius:4px; border-left:2.5px solid #5ce1e6;">
+                <span style="color:#9ef5ff; font-weight:bold;">📍 Starting Location:</span>
+                <span style="color:#ffffff;"> ${qItem.location || 'Commonwealth'}</span>
+              </div>
+              <div style="background:rgba(0,0,0,0.28); padding:5px 8px; border-radius:4px; border-left:2.5px solid #ffa94d;">
+                <span style="color:#ffd8a8; font-weight:bold;">🔑 Prerequisites:</span>
+                <span style="color:#ffffff;"> ${qItem.prereqs || 'None'}</span>
+              </div>
+              <div style="background:rgba(0,0,0,0.28); padding:5px 8px; border-radius:4px; border-left:2.5px solid #22ff55;">
+                <span style="color:#a8ffbe; font-weight:bold;">🎁 Key Rewards:</span>
+                <span style="color:#ffffff;"> ${qItem.rewards || 'XP & Caps'}</span>
+              </div>
+            </div>
+            ${cutoffHtml}
+          </div>
+        `;
+      }).join('');
 
   listEl.innerHTML = headerHtml + cardsHtml;
 }
@@ -5278,6 +7785,48 @@ function renderLocationsList() {
   // Special mode: Companion Perks tab
   if (currentFilter === 'companions') {
     renderCompanionsSection();
+    return;
+  }
+
+  // Special mode: Bobbleheads tab
+  if (currentFilter === 'bobblehead') {
+    renderBobbleheadsSection();
+    return;
+  }
+
+  // Special mode: Skill Magazines tab
+  if (currentFilter === 'magazine') {
+    renderMagazinesSection();
+    return;
+  }
+
+  // Special mode: Unique Gear & Special Items tab
+  if (currentFilter === 'unique') {
+    renderUniquesSection();
+    return;
+  }
+
+  // Special mode: Nuka-World Star Cores tab
+  if (currentFilter === 'star_cores') {
+    renderStarCoresSection();
+    return;
+  }
+
+  // Special mode: Nuka-World Hidden Cappys tab
+  if (currentFilter === 'hidden_cappys') {
+    renderHiddenCappysSection();
+    return;
+  }
+
+  // Special mode: Overdue Books & Book Return Terminals tab
+  if (currentFilter === 'overdue_books') {
+    renderOverdueBooksSection();
+    return;
+  }
+
+  // Special mode: Comprehensive Quest Tracker tab
+  if (currentFilter === 'quests_tracker') {
+    renderQuestsTrackerSection();
     return;
   }
 
@@ -5428,9 +7977,6 @@ function renderLocationsList() {
     if (currentFilter === 'locks') {
       return loc.locked_count > 0;
     }
-    if (currentFilter === 'bobblehead') {
-      return loc.items.some(i => i.type === 'bobblehead');
-    }
     return true;
   });
 
@@ -5536,6 +8082,8 @@ function renderFactionGuide() {
         statusBadge = '<span class="badge" style="background:rgba(34,255,85,0.18); border:1px solid #22ff55; color:#22ff55; font-size:0.72rem;">✓ COMPLETED</span>';
       } else if (q.status === 'active') {
         statusBadge = '<span class="badge" style="background:rgba(255,184,43,0.3); border:1px solid #ffb82b; color:#ffb82b; font-size:0.74rem; font-weight:bold; animation:pulseBorder 1.8s infinite;">⚡ ACTIVE (IN QUEST LOG)</span>';
+      } else if (q.status === 'failed') {
+        statusBadge = '<span class="badge" style="background:rgba(255,92,92,0.22); border:1px solid #ff5c5c; color:#ffb3b3; font-size:0.72rem;">❌ FAILED / CUT OFF</span>';
       } else {
         statusBadge = '<span class="badge" style="background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.22); color:#aaa; font-size:0.72rem;">⚪ Not Started</span>';
       }
@@ -5557,15 +8105,31 @@ function renderFactionGuide() {
         ? `<div class="warning-box">⚠️ ${q.cutoff_warning}</div>`
         : '';
 
+      const qDistHtml = (q.dist_m !== null && q.dist_m !== undefined)
+        ? `<span class="dist-pill" style="font-size:0.7rem; padding:1px 6px;">🧭 ${q.dist_m} m ${q.direction || ''}</span>`
+        : '';
+      const qMapBtn = (q.x !== null && q.x !== undefined && q.y !== null && q.y !== undefined)
+        ? `<button style="padding:2px 7px; font-size:0.7rem; border-color:#5ce1e6; color:#d0f8ff;" onclick="centerOnCoords(${q.x}, ${q.y}, 4.0)">🗺️ Map</button>`
+        : '';
+
+      const metaHtml = `
+        <div style="font-size:0.75rem; color:#9effb5; margin-top:5px; padding-top:4px; border-top:1px dashed rgba(255,255,255,0.12); display:flex; flex-direction:column; gap:2px;">
+          ${q.giver ? `<div><b style="color:#ffe599;">👤 Giver:</b> ${q.giver}</div>` : ''}
+          ${q.location ? `<div style="display:flex; justify-content:space-between; align-items:center; gap:4px; flex-wrap:wrap;"><span><b style="color:#9ef5ff;">📍 Start:</b> ${q.location}</span><span style="display:flex; gap:4px; align-items:center;">${qDistHtml}${qMapBtn}</span></div>` : ''}
+          ${q.prereqs ? `<div><b style="color:#ffd8a8;">🔑 Prereqs:</b> ${q.prereqs}</div>` : ''}
+        </div>
+      `;
+
       const nodeClass = 'quest-node ' + (q.status === 'active' ? 'active' : (q.status === 'completed' ? 'completed' : ''));
 
       return `
         <div class="${nodeClass}">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
-            <div style="font-weight:bold; font-size:0.88rem; color:${q.status === 'active' ? 'var(--pip-amber)' : (q.status === 'completed' ? 'var(--pip-green)' : '#ddd')};">
-              ${q.name}
+            <div style="font-weight:bold; font-size:0.88rem; color:${q.status === 'active' ? 'var(--pip-amber)' : (q.status === 'completed' ? 'var(--pip-green)' : '#ddd')}; display:flex; align-items:center; gap:6px;">
+              <input type="checkbox" ${q.status === 'completed' ? 'checked' : ''} onchange="toggleCollectible('${q.toggle_id || ('quest_' + q.id)}')" title="Toggle manual completion" style="cursor:pointer; width:14px; height:14px; accent-color:#22ff55;">
+              <span>${q.name}</span>
             </div>
-            <div style="display:flex; gap:5px; align-items:center;">
+            <div style="display:flex; gap:5px; align-items:center; flex-wrap:wrap;">
               ${statusBadge}
               ${tierBadge}
             </div>
@@ -5573,6 +8137,7 @@ function renderFactionGuide() {
           <div style="font-size:0.8rem; color:#b0e6bf; margin-top:4px; line-height:1.35;">
             ${q.desc}
           </div>
+          ${metaHtml}
           ${warnHtml}
         </div>
       `;
@@ -5658,6 +8223,78 @@ async function fetchStatus() {
       const compEl = document.getElementById('compTabCount');
       if (compEl) compEl.innerText = `${data.companions.unlocked_count}/${data.companions.total_count}`;
     }
+    if (data.locations) {
+      let bCol = 0, bTot = 0, mCol = 0, mTot = 0, uCol = 0, uTot = 0;
+      data.locations.forEach(loc => {
+        (loc.items || []).forEach(it => {
+          if (it.type === 'bobblehead') { bTot++; if (it.collected) bCol++; }
+          else if (it.type === 'magazine') { mTot++; if (it.collected) mCol++; }
+          else if (it.type === 'unique' || it.type === 'special') { uTot++; if (it.collected) uCol++; }
+        });
+      });
+      const bEl = document.getElementById('bobbleTabCount');
+      if (bEl) bEl.innerText = `${bCol}/${bTot}`;
+      const mEl = document.getElementById('magTabCount');
+      if (mEl) mEl.innerText = `${mCol}/${mTot}`;
+      const uEl = document.getElementById('uniqueTabCount');
+      if (uEl) uEl.innerText = `${uCol}/${uTot}`;
+    }
+    if (data.unmarked_secrets) {
+      const usEl = document.getElementById('unmarkedTabCount');
+      if (usEl) usEl.innerText = `${data.unmarked_secrets.length}`;
+      syncMapLayerButtons();
+    }
+    const colSet = new Set(data.collected_ids || []);
+    if (prevCollectedIds === null) {
+      prevCollectedIds = colSet;
+    } else {
+      const newlyCollected = [...colSet].filter(id => !prevCollectedIds.has(id));
+      prevCollectedIds = colSet;
+      if (newlyCollected.length > 0 && newlyCollected.length <= 5) {
+        newlyCollected.forEach((id, idx) => {
+          const meta = resolveCollectibleMeta(id, data);
+          setTimeout(() => {
+            playCollectibleFanfare(meta.cat);
+            showFanfareToast(meta.hdr, meta.title, meta.col);
+          }, idx * 700);
+        });
+      }
+    }
+    if (data.companions && data.companions.items) {
+      const unlSet = new Set(data.companions.items.filter(c => c.unlocked).map(c => c.id));
+      if (prevUnlockedCompanions === null) {
+        prevUnlockedCompanions = unlSet;
+      } else {
+        const newlyUnl = [...unlSet].filter(id => !prevUnlockedCompanions.has(id));
+        prevUnlockedCompanions = unlSet;
+        if (newlyUnl.length > 0 && newlyUnl.length <= 3) {
+          newlyUnl.forEach(id => {
+            const c = data.companions.items.find(x => x.id === id);
+            playCollectibleFanfare('companion');
+            showFanfareToast('🤝 COMPANION PERK UNLOCKED!', c ? `${c.companion}: ${c.perk_name}` : id, '#ff79c6');
+          });
+        }
+      }
+    }
+    const scEl = document.getElementById('starCoreTabCount');
+    if (scEl && typeof NUKA_STAR_CORES !== 'undefined') {
+      const scCol = NUKA_STAR_CORES.filter(x => colSet.has(x.id)).length;
+      scEl.innerText = `${scCol}/${NUKA_STAR_CORES.length}`;
+    }
+    const cpEl = document.getElementById('cappyTabCount');
+    if (cpEl && typeof NUKA_HIDDEN_CAPPYS !== 'undefined') {
+      const cpCol = NUKA_HIDDEN_CAPPYS.filter(x => colSet.has(x.id)).length;
+      cpEl.innerText = `${cpCol}/${NUKA_HIDDEN_CAPPYS.length}`;
+    }
+    const obEl = document.getElementById('overdueTabCount');
+    if (obEl && data.overdue_books) {
+      obEl.innerText = `${data.overdue_books.collected_count}/${data.overdue_books.total_count}`;
+    }
+    const qtEl = document.getElementById('questTabCount');
+    if (qtEl && data.quests_tracker) {
+      const actStr = data.quests_tracker.active_count > 0 ? ` • ⚡${data.quests_tracker.active_count}` : '';
+      qtEl.innerText = `${data.quests_tracker.completed_count}/${data.quests_tracker.total_count}${actStr}`;
+    }
 
     if (!hasCenteredInitially && data.player_coords && data.player_coords.x !== null) {
       hasCenteredInitially = true;
@@ -5665,6 +8302,8 @@ async function fetchStatus() {
     }
 
     if (lastSeenEventId === null) {
+      const chkF = document.getElementById('chkFanfare');
+      if (chkF) chkF.checked = fanfareEnabled;
       document.getElementById('chkNtfy').checked = !!data.settings.ntfy_enabled;
       document.getElementById('txtNtfyTopic').value = data.settings.ntfy_topic || '';
       document.getElementById('chkPcBeep').checked = !!data.settings.pc_beep_enabled;
@@ -5721,15 +8360,33 @@ async function fetchStatus() {
         if (viewedAutomapCellId === 'auto') {
           automapTiles.clear();
           automapInitialFitted = false;
+          hoveredAutomapMarkerKey = null;
+          updateAutomapTooltipDOM(null);
         }
+        if (comp.active_cell_id && Array.isArray(data.active_interior_markers)) {
+          automapMarkersCache.set(comp.active_cell_id, data.active_interior_markers);
+        }
+      } else if (comp.active_cell_id && Array.isArray(data.active_interior_markers)) {
+        automapMarkersCache.set(comp.active_cell_id, data.active_interior_markers);
       }
 
       const isViewingLive = (viewedAutomapCellId === 'auto' || viewedAutomapCellId === comp.active_cell_id);
 
       if (comp.tiles_manifest && comp.tiles_manifest.length > 0) {
         if (isViewingLive) {
+          const validIds = new Set(comp.tiles_manifest.map(m => m.id));
+          let listChanged = false;
+          for (const existingKey of Array.from(automapTiles.keys())) {
+            if (!validIds.has(existingKey)) {
+              automapTiles.delete(existingKey);
+              listChanged = true;
+            }
+          }
           for (const m of comp.tiles_manifest) {
-            if (!automapTiles.has(m.id)) {
+            const prev = automapTiles.get(m.id);
+            const ver = encodeURIComponent(m.timestamp || m.original_sections || '1');
+            const needsReload = !prev || prev.timestamp !== m.timestamp || prev.original_sections !== m.original_sections || prev.floor !== m.floor;
+            if (needsReload) {
               const img = new Image();
               img.onload = () => {
                 if (currentMapMode === 'local' && (viewedAutomapCellId === 'auto' || viewedAutomapCellId === comp.active_cell_id)) {
@@ -5740,18 +8397,30 @@ async function fetchStatus() {
                   }
                 }
               };
-              img.src = '/api/local_map/tile/' + encodeURIComponent(comp.active_cell_id || 'Commonwealth') + '/' + m.id;
+              img.src = '/api/local_map/tile/' + encodeURIComponent(comp.active_cell_id || 'Commonwealth') + '/' + m.id + '?v=' + ver;
               const b = (m.nw && m.ne && m.sw) ? computeTileBounds(m.nw, m.ne, m.sw) : null;
               automapTiles.set(m.id, { ...m, ...(b || {}), img });
+              listChanged = true;
             }
+          }
+          if (listChanged) {
+            updateFloorControlsUI();
           }
         }
         if (comp.active_cell_id === 'Commonwealth') {
+          const validOutdoorIds = new Set(comp.tiles_manifest.map(m => m.id));
+          for (const existingKey of Array.from(outdoorMapTiles.keys())) {
+            if (!validOutdoorIds.has(existingKey)) {
+              outdoorMapTiles.delete(existingKey);
+            }
+          }
           for (const m of comp.tiles_manifest) {
-            if (!outdoorMapTiles.has(m.id)) {
+            const prev = outdoorMapTiles.get(m.id);
+            const ver = encodeURIComponent(m.timestamp || m.original_sections || '1');
+            if (!prev || prev.timestamp !== m.timestamp || prev.original_sections !== m.original_sections) {
               const img = new Image();
               img.onload = () => { if (currentMapMode === 'world') drawPipboyMap(); };
-              img.src = '/api/local_map/tile/Commonwealth/' + m.id;
+              img.src = '/api/local_map/tile/Commonwealth/' + m.id + '?v=' + ver;
               const b = (m.nw && m.ne && m.sw) ? computeTileBounds(m.nw, m.ne, m.sw) : null;
               outdoorMapTiles.set(m.id, { ...m, ...(b || {}), img });
             }
@@ -5791,14 +8460,24 @@ async function fetchStatus() {
           sel.style.display = 'inline-block';
           const currentChosen = (viewedAutomapCellId === 'auto') ? 'auto' : viewedAutomapCellId;
           const liveName = comp.active_cell_name || comp.active_cell_id || 'Live';
-          const signature = currentChosen + '|' + comp.active_cell_id + '|' + comp.all_facilities.map(f => f.cell_id + ':' + f.tile_count).join(',');
+          const mCounts = data.interior_marker_counts || {};
+          const signature = currentChosen + '|' + comp.active_cell_id + '|' + comp.all_facilities.map(f => {
+            const mc = mCounts[f.cell_id] || {};
+            return `${f.cell_id}:${f.tile_count}:${mc.remaining || 0}:${mc.total || 0}`;
+          }).join(',');
           if (sel.dataset.lastSig !== signature) {
             sel.dataset.lastSig = signature;
-            let opts = `<option value="auto" ${currentChosen === 'auto' ? 'selected' : ''}>🟢 Live Stream (${liveName})</option>`;
+            const liveMc = mCounts[comp.active_cell_id] || {};
+            const liveBadge = (liveMc.remaining > 0) ? ` [🎯 ${liveMc.remaining} left]` : (liveMc.total > 0 ? ` [${liveMc.total}📍]` : '');
+            let opts = `<option value="auto" ${currentChosen === 'auto' ? 'selected' : ''}>🟢 Live Stream (${liveName})${liveBadge}</option>`;
             opts += comp.all_facilities.map(f => {
               const isLive = (f.cell_id === comp.active_cell_id);
               const isSel = (currentChosen === f.cell_id);
-              return `<option value="${f.cell_id}" ${isSel ? 'selected' : ''}>🏢 ${f.location_name || f.cell_id} (${f.tile_count} ${f.tile_count === 1 ? 'sektion' : 'sektioner'})${isLive ? ' • Nuvarande' : ''}</option>`;
+              const flCount = Array.isArray(f.floors) ? f.floors.length : 0;
+              const flTag = flCount > 1 ? ` • ${flCount} floors` : '';
+              const mc = mCounts[f.cell_id] || {};
+              const mTag = (mc.remaining > 0) ? ` • 🎯 ${mc.remaining} left` : (mc.total > 0 ? ` • ${mc.total}📍` : '');
+              return `<option value="${f.cell_id}" ${isSel ? 'selected' : ''}>🏢 ${f.location_name || f.cell_id} (${f.tile_count} ${f.tile_count === 1 ? 'layer' : 'layers'}${flTag}${mTag})${isLive ? ' • Current' : ''}</option>`;
             }).join('');
             sel.innerHTML = opts;
           }
@@ -5908,6 +8587,94 @@ document.addEventListener('keydown', function(e) {
   }
 });
 
+function saveCollapsedState() {
+  try {
+    const state = {};
+    document.querySelectorAll('.container > .panel').forEach((panel, idx) => {
+      const key = panel.id || `panel_${idx}`;
+      state[key] = panel.classList.contains('collapsed');
+    });
+    localStorage.setItem('pipboy_collapsed_panels', JSON.stringify(state));
+  } catch (e) {}
+}
+
+function updateCollapseAllButton() {
+  const btn = document.getElementById('btnCollapseAll');
+  if (!btn) return;
+  const visiblePanels = Array.from(document.querySelectorAll('.container > .panel'))
+    .filter(p => window.getComputedStyle(p).display !== 'none');
+  const allCollapsed = visiblePanels.length > 0 && visiblePanels.every(p => p.classList.contains('collapsed'));
+  btn.innerHTML = allCollapsed ? '📁 Expand All' : '📂 Collapse All';
+}
+
+function toggleAllPanels() {
+  const visiblePanels = Array.from(document.querySelectorAll('.container > .panel'))
+    .filter(p => window.getComputedStyle(p).display !== 'none');
+  const shouldCollapse = !visiblePanels.every(p => p.classList.contains('collapsed'));
+  document.querySelectorAll('.container > .panel').forEach(panel => {
+    if (shouldCollapse) {
+      panel.classList.add('collapsed');
+    } else {
+      panel.classList.remove('collapsed');
+    }
+  });
+  saveCollapsedState();
+  updateCollapseAllButton();
+  if (!shouldCollapse && typeof drawPipboyMap === 'function') {
+    setTimeout(() => {
+      if (currentMapMode === 'world') drawPipboyMap();
+      else if (typeof drawAutomapCanvas === 'function') drawAutomapCanvas();
+    }, 20);
+  }
+}
+
+function initCollapsiblePanels() {
+  let saved = {};
+  try {
+    saved = JSON.parse(localStorage.getItem('pipboy_collapsed_panels') || '{}') || {};
+  } catch (e) {}
+
+  document.querySelectorAll('.container > .panel').forEach((panel, idx) => {
+    const key = panel.id || `panel_${idx}`;
+    const title = panel.querySelector('.panel-title');
+    if (!title) return;
+
+    if (!title.querySelector('.panel-chevron')) {
+      const chev = document.createElement('span');
+      chev.className = 'panel-chevron';
+      chev.innerText = '▼';
+      const firstChild = title.firstElementChild;
+      if (firstChild && firstChild.tagName === 'SPAN') {
+        firstChild.prepend(chev);
+      } else {
+        title.prepend(chev);
+      }
+    }
+
+    if (saved[key] === true) {
+      panel.classList.add('collapsed');
+    }
+
+    title.title = 'Click to collapse / expand section';
+    title.addEventListener('click', (e) => {
+      if (e.target.closest('button, input, label, select, a')) return;
+      panel.classList.toggle('collapsed');
+      saveCollapsedState();
+      updateCollapseAllButton();
+      if (!panel.classList.contains('collapsed') && panel.querySelector('#pipboyMapCanvas, #localAutomapCanvas')) {
+        setTimeout(() => {
+          if (currentMapMode === 'world' && typeof drawPipboyMap === 'function') drawPipboyMap();
+          else if (typeof drawAutomapCanvas === 'function') drawAutomapCanvas();
+        }, 20);
+      }
+    });
+  });
+
+  updateCollapseAllButton();
+}
+
+initCollapsiblePanels();
+
 setInterval(fetchStatus, 1200);
 fetchStatus();
 </script>
@@ -5971,6 +8738,12 @@ class RadarHTTPHandler(BaseHTTPRequestHandler):
             cell_id = parsed.path[len("/api/local_map/tiles/"):]
             manifest = companion_client.get_cell_tiles_manifest(cell_id)
             self._send_json({"cell_id": cell_id, "tiles": manifest})
+            return
+
+        if parsed.path.startswith("/api/local_map/markers/"):
+            cell_id = parsed.path[len("/api/local_map/markers/"):].strip("/")
+            markers = STATE.get_enriched_interior_markers(cell_id)
+            self._send_json({"cell_id": cell_id, "markers": markers})
             return
 
         if parsed.path == "/api/markers":
@@ -6038,6 +8811,14 @@ class RadarHTTPHandler(BaseHTTPRequestHandler):
             item_id = data.get("item_id", "")
             now_col = STATE.toggle_collected(char_name, item_id)
             self._send_json({"ok": True, "collected": now_col})
+            return
+
+        if parsed.path == "/api/toggle_batch":
+            char_name = data.get("character", "Daisy")
+            item_ids = data.get("item_ids") or []
+            collected = bool(data.get("collected", True))
+            updated = STATE.toggle_batch(char_name, list(item_ids), collected)
+            self._send_json({"ok": True, "collected_count": len(updated)})
             return
 
         if parsed.path == "/api/simulate":

@@ -2452,6 +2452,20 @@ async function discoverConsoles() {
   }
 }
 
+function jumpToTab(tabId, filterName) {
+  const tab = document.getElementById(tabId);
+  if (tab) {
+    const panel = tab.closest('.panel');
+    if (panel && panel.classList.contains('collapsed')) {
+      panel.classList.remove('collapsed');
+      if (typeof saveCollapsedState === 'function') saveCollapsedState();
+      if (typeof updateCollapseAllButton === 'function') updateCollapseAllButton();
+    }
+    setFilter(filterName);
+    tab.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+}
+
 function setFilter(f) {
   currentFilter = f;
   const tabs = {
@@ -2610,13 +2624,35 @@ function renderActiveDungeon() {
   const threatBadge = loc.threat ? `<span class="badge" style="background:rgba(255,170,0,0.14); border:1px solid rgba(255,170,0,0.4); color:var(--pip-amber);">⚠️ Threat: ${loc.threat}</span>` : '';
   const enemyBadge = loc.enemies ? `<span class="badge" style="background:rgba(255,80,80,0.14); border:1px solid rgba(255,80,80,0.35); color:#ff9999;">💀 Enemies: ${loc.enemies}</span>` : '';
 
+  let matchedSettlement = null;
+  if (appData?.settlements && appData.settlements.length > 0) {
+    const norm = (s) => (s || '').toLowerCase().replace(/[-_']/g, ' ').replace(/\s+/g, ' ').trim();
+    const locNorm = norm(loc.name);
+    const lx = loc.coords ? loc.coords.x : (loc.x !== undefined ? loc.x : null);
+    const ly = loc.coords ? loc.coords.y : (loc.y !== undefined ? loc.y : null);
+    matchedSettlement = appData.settlements.find(s => {
+      const sn = norm(s.name);
+      if (sn && locNorm && (sn === locNorm || locNorm.startsWith(sn + ' ') || sn.startsWith(locNorm + ' '))) return true;
+      if (lx !== null && ly !== null && s.x !== undefined && s.y !== undefined) {
+        return Math.hypot(lx - s.x, ly - s.y) < 4500;
+      }
+      return false;
+    }) || null;
+  }
+
+  const settlementBadge = matchedSettlement
+    ? (matchedSettlement.owned
+        ? `<span class="badge" style="background:rgba(34,255,85,0.2); border:1px solid #22ff55; color:#a8ffbe;">🏠 Ditt Settlement</span>`
+        : `<span class="badge" style="background:rgba(255,184,43,0.18); border:1px solid #ffb82b; color:#ffe08a;">🏠 Möjligt Settlement</span>`)
+    : '';
+
   const hasFloorplan = (appData?.floorplans && (appData.floorplans[loc.id] || Object.values(appData.floorplans).find(f => f.cell_id === loc.id || f.name.toLowerCase() === (loc.name || '').toLowerCase()))) ? true : false;
   const fpTargetId = hasFloorplan ? (appData.floorplans[loc.id] ? loc.id : Object.keys(appData.floorplans).find(k => appData.floorplans[k].cell_id === loc.id || appData.floorplans[k].name.toLowerCase() === (loc.name || '').toLowerCase())) : null;
   const enterInteriorBtn = `<button style="padding:4px 10px; font-size:0.75rem; border-color:#00e5ff; color:#b3f7ff; background:rgba(0,229,255,0.18); font-weight:bold; cursor:pointer;" onclick="enterInteriorFromWorld('${fpTargetId || loc.id}')">🏢 Enter Interior Map &amp; Blueprint</button>`;
 
   regionEl.innerHTML = `
     <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
-      ${catBadge} ${threatBadge} ${enemyBadge}
+      ${settlementBadge} ${catBadge} ${threatBadge} ${enemyBadge}
       <button style="padding:4px 9px; font-size:0.75rem; margin-left:4px;" onclick="readPoiLore('${loc.id}')">🔊 Read Field Guide</button>
       ${enterInteriorBtn}
     </div>
@@ -2697,7 +2733,34 @@ function renderActiveDungeon() {
     `;
   }
 
-  container.innerHTML = floorplanBanner + advHtml + loreHtml + itemsHtml + locksHtml;
+  let settlementBanner = '';
+  if (matchedSettlement) {
+    const st = matchedSettlement;
+    if (st.owned) {
+      settlementBanner = `
+        <div style="margin-bottom:12px; padding:10px 14px; background:rgba(14,42,20,0.85); border:1.5px solid #22ff55; border-radius:6px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <div>
+            <div style="font-weight:bold; color:#a8ffbe; font-size:0.92rem;">🏠 DITT SETTLEMENT (UPPLÅST)</div>
+            <div style="font-size:0.82rem; color:#d8ffd9; margin-top:2px;">
+              👥 ${st.population} invånare &bull; 😊 ${st.happiness}% lycka &bull; 🛏️ ${st.beds} sängar &bull; 🌽 ${Math.round(st.food)} mat &bull; 💧 ${Math.round(st.water)} vatten &bull; 🛡️ ${Math.round(st.safety)} försvar
+            </div>
+          </div>
+          ${st.warnings && st.warnings.length > 0 ? `<span class="badge" style="background:rgba(255,184,43,0.18); border:1px solid #ffb82b; color:#ffe08a;">⚠️ ${st.warnings.join(', ')}</span>` : ''}
+        </div>
+      `;
+    } else {
+      settlementBanner = `
+        <div style="margin-bottom:12px; padding:10px 14px; background:rgba(42,30,8,0.75); border:1.5px solid #ffb82b; border-radius:6px;">
+          <div style="font-weight:bold; color:#ffe08a; font-size:0.92rem;">🏠 MÖJLIGT SETTLEMENT (WORKSHOP FINNS HÄR!)</div>
+          <div style="font-size:0.83rem; color:#fff2cc; margin-top:3px; line-height:1.42;">
+            Denna plats går att göra till ett eget <b>Settlement</b>! Rensa ut eventuella fiender i området (eller slutför bosättarnas uppdrag) och aktivera sedan den röda <b>Workshopen</b> för att börja bygga.
+          </div>
+        </div>
+      `;
+    }
+  }
+
+  container.innerHTML = floorplanBanner + settlementBanner + advHtml + loreHtml + itemsHtml + locksHtml;
 }
 
 function speakEddieTape(num) {
@@ -3582,6 +3645,94 @@ document.addEventListener('keydown', function(e) {
     closeFloorplanModal();
   }
 });
+
+function saveCollapsedState() {
+  try {
+    const state = {};
+    document.querySelectorAll('.container > .panel').forEach((panel, idx) => {
+      const key = panel.id || `panel_${idx}`;
+      state[key] = panel.classList.contains('collapsed');
+    });
+    localStorage.setItem('pipboy_collapsed_panels', JSON.stringify(state));
+  } catch (e) {}
+}
+
+function updateCollapseAllButton() {
+  const btn = document.getElementById('btnCollapseAll');
+  if (!btn) return;
+  const visiblePanels = Array.from(document.querySelectorAll('.container > .panel'))
+    .filter(p => window.getComputedStyle(p).display !== 'none');
+  const allCollapsed = visiblePanels.length > 0 && visiblePanels.every(p => p.classList.contains('collapsed'));
+  btn.innerHTML = allCollapsed ? '📁 Expand All' : '📂 Collapse All';
+}
+
+function toggleAllPanels() {
+  const visiblePanels = Array.from(document.querySelectorAll('.container > .panel'))
+    .filter(p => window.getComputedStyle(p).display !== 'none');
+  const shouldCollapse = !visiblePanels.every(p => p.classList.contains('collapsed'));
+  document.querySelectorAll('.container > .panel').forEach(panel => {
+    if (shouldCollapse) {
+      panel.classList.add('collapsed');
+    } else {
+      panel.classList.remove('collapsed');
+    }
+  });
+  saveCollapsedState();
+  updateCollapseAllButton();
+  if (!shouldCollapse && typeof drawPipboyMap === 'function') {
+    setTimeout(() => {
+      if (currentMapMode === 'world') drawPipboyMap();
+      else if (typeof drawAutomapCanvas === 'function') drawAutomapCanvas();
+    }, 20);
+  }
+}
+
+function initCollapsiblePanels() {
+  let saved = {};
+  try {
+    saved = JSON.parse(localStorage.getItem('pipboy_collapsed_panels') || '{}') || {};
+  } catch (e) {}
+
+  document.querySelectorAll('.container > .panel').forEach((panel, idx) => {
+    const key = panel.id || `panel_${idx}`;
+    const title = panel.querySelector('.panel-title');
+    if (!title) return;
+
+    if (!title.querySelector('.panel-chevron')) {
+      const chev = document.createElement('span');
+      chev.className = 'panel-chevron';
+      chev.innerText = '▼';
+      const firstChild = title.firstElementChild;
+      if (firstChild && firstChild.tagName === 'SPAN') {
+        firstChild.prepend(chev);
+      } else {
+        title.prepend(chev);
+      }
+    }
+
+    if (saved[key] === true) {
+      panel.classList.add('collapsed');
+    }
+
+    title.title = 'Klicka för att fälla ihop / visa sektionen';
+    title.addEventListener('click', (e) => {
+      if (e.target.closest('button, input, label, select, a')) return;
+      panel.classList.toggle('collapsed');
+      saveCollapsedState();
+      updateCollapseAllButton();
+      if (!panel.classList.contains('collapsed') && panel.querySelector('#pipboyMapCanvas, #localAutomapCanvas')) {
+        setTimeout(() => {
+          if (currentMapMode === 'world' && typeof drawPipboyMap === 'function') drawPipboyMap();
+          else if (typeof drawAutomapCanvas === 'function') drawAutomapCanvas();
+        }, 20);
+      }
+    });
+  });
+
+  updateCollapseAllButton();
+}
+
+initCollapsiblePanels();
 
 setInterval(fetchStatus, 1200);
 fetchStatus();

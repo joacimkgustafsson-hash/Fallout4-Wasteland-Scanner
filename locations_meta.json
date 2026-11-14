@@ -35,8 +35,8 @@
   },
   "red_rocket_cave": {
     "coords": {
-      "x": -69379.0,
-      "y": 80148.0
+      "x": -69646.4,
+      "y": 77664.3
     },
     "locks": []
   },
@@ -150,8 +150,8 @@
   },
   "super_duper_mart": {
     "coords": {
-      "x": -33029.7,
-      "y": 41006.2
+      "x": -34491.4,
+      "y": 43176.0
     },
     "locks": [
       {
@@ -188,8 +188,8 @@
   },
   "switchboard": {
     "coords": {
-      "x": -36600.0,
-      "y": 39200.0
+      "x": -37481.3,
+      "y": 41546.8
     },
     "locks": [
       {
@@ -800,8 +800,8 @@
   },
   "uss_constitution": {
     "coords": {
-      "x": 27186.6,
-      "y": -4011.8
+      "x": 27233.6,
+      "y": 13174.5
     },
     "locks": [
       {
@@ -896,8 +896,8 @@
   },
   "old_north_church": {
     "coords": {
-      "x": 32562.1,
-      "y": 234.4
+      "x": 29036.9,
+      "y": 1093.0
     },
     "locks": [
       {
@@ -968,8 +968,8 @@
   },
   "fort_hagen": {
     "coords": {
-      "x": -87137.5,
-      "y": -1005.5
+      "x": -87978.5,
+      "y": -5674.8
     },
     "locks": [
       {
@@ -1006,8 +1006,8 @@
   },
   "federal_ration_stockpile": {
     "coords": {
-      "x": -90837.6,
-      "y": 29422.9
+      "x": -83879.1,
+      "y": 23204.1
     },
     "locks": [
       {
@@ -1032,8 +1032,8 @@
   },
   "vault_81": {
     "coords": {
-      "x": -40789.7,
-      "y": -20621.4
+      "x": -37803.2,
+      "y": -23720.9
     },
     "locks": [
       {
@@ -1248,8 +1248,8 @@
   },
   "mass_fusion_building": {
     "coords": {
-      "x": 19808.0,
-      "y": -7072.0
+      "x": 18693.8,
+      "y": -7164.1
     },
     "locks": [
       {
@@ -1986,8 +1986,8 @@
   },
   "south_boston_military_checkpoint": {
     "coords": {
-      "x": 24922.0,
-      "y": -47829.0
+      "x": 14510.5,
+      "y": -46451.5
     },
     "locks": []
   },
@@ -2124,8 +2124,8 @@
   },
   "virgils_laboratory": {
     "coords": {
-      "x": -75417.7,
-      "y": -89808.6
+      "x": -116397.0,
+      "y": -136728.8
     },
     "locks": []
   },
@@ -2664,8 +2664,8 @@
   },
   "charlestown_laundromat": {
     "coords": {
-      "x": 19600.0,
-      "y": 22400.0
+      "x": 23639.4,
+      "y": 10968.2
     },
     "locks": []
   },
@@ -2678,8 +2678,8 @@
   },
   "federal_surveillance_center": {
     "coords": {
-      "x": -104709.4,
-      "y": -83907.3
+      "x": -104787.4,
+      "y": -84110.8
     },
     "locks": []
   },
@@ -2875,8 +2875,8 @@
   },
   "general_atomics_factory": {
     "coords": {
-      "x": 27806.3,
-      "y": -36407.8
+      "x": 37859.4,
+      "y": -35456.2
     },
     "locks": []
   },
@@ -2910,8 +2910,8 @@
   },
   "graygarden_homestead": {
     "coords": {
-      "x": -47565.0,
-      "y": 16621.5
+      "x": -53690.1,
+      "y": 15973.7
     },
     "locks": []
   },
@@ -2949,5 +2949,55 @@
       "y": -23396.2
     },
     "locks": []
+  },
+  "medford_memorial_hospital": {
+    "coords": {
+      "x": 11072.0,
+      "y": 59584.0
+    },
+    "locks": [
+      {
+        "refr_fid": 689190,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 289851,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 307323,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Master"
+      },
+      {
+        "refr_fid": 689169,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 260186,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Expert"
+      },
+      {
+        "refr_fid": 284073,
+        "kind": "Terminal",
+        "name": "Terminal",
+        "level": "Expert"
+      },
+      {
+        "refr_fid": 284356,
+        "kind": "Terminal",
+        "name": "Terminal",
+        "level": "Advanced"
+      }
+    ]
   }
 }

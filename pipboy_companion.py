@@ -12,6 +12,7 @@ import threading
 import zlib
 import base64
 import math
+import array
 import logging
 from pathlib import Path
 import sys
@@ -56,12 +57,24 @@ def encode_png_rgba(width: int, height: int, rgba_bytes: bytes) -> bytes:
     return signature + ihdr + idat + iend
 
 
+def _paeth_predictor(a: int, b: int, c: int) -> int:
+    p = a + b - c
+    pa = abs(p - a)
+    pb = abs(p - b)
+    pc = abs(p - c)
+    if pa <= pb and pa <= pc:
+        return a
+    if pb <= pc:
+        return b
+    return c
+
+
 def decode_png_rgba(png_bytes: bytes) -> tuple[int, int, bytes]:
     """Pure Python zero-dependency PNG RGBA decoder using zlib and struct."""
     if len(png_bytes) < 8 or png_bytes[:8] != b'\x89PNG\r\n\x1a\n':
         return 0, 0, b''
     offset = 8
-    idat = b''
+    idat = bytearray()
     width, height = 0, 0
     while offset < len(png_bytes):
         if offset + 8 > len(png_bytes):
@@ -71,17 +84,123 @@ def decode_png_rgba(png_bytes: bytes) -> tuple[int, int, bytes]:
         if ctype == 0x49484452:  # IHDR
             width, height = struct.unpack('>II', chunk_data[:8])
         elif ctype == 0x49444154:  # IDAT
-            idat += chunk_data
+            idat.extend(chunk_data)
         offset += 8 + length + 4
     if not idat or width == 0 or height == 0:
         return 0, 0, b''
     try:
-        raw = zlib.decompress(idat)
-        stride = width * 4 + 1
-        lines = [raw[y * stride + 1 : (y + 1) * stride] for y in range(height)]
-        return width, height, b''.join(lines)
+        raw = zlib.decompress(bytes(idat))
+        bpp = 4
+        row_bytes = width * bpp
+        stride = row_bytes + 1
+        # Fast path when all scanlines use PNG filter 0 (None)
+        if all(raw[y * stride] == 0 for y in range(height)):
+            lines = [raw[y * stride + 1 : (y + 1) * stride] for y in range(height)]
+            return width, height, b''.join(lines)
+
+        out = bytearray(height * row_bytes)
+        prev = bytearray(row_bytes)
+        for y in range(height):
+            row_off = y * stride
+            ftype = raw[row_off]
+            scan = raw[row_off + 1 : row_off + stride]
+            cur = bytearray(row_bytes)
+            if ftype == 0:
+                cur[:] = scan
+            elif ftype == 1:
+                for i in range(row_bytes):
+                    a = cur[i - bpp] if i >= bpp else 0
+                    cur[i] = (scan[i] + a) & 0xFF
+            elif ftype == 2:
+                for i in range(row_bytes):
+                    cur[i] = (scan[i] + prev[i]) & 0xFF
+            elif ftype == 3:
+                for i in range(row_bytes):
+                    a = cur[i - bpp] if i >= bpp else 0
+                    cur[i] = (scan[i] + ((a + prev[i]) >> 1)) & 0xFF
+            elif ftype == 4:
+                for i in range(row_bytes):
+                    a = cur[i - bpp] if i >= bpp else 0
+                    b = prev[i]
+                    c = prev[i - bpp] if i >= bpp else 0
+                    cur[i] = (scan[i] + _paeth_predictor(a, b, c)) & 0xFF
+            else:
+                cur[:] = scan
+            out[y * row_bytes : (y + 1) * row_bytes] = cur
+            prev = cur
+        return width, height, bytes(out)
     except Exception:
         return 0, 0, b''
+
+
+# Precomputed 8-bit phosphor luminance -> Pip-Boy Green RGBA LUT.
+# Keeps Green channel == raw val so composite stitching retains exact signal strength,
+# smoothly tapers faint Fog-of-War fringes to zero alpha, and gives crisp opaque walls.
+def _build_phosphor_lut() -> tuple[bytes, ...]:
+    lut = []
+    for val in range(256):
+        if val == 0:
+            lut.append(b'\x00\x00\x00\x00')
+        else:
+            r = int(val * 0.13)
+            g = val
+            b = int(val * 0.33)
+            if val < 28:
+                a = int(val * 2.15)
+            elif val >= 140:
+                a = int(min(255, 165 + (val - 140) * 0.82))
+            else:
+                a = int(min(255, 32 + val * 0.88))
+            lut.append(bytes((r, g, b, a)))
+    return tuple(lut)
+
+
+_PHOSPHOR_RGBA_LUT = _build_phosphor_lut()
+# Pure radial Voronoi distance for all visible map pixels (>=24), while penalizing only
+# ultra-faint (<24) Fog-of-War edge fade so outer border haze yields to explored captures
+# without ever letting off-center bright walls dilate across tile boundaries.
+_CONSOLIDATE_GBIAS_LUT = tuple(
+    0.0 if (g == 0 or g >= 24) else (20.0 - g * 0.5)
+    for g in range(256)
+)
+
+
+def _crop_rgba_stride_and_border(tw: int, th: int, rgba: bytes, active_w: int, clear_border: bool = True) -> bytes:
+    """Slice active_w pixels per row from stride-padded RGBA buffer and optionally zero 1px UV-clamp perimeter."""
+    src_stride = tw * 4
+    dst_stride = active_w * 4
+    out = bytearray(active_w * th * 4)
+    for ry in range(th):
+        s_off = ry * src_stride
+        d_off = ry * dst_stride
+        out[d_off : d_off + dst_stride] = rgba[s_off : s_off + dst_stride]
+    if clear_border and active_w >= 4 and th >= 4:
+        out[0:dst_stride] = b'\x00' * dst_stride
+        out[(th - 1) * dst_stride : th * dst_stride] = b'\x00' * dst_stride
+        for ry in range(1, th - 1):
+            r_off = ry * dst_stride
+            out[r_off : r_off + 4] = b'\x00\x00\x00\x00'
+            out[r_off + dst_stride - 4 : r_off + dst_stride] = b'\x00\x00\x00\x00'
+    return bytes(out)
+
+
+def _detect_padded_active_width(tw: int, th: int, rgba: bytes, span_x: float, span_y: float) -> int:
+    """Detect zero-padded DirectX stride trailing columns (e.g., 960x540 stored inside 1024x540)."""
+    if tw <= 0 or th <= 0 or span_y <= 0:
+        return tw
+    aspect = span_x / span_y
+    if abs(aspect - (16.0 / 9.0)) > 0.05:
+        return tw
+    expected_w = int(round(th * aspect))
+    if not (0 < expected_w < tw):
+        return tw
+    row_stride = tw * 4
+    for ry in range(th):
+        r_off = ry * row_stride
+        for sx in range(expected_w, tw):
+            if rgba[r_off + sx * 4 + 3] != 0:
+                return tw
+    return expected_w
 
 
 def compute_tile_bounds(nw: dict, ne: dict, sw: dict) -> dict:
@@ -124,32 +243,98 @@ class PipBoyCompanionClient:
         self.player_marker = None
         self.current_player_z = None
         self.base_z = None
+        self.floor_z_centers = {}
         self.last_map_request_time = 0
         self.last_heartbeat_time = 0
         self.last_cell_switch_time = 0
         self.lock = threading.Lock()
+        self.consolidate_lock = threading.Lock()
         
         # Load any existing persistent tiles from disk
         self._load_cell_from_disk(self.active_cell_id)
 
-    def set_player_z(self, z: float):
+    @staticmethod
+    def _serialize_tile_meta(t: dict) -> dict:
+        meta = {
+            "id": t["id"],
+            "width": t["width"],
+            "height": t["height"],
+            "nw": t["nw"],
+            "ne": t["ne"],
+            "sw": t["sw"],
+            "min_x": t["min_x"],
+            "max_x": t["max_x"],
+            "min_y": t["min_y"],
+            "max_y": t["max_y"],
+            "span_x": t["span_x"],
+            "span_y": t["span_y"],
+            "floor": t.get("floor", 0),
+            "z": t.get("z", 0.0),
+            "is_composite": bool(t.get("is_composite") or str(t.get("id", "")).startswith("composite")),
+            "timestamp": t["timestamp"],
+        }
+        if "original_sections" in t:
+            meta["original_sections"] = t["original_sections"]
+        if "anchor_x" in t and "anchor_y" in t:
+            meta["anchor_x"] = t["anchor_x"]
+            meta["anchor_y"] = t["anchor_y"]
+        return meta
+
+    def _classify_z_floor(self, z: float | None, is_exterior: bool = False) -> int | None:
+        """
+        Map player Z elevation to an integer floor level using cell-local clusters.
+        Exteriors (Commonwealth) always stay on Floor 0 so terrain hills do not fragment the map.
+        Must be called with self.lock held.
+        """
+        if is_exterior or self.active_cell_id == "Commonwealth":
+            return 0
+        if z is None:
+            return None
+        if self.base_z is None:
+            self.base_z = z
+            self.floor_z_centers[0] = z
+            return 0
+
+        centers = self.floor_z_centers if self.floor_z_centers else {0: self.base_z}
+        nearest_fl, nearest_z = min(centers.items(), key=lambda kv: abs(z - kv[1]))
+        dz = z - nearest_z
+        if abs(dz) <= 105.0:
+            return int(nearest_fl)
+
+        # Typical FO4 interior story height is 256 (Vault/Industrial) to 384 (Towers/Hospitals).
+        if abs(dz) < 410.0:
+            cand = int(nearest_fl) + (1 if dz > 0 else -1)
+        else:
+            cand = int(round((z - self.base_z) / 256.0))
+        while cand in self.floor_z_centers and abs(z - self.floor_z_centers[cand]) > 140.0:
+            cand += 1 if dz > 0 else -1
+        self.floor_z_centers[cand] = z
+        return cand
+
+    def set_player_z(self, z: float, cell_id: str | None = None):
         """Set current player Z (elevation) to map vertical dungeon floors."""
         with self.lock:
+            if cell_id and self._sanitize_cell_id(cell_id) != self.active_cell_id:
+                return
             self.current_player_z = z
-            if self.base_z is None:
-                self.base_z = z
+            is_ext = (self.active_cell_id == "Commonwealth")
+            fl = self._classify_z_floor(z, is_exterior=is_ext)
+            if fl is None:
+                fl = 0
             if self.player_marker:
                 self.player_marker["z"] = round(z, 1)
-                self.player_marker["floor"] = int(round((z - self.base_z) / 350.0))
+                self.player_marker["floor"] = fl
 
     def _estimate_floor_from_overlap(self, cx: float, cy: float) -> int:
-        """If a new tile center heavily overlaps (<700 units) with an existing tile in this cell,
-        assign it to a distinct floor level (e.g. Floor -1 or -2) so it doesn't cause ghosting."""
+        """Fallback when no Z telemetry is available: assign a distinct floor if a new non-composite
+        tile overlaps an existing keyframe directly underneath/above."""
         floors_used = set()
         for t in self.local_map_tiles:
-            tcx = (t["nw"]["x"] + t["ne"]["x"]) / 2.0
-            tcy = (t["nw"]["y"] + t["sw"]["y"]) / 2.0
-            if math.hypot(cx - tcx, cy - tcy) < 700.0:
+            if t.get("is_composite") or str(t.get("id", "")).startswith("composite"):
+                continue
+            tcx = t.get("anchor_x", (t["min_x"] + t["max_x"]) / 2.0)
+            tcy = t.get("anchor_y", (t["min_y"] + t["max_y"]) / 2.0)
+            if math.hypot(cx - tcx, cy - tcy) < 420.0:
                 floors_used.add(t.get("floor", 0))
         if not floors_used:
             return 0
@@ -277,31 +462,61 @@ class PipBoyCompanionClient:
         ne_x, ne_y = struct.unpack('<ff', payload[16:24])
         sw_x, sw_y = struct.unpack('<ff', payload[24:32])
 
-        # Bethesda engine map stride adjustment fix
-        if width * height < len(payload) - 32:
-            width = (len(payload) - 32) // height
-
-        raw_pixels = payload[32 : 32 + width * height]
-        if len(raw_pixels) < width * height:
+        orig_width = width
+        payload_bytes = len(payload) - 32
+        if height <= 0 or orig_width <= 0 or payload_bytes < orig_width * height:
             return None
+        stride = payload_bytes // height if payload_bytes >= orig_width * height else orig_width
+        if stride < orig_width:
+            stride = orig_width
 
-        # Convert 8-bit phosphor luminance into Pip-Boy Green RGBA
-        rgba = bytearray(width * height * 4)
-        non_zero_count = 0
-        for i, val in enumerate(raw_pixels):
-            idx = i * 4
-            if val == 0:
-                rgba[idx] = 0
-                rgba[idx + 1] = 0
-                rgba[idx + 2] = 0
-                rgba[idx + 3] = 0
-            else:
-                non_zero_count += 1
-                # Pip-Boy green (#22ff55 glow)
-                rgba[idx] = int(val * 0.13)                     # Red
-                rgba[idx + 1] = int(val * 1.0)                  # Green
-                rgba[idx + 2] = int(val * 0.33)                 # Blue
-                rgba[idx + 3] = int(min(255, 30 + val * 0.88)) # Alpha
+        # Slice only the active image width per row from DirectX stride-padded scanlines (e.g. 960 inside 1024).
+        span_x_raw = math.hypot(ne_x - nw_x, ne_y - nw_y)
+        span_y_raw = math.hypot(sw_x - nw_x, sw_y - nw_y)
+        active_w = orig_width
+        if active_w == stride and span_y_raw > 0 and abs((span_x_raw / span_y_raw) - (16.0 / 9.0)) < 0.05:
+            expected_w = int(round(height * (span_x_raw / span_y_raw)))
+            if 0 < expected_w < stride:
+                has_tail = False
+                for ry in range(height):
+                    r_off = 32 + ry * stride
+                    if any(payload[r_off + expected_w : r_off + stride]):
+                        has_tail = True
+                        break
+                if not has_tail:
+                    active_w = expected_w
+
+        if stride == active_w:
+            raw_buf = bytearray(payload[32 : 32 + active_w * height])
+        else:
+            raw_buf = bytearray(active_w * height)
+            for ry in range(height):
+                src_off = 32 + ry * stride
+                dst_off = ry * active_w
+                raw_buf[dst_off : dst_off + active_w] = payload[src_off : src_off + active_w]
+        width = active_w
+
+        # Zero the outermost 1px DirectX UV-clamp viewport border so seams never leak streaks across adjacent rooms.
+        if width >= 4 and height >= 4:
+            raw_buf[0:width] = b'\x00' * width
+            raw_buf[(height - 1) * width : height * width] = b'\x00' * width
+            for ry in range(1, height - 1):
+                r_off = ry * width
+                raw_buf[r_off] = 0
+                raw_buf[r_off + width - 1] = 0
+
+        raw_pixels = bytes(raw_buf)
+        if not getattr(self, "_logged_map_stride", False):
+            self._logged_map_stride = True
+            logger.info(
+                f"📐 LocalMap frame geometry: header={orig_width}x{height}, stride={stride}, "
+                f"active={width}x{height}, span=({span_x_raw:.1f}x{span_y_raw:.1f})"
+            )
+
+        # Convert 8-bit phosphor luminance into Pip-Boy Green RGBA via precomputed LUT
+        lut = _PHOSPHOR_RGBA_LUT
+        rgba = b''.join(lut[val] for val in raw_pixels)
+        non_zero_count = len(raw_pixels) - raw_pixels.count(0)
 
         # Discard blank placeholder frames (sent by Fallout 4 when map is closed/idle)
         if non_zero_count < 100:
@@ -343,24 +558,68 @@ class PipBoyCompanionClient:
         try:
             with open(manifest_file, "r", encoding="utf-8") as f:
                 data = json.load(f)
+            if isinstance(data.get("base_z"), (int, float)):
+                self.base_z = float(data["base_z"])
+            saved_centers = data.get("floor_z_centers")
+            if isinstance(saved_centers, dict):
+                self.floor_z_centers = {int(k): float(v) for k, v in saved_centers.items()}
+
             raw_tiles = data.get("tiles", [])
             loaded_tiles = []
+            max_tile_num = 0
+            floor_z_accum = {}
             for t in raw_tiles:
                 tid = t["id"]
                 png_path = cell_dir / f"{tid}.png"
                 if not png_path.exists():
                     continue
-                png_bytes = png_path.read_bytes()
-                b64_str = f"data:image/png;base64,{base64.b64encode(png_bytes).decode('ascii')}"
+                if safe_id == "Commonwealth":
+                    t["floor"] = 0
+                if tid.startswith("tile_"):
+                    parts = tid.split("_")
+                    if len(parts) >= 2 and parts[1].isdigit():
+                        max_tile_num = max(max_tile_num, int(parts[1]))
+                is_comp = bool(t.get("is_composite") or str(tid).startswith("composite"))
                 if "nw" in t and "ne" in t and "sw" in t:
                     t.update(compute_tile_bounds(t["nw"], t["ne"], t["sw"]))
+                png_bytes = png_path.read_bytes()
+                # Repair legacy stride-padded raw tiles (e.g. 1024x540 with empty 960..1023 padding) in-place on load
+                if not is_comp and len(png_bytes) >= 24 and "span_x" in t and "span_y" in t:
+                    try:
+                        pw, ph = struct.unpack('>II', png_bytes[16:24])
+                        aspect = t["span_x"] / t["span_y"] if t["span_y"] > 0 else 0.0
+                        if ph > 0 and abs(aspect - (16.0 / 9.0)) <= 0.05:
+                            exp_w = int(round(ph * aspect))
+                            if 0 < exp_w < pw:
+                                rw, rh, r_rgba = decode_png_rgba(png_bytes)
+                                aw = _detect_padded_active_width(rw, rh, r_rgba, t["span_x"], t["span_y"])
+                                if aw < rw:
+                                    cropped = _crop_rgba_stride_and_border(rw, rh, r_rgba, aw, clear_border=True)
+                                    png_bytes = encode_png_rgba(aw, rh, cropped)
+                                    png_path.write_bytes(png_bytes)
+                                    t["width"] = aw
+                                    t["height"] = rh
+                                    logger.info(f"✂️ Repaired stride-padded tile '{tid}': {rw}x{rh} -> {aw}x{rh}")
+                    except Exception:
+                        pass
+                b64_str = f"data:image/png;base64,{base64.b64encode(png_bytes).decode('ascii')}"
+                fl = int(t.get("floor", 0))
+                tz = float(t.get("z", 0.0) or 0.0)
+                if tz != 0.0 and safe_id != "Commonwealth":
+                    floor_z_accum.setdefault(fl, []).append(tz)
                 loaded_tiles.append({
                     **t,
+                    "floor": fl,
+                    "is_composite": is_comp,
                     "png_bytes": png_bytes,
                     "png_base64": b64_str,
                 })
+            if not self.floor_z_centers and floor_z_accum:
+                self.floor_z_centers = {fl: sum(zs) / len(zs) for fl, zs in floor_z_accum.items()}
+                if self.base_z is None and 0 in self.floor_z_centers:
+                    self.base_z = self.floor_z_centers[0]
             self.local_map_tiles = loaded_tiles
-            self.tile_counter = len(loaded_tiles)
+            self.tile_counter = max(len(loaded_tiles), max_tile_num)
             self.tile_version += 1
             if loaded_tiles:
                 self.latest_tile_id = loaded_tiles[-1]["id"]
@@ -372,6 +631,8 @@ class PipBoyCompanionClient:
                     self.player_marker = {
                         "x": round(cx, 1),
                         "y": round(cy, 1),
+                        "z": round(float(last_t.get("z", 0.0) or 0.0), 1),
+                        "floor": int(last_t.get("floor", 0)),
                         "heading": 0.0,
                         "updated_at": last_t.get("timestamp", time.time()),
                         "cell_id": safe_id,
@@ -388,31 +649,19 @@ class PipBoyCompanionClient:
             png_path.write_bytes(tile["png_bytes"])
 
             manifest_file = cell_dir / "manifest.json"
-            manifest_data = {
-                "cell_id": cell_id,
-                "location_name": self.active_cell_name,
-                "updated_at": time.time(),
-                "tiles": [
-                    {
-                        "id": t["id"],
-                        "width": t["width"],
-                        "height": t["height"],
-                        "nw": t["nw"],
-                        "ne": t["ne"],
-                        "sw": t["sw"],
-                        "min_x": t["min_x"],
-                        "max_x": t["max_x"],
-                        "min_y": t["min_y"],
-                        "max_y": t["max_y"],
-                        "span_x": t["span_x"],
-                        "span_y": t["span_y"],
-                        "floor": t.get("floor", 0),
-                        "z": t.get("z", 0.0),
-                        "timestamp": t["timestamp"],
+            with self.lock:
+                manifest_data = {
+                    "cell_id": cell_id,
+                    "location_name": self.active_cell_name,
+                    "updated_at": time.time(),
+                    "tiles": [self._serialize_tile_meta(t) for t in self.local_map_tiles],
+                }
+                if self.base_z is not None:
+                    manifest_data["base_z"] = round(self.base_z, 2)
+                if self.floor_z_centers:
+                    manifest_data["floor_z_centers"] = {
+                        str(k): round(v, 2) for k, v in sorted(self.floor_z_centers.items())
                     }
-                    for t in self.local_map_tiles
-                ]
-            }
             with open(manifest_file, "w", encoding="utf-8") as f:
                 json.dump(manifest_data, f, indent=2)
 
@@ -428,10 +677,14 @@ class PipBoyCompanionClient:
                 with open(idx_file, "r", encoding="utf-8") as f:
                     idx_data = json.load(f)
 
+            with self.lock:
+                floors = sorted({int(t.get("floor", 0)) for t in self.local_map_tiles})
+                tile_count = len(self.local_map_tiles)
             idx_data[cell_id] = {
                 "cell_id": cell_id,
                 "location_name": self.active_cell_name,
-                "tile_count": len(self.local_map_tiles),
+                "tile_count": tile_count,
+                "floors": floors,
                 "updated_at": time.time(),
             }
             with open(idx_file, "w", encoding="utf-8") as f:
@@ -454,193 +707,331 @@ class PipBoyCompanionClient:
         safe_id = self._sanitize_cell_id(cell_id)
         if safe_id == self.active_cell_id:
             with self.lock:
-                return [
-                    {
-                        "id": t["id"],
-                        "width": t["width"],
-                        "height": t["height"],
-                        "nw": t["nw"],
-                        "ne": t["ne"],
-                        "sw": t["sw"],
-                        "min_x": t["min_x"],
-                        "max_x": t["max_x"],
-                        "min_y": t["min_y"],
-                        "max_y": t["max_y"],
-                        "span_x": t["span_x"],
-                        "span_y": t["span_y"],
-                        "floor": t.get("floor", 0),
-                        "z": t.get("z", 0.0),
-                        "timestamp": t["timestamp"],
-                    }
-                    for t in self.local_map_tiles
-                ]
+                return [self._serialize_tile_meta(t) for t in self.local_map_tiles]
         cell_dir = self._get_cell_dir(safe_id)
         manifest_file = cell_dir / "manifest.json"
         if manifest_file.exists():
             try:
                 with open(manifest_file, "r", encoding="utf-8") as f:
                     data = json.load(f)
-                return data.get("tiles", [])
+                return [self._serialize_tile_meta(t) for t in data.get("tiles", [])]
             except Exception:
                 pass
         return []
 
-    def consolidate_cell(self, cell_id: str) -> dict:
+    def _render_floor_composite(self, cell_dir: Path, floor: int, floor_tiles: list[dict]) -> tuple[dict, bytes] | None:
         """
-        Consolidates all individual tiles in a cell into a single master composite.png,
-        removes individual tile_*.png files from disk, and updates manifest.json.
-        Uses Voronoi center-distance weighting to eliminate perspective parallax while
-        preserving 100% of wireframe walls, catwalks, stairs, and doors.
+        Stitch all tiles belonging to a single floor into an isotropic, pixel-grid-aligned
+        composite_f<floor>.png using pure radial Voronoi + persisted score maps (zero wall dilation).
         """
-        safe_id = self._sanitize_cell_id(cell_id)
-        cell_dir = self._get_cell_dir(safe_id)
-        manifest_file = cell_dir / "manifest.json"
-        if not manifest_file.exists():
-            return {"ok": False, "reason": "No manifest file"}
+        composites = [t for t in floor_tiles if t.get("is_composite") or str(t.get("id", "")).startswith("composite")]
+        raw_tiles = [t for t in floor_tiles if t not in composites]
 
-        try:
-            with open(manifest_file, "r", encoding="utf-8") as f:
-                manifest_data = json.load(f)
-        except Exception as e:
-            return {"ok": False, "reason": str(e)}
-
-        tiles = manifest_data.get("tiles", [])
-        loose_files = list(cell_dir.glob("tile_*.png"))
-        if len(tiles) <= 1 and not loose_files:
-            return {"ok": True, "already_consolidated": True, "tile_count": len(tiles)}
-
-        if not tiles:
-            return {"ok": False, "reason": "No tiles in manifest"}
-
-        logger.info(f"📦 Starting map consolidation for '{safe_id}' ({len(tiles)} sections)...")
-
-        # Spatial keyframe filtering: keep tiles spaced at least 600 units apart (~10m)
-        selected_tiles = []
-        for t in tiles:
+        # Keep composites always; deduplicate nearly identical raw captures (<110 units) keeping richer coverage
+        kept_raw = []
+        for t in sorted(raw_tiles, key=lambda x: (x.get("non_zero_count", 0), x.get("timestamp", 0.0)), reverse=True):
             tcx = (t["min_x"] + t["max_x"]) / 2.0
             tcy = (t["min_y"] + t["max_y"]) / 2.0
-            too_close = False
-            for s in selected_tiles:
-                scx = (s["min_x"] + s["max_x"]) / 2.0
-                scy = (s["min_y"] + s["max_y"]) / 2.0
-                if math.hypot(tcx - scx, tcy - scy) < 600.0:
-                    too_close = True
-                    break
-            if not too_close:
-                selected_tiles.append(t)
-        if not selected_tiles:
-            selected_tiles = tiles
+            if any(math.hypot(tcx - (s["min_x"] + s["max_x"]) / 2.0, tcy - (s["min_y"] + s["max_y"]) / 2.0) < 110.0 for s in kept_raw):
+                continue
+            kept_raw.append(t)
 
-        total_min_x = min(t["min_x"] for t in tiles)
-        total_max_x = max(t["max_x"] for t in tiles)
-        total_min_y = min(t["min_y"] for t in tiles)
-        total_max_y = max(t["max_y"] for t in tiles)
+        ordered_tiles = composites + sorted(kept_raw, key=lambda x: x.get("timestamp", 0.0))
+        if not ordered_tiles:
+            return None
+
+        total_min_x = min(t["min_x"] for t in ordered_tiles)
+        total_max_x = max(t["max_x"] for t in ordered_tiles)
+        total_min_y = min(t["min_y"] for t in ordered_tiles)
+        total_max_y = max(t["max_y"] for t in ordered_tiles)
 
         span_x = total_max_x - total_min_x
         span_y = total_max_y - total_min_y
         if span_x <= 0 or span_y <= 0:
-            return {"ok": False, "reason": "Invalid bounds"}
+            return None
 
-        # Native tile resolution scale (calculate independent X and Y scales to preserve exact 1:1 pixels)
-        t0_span_x = tiles[0].get("span_x", 3870)
-        t0_w = tiles[0].get("width", 1024)
-        t0_span_y = tiles[0].get("span_y", 2177)
-        t0_h = tiles[0].get("height", 540)
-        scale_x = (t0_w / t0_span_x) if t0_span_x > 0 else 0.2645
-        scale_y = (t0_h / t0_span_y) if t0_span_y > 0 else 0.2480
+        # Determine native isotropic scale from active raw tile geometry (prefer height/span_y if width was 1024-padded)
+        ref_src = kept_raw if kept_raw else ordered_tiles
+        scale_candidates = []
+        for rt in ref_src:
+            sx = rt.get("span_x", rt["max_x"] - rt["min_x"])
+            sy = rt.get("span_y", rt["max_y"] - rt["min_y"])
+            rw = rt.get("width", 0)
+            rh = rt.get("height", 0)
+            is_c = bool(rt.get("is_composite") or str(rt.get("id", "")).startswith("composite"))
+            if not is_c and sx > 0 and sy > 0 and rw > 0 and rh > 0 and abs((sx / sy) - (16.0 / 9.0)) <= 0.05:
+                active_rw = min(rw, int(round(rh * (sx / sy))))
+                scale_candidates.append(active_rw / sx)
+                scale_candidates.append(rh / sy)
+            else:
+                if sx > 0 and rw > 0:
+                    scale_candidates.append(rw / sx)
+                if sy > 0 and rh > 0:
+                    scale_candidates.append(rh / sy)
+        scale = min(scale_candidates) if scale_candidates else 0.24801587
 
-        out_w = int(round(span_x * scale_x))
-        out_h = int(round(span_y * scale_y))
-
-        # Cap max dimensions to 4096 px for huge exterior spans
         MAX_DIM = 4096
-        if out_w > MAX_DIM or out_h > MAX_DIM:
-            downscale = MAX_DIM / max(out_w, out_h)
-            scale_x *= downscale
-            scale_y *= downscale
-            out_w = int(round(span_x * scale_x))
-            out_h = int(round(span_y * scale_y))
+        base_comp = composites[0] if len(composites) == 1 else None
+        snapped_to_comp = False
+        if base_comp and base_comp.get("width", 0) > 0 and base_comp.get("height", 0) > 0:
+            c_sx = base_comp["max_x"] - base_comp["min_x"]
+            c_sy = base_comp["max_y"] - base_comp["min_y"]
+            if c_sx > 0 and c_sy > 0:
+                comp_scale = base_comp["width"] / c_sx
+                if abs(comp_scale - scale) <= 5e-4:
+                    k_left = max(0, int(math.ceil((base_comp["min_x"] - total_min_x) * comp_scale)))
+                    k_top = max(0, int(math.ceil((total_max_y - base_comp["max_y"]) * comp_scale)))
+                    cand_min_x = base_comp["min_x"] - (k_left / comp_scale)
+                    cand_max_y = base_comp["max_y"] + (k_top / comp_scale)
+                    cand_w = max(k_left + base_comp["width"], int(math.ceil((total_max_x - cand_min_x) * comp_scale)))
+                    cand_h = max(k_top + base_comp["height"], int(math.ceil((cand_max_y - total_min_y) * comp_scale)))
+                    if cand_w <= MAX_DIM and cand_h <= MAX_DIM:
+                        scale = comp_scale
+                        total_min_x = cand_min_x
+                        total_max_y = cand_max_y
+                        out_w = max(100, cand_w)
+                        out_h = max(100, cand_h)
+                        total_max_x = total_min_x + (out_w / scale)
+                        total_min_y = total_max_y - (out_h / scale)
+                        span_x = total_max_x - total_min_x
+                        span_y = total_max_y - total_min_y
+                        snapped_to_comp = True
 
-        out_w = max(100, out_w)
-        out_h = max(100, out_h)
+        if not snapped_to_comp:
+            out_w = int(round(span_x * scale))
+            out_h = int(round(span_y * scale))
+            if out_w > MAX_DIM or out_h > MAX_DIM:
+                downscale = MAX_DIM / max(out_w, out_h)
+                scale *= downscale
+                out_w = int(round(span_x * scale))
+                out_h = int(round(span_y * scale))
+            out_w = max(100, out_w)
+            out_h = max(100, out_h)
+            total_max_x = total_min_x + (out_w / scale)
+            total_min_y = total_max_y - (out_h / scale)
+            span_x = total_max_x - total_min_x
+            span_y = total_max_y - total_min_y
 
         canvas = bytearray(out_w * out_h * 4)
-        dist_buffer = [1e12] * (out_w * out_h)
+        cost_buf = array.array('f', [1e9]) * (out_w * out_h)
+        gb = _CONSOLIDATE_GBIAS_LUT
 
-        processed_count = 0
-        for t in selected_tiles:
+        processed_sections = 0
+        total_original_sections = 0
+        z_samples = []
+
+        for t in ordered_tiles:
             tile_p = cell_dir / f"{t['id']}.png"
             if not tile_p.exists():
                 continue
             tw, th, trgba = decode_png_rgba(tile_p.read_bytes())
-            if tw == 0 or th == 0:
+            if tw <= 0 or th <= 0:
                 continue
 
-            dx_start = int(round((t["min_x"] - total_min_x) * scale_x))
-            dy_start = int(round((total_max_y - t["max_y"]) * scale_y))
+            is_comp = bool(t.get("is_composite") or str(t.get("id", "")).startswith("composite"))
             t_span_x = t["max_x"] - t["min_x"]
             t_span_y = t["max_y"] - t["min_y"]
-            dw = int(round(t_span_x * scale_x))
-            dh = int(round(t_span_y * scale_y))
+            if t_span_x <= 0 or t_span_y <= 0:
+                continue
 
-            half_tw = tw / 2.0
+            active_tw = tw if is_comp else _detect_padded_active_width(tw, th, trgba, t_span_x, t_span_y)
+
+            comp_scores = None
+            if is_comp:
+                score_p = cell_dir / f"{t['id']}.scores"
+                if score_p.exists():
+                    try:
+                        s_raw = zlib.decompress(score_p.read_bytes())
+                        arr_s = array.array('H')
+                        arr_s.frombytes(s_raw)
+                        if len(arr_s) == tw * th:
+                            comp_scores = arr_s
+                    except Exception:
+                        comp_scores = None
+
+            dx_start = int(round((t["min_x"] - total_min_x) * scale))
+            dy_start = int(round((total_max_y - t["max_y"]) * scale))
+            dw = max(1, int(round(t_span_x * scale)))
+            dh = max(1, int(round(t_span_y * scale)))
+
+            nw = t.get("nw")
+            ne = t.get("ne")
+            sw = t.get("sw")
+            is_rotated = (
+                nw is not None and ne is not None and sw is not None
+                and (abs(ne["y"] - nw["y"]) > 2.0 or abs(sw["x"] - nw["x"]) > 2.0)
+            )
+
+            # Exact 1:1 non-resampled blit when incremental composite grid aligns with out_w/out_h
+            if (
+                is_comp
+                and not is_rotated
+                and processed_sections == 0
+                and dw == tw
+                and dh == th
+                and dx_start >= 0
+                and dy_start >= 0
+                and dx_start + tw <= out_w
+                and dy_start + th <= out_h
+            ):
+                row_bytes = tw * 4
+                for sy in range(th):
+                    s_row = sy * row_bytes
+                    if not any(trgba[s_row : s_row + row_bytes]):
+                        continue
+                    d_row = ((dy_start + sy) * out_w + dx_start) * 4
+                    canvas[d_row : d_row + row_bytes] = trgba[s_row : s_row + row_bytes]
+                    dst_pix = (dy_start + sy) * out_w + dx_start
+                    if comp_scores is not None:
+                        src_pix = sy * tw
+                        for sx in range(tw):
+                            if trgba[s_row + sx * 4 + 3] == 0:
+                                continue
+                            q = comp_scores[src_pix + sx]
+                            cost_buf[dst_pix + sx] = (q * 0.0001) if q < 65535 else 0.35
+                    else:
+                        for sx in range(tw):
+                            if trgba[s_row + sx * 4 + 3] == 0:
+                                continue
+                            sg = trgba[s_row + sx * 4 + 1]
+                            cost_buf[dst_pix + sx] = 0.38 + gb[sg]
+                processed_sections += 1
+                total_original_sections += int(t.get("original_sections", 1))
+                tz = float(t.get("z", 0.0) or 0.0)
+                if tz != 0.0:
+                    z_samples.append(tz)
+                continue
+
+            half_tw = active_tw / 2.0
             half_th = th / 2.0
+            aspect_y = (t_span_y / t_span_x) if t_span_x > 0 else (th / active_tw)
+            nx_lut = [
+                (((sx + 0.5 - half_tw) / half_tw) ** 2)
+                for sx in range(active_tw)
+            ]
+            ny_lut = [
+                ((((sy + 0.5 - half_th) / half_th) * aspect_y) ** 2)
+                for sy in range(th)
+            ]
 
-            for y in range(th):
-                cy = dy_start + (y if dh == th else int(y * dh / th))
-                if cy < 0 or cy >= out_h:
-                    continue
-                src_row = y * tw * 4
-                row_slice = trgba[src_row : src_row + tw * 4]
-                if not any(row_slice):
-                    continue
-                dst_row = cy * out_w * 4
-                row_idx_offset = cy * out_w
-                dy_sq = (y - half_th) ** 2
-
-                if dw == tw:
-                    for x in range(tw):
-                        cx = dx_start + x
-                        if 0 <= cx < out_w:
-                            s_idx = src_row + x * 4
-                            sa = trgba[s_idx + 3]
-                            if sa >= 60 and trgba[s_idx + 1] >= 30:
-                                p_dist = (x - half_tw) ** 2 + dy_sq
-                                pix_idx = row_idx_offset + cx
-                                if p_dist < dist_buffer[pix_idx]:
-                                    dist_buffer[pix_idx] = p_dist
-                                    d_idx = dst_row + cx * 4
-                                    canvas[d_idx : d_idx + 4] = trgba[s_idx : s_idx + 4]
-                else:
-                    for x in range(dw):
-                        cx = dx_start + x
-                        if 0 <= cx < out_w:
-                            sx = int(x * tw / dw)
+            if not is_rotated:
+                sx_map = [min(active_tw - 1, int((dx + 0.5) * active_tw / dw)) for dx in range(dw)]
+                cx_min = max(0, dx_start)
+                cx_max = min(out_w, dx_start + dw)
+                dx_lo = cx_min - dx_start
+                dx_hi = cx_max - dx_start
+                sx_pairs = [
+                    (dx_start + dx, sx_map[dx])
+                    for dx in range(dx_lo, dx_hi)
+                    if is_comp or (0 < sx_map[dx] < active_tw - 1)
+                ]
+                if sx_pairs:
+                    for dy in range(dh):
+                        cy = dy_start + dy
+                        if cy < 0 or cy >= out_h:
+                            continue
+                        sy = min(th - 1, int((dy + 0.5) * th / dh))
+                        if not is_comp and (sy <= 0 or sy >= th - 1):
+                            continue
+                        src_row = sy * tw * 4
+                        if not any(trgba[src_row : src_row + active_tw * 4]):
+                            continue
+                        ny_val = 0.38 if is_comp else ny_lut[sy]
+                        row_off = cy * out_w
+                        src_pix_row = sy * tw
+                        for cx, sx in sx_pairs:
                             s_idx = src_row + sx * 4
                             sa = trgba[s_idx + 3]
-                            if sa >= 60 and trgba[s_idx + 1] >= 30:
-                                p_dist = (sx - half_tw) ** 2 + dy_sq
-                                pix_idx = row_idx_offset + cx
-                                if p_dist < dist_buffer[pix_idx]:
-                                    dist_buffer[pix_idx] = p_dist
-                                    d_idx = dst_row + cx * 4
+                            if sa == 0:
+                                continue
+                            sg = trgba[s_idx + 1]
+                            if sg == 0:
+                                continue
+                            if is_comp:
+                                if comp_scores is not None:
+                                    q = comp_scores[src_pix_row + sx]
+                                    score = (q * 0.0001) if q < 65535 else 1e9
+                                else:
+                                    score = 0.38 + gb[sg]
+                            else:
+                                score = nx_lut[sx] + ny_val + gb[sg]
+                            pix_idx = row_off + cx
+                            if score < cost_buf[pix_idx]:
+                                cost_buf[pix_idx] = score
+                                d_idx = pix_idx * 4
+                                canvas[d_idx : d_idx + 4] = trgba[s_idx : s_idx + 4]
+            else:
+                # General affine inverse projection fallback for rotated captures
+                ux = ne["x"] - nw["x"]
+                uy = ne["y"] - nw["y"]
+                vx = sw["x"] - nw["x"]
+                vy = sw["y"] - nw["y"]
+                det = ux * vy - uy * vx
+                if abs(det) > 1e-6:
+                    cx_min = max(0, dx_start)
+                    cx_max = min(out_w, dx_start + dw)
+                    cy_min = max(0, dy_start)
+                    cy_max = min(out_h, dy_start + dh)
+                    for cy in range(cy_min, cy_max):
+                        wy = total_max_y - (cy + 0.5) / scale
+                        row_off = cy * out_w
+                        for cx in range(cx_min, cx_max):
+                            wx = total_min_x + (cx + 0.5) / scale
+                            dxw = wx - nw["x"]
+                            dyw = wy - nw["y"]
+                            u = (dxw * vy - dyw * vx) / det
+                            v = (ux * dyw - uy * dxw) / det
+                            if 0.0 <= u < 1.0 and 0.0 <= v < 1.0:
+                                sx = min(active_tw - 1, int(u * active_tw))
+                                sy = min(th - 1, int(v * th))
+                                if not is_comp and (sx <= 0 or sx >= active_tw - 1 or sy <= 0 or sy >= th - 1):
+                                    continue
+                                s_idx = (sy * tw + sx) * 4
+                                sa = trgba[s_idx + 3]
+                                sg = trgba[s_idx + 1]
+                                if sa == 0 or sg == 0:
+                                    continue
+                                if is_comp:
+                                    if comp_scores is not None:
+                                        q = comp_scores[sy * tw + sx]
+                                        score = (q * 0.0001) if q < 65535 else 1e9
+                                    else:
+                                        score = 0.38 + gb[sg]
+                                else:
+                                    score = nx_lut[sx] + ny_lut[sy] + gb[sg]
+                                pix_idx = row_off + cx
+                                if score < cost_buf[pix_idx]:
+                                    cost_buf[pix_idx] = score
+                                    d_idx = pix_idx * 4
                                     canvas[d_idx : d_idx + 4] = trgba[s_idx : s_idx + 4]
-            processed_count += 1
+
+            processed_sections += 1
+            total_original_sections += int(t.get("original_sections", 1))
+            tz = float(t.get("z", 0.0) or 0.0)
+            if tz != 0.0:
+                z_samples.append(tz)
+
+        if processed_sections == 0:
+            return None
 
         composite_bytes = encode_png_rgba(out_w, out_h, bytes(canvas))
-        composite_file = cell_dir / "composite.png"
-        composite_file.write_bytes(composite_bytes)
+        comp_id = f"composite_f{floor}"
+        comp_file = cell_dir / f"{comp_id}.png"
+        comp_file.write_bytes(composite_bytes)
 
-        deleted_count = 0
-        for f_loose in cell_dir.glob("tile_*.png"):
-            try:
-                f_loose.unlink()
-                deleted_count += 1
-            except Exception:
-                pass
+        # Persist quantized Voronoi scores alongside the composite for lossless incremental merges
+        try:
+            q_scores = array.array(
+                'H',
+                (65535 if c >= 1e8 else min(65534, max(0, int(round(c * 10000.0)))) for c in cost_buf)
+            )
+            (cell_dir / f"{comp_id}.scores").write_bytes(zlib.compress(q_scores.tobytes(), 3))
+        except Exception:
+            pass
 
-        consolidated_tile = {
-            "id": "composite",
+        avg_z = round(sum(z_samples) / len(z_samples), 1) if z_samples else 0.0
+        comp_meta = {
+            "id": comp_id,
             "width": out_w,
             "height": out_h,
             "min_x": total_min_x,
@@ -652,60 +1043,213 @@ class PipBoyCompanionClient:
             "nw": {"x": total_min_x, "y": total_max_y},
             "ne": {"x": total_max_x, "y": total_max_y},
             "sw": {"x": total_min_x, "y": total_min_y},
+            "floor": floor,
+            "z": avg_z,
+            "is_composite": True,
             "timestamp": time.time(),
-            "original_sections": processed_count,
+            "original_sections": total_original_sections,
         }
+        return comp_meta, composite_bytes
 
-        manifest_data["tiles"] = [consolidated_tile]
-        manifest_data["is_consolidated"] = True
-        manifest_data["updated_at"] = time.time()
-        try:
-            with open(manifest_file, "w", encoding="utf-8") as f:
-                json.dump(manifest_data, f, indent=2)
-        except Exception:
-            pass
+    def consolidate_cell(self, cell_id: str, force: bool = False, target_floors: list[int] | None = None) -> dict:
+        """
+        Consolidate tiles per floor into one composite_f<floor>.png per level,
+        preserving multi-floor elevation separation while eliminating seams and white holes.
+        """
+        safe_id = self._sanitize_cell_id(cell_id)
+        cell_dir = self._get_cell_dir(safe_id)
+        manifest_file = cell_dir / "manifest.json"
 
-        idx_file = MAPS_DB_DIR / "index.json"
-        if idx_file.exists():
+        with self.consolidate_lock:
+            manifest_data = {}
+            if manifest_file.exists():
+                try:
+                    with open(manifest_file, "r", encoding="utf-8") as f:
+                        manifest_data = json.load(f)
+                except Exception as e:
+                    return {"ok": False, "reason": str(e)}
+
+            if safe_id == self.active_cell_id:
+                with self.lock:
+                    tiles = [self._serialize_tile_meta(t) for t in self.local_map_tiles]
+                    loc_name = self.active_cell_name
+            else:
+                tiles = manifest_data.get("tiles", [])
+                loc_name = manifest_data.get("location_name", safe_id)
+
+            if not tiles:
+                return {"ok": False, "reason": "No tiles in manifest"}
+
+            # Normalize outdoor tiles cleanly onto Floor 0
+            floor_groups: dict[int, list[dict]] = {}
+            for t in tiles:
+                fl = 0 if safe_id == "Commonwealth" else int(t.get("floor", 0))
+                t["floor"] = fl
+                floor_groups.setdefault(fl, []).append(t)
+
+            target_set = set(target_floors) if target_floors is not None else set(floor_groups.keys())
+            loose_files = list(cell_dir.glob("tile_*.png"))
+            needs_work = force
+            for fl in target_set:
+                ftiles = floor_groups.get(fl, [])
+                if len(ftiles) > 1:
+                    needs_work = True
+                elif len(ftiles) == 1 and ftiles[0].get("id") != f"composite_f{fl}":
+                    needs_work = True
+            if not needs_work and not loose_files:
+                return {"ok": True, "already_consolidated": True, "tile_count": len(tiles), "floors": sorted(floor_groups.keys())}
+
+            logger.info(f"📦 Starting per-floor consolidation for '{safe_id}' across floors {sorted(floor_groups.keys())}...")
+
+            new_tiles = []
+            rendered_bytes: dict[str, bytes] = {}
+            merged_source_ids: set[str] = set()
+            total_size_kb = 0.0
+            total_raw_sections = 0
+            last_w, last_h = 0, 0
+            floors_done = []
+
+            for fl in sorted(floor_groups.keys(), reverse=True):
+                ftiles = floor_groups[fl]
+                already_single = (
+                    not force
+                    and len(ftiles) == 1
+                    and ftiles[0].get("id") == f"composite_f{fl}"
+                    and (cell_dir / f"composite_f{fl}.png").exists()
+                )
+                if fl not in target_set or already_single:
+                    for kt in ftiles:
+                        kt_meta = self._serialize_tile_meta(kt)
+                        new_tiles.append(kt_meta)
+                        p_exist = cell_dir / f"{kt_meta['id']}.png"
+                        if p_exist.exists():
+                            rendered_bytes[kt_meta["id"]] = p_exist.read_bytes()
+                            total_size_kb += len(rendered_bytes[kt_meta["id"]]) / 1024.0
+                            last_w, last_h = kt_meta["width"], kt_meta["height"]
+                    continue
+
+                res = self._render_floor_composite(cell_dir, fl, ftiles)
+                if res:
+                    comp_meta, comp_bytes = res
+                    new_tiles.append(comp_meta)
+                    rendered_bytes[comp_meta["id"]] = comp_bytes
+                    total_size_kb += len(comp_bytes) / 1024.0
+                    last_w, last_h = comp_meta["width"], comp_meta["height"]
+                    total_raw_sections += int(comp_meta.get("original_sections", len(ftiles)))
+                    floors_done.append(fl)
+                    for src_t in ftiles:
+                        if src_t["id"] != comp_meta["id"]:
+                            merged_source_ids.add(src_t["id"])
+                else:
+                    for kt in ftiles:
+                        new_tiles.append(self._serialize_tile_meta(kt))
+
+            if not new_tiles:
+                return {"ok": False, "reason": "No valid floor tiles rendered"}
+
+            kept_ids = {t["id"] for t in new_tiles}
+            # Merge any new live tiles that arrived on the active cell while rendering ran
+            extra_live_tiles = []
+            if safe_id == self.active_cell_id:
+                with self.lock:
+                    for live_t in self.local_map_tiles:
+                        lid = live_t["id"]
+                        if lid not in kept_ids and lid not in merged_source_ids:
+                            extra_live_tiles.append(live_t)
+
+            deleted_count = 0
+            for src_id in merged_source_ids:
+                if src_id not in kept_ids:
+                    old_p = cell_dir / f"{src_id}.png"
+                    if old_p.exists():
+                        try:
+                            old_p.unlink()
+                            deleted_count += 1
+                        except Exception:
+                            pass
+            # Also prune orphan unreferenced loose/legacy PNGs when consolidating the whole cell
+            if target_floors is None:
+                extra_ids = {t["id"] for t in extra_live_tiles}
+                valid_pngs = {f"{tid}.png" for tid in (kept_ids | extra_ids)}
+                for f_png in cell_dir.glob("*.png"):
+                    if f_png.name.endswith(".git_orig") or f_png.name == "orig.png":
+                        continue
+                    if f_png.name not in valid_pngs and (f_png.name.startswith("tile_") or f_png.name.startswith("composite")):
+                        try:
+                            f_png.unlink()
+                            deleted_count += 1
+                        except Exception:
+                            pass
+
+            manifest_tiles = new_tiles + [self._serialize_tile_meta(et) for et in extra_live_tiles]
+            manifest_data["cell_id"] = safe_id
+            manifest_data["location_name"] = loc_name
+            manifest_data["tiles"] = manifest_tiles
+            manifest_data["is_consolidated"] = True
+            manifest_data["updated_at"] = time.time()
             try:
-                with open(idx_file, "r", encoding="utf-8") as f:
-                    idx_data = json.load(f)
-                if safe_id in idx_data:
-                    idx_data[safe_id]["tile_count"] = 1
-                    idx_data[safe_id]["is_consolidated"] = True
-                    idx_data[safe_id]["original_sections"] = processed_count
-                    idx_data[safe_id]["updated_at"] = time.time()
-                    with open(idx_file, "w", encoding="utf-8") as f:
-                        json.dump(idx_data, f, indent=2)
+                with open(manifest_file, "w", encoding="utf-8") as f:
+                    json.dump(manifest_data, f, indent=2)
             except Exception:
                 pass
 
-        with self.lock:
+            floors_present = sorted({int(t.get("floor", 0)) for t in manifest_tiles})
+            idx_file = MAPS_DB_DIR / "index.json"
+            if idx_file.exists():
+                try:
+                    with open(idx_file, "r", encoding="utf-8") as f:
+                        idx_data = json.load(f)
+                    if safe_id in idx_data:
+                        idx_data[safe_id]["tile_count"] = len(manifest_tiles)
+                        idx_data[safe_id]["floors"] = floors_present
+                        idx_data[safe_id]["is_consolidated"] = True
+                        idx_data[safe_id]["original_sections"] = sum(int(t.get("original_sections", 1)) for t in manifest_tiles)
+                        idx_data[safe_id]["updated_at"] = time.time()
+                        with open(idx_file, "w", encoding="utf-8") as f:
+                            json.dump(idx_data, f, indent=2)
+                except Exception:
+                    pass
+
             if safe_id == self.active_cell_id:
-                b64_str = f"data:image/png;base64,{base64.b64encode(composite_bytes).decode('ascii')}"
-                self.local_map_tiles = [{
-                    **consolidated_tile,
-                    "png_bytes": composite_bytes,
-                    "png_base64": b64_str,
-                }]
-                self.tile_version += 1
+                mem_tiles = []
+                for tm in new_tiles:
+                    b = rendered_bytes.get(tm["id"])
+                    if b is None:
+                        p_f = cell_dir / f"{tm['id']}.png"
+                        b = p_f.read_bytes() if p_f.exists() else b''
+                    b64_str = f"data:image/png;base64,{base64.b64encode(b).decode('ascii')}" if b else ""
+                    mem_tiles.append({**tm, "png_bytes": b, "png_base64": b64_str})
+                with self.lock:
+                    for live_t in self.local_map_tiles:
+                        lid = live_t["id"]
+                        if lid not in kept_ids and lid not in merged_source_ids:
+                            mem_tiles.append(live_t)
+                    self.local_map_tiles = mem_tiles
+                    self.tile_version += 1
 
-        logger.info(f"✨ Consolidated '{safe_id}': {processed_count} tiles merged into composite.png ({len(composite_bytes)/1024:.1f} KB), {deleted_count} files cleaned up.")
-        return {
-            "ok": True,
-            "cell_id": safe_id,
-            "processed_tiles": processed_count,
-            "deleted_files": deleted_count,
-            "composite_size_kb": round(len(composite_bytes) / 1024, 1),
-            "width": out_w,
-            "height": out_h,
-        }
+            logger.info(
+                f"✨ Consolidated '{safe_id}' across {len(floors_present)} floor(s) {floors_present}: "
+                f"{total_raw_sections} sections -> {len(floors_done)} updated composite(s) ({total_size_kb:.1f} KB), "
+                f"{deleted_count} files cleaned up."
+            )
+            return {
+                "ok": True,
+                "cell_id": safe_id,
+                "processed_tiles": total_raw_sections,
+                "floor_count": len(floors_present),
+                "floors": floors_present,
+                "floors_consolidated": floors_done,
+                "deleted_files": deleted_count,
+                "composite_size_kb": round(total_size_kb, 1),
+                "width": last_w,
+                "height": last_h,
+            }
 
-    def consolidate_all_cells(self) -> list[dict]:
+    def consolidate_all_cells(self, force: bool = False) -> list[dict]:
         results = []
         for d in MAPS_DB_DIR.iterdir():
             if d.is_dir() and (d / "manifest.json").exists():
-                r = self.consolidate_cell(d.name)
+                r = self.consolidate_cell(d.name, force=force)
                 results.append(r)
         return results
 
@@ -723,8 +1267,11 @@ class PipBoyCompanionClient:
                 self.local_map_tiles = []
                 self.tile_counter = 0
                 self.latest_tile_id = None
+                self.base_z = None
+                self.floor_z_centers = {}
+                self.current_player_z = None
                 self._load_cell_from_disk(safe_id)
-        # Automatically consolidate previous cell when leaving it!
+        # Automatically consolidate previous cell into per-floor composites when leaving it
         if prev_cell_id and prev_cell_id != safe_id:
             threading.Thread(target=self.consolidate_cell, args=(prev_cell_id,), daemon=True).start()
 
@@ -742,8 +1289,6 @@ class PipBoyCompanionClient:
         max_x = bounds["max_x"]
         min_y = bounds["min_y"]
         max_y = bounds["max_y"]
-        span_x = bounds["span_x"]
-        span_y = bounds["span_y"]
 
         # Auto-switch between exterior Commonwealth and interior dungeons based on worldspace coordinates
         is_exterior_coords = (abs(min_x) > 15000 or abs(min_y) > 15000 or abs(max_x) > 15000 or abs(max_y) > 15000)
@@ -756,7 +1301,12 @@ class PipBoyCompanionClient:
         self.last_known_coords = {"x": center_x, "y": center_y, "is_exterior": is_exterior_coords}
 
         saved_tile = None
+        floor_raw_count = 0
+        floor_level = 0
+        target_cell_id = self.active_cell_id
+
         with self.lock:
+            target_cell_id = self.active_cell_id
             # Update live player marker with heading tracking
             heading = 0.0
             if self.player_marker:
@@ -768,11 +1318,10 @@ class PipBoyCompanionClient:
                     heading = self.player_marker.get("heading", 0.0)
 
             cur_z = self.current_player_z
-            floor_level = 0
-            if cur_z is not None:
-                if self.base_z is None:
-                    self.base_z = cur_z
-                floor_level = int(round((cur_z - self.base_z) / 350.0))
+            if is_exterior_coords or target_cell_id == "Commonwealth":
+                floor_level = 0
+            elif cur_z is not None:
+                floor_level = self._classify_z_floor(cur_z, is_exterior=False) or 0
             else:
                 floor_level = self._estimate_floor_from_overlap(center_x, center_y)
 
@@ -783,46 +1332,64 @@ class PipBoyCompanionClient:
                 "floor": floor_level,
                 "heading": round(heading, 1),
                 "updated_at": time.time(),
-                "cell_id": self.active_cell_id,
-                "is_exterior": is_exterior_coords,
+                "cell_id": target_cell_id,
+                "is_exterior": (is_exterior_coords or target_cell_id == "Commonwealth"),
             }
 
-            # SMART KEYFRAME DECISION ENGINE
-            # Each snapshot spans ~3800x2200 units (~60x34 meters).
-            # 15 meters (960 units) prevents perspective wall overlap inside the same hall/chamber
-            # while cleanly capturing progress between sectors!
-            KEYFRAME_MIN_DIST = 960.0  # units (~15 meters)
+            # NON-CRAWLING PER-FLOOR KEYFRAME ENGINE
+            # Never match or overwrite consolidated composites or tiles on other floors!
+            # Only refresh an existing raw tile if standing near its original fixed anchor (<180 units)
+            # with >=90% coverage; drop a new keyframe using elliptical 16:9 viewport spacing (~560x380u)
+            # and consolidate incrementally at >=5 loose tiles per floor so live rendering stays single-layer sharp.
+            REFRESH_RADIUS = 180.0
+            KEYFRAME_SPAN_X = 560.0
+            KEYFRAME_SPAN_Y = 380.0
             closest_tile = None
             closest_dist = float('inf')
+            closest_norm_dist = float('inf')
+            same_floor_raw = []
             for t in self.local_map_tiles:
-                tcx = (t["min_x"] + t["max_x"]) / 2.0
-                tcy = (t["min_y"] + t["max_y"]) / 2.0
+                if t.get("is_composite") or str(t.get("id", "")).startswith("composite"):
+                    continue
+                if int(t.get("floor", 0)) != floor_level:
+                    continue
+                same_floor_raw.append(t)
+                tcx = t.get("anchor_x", (t["min_x"] + t["max_x"]) / 2.0)
+                tcy = t.get("anchor_y", (t["min_y"] + t["max_y"]) / 2.0)
                 d = math.hypot(center_x - tcx, center_y - tcy)
+                nd = math.hypot((center_x - tcx) / KEYFRAME_SPAN_X, (center_y - tcy) / KEYFRAME_SPAN_Y)
                 if d < closest_dist:
                     closest_dist = d
                     closest_tile = t
+                if nd < closest_norm_dist:
+                    closest_norm_dist = nd
 
-            if closest_tile is not None and closest_dist < KEYFRAME_MIN_DIST:
-                # Update existing keyframe with freshest exploration from this area
-                closest_tile["png_bytes"] = png_bytes
-                closest_tile["png_base64"] = png_base64
-                closest_tile["non_zero_count"] = parsed_map.get("non_zero_count", 0)
-                closest_tile["timestamp"] = time.time()
-                closest_tile["nw"] = nw
-                closest_tile["ne"] = ne
-                closest_tile["sw"] = sw
-                closest_tile["min_x"] = min_x
-                closest_tile["max_x"] = max_x
-                closest_tile["min_y"] = min_y
-                closest_tile["max_y"] = max_y
-                closest_tile["span_x"] = abs(max_x - min_x)
-                closest_tile["span_y"] = abs(max_y - min_y)
-                closest_tile["floor"] = floor_level
-                closest_tile["z"] = cur_z or 0.0
-                self.latest_tile_id = closest_tile["id"]
-                self.tile_version += 1
-                saved_tile = closest_tile
-            else:
+            new_nz = parsed_map.get("non_zero_count", 0)
+            if closest_tile is not None and closest_dist < REFRESH_RADIUS:
+                old_nz = closest_tile.get("non_zero_count", 0)
+                if new_nz >= old_nz * 0.90:
+                    closest_tile["png_bytes"] = png_bytes
+                    closest_tile["png_base64"] = png_base64
+                    closest_tile["non_zero_count"] = new_nz
+                    closest_tile["timestamp"] = time.time()
+                    closest_tile["nw"] = nw
+                    closest_tile["ne"] = ne
+                    closest_tile["sw"] = sw
+                    closest_tile["min_x"] = min_x
+                    closest_tile["max_x"] = max_x
+                    closest_tile["min_y"] = min_y
+                    closest_tile["max_y"] = max_y
+                    closest_tile["span_x"] = abs(max_x - min_x)
+                    closest_tile["span_y"] = abs(max_y - min_y)
+                    closest_tile["floor"] = floor_level
+                    closest_tile["z"] = cur_z or 0.0
+                    # Keep original anchor pinned so the tile never crawls across the dungeon!
+                    closest_tile.setdefault("anchor_x", (closest_tile["min_x"] + closest_tile["max_x"]) / 2.0)
+                    closest_tile.setdefault("anchor_y", (closest_tile["min_y"] + closest_tile["max_y"]) / 2.0)
+                    self.latest_tile_id = closest_tile["id"]
+                    self.tile_version += 1
+                    saved_tile = closest_tile
+            elif closest_tile is None or closest_norm_dist >= 1.0:
                 self.tile_counter += 1
                 tile_id = f"tile_{self.tile_counter}_{int(nw['x'])}_{int(nw['y'])}"
                 new_tile = {
@@ -838,24 +1405,36 @@ class PipBoyCompanionClient:
                     "max_y": max_y,
                     "span_x": abs(max_x - min_x),
                     "span_y": abs(max_y - min_y),
+                    "anchor_x": center_x,
+                    "anchor_y": center_y,
                     "png_bytes": png_bytes,
                     "png_base64": png_base64,
-                    "non_zero_count": parsed_map.get("non_zero_count", 0),
+                    "non_zero_count": new_nz,
                     "timestamp": time.time(),
                     "floor": floor_level,
                     "z": cur_z or 0.0,
+                    "is_composite": False,
                 }
                 self.local_map_tiles.append(new_tile)
-                if len(self.local_map_tiles) > 150:
-                    self.local_map_tiles.pop(0)
                 self.latest_tile_id = tile_id
                 self.tile_version += 1
                 saved_tile = new_tile
-                logger.info(f"📸 Captured new local map keyframe #{self.tile_counter} at ({int(center_x)}, {int(center_y)}) [total in {self.active_cell_id}: {len(self.local_map_tiles)}]")
+                floor_raw_count = len(same_floor_raw) + 1
+                logger.info(
+                    f"📸 Captured new keyframe #{self.tile_counter} on Floor {floor_level} at ({int(center_x)}, {int(center_y)}) "
+                    f"[total in {target_cell_id}: {len(self.local_map_tiles)}]"
+                )
 
         # Persist tile immediately to disk
         if saved_tile:
-            self._save_tile_to_disk(saved_tile, self.active_cell_id)
+            self._save_tile_to_disk(saved_tile, target_cell_id)
+            if floor_raw_count >= 5:
+                threading.Thread(
+                    target=self.consolidate_cell,
+                    args=(target_cell_id,),
+                    kwargs={"target_floors": [floor_level]},
+                    daemon=True,
+                ).start()
 
     def clear_tiles(self, target_cell_id: str | None = None):
         cell_to_clear = self._sanitize_cell_id(target_cell_id) if target_cell_id else self.active_cell_id
@@ -870,6 +1449,8 @@ class PipBoyCompanionClient:
         try:
             cell_dir = self._get_cell_dir(cell_to_clear)
             for f in cell_dir.glob("*.png"):
+                f.unlink(missing_ok=True)
+            for f in cell_dir.glob("*.scores"):
                 f.unlink(missing_ok=True)
             manifest = cell_dir / "manifest.json"
             if manifest.exists():
@@ -979,26 +1560,7 @@ class PipBoyCompanionClient:
 
     def get_status(self):
         with self.lock:
-            tiles_manifest = [
-                {
-                    "id": t["id"],
-                    "width": t["width"],
-                    "height": t["height"],
-                    "nw": t["nw"],
-                    "ne": t["ne"],
-                    "sw": t["sw"],
-                    "min_x": t["min_x"],
-                    "max_x": t["max_x"],
-                    "min_y": t["min_y"],
-                    "max_y": t["max_y"],
-                    "span_x": t["span_x"],
-                    "span_y": t["span_y"],
-                    "floor": t.get("floor", 0),
-                    "z": t.get("z", 0.0),
-                    "timestamp": t["timestamp"],
-                }
-                for t in self.local_map_tiles
-            ]
+            tiles_manifest = [self._serialize_tile_meta(t) for t in self.local_map_tiles]
             lm_json = None
             if self.latest_local_map:
                 lm_json = {

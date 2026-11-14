@@ -22,7 +22,7 @@ DUNGEON_QUEST_DATA = {
     "sanctuary_hills": {
         "quest_name": "Sanctuary",
         "faction": "Minutemen",
-        "quest_fid": 0x03A457,
+        "quest_fid": 0x05DEE4,
         "default_type": "LOCAL_QUEST",
         "advice": "SETTLEMENT / SAFE: Sturges gives early tutorial quests to build beds, water, food, and defenses."
     },
@@ -36,7 +36,7 @@ DUNGEON_QUEST_DATA = {
     "museum_of_freedom": {
         "quest_name": "When Freedom Calls",
         "faction": "Minutemen / Main Story",
-        "quest_fid": 0x06B500,
+        "quest_fid": 0x1A001C,
         "default_type": "LOCAL_QUEST",
         "advice": "ACTIVE / SAFE: Rescue Preston Garvey and the Concord survivors. Grants early T-45 Power Armor, Minigun, and Perception Bobblehead."
     },
@@ -50,14 +50,14 @@ DUNGEON_QUEST_DATA = {
     "usaf_olivia": {
         "quest_name": "Returning the Favor",
         "faction": "Minutemen / Abernathy Farm",
-        "quest_fid": 0x05DEE4,
+        "quest_fid": 0x106F05,
         "default_type": "LOCAL_QUEST",
         "advice": "PROCEED / SAFE: Ack-Ack's raider outpost. Retrieve Blake Abernathy's locket. Safe to clear early, or pick up the quest at Abernathy Farm first!"
     },
     "thicket_excavations": {
         "quest_name": "Pull the Plug",
         "faction": "Side Quest",
-        "quest_fid": 0x033DA4,
+        "quest_fid": 0x1073CE,
         "default_type": "LOCAL_QUEST",
         "advice": "LOCAL QUEST ON ARRIVAL: Talk to Sully Mathis at the pump to drain the quarry. Safe to do now! (Note: Later re-inhabited by raiders)."
     },
@@ -122,7 +122,7 @@ DUNGEON_QUEST_DATA = {
     "corvega_assembly_plant": {
         "quest_name": "The First Step",
         "faction": "Minutemen",
-        "quest_fid": 0x09FF4D,
+        "quest_fid": 0x11B36E,
         "default_type": "WAIT",
         "advice": "WAIT OR PROCEED: Primary target for Minutemen 'The First Step' (from Tenpines Bluff). Very large dungeon. If cleared early, Jared and raiders may respawn when quest starts."
     },
@@ -157,7 +157,7 @@ DUNGEON_QUEST_DATA = {
     "cambridge_polymer_labs": {
         "quest_name": "Cambridge Polymer Labs",
         "faction": "Side Quest",
-        "quest_fid": 0x04F2F1,
+        "quest_fid": 0x0284BC,
         "default_type": "LOCAL_QUEST",
         "advice": "LOCAL QUEST ON ARRIVAL: Molly the robot locks you inside for an emergency research test. Finish the isotope experiment to craft the unique Piezonucleic Power Armor torso!"
     },
@@ -171,21 +171,21 @@ DUNGEON_QUEST_DATA = {
     "greenetech_genetics": {
         "quest_name": "Hunter/Hunted",
         "faction": "Main Story",
-        "quest_fid": 0x06B500,
+        "quest_fid": 0x0229EB,
         "default_type": "WAIT",
         "advice": "WAIT: Tied to Main Quest 'Hunter/Hunted' to obtain the Courser chip. The upper floors and main elevators are inaccessible early."
     },
     "switchboard": {
         "quest_name": "Tradecraft",
         "faction": "The Railroad",
-        "quest_fid": 0x06A1A7,
+        "quest_fid": 0x06FA37,
         "default_type": "WAIT",
         "advice": "WAIT: Former DIA headquarters. Secret tunnel entrance and security doors are locked until Deacon guides you through 'Tradecraft'."
     },
     "slocums_joe_hq": {
         "quest_name": "Tradecraft / Standalone",
         "faction": "The Railroad",
-        "quest_fid": 0x06A1A7,
+        "quest_fid": 0x06FA37,
         "default_type": "WAIT",
         "advice": "WAIT: The basement contains the secret escape elevator into The Switchboard. Wait until starting 'Tradecraft' with Deacon."
     },
@@ -201,21 +201,21 @@ DUNGEON_QUEST_DATA = {
     "weston_water": {
         "quest_name": "Troubled Waters",
         "faction": "Settlement (Graygarden)",
-        "quest_fid": 0x06B32D,
+        "quest_fid": 0x0482CD,
         "default_type": "LOCAL_QUEST",
         "advice": "WAIT OR PROCEED: Graygarden Supervisor White asks you to drain the pumps. Best to pick up the quest from Graygarden first!"
     },
     "vault_75": {
         "quest_name": "Vault 75",
         "faction": "Side Quest",
-        "quest_fid": 0x09FF4F,
+        "quest_fid": 0x0FCB15,
         "default_type": "LOCAL_QUEST",
         "advice": "LOCAL QUEST ON ARRIVAL: Located in the Malden Middle School basement. Entering the vault triggers the standalone quest. Safe to do anytime!"
     },
     "med_tek_research": {
         "quest_name": "Long Road Ahead",
         "faction": "Companion (MacCready)",
-        "quest_fid": 0x0A274A,
+        "quest_fid": 0x027411,
         "default_type": "WAIT",
         "advice": "WAIT: MacCready's personal companion quest! The lower executive laboratories and cure for his son are locked until MacCready enters with his password."
     },
@@ -229,14 +229,14 @@ DUNGEON_QUEST_DATA = {
     "cabot_house": {
         "quest_name": "Special Delivery / The Secret of Cabot House",
         "faction": "Side Quest",
-        "quest_fid": 0x022A00,
+        "quest_fid": 0x09138A,
         "default_type": "LOCAL_QUEST",
         "advice": "LOCAL QUEST ON ARRIVAL: Talk to Edward Deegan or press the intercom to start the Cabot mystery questline. Grants Lorenzo's Artifact gun or Mysterious Serum!"
     },
     "saugus_ironworks": {
         "quest_name": "Out of the Fire",
         "faction": "Side Quest (Finch Farm)",
-        "quest_fid": 0x050412,
+        "quest_fid": 0x026340,
         "default_type": "WAIT",
         "advice": "WAIT OR CAUTION: Fortress of 'The Forged' raiders wielding flamethrowers and power armor. Tied to 'Out of the Fire' from Abraham Finch. High danger!"
     },
@@ -250,21 +250,21 @@ DUNGEON_QUEST_DATA = {
     "museum_of_witchcraft": {
         "quest_name": "The Devil's Due",
         "faction": "Side Quest",
-        "quest_fid": 0x050411,
+        "quest_fid": 0x14B717,
         "default_type": "LOCAL_QUEST",
         "advice": "LOCAL QUEST ON ARRIVAL: Inspect the body outside to start 'The Devil's Due'. High threat interior (Savage Deathclaw). Safe to do whenever prepared!"
     },
     "rook_family_house": {
         "quest_name": "Gun Run",
         "faction": "Side Quest",
-        "quest_fid": 0x04F2F2,
+        "quest_fid": 0x1243D6,
         "default_type": "LOCAL_QUEST",
         "advice": "LOCAL QUEST ON ARRIVAL: Help Barney Rook shoot mirelurks in Salem to receive Reba II (.50 cal sniper rifle with +50% mirelurk/bug damage)."
     },
     "longneck_lukowskis": {
         "quest_name": "Mystery Meat",
         "faction": "Side Quest",
-        "quest_fid": 0x04F2F3,
+        "quest_fid": 0x02633E,
         "default_type": "LOCAL_QUEST",
         "advice": "LOCAL QUEST ON ARRIVAL: Argue with Theodore Collins inside the cannery to investigate the canned meat. Barter Bobblehead inside. Safe to do now!"
     },
@@ -278,14 +278,14 @@ DUNGEON_QUEST_DATA = {
     "revere_satellite_array": {
         "quest_name": "The Lost Patrol",
         "faction": "Brotherhood / Standalone",
-        "quest_fid": 0x05DDAC,
+        "quest_fid": 0x0B1D79,
         "default_type": "STANDALONE",
         "advice": "SAFE TO CLEAR NOW: Super mutant array. Contains US Covert Ops #7 on the dish catwalk. Also part of BoS 'The Lost Patrol'."
     },
     "national_guard_training_yard": {
         "quest_name": "The Lost Patrol",
         "faction": "Brotherhood / Standalone",
-        "quest_fid": 0x05DDAC,
+        "quest_fid": 0x0B1D79,
         "default_type": "STANDALONE",
         "advice": "SAFE TO CLEAR NOW: Ghoul military depot. Contains full Power Armor sets in the armory. Safe to loot anytime!"
     },
@@ -322,7 +322,7 @@ DUNGEON_QUEST_DATA = {
     "bunker_hill": {
         "quest_name": "The Battle of Bunker Hill",
         "faction": "Faction Climax (All Factions)",
-        "quest_fid": 0x02BF25,
+        "quest_fid": 0x0A8258,
         "default_type": "LOCAL_QUEST",
         "advice": "TRADING HUB / FUTURE BATTLE: Safe market hub early on. Later becomes the massive 3-way faction battle. Do NOT shoot allies during the battle!"
     },
@@ -343,42 +343,42 @@ DUNGEON_QUEST_DATA = {
     "pickman_gallery": {
         "quest_name": "Pickman's Gift",
         "faction": "Side Quest",
-        "quest_fid": 0x04F2F4,
+        "quest_fid": 0x04AD05,
         "default_type": "LOCAL_QUEST",
         "advice": "LOCAL QUEST ON ARRIVAL: Fight raiders to rescue Pickman in the basement. He rewards you with Pickman's Blade (insane bleed damage!). Safe now!"
     },
     "old_north_church": {
         "quest_name": "Road to Freedom / The Railroad HQ",
         "faction": "The Railroad",
-        "quest_fid": 0x0B2D48,
+        "quest_fid": 0x0459D2,
         "default_type": "LOCAL_QUEST",
         "advice": "LOCAL QUEST / SAFE: Solve the Freedom Trail dial puzzle in the catacombs ('R-A-I-L-R-O-A-D') to enter Railroad HQ."
     },
     "vault_114": {
         "quest_name": "Unlikely Valentine",
         "faction": "Main Story",
-        "quest_fid": 0x0229E9,
+        "quest_fid": 0x01F25E,
         "default_type": "WAIT",
         "advice": "WAIT: Enter Park Street Station to rescue Nick Valentine from Skinny Malone's mobsters. Part of the core story."
     },
     "diamond_city": {
         "quest_name": "Jewel of the Commonwealth",
         "faction": "Main Story / City Hub",
-        "quest_fid": 0x01F25E,
+        "quest_fid": 0x0229E5,
         "default_type": "LOCAL_QUEST",
         "advice": "CITY HUB: Major central settlement. Numerous shops, side quests, companions (Piper, Nick), and the Valentine Detective Agency."
     },
     "goodneighbor": {
         "quest_name": "The Memory Den / Side Quests",
         "faction": "Major City Hub",
-        "quest_fid": 0x0229E9,
+        "quest_fid": 0x108EC0,
         "default_type": "LOCAL_QUEST",
         "advice": "CITY HUB: Criminal haven. Home of Hancock, Bobbi No-Nose, Fred Allen, and the Memory Den."
     },
     "boston_public_library": {
         "quest_name": "Public Knowledge",
         "faction": "Side Quest (Daisy)",
-        "quest_fid": 0x033DA5,
+        "quest_fid": 0x10B654,
         "default_type": "LOCAL_QUEST",
         "advice": "PROCEED / SAFE: Clear super mutants for Daisy in Goodneighbor, or enter directly for the Intelligence Bobblehead."
     },
@@ -392,14 +392,14 @@ DUNGEON_QUEST_DATA = {
     "trinity_tower": {
         "quest_name": "Curtain Call",
         "faction": "Side Quest",
-        "quest_fid": 0x033DA6,
+        "quest_fid": 0x146C84,
         "default_type": "LOCAL_QUEST",
         "advice": "LOCAL QUEST ON ARRIVAL: Tune into Trinity Tower Radio to start 'Curtain Call'. Climb the tower to rescue Rex Goodman and recruit Strong."
     },
     "combat_zone": {
         "quest_name": "The Combat Zone",
         "faction": "Companion Quest (Cait)",
-        "quest_fid": 0x04F2F5,
+        "quest_fid": 0x02074B,
         "default_type": "LOCAL_QUEST",
         "advice": "LOCAL QUEST ON ARRIVAL: Clear the arena raiders to hire Cait as a companion. Tommy Lonegan hands her contract over. Safe to do anytime!"
     },
@@ -413,7 +413,7 @@ DUNGEON_QUEST_DATA = {
     "mass_fusion_building": {
         "quest_name": "Mass Fusion / Spoils of War",
         "faction": "Institute / BoS Climax",
-        "quest_fid": 0x02BF27,
+        "quest_fid": 0x15BD39,
         "default_type": "WAIT",
         "advice": "WAIT: Crucial endgame faction turning point. Executive penthouse and Beryllium Agitator reactor are sealed until the endgame quest."
     },
@@ -450,7 +450,7 @@ DUNGEON_QUEST_DATA = {
     "fort_hagen": {
         "quest_name": "Reunions",
         "faction": "Main Story",
-        "quest_fid": 0x06B500,
+        "quest_fid": 0x0229E7,
         "default_type": "WAIT",
         "advice": "WAIT: Critical Main Quest dungeon! Command center and subterranean elevator remain sealed until trailing Kellogg with Dogmeat."
     },
@@ -471,35 +471,35 @@ DUNGEON_QUEST_DATA = {
     "vault_95": {
         "quest_name": "Benign Intervention",
         "faction": "Companion (Cait)",
-        "quest_fid": 0x04F2F6,
+        "quest_fid": 0x1666C5,
         "default_type": "WAIT",
         "advice": "WAIT: Cait's companion quest! Contains the detox chamber to cure her Chem addiction. Best visited when Cait asks for your help."
     },
     "crater_of_atom": {
         "quest_name": "The Glowing Sea",
         "faction": "Main Story",
-        "quest_fid": 0x0229E7,
+        "quest_fid": 0x06B500,
         "default_type": "WAIT",
         "advice": "WAIT: Children of Atom pilgrimage site in the Glowing Sea. Mother Isolde directs you toward Brian Virgil."
     },
     "virgils_laboratory": {
         "quest_name": "The Glowing Sea / The Molecular Level",
         "faction": "Main Story",
-        "quest_fid": 0x0229E7,
+        "quest_fid": 0x06B500,
         "default_type": "WAIT",
         "advice": "WAIT: Rocky cave home of Dr. Brian Virgil. Essential NPC for deciphering how to teleport inside the Institute."
     },
     "sentinel_site": {
         "quest_name": "Liberty Reprimed / Airship Down",
         "faction": "Faction Endgame",
-        "quest_fid": 0x0B1DF7,
+        "quest_fid": 0x0AE51C,
         "default_type": "WAIT",
         "advice": "WAIT: Nuclear missile silo in the deep Glowing Sea. Nuclear warhead reserves are accessed during late Brotherhood/Institute quests."
     },
     "federal_surveillance_center": {
         "quest_name": "Blind Betrayal",
         "faction": "Brotherhood of Steel",
-        "quest_fid": 0x0B1DF8,
+        "quest_fid": 0x0B9F9D,
         "default_type": "WAIT",
         "advice": "WAIT: Listening Post Bravo. The hidden elevator bunker is sealed until Elder Maxson orders you to find Paladin Danse."
     },
@@ -508,14 +508,14 @@ DUNGEON_QUEST_DATA = {
     "the_castle": {
         "quest_name": "Taking Independence / Old Guns",
         "faction": "Minutemen",
-        "quest_fid": 0x0AA779,
+        "quest_fid": 0x03A457,
         "default_type": "WAIT",
         "advice": "WAIT OR PROCEED: Former Minutemen stronghold. Kill the Mirelurk Queen to claim it. Best to take it when Preston gives 'Taking Independence'."
     },
     "fort_strong": {
         "quest_name": "Show No Mercy",
         "faction": "Brotherhood of Steel",
-        "quest_fid": 0x02BF23,
+        "quest_fid": 0x0537FF,
         "default_type": "WAIT",
         "advice": "WAIT: Super mutant behemoth armory. Sub-level blast doors and Mini Nuke stockpile are locked until Elder Maxson orders the Vertibird assault."
     },
@@ -564,35 +564,35 @@ DUNGEON_QUEST_DATA = {
     "atom_cats_garage": {
         "quest_name": "Atom Cats / Warwick Pump",
         "faction": "Side Quest",
-        "quest_fid": 0x04F2F7,
+        "quest_fid": 0x048516,
         "default_type": "LOCAL_QUEST",
         "advice": "LOCAL QUEST ON ARRIVAL: Hang out with the greaser power armor gang. Buy custom T-60 mods and help fix Warwick Homestead pump."
     },
     "halluci_gen": {
         "quest_name": "HalluciGen Gas",
         "faction": "Side Quest (Fred Allen)",
-        "quest_fid": 0x04F2F8,
+        "quest_fid": None,
         "default_type": "LOCAL_QUEST",
         "advice": "PROCEED / SAFE: Gunner research lab leaking psychoactive gas making Gunners fight each other. Safe to loot for HalluciGen canisters!"
     },
     "libertalia": {
         "quest_name": "Synth Retention",
         "faction": "The Institute",
-        "quest_fid": 0x02BF24,
+        "quest_fid": 0x0E2058,
         "default_type": "WAIT",
         "advice": "WAIT: Floating raider shantytown built on shipwrecks. Target of Institute quest 'Synth Retention' to reclaim rogue synth Gabriel."
     },
     "ticonderoga": {
         "quest_name": "Operation Ticonderoga",
         "faction": "The Railroad",
-        "quest_fid": 0x0B2D4A,
+        "quest_fid": 0x07CC61,
         "default_type": "WAIT",
         "advice": "WAIT: Major Railroad safehouse. Courser assault mission triggers late in the Railroad storyline."
     },
     "malden_center": {
         "quest_name": "Memory Interrupted",
         "faction": "The Railroad",
-        "quest_fid": 0x0B2D4B,
+        "quest_fid": 0x0A8BAF,
         "default_type": "WAIT",
         "advice": "WAIT: Subway station where synth refugee rescue mission takes place with Glory. Wait for Railroad quest."
     },
@@ -613,7 +613,7 @@ DUNGEON_QUEST_DATA = {
     "shamrock_taphouse": {
         "quest_name": "Trouble Brewin'",
         "faction": "Side Quest",
-        "quest_fid": 0x033DA7,
+        "quest_fid": 0x17D18C,
         "default_type": "LOCAL_QUEST",
         "advice": "LOCAL QUEST ON ARRIVAL: Clear raiders and rescue 'Drinkin' Buddy', a brewing protectron that serves ice-cold beer! Safe now."
     },
@@ -627,14 +627,14 @@ DUNGEON_QUEST_DATA = {
     "jamaica_plain": {
         "quest_name": "Treasures of Jamaica Plain",
         "faction": "Side Quest",
-        "quest_fid": 0x04F2F9,
+        "quest_fid": 0x11132D,
         "default_type": "LOCAL_QUEST",
         "advice": "LOCAL QUEST ON ARRIVAL: Town hall basement contains the legendary pre-war laser gauntlet and 2076 World Series Baseball Bat!"
     },
     "graygarden_homestead": {
         "quest_name": "Troubled Waters / Pinned",
         "faction": "Settlement / The Institute",
-        "quest_fid": 0x0A274B,
+        "quest_fid": 0x055BE4,
         "default_type": "LOCAL_QUEST",
         "advice": "SETTLEMENT FARMHOUSE / SAFE: Pre-war farmhouse at Graygarden settlement. Safe to scavenge and sleep. (Note: Later in the Institute storyline 'Pinned', scientist TS Wallace barricades himself inside this house)."
     },
