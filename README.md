@@ -1,6 +1,6 @@
-# Pip-Boy 3000 Collectible Radar & Live Automap (Fallout 4)
+# Wasteland Scanner — Live Tactical Radar & Automap
 
-A live second-screen Pip-Boy companion dashboard for **Fallout 4** running on **PlayStation 5, PlayStation 4, Xbox, or PC**.  
+A live second-screen **Wasteland Scanner** companion dashboard compatible with **Fallout 4** on **PlayStation 5, PlayStation 4, Xbox, and PC**.
 Connect your console over Wi-Fi to draw your own **Commonwealth & multi-floor interior automaps** in real time, track collectibles inside buildings and across the wasteland, check quests and faction Points of No Return, and monitor settlements.
 
 > **Clean Playthrough Ready:** No pre-scanned maps (`local_maps_db/`) or save progress (`collected_state.json`) are included in this package — every dungeon blueprint and collectible checkmark starts fresh for your own playthrough.
@@ -17,14 +17,14 @@ Connect your console over Wi-Fi to draw your own **Commonwealth & multi-floor in
 
 ---
 
-### Step 2 — Run the Radar on your PC
+### Step 2 — Run Wasteland Scanner on your PC
 
 You can run either the standalone **Windows EXE** (easiest — no Python installation needed) or the **Python source scripts**:
 
 #### Option A: Portable `.exe` (Recommended)
-1. Extract the release `.zip` into any folder on your PC (e.g. `C:\Games\PipBoyRadar\`).  
+1. Extract the release `.zip` into any folder on your PC (e.g. `C:\Games\WastelandScanner\`).  
    *(Avoid `Program Files` so the app can freely write your `local_maps_db/` map tiles and `collected_state.json` beside the `.exe`.)*
-2. Double-click **`Fallout4_PipBoy_Radar.exe`**.
+2. Double-click **`Wasteland_Scanner.exe`**.
 3. If Windows Defender Firewall asks for network access, allow **Private networks** so the app can discover your PS5 (UDP `28000` / TCP `27000`) and serve the dashboard to phones/tablets on your Wi-Fi.
 4. Your default browser automatically opens **`http://localhost:8080`**.
 
@@ -34,17 +34,17 @@ You can run either the standalone **Windows EXE** (easiest — no Python install
    ```bash
    pip install -r requirements.txt
    ```
-3. Double-click **`Start_PipBoy_Radar.bat`** (or run `python pipboy_radar.py`).
+3. Double-click **`Start_Wasteland_Scanner.bat`** (or run `python pipboy_radar.py`).
 
 ---
 
-### Step 3 — Pair Your PC Radar with Your PS5
+### Step 3 — Pair Wasteland Scanner with Your PS5
 1. In the web dashboard at `http://localhost:8080`, scroll to the **🎮 Game Connection (PlayStation / Xbox / PC)** panel.
 2. Make sure Fallout 4 on PS5 is loaded in-game (not sitting on the main title screen).
 3. Click **`📡 Auto-Discover (UDP)`**:
-   - If your PS5 responds on UDP port `28000`, the radar fills in your PS5's local IP address and connects automatically on TCP port `27000`!
+   - If your PS5 responds on UDP port `28000`, Wasteland Scanner fills in your PS5's local IP address and connects automatically on TCP port `27000`!
    - **If Auto-Discover finds nothing:** Check your PS5 IP under **PS5 Settings → Network → Connection Status → View Connection Status → IP Address (IPv4)** (e.g. `192.168.1.42`), type it into **Target IP**, and click **`⚡ Connect`**.
-4. Within 1–2 seconds, the top status pill turns green (**`LIVE PIP-BOY PROTOCOL ONLINE`**), your **Character Name, Level, and Current Zone** update live, and your **Player Chevron (GPS + Compass Heading)** appears on the map!
+4. Within 1–2 seconds, the top status pill turns green (**`LIVE COMPANION STREAM ONLINE`**), your **Character Name, Level, and Current Zone** update live, and your **Player Chevron (GPS + Compass Heading)** appears on the map!
 
 ---
 
@@ -86,6 +86,8 @@ Open that URL in **Chrome / Safari** on any iPad, Android tablet, or phone conne
 Everything you discover is created fresh beside the `.exe` (or scripts):
 - **`local_maps_db/`** — Captured automap PNG tiles and floor composites per cell (`Commonwealth`, `MuseumOfFreedom01`, etc.).
 - **`collected_state.json`** — Your checked collectibles, manually completed quests, and saved Target IP / notification settings.
+- **`worldmap_extracted.png` *(PC Fallout 4 auto-cache)* ** — If Fallout 4 is installed locally on this Windows PC, Wasteland Scanner automatically extracts and caches your own copy of `WorldMap_d.DDS` from your local `Data/Fallout4 - Textures6.ba2` on first launch (never packaged or redistributed). PS5/console users without a PC install automatically use the bundled public-domain Boston GIS tactical map.
+- **`worldmap.png` *(optional override)* ** — Drop any custom `2048x2048` `worldmap.png` next to `Wasteland_Scanner.exe` to override both maps automatically.
 
 *(Want to start a brand-new playthrough cleanly? Click **Reset / Clear** per map in the UI, or back up/delete `local_maps_db/` and `collected_state.json`.)*
 
@@ -96,7 +98,7 @@ Everything you discover is created fresh beside the `.exe` (or scripts):
 | Symptom | Likely Cause & Fix |
 | :--- | :--- |
 | **Auto-Discover finds no console** | Ensure `Settings → Gameplay → Pip-Boy App Enabled` is **ON** and Fallout 4 was **restarted** afterwards. Load an active save (the PS5 server doesn't broadcast from the main menu). Disable VPNs on your PC and enter the PS5's IPv4 address manually. |
-| **Manual IP says `Probing <IP>:27000...`** | Verify PS5 and PC are on the same subnet (not Guest Wi-Fi with AP isolation). Temporarily test with Windows Defender Firewall allowing `Fallout4_PipBoy_Radar.exe` / Python on Private networks. |
+| **Manual IP says `Probing <IP>:27000...`** | Verify PS5 and PC are on the same subnet (not Guest Wi-Fi with AP isolation). Temporarily test with Windows Defender Firewall allowing `Wasteland_Scanner.exe` / Python on Private networks. |
 | **Cannot open `http://<LAN-IP>:8080` on phone/tablet** | Allow incoming TCP port `8080` on your PC's Private network firewall rule, and make sure both devices are on the same Wi-Fi SSID. |
 | **Automap tiles look sparse outdoors** | Walk a short distance — Fallout 4 refreshes local map frames as your character explores, and the radar automatically drops a fresh keyframe each new sector. |
 | **PS5 vs. PC Save File differences** | On PC, watching `.fos` saves also reads container locks/terminals and exact companion affinity numbers. On **PS5 / Xbox**, Bethesda's Wi-Fi protocol provides live **automaps, GPS + facing, active/completed quests, Pip-Boy inventory collectibles, and settlement stats** — and you can toggle locked safes/companions manually in the UI. |

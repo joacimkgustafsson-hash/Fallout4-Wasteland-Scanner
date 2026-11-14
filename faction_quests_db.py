@@ -661,3 +661,365 @@ PEACE_ENDING_GUIDE = {
         "8. Enjoy the Commonwealth with Minutemen, Brotherhood of Steel, and Railroad all alive and friendly!"
     ]
 }
+
+NUKA_WORLD_FACTION_QUESTS = {
+    "operators": {
+        "id": "operators",
+        "name": "The Operators",
+        "icon": "💼",
+        "color": "#7de2d1",
+        "summary": "Calculated, caps-obsessed mercenaries led by Mags & William Black and Lizzie Wyath at The Parlor. Reward stealth, sniper, and silenced-weapon builds.",
+        "max_safe_quest": "The Grand Tour (Assign 2+ Parks to Operators) -> Keep equal or ahead in Home Sweet Home to survive Power Play!",
+        "key_rewards": [
+            "Ace Operator Perk (+25% Silenced Damage & +10% Stealth)",
+            "Smooth Operator Chem (+3 CHA, +10% Prices, +25% Speech)",
+            "Persuasion Grenades & Operators Heavy Armor",
+            "Surviving Boss Reward: Unique Relentless Handmade Rifle"
+        ],
+        "quests": [
+            {
+                "id": "DLC04MQ01",
+                "esm": "DLCNukaWorld.esm",
+                "fid": 0x000801,
+                "name": "Taken For A Ride",
+                "giver": "Porter Gage",
+                "location": "Nuka-Station -> Cola-Cars Arena (Nuka-World)",
+                "x": None,
+                "y": None,
+                "prereqs": "Complete 'All Aboard' at the Nuka-World Transit Center.",
+                "tier": "safe",
+                "desc": "Survive the Raider Gauntlet and use the Thirst Zapper to short out Overboss Colter's Electrified Power Armor.",
+                "cutoff_warning": None
+            },
+            {
+                "id": "DLC04MQ02_Op",
+                "esm": "DLCNukaWorld.esm",
+                "fid": 0x000802,
+                "name": "An Ambitious Plan (Meet Mags & Lizzie)",
+                "giver": "Mags Black & Lizzie Wyath",
+                "location": "The Parlor (Nuka-Town USA)",
+                "x": None,
+                "y": None,
+                "prereqs": "Complete 'Taken For A Ride' and speak to Porter Gage at Fizztop Grille.",
+                "tier": "safe",
+                "desc": "Introduce yourself to Mags & William Black in The Parlor and talk to Lizzie Wyath to unlock Smooth Operator & Persuasion Grenade recipes.",
+                "cutoff_warning": "SIDE TIP: While in Nuka-Town Market, buy 'Splattercannon' (Aaron Corbett) and 'Throatslicer' (Katelyn Alden) BEFORE ever starting Open Season!"
+            },
+            {
+                "id": "DLC04MQ03_Op",
+                "esm": "DLCNukaWorld.esm",
+                "fid": 0x000803,
+                "name": "The Grand Tour (Operators Park Split)",
+                "giver": "Porter Gage",
+                "location": "Nuka-World (Galactic Zone / Dry Rock Gulch / Bottling Plant)",
+                "x": None,
+                "y": None,
+                "prereqs": "Complete 'An Ambitious Plan'.",
+                "tier": "safe",
+                "desc": "Clear all 5 Theme Park zones and hoist a gang flag at each. Assign Operators 2-3 parks (e.g., Galactic Zone + World of Refreshment) if you want the Ace Operator perk.",
+                "cutoff_warning": "SAFE WITH PRESTON: Clearing and assigning the 5 Nuka-World parks does NOT anger Preston Garvey or any Commonwealth faction."
+            },
+            {
+                "id": "DLC04MQ04_Op",
+                "esm": "DLCNukaWorld.esm",
+                "fid": 0x000804,
+                "name": "Home Sweet Home (Operators Outposts)",
+                "giver": "Shank",
+                "location": "Nuka-Town USA -> Commonwealth Settlements",
+                "x": None,
+                "y": None,
+                "prereqs": "Complete 'The Grand Tour'.",
+                "tier": "danger",
+                "desc": "Take over 3 Commonwealth Outposts + 1 Vassal with Shank. Give Operators at least enough Parks + Outposts to stay out of last place. Build up to 8 Outposts later for Wasteland Warlord Rank 3 (Tribute Chests).",
+                "cutoff_warning": "PRESTON GARVEY LOCKOUT: Planting your 1st Raider Outpost flag in the Commonwealth PERMANENTLY locks out Preston Garvey as a companion if you already rescued/joined the Minutemen (even if you do Open Season later)."
+            },
+            {
+                "id": "DLC04MQ05_Op",
+                "esm": "DLCNukaWorld.esm",
+                "fid": 0x000805,
+                "name": "Power Play (Operators Loyal -> Ace Operator)",
+                "giver": "Porter Gage & Mags Black",
+                "location": "Nuka-World Power Plant",
+                "x": None,
+                "y": None,
+                "prereqs": "Complete 'Home Sweet Home' with Operators tied for 1st or 2nd most territories (Parks + Outposts).",
+                "tier": "endgame",
+                "desc": "Side with the two highest-territory gangs at the Nuka-World Power Plant, defeat the betraying gang, and restore power to Nuka-World.",
+                "cutoff_warning": "PERMANENT LOCKOUT CHECK: Only 2 gangs survive! If Operators had the FEWEST territories (5 Parks + 3 Outposts = 8), Mags rebels here and 'Ace Operator' (+25% silenced damage) is LOST FOREVER."
+            }
+        ]
+    },
+    "pack": {
+        "id": "pack",
+        "name": "The Pack",
+        "icon": "🐺",
+        "color": "#ff9e64",
+        "summary": "Primal, colorful beast-tamers led by Mason in the Bradberton Amphitheater. Grants the single strongest all-round Nuka-World combat perk.",
+        "max_safe_quest": "Pick ONLY Aggressive dialogue on 1st chat with Mason (Problem Solver!) -> Assign 2+ Parks -> Keep out of last place!",
+        "key_rewards": [
+            "Pack Alpha Perk (+25% Damage Resistance & +25% Melee/Unarmed Damage)",
+            "Problem Solver (MISSABLE Free Furious Handmade Rifle!)",
+            "Predator Grenades (Summons Friendly Beasts)",
+            "Pack Heavy Armor & Animal Helmets"
+        ],
+        "quests": [
+            {
+                "id": "DLC04MQ01",
+                "esm": "DLCNukaWorld.esm",
+                "fid": 0x000801,
+                "name": "Taken For A Ride",
+                "giver": "Porter Gage",
+                "location": "Nuka-Station -> Cola-Cars Arena",
+                "x": None,
+                "y": None,
+                "prereqs": "Ride the Nuka-Express in 'All Aboard'.",
+                "tier": "safe",
+                "desc": "Clear the Gauntlet and defeat Overboss Colter.",
+                "cutoff_warning": None
+            },
+            {
+                "id": "DLC04MQ02_Pack",
+                "esm": "DLCNukaWorld.esm",
+                "fid": 0x000802,
+                "name": "An Ambitious Plan — Assert Dominance (Problem Solver!)",
+                "giver": "Mason",
+                "location": "Bradberton Amphitheater (Nuka-Town USA)",
+                "x": None,
+                "y": None,
+                "prereqs": "Speak to Porter Gage at Fizztop Grille, then visit Mason for the first time.",
+                "tier": "caution",
+                "desc": "Introduce yourself to Mason backstage at the Bradberton Amphitheater and unlock Predator Grenade schematics.",
+                "cutoff_warning": "ONE-TIME MISSABLE WEAPON: On your VERY FIRST conversation with Mason, pick ONLY the Aggressive / Right-side dialogue options on every line (plus the final Speech check) to win 'Problem Solver' (Unique Furious Handmade Rifle) FREE. Picking any non-aggressive option permanently misses it!"
+            },
+            {
+                "id": "DLC04MQ03_Pack",
+                "esm": "DLCNukaWorld.esm",
+                "fid": 0x000803,
+                "name": "The Grand Tour (Pack Park Split)",
+                "giver": "Porter Gage",
+                "location": "Safari Adventure / Kiddie Kingdom",
+                "x": None,
+                "y": None,
+                "prereqs": "Complete 'An Ambitious Plan'.",
+                "tier": "safe",
+                "desc": "Clear the 5 Theme Parks and assign The Pack 2-3 parks (e.g., Safari Adventure & Kiddie Kingdom) to build their territory lead early.",
+                "cutoff_warning": "SAFE WITH PRESTON: Assigning parks in Nuka-World does NOT count as Commonwealth raiding and will not upset Preston Garvey."
+            },
+            {
+                "id": "DLC04MQ04_Pack",
+                "esm": "DLCNukaWorld.esm",
+                "fid": 0x000804,
+                "name": "Home Sweet Home (Pack Outposts)",
+                "giver": "Shank",
+                "location": "Nuka-Town USA -> Commonwealth Settlements",
+                "x": None,
+                "y": None,
+                "prereqs": "Complete 'The Grand Tour'.",
+                "tier": "danger",
+                "desc": "Claim 3 Commonwealth Raider Outposts + 1 Vassal settlement. Pack Outposts can build Booze Stills and Pick-Me-Up chem stations (which keep generating chems even if you betray raiders later!).",
+                "cutoff_warning": "PRESTON GARVEY LOCKOUT: Taking even 1 Commonwealth Outpost permanently disables Preston Garvey as a companion if you already joined the Minutemen."
+            },
+            {
+                "id": "DLC04MQ05_Pack",
+                "esm": "DLCNukaWorld.esm",
+                "fid": 0x000805,
+                "name": "Power Play (Pack Loyal -> Pack Alpha)",
+                "giver": "Porter Gage & Mason",
+                "location": "Nuka-World Power Plant",
+                "x": None,
+                "y": None,
+                "prereqs": "Finish 'Home Sweet Home' with The Pack having more territories than the betrayed gang.",
+                "tier": "endgame",
+                "desc": "Clear the rebel gang at the Power Plant and switch Nuka-World's grid back on.",
+                "cutoff_warning": "PERMANENT LOCKOUT CHECK: If The Pack has the fewest total territories (or loses a last-place tiebreaker), Mason betrays you and 'Pack Alpha' (+25% DR & +25% melee damage) is LOST FOREVER."
+            }
+        ]
+    },
+    "disciples": {
+        "id": "disciples",
+        "name": "The Disciples",
+        "icon": "🩸",
+        "color": "#ff5c7c",
+        "summary": "Sadistic knife-wielding raiders led by Nisha, Savoy & Dixie atop Fizztop Mountain. Best sacrificed in Power Play unless playing pure VATS Melee.",
+        "max_safe_quest": "Buy 'Throatslicer' in Market + collect Dixie's/Savoy's items -> Recommended Gang to Betray (0 Territories) unless VATS Melee!",
+        "key_rewards": [
+            "Chosen Disciple Perk (Melee Kills Restore 25% AP)",
+            "Surviving Boss Reward: Instigating Disciples Cutlass",
+            "Frenzy Grenades & Disciples Spiked Armor",
+            "Throatslicer (Buy from Katelyn Alden before Open Season!)"
+        ],
+        "quests": [
+            {
+                "id": "DLC04MQ01",
+                "esm": "DLCNukaWorld.esm",
+                "fid": 0x000801,
+                "name": "Taken For A Ride",
+                "giver": "Porter Gage",
+                "location": "Nuka-Station -> Cola-Cars Arena",
+                "x": None,
+                "y": None,
+                "prereqs": "Arrive in Nuka-World via Nuka-Express.",
+                "tier": "safe",
+                "desc": "Defeat Overboss Colter and take over Fizztop Grille above Disciples territory.",
+                "cutoff_warning": None
+            },
+            {
+                "id": "DLC04MQ02_Disc",
+                "esm": "DLCNukaWorld.esm",
+                "fid": 0x000802,
+                "name": "An Ambitious Plan (Meet Nisha)",
+                "giver": "Nisha, Savoy & Dixie",
+                "location": "Fizztop Mountain (Nuka-Town USA)",
+                "x": None,
+                "y": None,
+                "prereqs": "Speak to Porter Gage at Fizztop Grille.",
+                "tier": "safe",
+                "desc": "Meet Nisha atop Fizztop Mountain and speak to Dixie/Savoy for Frenzy Grenade recipes.",
+                "cutoff_warning": "RECOMMENDED BETRAYAL PLANNING: Decide your build NOW! Rifles/Stealth/Heavy players -> plan to keep Operators + Pack (sacrifice Disciples). Pure VATS Blitz/Melee -> keep Pack + Disciples (sacrifice Operators)."
+            },
+            {
+                "id": "DLC04MQ03_Disc",
+                "esm": "DLCNukaWorld.esm",
+                "fid": 0x000803,
+                "name": "The Grand Tour (Territory Cutoff Decision)",
+                "giver": "Porter Gage",
+                "location": "Nuka-World Theme Parks",
+                "x": None,
+                "y": None,
+                "prereqs": "Complete 'An Ambitious Plan'.",
+                "tier": "caution",
+                "desc": "Assign all 5 Parks across the gangs. To guarantee NO tie for last place, give your two chosen gangs 2-3 parks each and give the gang you intend to sacrifice ZERO (0) parks!",
+                "cutoff_warning": "TIEBREAKER TRAP: Out of 8 territories before Power Play (5 Parks + 3 Outposts), a tie for fewest territories (e.g. 4-2-2) causes the game to RANDOMLY pick which tied gang betrays you! Give your sacrificed gang 0 territories."
+            },
+            {
+                "id": "DLC04MQ04_Disc",
+                "esm": "DLCNukaWorld.esm",
+                "fid": 0x000804,
+                "name": "Home Sweet Home (Disciples Outposts)",
+                "giver": "Shank",
+                "location": "Nuka-Town USA -> Commonwealth Settlements",
+                "x": None,
+                "y": None,
+                "prereqs": "Complete 'The Grand Tour'.",
+                "tier": "danger",
+                "desc": "Assign 3 Commonwealth Outposts via Shank. Skip giving any Outposts to The Disciples if sacrificing them for Ace Operator + Pack Alpha.",
+                "cutoff_warning": "PRESTON GARVEY LOCKOUT: Establishing ANY Raider Outpost in the Commonwealth permanently loses Preston Garvey as a companion if you already joined the Minutemen."
+            },
+            {
+                "id": "DLC04MQ05_Disc",
+                "esm": "DLCNukaWorld.esm",
+                "fid": 0x000805,
+                "name": "Power Play (Disciples Betrayal / Survival)",
+                "giver": "Nisha / Porter Gage",
+                "location": "Nuka-World Power Plant",
+                "x": None,
+                "y": None,
+                "prereqs": "Complete 'Home Sweet Home'.",
+                "tier": "endgame",
+                "desc": "Whichever gang ended with the fewest total territories (Disciples if left at 0) becomes hostile at the Power Plant. Defeat their boss on the roof and turn on the power.",
+                "cutoff_warning": "POINT OF NO RETURN: The betrayed gang is wiped out permanently and their Power Play perk is locked forever. Loot the defeated boss's body/inventory before leaving!"
+            }
+        ]
+    },
+    "traders": {
+        "id": "traders",
+        "name": "Traders, Gage & Open Season",
+        "icon": "⚖️",
+        "color": "#ffd166",
+        "summary": "The enslaved Nuka-Town Traders, Porter Gage's companion arc, and the Minutemen/Preston redemption path ('Open Season').",
+        "max_safe_quest": "Max Gage Affinity ('Lessons in Blood') + buy Market Uniques (+ optional Power Play + 8 Outposts) BEFORE firing Open Season!",
+        "key_rewards": [
+            "Lessons in Blood (Gage Perk: +5% Kill XP & +10 DR) — Grab BEFORE Open Season!",
+            "Aeternus (Infinite-Ammo Gatling Laser from Amoral Combat #6)",
+            "Preserves Preston Garvey (IF stopped before Home Sweet Home OR done pre-Concord!)",
+            "Frees Traders & Unlocks Nuka-World Red Rocket Workshop"
+        ],
+        "quests": [
+            {
+                "id": "DLC04MQ00",
+                "esm": "DLCNukaWorld.esm",
+                "fid": 0x000800,
+                "name": "All Aboard",
+                "giver": "Nuka-Cola Family Radio / Harvey",
+                "location": "Nuka-World Transit Center (Commonwealth West)",
+                "x": -111604.3,
+                "y": 20804.9,
+                "prereqs": "Recommended Level 30+ (or walk directly to Transit Center).",
+                "tier": "safe",
+                "desc": "Defeat the Gunners, speak to Harvey, power the terminal, and board the Nuka-Express monorail to Nuka-World.",
+                "cutoff_warning": None
+            },
+            {
+                "id": "DLC04COMGage",
+                "esm": "DLCNukaWorld.esm",
+                "fid": 0x027715,
+                "name": "Porter Gage Max Affinity ('Lessons in Blood')",
+                "giver": "Porter Gage",
+                "location": "Fizztop Grille / Traveling in Nuka-World",
+                "x": None,
+                "y": None,
+                "prereqs": "Complete 'An Ambitious Plan' to recruit Porter Gage as a companion.",
+                "tier": "caution",
+                "desc": "Take Gage along while clearing the 5 Theme Parks (he likes lockpicking, weapon modding, and tough choices) until hitting 1000 affinity for 'Lessons in Blood' (+5% XP per kill, +10 DR).",
+                "cutoff_warning": "HARD LOCKOUT ON OPEN SEASON: Starting 'Open Season' turns Porter Gage permanently hostile and unrecruitable! ALWAYS earn 'Lessons in Blood' before betraying the Raiders."
+            },
+            {
+                "id": "DLC04SettlementFF01",
+                "esm": "DLCNukaWorld.esm",
+                "fid": 0x039262,
+                "name": "Amoral Combat (Earn 'Aeternus')",
+                "giver": "Fritsch",
+                "location": "Nuka-Cade -> Cola-Cars Arena",
+                "x": None,
+                "y": None,
+                "prereqs": "Complete 'The Grand Tour'. Revisit Nuka-Town repeatedly until Fritsch alerts you of a new challenger.",
+                "tier": "caution",
+                "desc": "Win 6 Arena gauntlet duels in Cola-Cars Arena. Duel #6 pits you against the Rogue Brotherhood Knight, who drops 'Aeternus' (Never-Ending Gatling Laser).",
+                "cutoff_warning": "TIP: Completing the 6 duels while the gangs and Fritsch are peaceful guarantees smooth triggers without faction interference."
+            },
+            {
+                "id": "DLC04PrestonWipeOutRaiders",
+                "esm": "DLCNukaWorld.esm",
+                "fid": 0x0337CC,
+                "name": "Preston Garvey Ultimatum (Concord vs Outposts)",
+                "giver": "Preston Garvey",
+                "location": "Sanctuary Hills / The Castle / Commonwealth",
+                "x": None,
+                "y": None,
+                "prereqs": "Planting a Raider Outpost flag in the Commonwealth while already aligned with Preston Garvey.",
+                "tier": "danger",
+                "desc": "Decide how to handle Commonwealth raiding versus Preston's loyalty.",
+                "cutoff_warning": "TWO RULES FOR PRESTON: (1) If you ALREADY rescued Preston & joined the Minutemen, planting your 1st Raider flag in 'Home Sweet Home' PERMANENTLY locks out Preston as a companion forever — stop after 'The Grand Tour' if you want to keep him! (2) If you have NOT become General in Concord yet, finish Power Play + 8 Outposts FIRST, then complete 'Open Season' before rescuing/joining Preston: he forgives everything!"
+            },
+            {
+                "id": "DLC04RaiderKickout",
+                "esm": "DLCNukaWorld.esm",
+                "fid": 0x027704,
+                "name": "Open Season (Free the Nuka-World Traders)",
+                "giver": "Mackenzie Bridgeman (or Preston Garvey)",
+                "location": "Nuka-Town Market (Nuka-World)",
+                "x": None,
+                "y": None,
+                "prereqs": "Speak to Dr. Mackenzie Bridgeman in the Market (or Preston Garvey), OR shoot any named Raider Boss.",
+                "tier": "danger",
+                "desc": "Eliminate all three Raider gang leaders (Mags/William Black, Mason, Nisha) and Porter Gage, freeing the Nuka-Town traders and unlocking the Nuka-World Power Plant roof switch directly.",
+                "cutoff_warning": "POINT OF NO RETURN: Immediately fails any unfinished 'The Grand Tour', 'Home Sweet Home', or 'Power Play' quests and locks out un-earned Gang Perks & Gage's perk. OPTIMAL ORDER: Earn Gage Perk + 2 Gang Perks (via Power Play) + build Tribute Chests/Pick-Me-Up stations at 8 Outposts FIRST, buy Splattercannon & Throatslicer, THEN trigger Open Season — you keep all perks & chests and reclaim every settlement!"
+            }
+        ]
+    }
+}
+
+NUKA_WORLD_LOCKOUT_GUIDE = {
+    "title": "Nuka-World Golden Lockout Plan: Max Perks, Uniques & Reclaim Everything",
+    "rule": "Out of 8 Territories (5 Parks + 3 Outposts), the 1 Gang with the FEWEST always betrays you in 'Power Play'. Decide Preston Garvey's fate BEFORE 'Home Sweet Home'!",
+    "steps": [
+        "1. 'All Aboard' & 'Taken For A Ride': Ride the Nuka-Express, defeat Colter with the Thirst Zapper, and become Overboss (100% safe with all Commonwealth factions).",
+        "2. 'An Ambitious Plan' — MISSABLE 'Problem Solver': On your VERY FIRST chat with Mason (The Pack), choose ONLY Aggressive / Right-hand dialogue options (and pass the final Speech check) to receive 'The Problem Solver' (Furious Handmade Rifle) FREE! Also talk to Lizzie (Smooth Operator) and Dixie, and buy 'Splattercannon' + 'Throatslicer' in the Market.",
+        "3. 'The Grand Tour' (5 Parks) — SAFE WITH PRESTON: Clear all 5 parks! Two side-quest lockouts inside parks: collect Rachel's Holotape in Bradberton BEFORE fighting Oswald in Kiddie Kingdom (for 'Oswald's Top Hat' peacefully), and put ONLY 3 Fusion Cores (NOT 4!) in the UFO power box during 'Trip to the Stars'. Clearing the 5 parks does NOT upset Preston Garvey.",
+        "4. Pick Which 1 Gang to Betray (NEVER Tie!): For Rifle/Stealth/General builds, give Operators + Pack all 5 parks & 3 outposts (e.g. 4-4-0) and give Disciples 0 -> unlocks 'Ace Operator' + 'Pack Alpha'. Pure VATS Melee players should keep Pack + Disciples (4-4-0) and give Operators 0 instead.",
+        "5. Max Porter Gage BEFORE Betraying Raiders: Travel with Gage through the parks to hit 1000 affinity and claim 'Lessons in Blood' (+5% Kill XP, +10 DR). Gage becomes permanently hostile the second 'Open Season' starts!",
+        "6. THE PRESTON GARVEY DECISION ('Home Sweet Home' Cutoff): If you ALREADY rescued Preston & became Minutemen General and want to keep him as a companion, STOP after Step 5 and skip straight to Step 8 ('Open Season') — planting even 1 Commonwealth Raider flag locks out Preston as a companion forever! If you haven't rescued Preston from Concord yet (or don't mind losing him as a companion), proceed to 'Home Sweet Home'.",
+        "7. 'Home Sweet Home' + 'Power Play' + 8 Outposts: Claim 3 Commonwealth Outposts + 1 Vassal, defeat the betraying gang at the Power Plant, throw the roof switch for Nuka-World Power & 'Nuka-World Red Rocket', and claim BOTH surviving Gang Perks permanently. Expand to 8 Outposts to unlock Wasteland Warlord Rank 3 ('Tribute Chests' + 'Pick-Me-Up' chem stations — built chests & stations KEEP working forever!). Also run 6 'Amoral Combat' fights for 'Aeternus'.",
+        "8. Optional Full Redemption ('Open Season' LAST): Once you own Gage's perk, 2 Gang perks, 'Problem Solver', 'Aeternus', and Tribute Chests/Pick-Me-Up stations, talk to Mackenzie Bridgeman (or shoot a Raider Boss) for 'Open Season'. You wipe out the Raiders, free the Market traders, reclaim every Commonwealth settlement for the Minutemen, KEEP all unlocked perks & chests — and if you haven't joined Concord's Minutemen yet, Preston forgives you 100%!"
+    ]
+}

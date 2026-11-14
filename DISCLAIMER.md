@@ -1,6 +1,6 @@
 # Legal Disclaimer & Non-Affiliation Notice
 
-**Product:** Pip-Boy 3000 Collectible Radar & Live Automap (Companion Utility for *Fallout 4*)  
+**Product:** Wasteland Scanner — Tactical Radar & Live Automap (Third-Party Companion Utility Compatible with *Fallout 4*)  
 **Notice Version:** 1.0  
 
 ---

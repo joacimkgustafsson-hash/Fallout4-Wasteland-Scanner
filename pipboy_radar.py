@@ -1,11 +1,11 @@
 # -*- coding: utf-8 -*-
 """
-Pip-Boy 3000 Collectible Radar & Automap Server for Fallout 4
-=============================================================
+Wasteland Scanner — Tactical Collectible Radar & Live Automap Server
+=====================================================================
 Starts a local HTTP + REST dashboard (port 8080) accessible on this PC or any phone/tablet over Wi-Fi.
 Supports two live telemetry backends seamlessly:
-  1. Console / Network Mode (PS4 / PS5 / Xbox / PC): Connects over Wi-Fi/LAN via Bethesda's
-     Pip-Boy Companion Protocol (UDP 28000 / TCP 27000) to stream live local automap frames,
+  1. Console / Network Mode (PS4 / PS5 / Xbox / PC): Connects over Wi-Fi/LAN via the Fallout 4
+     Companion Protocol (UDP 28000 / TCP 27000) to stream live local automap frames,
      live GPS coordinates & compass heading, active/completed quests, inventory collectibles,
      and workshop settlement stats — no local save files required.
   2. PC Local Save Mode: Watches ``Documents\\My Games\\Fallout4\\Saves`` for new ``.fos`` files
@@ -32,7 +32,12 @@ import sys
 import webbrowser
 
 from collectibles_db import COLLECTIBLES_LOCATIONS, ITEM_FORMIDS, match_location
-from faction_quests_db import FACTION_QUESTS, PEACE_ENDING_GUIDE
+from faction_quests_db import (
+    FACTION_QUESTS,
+    PEACE_ENDING_GUIDE,
+    NUKA_WORLD_FACTION_QUESTS,
+    NUKA_WORLD_LOCKOUT_GUIDE,
+)
 from quests_db import ALL_QUESTS, QUEST_CATEGORIES
 from dungeon_advisor_db import evaluate_dungeon_decision
 from dungeon_floorplans_db import DUNGEON_FLOORPLANS
@@ -45,6 +50,7 @@ from overdue_books_db import (
 )
 from pipboy_companion import companion_client
 from interior_markers_db import INTERIOR_MARKERS_BY_CELL
+from ba2_map_extractor import extract_local_worldmap_png
 
 INTERIOR_CELL_LOOKUP = {k.lower(): k for k in INTERIOR_MARKERS_BY_CELL}
 
@@ -63,6 +69,36 @@ PA_SETTLEMENTS_FILE = BUNDLE_DIR / "power_armors_and_settlements.json"
 POI_LORE_FILE = BUNDLE_DIR / "all_poi_lore.json"
 UNMARKED_SECRETS_FILE = BUNDLE_DIR / "unmarked_secrets.json"
 WORLDMAP_PNG = BUNDLE_DIR / "worldmap.png"
+_BA2_MAP_CHECKED = False
+
+
+def resolve_worldmap_path() -> Path:
+    """
+    Resolve the Commonwealth world map background cleanly:
+      1. User-supplied `worldmap.png` alongside the executable (manual override).
+      2. Auto-extracted `worldmap_extracted.png` decoded read-only from the player's
+         own locally installed PC copy of Fallout 4 (`Data/Fallout4 - Textures*.ba2`).
+      3. Bundled public-domain U.S. Census TIGER/GIS phosphor map (for PS5/console users).
+    """
+    global _BA2_MAP_CHECKED
+    custom_map = DATA_DIR / "worldmap.png"
+    # When running directly from source (`DATA_DIR == BUNDLE_DIR`), avoid treating the
+    # bundled public-domain worldmap.png as a manual user override.
+    if custom_map.exists() and custom_map != WORLDMAP_PNG:
+        return custom_map
+
+    extracted_map = DATA_DIR / "worldmap_extracted.png"
+    if os.environ.get("WASTELAND_NO_BA2") != "1":
+        if extracted_map.exists() and extracted_map.stat().st_size > 100_000:
+            return extracted_map
+        if not _BA2_MAP_CHECKED:
+            _BA2_MAP_CHECKED = True
+            try:
+                if extract_local_worldmap_png(extracted_map):
+                    return extracted_map
+            except Exception:
+                pass
+    return WORLDMAP_PNG
 SAVES_DIR = Path(os.path.expanduser("~")) / "Documents" / "My Games" / "Fallout4" / "Saves"
 SERVER_START_TIME = time.time()
 PORT = 8080
@@ -1409,10 +1445,12 @@ class RadarState:
                 esm_q = qd.get("esm", "Fallout4.esm")
                 for fv in [qd["fid"], *qd.get("alt_fids", [])]:
                     known_quest_fids.setdefault(fv & 0x00FFFFFF, []).append((esm_q, qd["name"].strip().lower()))
-            for fac in FACTION_QUESTS.values():
-                for qd in fac.get("quests", []):
-                    for fv in [qd["fid"], *qd.get("alt_fids", [])]:
-                        known_quest_fids.setdefault(fv & 0x00FFFFFF, []).append(("Fallout4.esm", qd["name"].strip().lower()))
+            for fac_dict in (FACTION_QUESTS, NUKA_WORLD_FACTION_QUESTS):
+                for fac in fac_dict.values():
+                    for qd in fac.get("quests", []):
+                        esm_q = qd.get("esm", "Fallout4.esm")
+                        for fv in [qd["fid"], *qd.get("alt_fids", [])]:
+                            known_quest_fids.setdefault(fv & 0x00FFFFFF, []).append((esm_q, qd["name"].strip().lower()))
 
             for cq in ch3_quests:
                 fid = int(cq.get("fid") or 0)
@@ -1916,7 +1954,7 @@ class RadarState:
                 f"https://ntfy.sh/{topic}",
                 data=body.encode("utf-8"),
                 headers={
-                    "Title": f"Pip-Boy Radar: {alert_payload['location_name']}",
+                    "Title": f"Wasteland Scanner: {alert_payload['location_name']}",
                     "Priority": "high",
                     "Tags": "radioactive,video_game",
                 },
@@ -2270,45 +2308,50 @@ class RadarState:
                         best = st_cand
                 return best
 
-            factions_out = {}
-            for fac_key, fac in FACTION_QUESTS.items():
-                q_list = fac["quests"]
-                processed_quests = []
-                active_q_name = None
-                for q in q_list:
-                    fids_to_check = [q["fid"], *q.get("alt_fids", [])]
-                    st = _resolve_quest_status("Fallout4.esm", fids_to_check, q["id"])
-                    if st == "active":
-                        active_q_name = q["name"]
-                    q_dist = None
-                    q_dir = None
-                    if q.get("x") is not None and q.get("y") is not None and px is not None and py is not None:
-                        q_dx = q["x"] - px
-                        q_dy = q["y"] - py
-                        q_dist = int(round(math.hypot(q_dx, q_dy) / 70.0))
-                        q_dir = compass_direction(q_dx, q_dy)
-                    processed_quests.append({
-                        **q,
-                        "status": st,
-                        "toggle_id": f"quest_{q['id']}",
-                        "manual_completed": f"quest_{q['id']}" in collected_tape_set,
-                        "dist_m": q_dist,
-                        "direction": q_dir,
-                    })
-                factions_out[fac_key] = {
-                    "id": fac["id"],
-                    "name": fac["name"],
-                    "icon": fac["icon"],
-                    "color": fac["color"],
-                    "summary": fac["summary"],
-                    "max_safe_quest": fac["max_safe_quest"],
-                    "key_rewards": fac["key_rewards"],
-                    "quests": processed_quests,
-                    "active_quest": active_q_name,
-                    "completed_count": sum(1 for q in processed_quests if q["status"] == "completed"),
-                    "active_count": sum(1 for q in processed_quests if q["status"] == "active"),
-                    "total_count": len(processed_quests)
-                }
+            def _build_factions_payload(factions_def: dict) -> dict:
+                out_map = {}
+                for fac_key, fac in factions_def.items():
+                    q_list = fac["quests"]
+                    processed_quests = []
+                    active_q_name = None
+                    for q in q_list:
+                        fids_to_check = [q["fid"], *q.get("alt_fids", [])]
+                        st = _resolve_quest_status(q.get("esm", "Fallout4.esm"), fids_to_check, q["id"])
+                        if st == "active":
+                            active_q_name = q["name"]
+                        q_dist = None
+                        q_dir = None
+                        if q.get("x") is not None and q.get("y") is not None and px is not None and py is not None:
+                            q_dx = q["x"] - px
+                            q_dy = q["y"] - py
+                            q_dist = int(round(math.hypot(q_dx, q_dy) / 70.0))
+                            q_dir = compass_direction(q_dx, q_dy)
+                        processed_quests.append({
+                            **q,
+                            "status": st,
+                            "toggle_id": f"quest_{q['id']}",
+                            "manual_completed": f"quest_{q['id']}" in collected_tape_set,
+                            "dist_m": q_dist,
+                            "direction": q_dir,
+                        })
+                    out_map[fac_key] = {
+                        "id": fac["id"],
+                        "name": fac["name"],
+                        "icon": fac["icon"],
+                        "color": fac["color"],
+                        "summary": fac["summary"],
+                        "max_safe_quest": fac["max_safe_quest"],
+                        "key_rewards": fac["key_rewards"],
+                        "quests": processed_quests,
+                        "active_quest": active_q_name,
+                        "completed_count": sum(1 for q in processed_quests if q["status"] == "completed"),
+                        "active_count": sum(1 for q in processed_quests if q["status"] == "active"),
+                        "total_count": len(processed_quests)
+                    }
+                return out_map
+
+            factions_out = _build_factions_payload(FACTION_QUESTS)
+            nuka_factions_out = _build_factions_payload(NUKA_WORLD_FACTION_QUESTS)
 
             settlements_out.sort(
                 key=lambda x: (
@@ -2578,6 +2621,8 @@ class RadarState:
                 "unmarked_secrets": unmarked_secrets_out,
                 "factions": factions_out,
                 "peace_guide": PEACE_ENDING_GUIDE,
+                "nuka_factions": nuka_factions_out,
+                "nuka_lockout_guide": NUKA_WORLD_LOCKOUT_GUIDE,
                 "eddie_winter": eddie_winter_out,
                 "companions": companions_out,
                 "overdue_books": overdue_books_out,
@@ -2597,7 +2642,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#071607">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>Pip-Boy 3000 Collectible Radar</title>
+<title>Wasteland Scanner — Tactical Radar &amp; Live Automap</title>
 <style>
   :root {
     --pip-green: #22ff55;
@@ -3202,7 +3247,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
   <div class="brand">
     <span style="font-size:1.5rem;">☢️</span>
     <div>
-      <h1>Pip-Boy 3000 Live Radar & Field Guide</h1>
+      <h1>Wasteland Scanner &bull; Live Tactical Radar &amp; Field Guide</h1>
       <div id="charStatus" style="font-size:0.8rem; color:#9effb5;">Connecting to Commonwealth...</div>
     </div>
   </div>
@@ -3229,7 +3274,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
           <input type="range" id="voiceVolSlider" min="0.05" max="1.0" step="0.05" value="0.30" style="width:70px; accent-color:var(--pip-green); cursor:pointer;" oninput="updateVoiceVolume(this.value)">
           <span id="voiceVolDisplay" style="color:#ffffff; font-weight:bold; min-width:30px;">30%</span>
         </label>
-        <label style="display:flex; align-items:center; gap:5px; cursor:pointer;" title="Play only the subtle Pip-Boy electronic chime when entering locations, without speech">
+        <label style="display:flex; align-items:center; gap:5px; cursor:pointer;" title="Play only the subtle electronic alert chime when entering locations, without speech">
           <input type="checkbox" id="chkChimeOnly" onchange="toggleChimeOnly(this.checked)">
           <span>Beep/Chime Only (No Speech)</span>
         </label>
@@ -3247,6 +3292,9 @@ HTML_PAGE = r"""<!DOCTYPE html>
     </button>
     <button id="btnFactionToggle" class="amber" style="font-weight:bold; border-color:#e5b8ff; color:#f0d4ff;" onclick="toggleFactionGuide()">
       ⚔️ Faction Quests & Cutoffs
+    </button>
+    <button id="btnNukaFactionJump" class="amber" style="font-weight:bold; border-color:#ff9e64; color:#ffe0cc;" onclick="openFactionTheater('nukaworld')">
+      🎡 Nuka-World Cutoffs
     </button>
     <button onclick="jumpToTab('tabQuests', 'quests_tracker')" style="border-color:#5ce1e6; color:#d0f8ff; background:rgba(92,225,230,0.16); font-weight:bold;">
       📜 Quest Tracker
@@ -3290,7 +3338,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
   <!-- Faction Questlines & Cutoff Radar Panel -->
   <div class="panel" id="factionGuidePanel">
     <div class="panel-title">
-      <span>⚔️ FACTION QUESTLINES & POINT OF NO RETURN RADAR</span>
+      <span id="factionPanelTitle">⚔️ FACTION QUESTLINES & POINT OF NO RETURN RADAR</span>
       <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
         <span style="font-size:0.8rem; color:#9effb5;">Live Save Sync</span>
         <button style="padding:4px 9px; font-size:0.75rem; border-color:#5ce1e6; color:#d0f8ff;" onclick="jumpToTab('tabQuests', 'quests_tracker')">📜 Full Quest Tracker</button>
@@ -3298,28 +3346,27 @@ HTML_PAGE = r"""<!DOCTYPE html>
       </div>
     </div>
 
-    <!-- Golden Rule Peace Strategy Banner -->
+    <!-- Theater Switcher (Commonwealth vs Nuka-World DLC) -->
+    <div class="filter-tabs" style="margin-bottom:10px;">
+      <button id="btnTheaterCommonwealth" class="armed" onclick="setFactionTheater('commonwealth')">🏛️ Commonwealth (4 Main Factions)</button>
+      <button id="btnTheaterNukaWorld" onclick="setFactionTheater('nukaworld')" style="border-color:#ff9e64; color:#ffe0cc;">🎡 Nuka-World DLC (3 Raider Gangs + Open Season)</button>
+    </div>
+
+    <!-- Golden Rule Strategy Banner (Dynamic per Theater) -->
     <div style="background:rgba(255,184,43,0.12); border:1.5px solid var(--pip-amber); border-radius:6px; padding:12px; margin-bottom:12px;">
-      <div style="display:flex; justify-content:space-between; align-items:center; cursor:pointer;" onclick="togglePeaceSteps()">
-        <span style="font-weight:bold; color:var(--pip-amber); font-size:0.95rem;">🕊️ The 3-Faction Peace Strategy: Keep Minutemen, Brotherhood & Railroad ALL alive!</span>
-        <span id="peaceToggleIcon" style="color:var(--pip-amber); font-size:0.82rem;">[Click to View 8 Golden Steps]</span>
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; cursor:pointer;" onclick="togglePeaceSteps()">
+        <div>
+          <div id="peaceGuideTitle" style="font-weight:bold; color:var(--pip-amber); font-size:0.95rem;">🕊️ The 3-Faction Peace Strategy: Keep Minutemen, Brotherhood & Railroad ALL alive!</div>
+          <div id="peaceGuideRule" style="font-size:0.78rem; color:#ffd899; margin-top:2px;"></div>
+        </div>
+        <span id="peaceToggleIcon" style="color:var(--pip-amber); font-size:0.82rem; white-space:nowrap;">[Click to View 8 Golden Steps]</span>
       </div>
       <div id="peaceStepsContainer" style="display:none; margin-top:10px; font-size:0.84rem; line-height:1.55; color:#ffe8b3; border-top:1px dashed rgba(255,184,43,0.4); padding-top:8px;">
-        <ol style="margin:0; padding-left:20px;">
-          <li style="margin-bottom:4px;"><b>Brotherhood of Steel:</b> Progress until you complete <i>'Blind Betrayal'</i>. Turn it in to Maxson to get Paladin rank and T-60 Paladin armor. <b>DO NOT SPEAK TO KELLS FOR 'TACTICAL THINKING'!</b> (Speaking to Kells immediately makes the Railroad hostile).</li>
-          <li style="margin-bottom:4px;"><b>The Railroad:</b> Complete <i>'Tradecraft'</i> with Deacon. Complete PAM's DIA Cache missions to unlock <b>Ballistic Weave</b> from Tinker Tom. Progress <i>'Underground Undercover'</i> until it says 'Continue working with Father'.</li>
-          <li style="margin-bottom:4px;"><b>The Institute:</b> Complete <i>'Mankind - Redefined'</i> and <i>'The Battle of Bunker Hill'</i>. Walk through the battle peacefully, free the synths, and tell Father on the CIT roof you were ambushed.</li>
-          <li style="margin-bottom:4px;"><b>STOP BEFORE MASS FUSION:</b> Do NOT board the BoS Vertibird or enter the Institute relay to Mass Fusion!</li>
-          <li style="margin-bottom:4px;"><b>Get Banished from the Institute:</b> Tell Father you disagree with his vision, or eliminate a non-essential scientist inside the Institute.</li>
-          <li style="margin-bottom:4px;"><b>Fallback to Minutemen:</b> Speak with Preston Garvey. Defend the Castle in <i>'Defend the Castle'</i> against Institute synths.</li>
-          <li style="margin-bottom:4px;"><b>Issue the Evacuation Alarm:</b> In <i>'The Nuclear Option (Minutemen)'</i>, trigger the evacuation protocol before detonating the reactor. This keeps Desdemona and the Railroad friendly!</li>
-          <li><b>Ultimate Peace Result:</b> The Institute is eliminated. The Minutemen, Brotherhood of Steel, and Railroad all celebrate your triumph and coexist peacefully across the Commonwealth!</li>
-        </ol>
       </div>
     </div>
 
-    <!-- Faction Filter Tabs -->
-    <div class="filter-tabs" style="margin-bottom:12px;">
+    <!-- Faction Filter Tabs (Dynamic per Theater) -->
+    <div id="factionFilterTabs" class="filter-tabs" style="margin-bottom:12px;">
       <button id="btnFacAll" class="armed" onclick="setFactionView('all')">🌐 All 4 Factions</button>
       <button id="btnFacBos" onclick="setFactionView('brotherhood')">🛡️ Brotherhood of Steel</button>
       <button id="btnFacRr" onclick="setFactionView('railroad')">🚂 The Railroad</button>
@@ -3333,10 +3380,10 @@ HTML_PAGE = r"""<!DOCTYPE html>
     </div>
   </div>
 
-  <!-- Interactive Pip-Boy Commonwealth & Local Map -->
+  <!-- Interactive Wasteland Sector & Local Automap -->
   <div class="panel">
     <div class="panel-title">
-      <span id="mapMainTitle">🗺️ COMMONWEALTH PIP-BOY MAP &amp; LIVE RADAR</span>
+      <span id="mapMainTitle">🗺️ WASTELAND SECTOR MAP &amp; LIVE RADAR</span>
       <div id="worldMapControls" style="display:flex; gap:6px; flex-wrap:wrap;">
         <button style="padding:5px 10px; font-size:0.78rem;" onclick="centerOnPlayer(3.2)">🎯 Center on You</button>
         <button style="padding:5px 10px; font-size:0.78rem;" onclick="zoomMap(1.35)">➕ Zoom In</button>
@@ -3360,7 +3407,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
       </div>
       <div class="companion-badge" id="companionBadge">
         <span class="companion-dot" id="companionDot"></span>
-        <span id="companionText">Pip-Boy Protocol: Listening for Fallout 4 (port 27000)...</span>
+        <span id="companionText">Companion Protocol: Listening for Fallout 4 (port 27000)...</span>
       </div>
     </div>
 
@@ -3553,9 +3600,9 @@ HTML_PAGE = r"""<!DOCTYPE html>
       <label style="display:flex; align-items:center; gap:6px; cursor:pointer;">
         <input type="checkbox" id="chkNtfy" onchange="saveSettings()"> Push notifications via ntfy.sh:
       </label>
-      <input type="text" id="txtNtfyTopic" class="ntfy-input" placeholder="e.g. my-fo4-pipboy-alerts" onchange="saveSettings()">
+      <input type="text" id="txtNtfyTopic" class="ntfy-input" placeholder="e.g. my-wasteland-scanner-alerts" onchange="saveSettings()">
       <label style="display:flex; align-items:center; gap:6px; cursor:pointer; margin-left:8px;">
-        <input type="checkbox" id="chkPcBeep" onchange="saveSettings()"> Pip-Boy beep on PC speakers
+        <input type="checkbox" id="chkPcBeep" onchange="saveSettings()"> Alert tone on PC speakers
       </label>
     </div>
   </div>
@@ -3632,7 +3679,7 @@ let selectedMapLocId = null;
 
 // Map Canvas state
 const mapImg = new Image();
-mapImg.src = '/worldmap.png';
+mapImg.src = '/worldmap.png?v=' + Date.now();
 let mapLoaded = false;
 mapImg.onload = () => { mapLoaded = true; drawPipboyMap(); };
 
@@ -3799,13 +3846,13 @@ function loadCommonwealthOutdoorTiles() {
 loadCommonwealthOutdoorTiles();
 fetch('/api/markers').then(r => r.json()).then(d => { allMarkersData = d.markers || []; drawPipboyMap(); }).catch(() => {});
 
-// Calibrated Commonwealth World Map projection for worldmap.png (2048x2048 px)
-// Grounded against live game engine landmarks: Sanctuary, Concord, Natick Banks, Boston Common, Bunker Hill, Castle
-const WORLD_MIN_X = -142628.0;
-const WORLD_MAX_Y = 110125.0;
-const WORLD_SPAN_X = 253618.0;
-const WORLD_SPAN_Y = 247993.0;
-const WORLD_SPAN = 253618.0;
+// Calibrated Commonwealth World Map projection for worldmap.png / worldmap_extracted.png (2048x2048 px)
+// Grounded against WorldMap_d.DDS landmarks & Fallout4.esm coords: Sanctuary, Red Rocket, Beantown Brewery, C.I.T. Ruins, Charles View, Castle, Spectacle Island
+const WORLD_MIN_X = -148273.3;
+const WORLD_MAX_Y = 111380.3;
+const WORLD_SPAN_X = 280301.0;
+const WORLD_SPAN_Y = 269121.4;
+const WORLD_SPAN = 280301.0;
 
 let currentMapMode = 'world'; // 'world' or 'local'
 let autoDoorSwitch = true;
@@ -3838,7 +3885,7 @@ function setMapMode(mode) {
   const lc = document.getElementById('localMapControls');
   if (lc) lc.style.display = !isWorld ? 'flex' : 'none';
   const title = document.getElementById('mapMainTitle');
-  if (title) title.innerText = isWorld ? '🗺️ COMMONWEALTH PIP-BOY MAP & LIVE RADAR' : '🏢 LOCAL MAP & ARCHITECTURAL BLUEPRINT';
+  if (title) title.innerText = isWorld ? '🗺️ WASTELAND SECTOR MAP & LIVE RADAR' : '🏢 LOCAL MAP & ARCHITECTURAL BLUEPRINT';
 
   if (isWorld) {
     userManuallySelectedLocal = false;
@@ -5248,7 +5295,7 @@ function renderLocalInteriorMap() {
   if (!hasLiveMap) {
     liveMapHtml = `
       <div style="margin-bottom:14px; padding:9px 12px; background:rgba(255,184,43,0.08); border:1px solid rgba(255,184,43,0.35); border-radius:5px; font-size:0.8rem; color:#ffb82b; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
-        <span>📡 <b>Pip-Boy Protocol Stream:</b> Set <i>Gameplay &gt; Pip-Boy App Enabled: ON</i> in Fallout 4 settings to enable real-time engine local map streaming!</span>
+        <span>📡 <b>Companion Stream:</b> Set <i>Gameplay &gt; Pip-Boy App Enabled: ON</i> in your game settings to enable real-time local map streaming!</span>
         <button style="padding:3px 9px; font-size:0.74rem; cursor:pointer;" onclick="requestLiveLocalMap()">Probe Connection</button>
       </div>
     `;
@@ -8535,7 +8582,7 @@ function renderQuestsTrackerSection() {
 
   const statusPillsHtml = [
     { id: 'ALL', label: `🌐 All Statuses (${totalCount})`, color: '#5ce1e6' },
-    { id: 'ACTIVE', label: `⚡ Active in Pip-Boy (${activeCount})`, color: '#ffb82b' },
+    { id: 'ACTIVE', label: `⚡ Active Quest (${activeCount})`, color: '#ffb82b' },
     { id: 'AVAILABLE', label: `⏳ Not Started (${notStartedCount})`, color: '#b8f2ff' },
     { id: 'COMPLETED', label: `✅ Completed / Cut Off (${completedCount + failedCount})`, color: '#22ff55' }
   ].map(st => {
@@ -8579,7 +8626,7 @@ function renderQuestsTrackerSection() {
 
       <div style="background:#051114; border:1px solid rgba(92,225,230,0.45); border-radius:4px; height:12px; margin:10px 0; overflow:hidden; display:flex;">
         <div style="background:linear-gradient(90deg, #19b850, #22ff55); height:100%; width:${pct}%; transition:width 0.3s;" title="Completed: ${completedCount}"></div>
-        <div style="background:#ffb82b; height:100%; width:${actPct}%; transition:width 0.3s;" title="Active in Pip-Boy: ${activeCount}"></div>
+        <div style="background:#ffb82b; height:100%; width:${actPct}%; transition:width 0.3s;" title="Active Quests: ${activeCount}"></div>
       </div>
 
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-top:8px;">
@@ -8639,7 +8686,7 @@ function renderQuestsTrackerSection() {
         let bgCol = 'rgba(8, 20, 26, 0.82)';
 
         if (isAct) {
-          statusBadge = '<span class="badge" style="background:rgba(255,184,43,0.28); border:1px solid #ffb82b; color:#ffe8b3; font-size:0.75rem; font-weight:bold; animation:pulseBorder 1.8s infinite;">⚡ ACTIVE IN PIP-BOY</span>';
+          statusBadge = '<span class="badge" style="background:rgba(255,184,43,0.28); border:1px solid #ffb82b; color:#ffe8b3; font-size:0.75rem; font-weight:bold; animation:pulseBorder 1.8s infinite;">⚡ ACTIVE QUEST</span>';
           borderCol = '#ffb82b';
           bgCol = 'rgba(34, 24, 8, 0.86)';
         } else if (isDone) {
@@ -8977,8 +9024,58 @@ function renderLocationsList() {
 }
 
 
+let currentFactionTheater = 'commonwealth';
 let currentFactionView = 'all';
 let showPeaceSteps = false;
+
+const FACTION_THEATER_META = {
+  commonwealth: {
+    title: '⚔️ FACTION QUESTLINES & POINT OF NO RETURN RADAR',
+    icon: '🕊️',
+    keys: ['brotherhood', 'railroad', 'institute', 'minutemen'],
+    tabs: [
+      ['all', '🌐 All 4 Factions'],
+      ['brotherhood', '🛡️ Brotherhood of Steel'],
+      ['railroad', '🚂 The Railroad'],
+      ['institute', '🔬 The Institute'],
+      ['minutemen', '🏛️ The Minutemen']
+    ]
+  },
+  nukaworld: {
+    title: '🎡 NUKA-WORLD FACTIONS & POINT OF NO RETURN RADAR',
+    icon: '🎢',
+    keys: ['operators', 'pack', 'disciples', 'traders'],
+    tabs: [
+      ['all', '🌐 All 4 Nuka-World Factions'],
+      ['operators', '💼 The Operators'],
+      ['pack', '🐺 The Pack'],
+      ['disciples', '🩸 The Disciples'],
+      ['traders', '⚖️ Traders & Open Season']
+    ]
+  }
+};
+
+function openFactionTheater(theater) {
+  const p = document.getElementById('factionGuidePanel');
+  if (p) {
+    p.style.display = 'block';
+    const btn = document.getElementById('btnFactionToggle');
+    if (btn) btn.className = 'armed';
+    p.scrollIntoView({behavior: 'smooth', block: 'start'});
+  }
+  setFactionTheater(theater);
+}
+
+function setFactionTheater(theater) {
+  if (!FACTION_THEATER_META[theater]) return;
+  currentFactionTheater = theater;
+  currentFactionView = 'all';
+  const btnCw = document.getElementById('btnTheaterCommonwealth');
+  const btnNw = document.getElementById('btnTheaterNukaWorld');
+  if (btnCw) btnCw.className = (theater === 'commonwealth') ? 'armed' : '';
+  if (btnNw) btnNw.className = (theater === 'nukaworld') ? 'armed' : '';
+  renderFactionGuide();
+}
 
 function toggleFactionGuide() {
   const p = document.getElementById('factionGuidePanel');
@@ -9002,33 +9099,45 @@ function togglePeaceSteps() {
 
 function setFactionView(fKey) {
   currentFactionView = fKey;
-  ['btnFacAll', 'btnFacBos', 'btnFacRr', 'btnFacInst', 'btnFacMin'].forEach(id => {
-    const el = document.getElementById(id);
-    if (el) el.className = '';
-  });
-  const activeMap = {
-    'all': 'btnFacAll',
-    'brotherhood': 'btnFacBos',
-    'railroad': 'btnFacRr',
-    'institute': 'btnFacInst',
-    'minutemen': 'btnFacMin'
-  };
-  const activeBtn = document.getElementById(activeMap[fKey]);
-  if (activeBtn) activeBtn.className = 'armed';
   renderFactionGuide();
 }
 
 function renderFactionGuide() {
-  if (!appData || !appData.factions) return;
+  if (!appData) return;
+  const isNuka = (currentFactionTheater === 'nukaworld');
+  const meta = FACTION_THEATER_META[currentFactionTheater] || FACTION_THEATER_META.commonwealth;
+  const facMap = isNuka ? appData.nuka_factions : appData.factions;
+  const guide = isNuka ? appData.nuka_lockout_guide : appData.peace_guide;
+  if (!facMap) return;
+
+  const panelTitleEl = document.getElementById('factionPanelTitle');
+  if (panelTitleEl) panelTitleEl.innerText = meta.title;
+
+  const guideTitleEl = document.getElementById('peaceGuideTitle');
+  const guideRuleEl = document.getElementById('peaceGuideRule');
+  const stepsEl = document.getElementById('peaceStepsContainer');
+  if (guide) {
+    if (guideTitleEl) guideTitleEl.innerText = `${meta.icon} ${guide.title}`;
+    if (guideRuleEl) guideRuleEl.innerText = guide.rule || '';
+    if (stepsEl && Array.isArray(guide.steps)) {
+      stepsEl.innerHTML = `<ol style="margin:0; padding-left:20px;">${guide.steps.map(s => `<li style="margin-bottom:4px;">${s.replace(/^\d+\.\s*/, '')}</li>`).join('')}</ol>`;
+    }
+  }
+
+  const tabsEl = document.getElementById('factionFilterTabs');
+  if (tabsEl) {
+    tabsEl.innerHTML = meta.tabs.map(([key, label]) =>
+      `<button class="${currentFactionView === key ? 'armed' : ''}" onclick="setFactionView('${key}')">${label}</button>`
+    ).join('');
+  }
+
   const container = document.getElementById('factionColumnsContainer');
   if (!container) return;
 
-  const facKeys = (currentFactionView === 'all')
-    ? ['brotherhood', 'railroad', 'institute', 'minutemen']
-    : [currentFactionView];
+  const facKeys = (currentFactionView === 'all') ? meta.keys : [currentFactionView];
 
   container.innerHTML = facKeys.map(k => {
-    const fac = appData.factions[k];
+    const fac = facMap[k];
     if (!fac) return '';
 
     const questItemsHtml = fac.quests.map(q => {
@@ -9308,10 +9417,10 @@ async function fetchStatus() {
       if (dot && txt) {
         if (comp.connected) {
           dot.className = 'companion-dot online';
-          txt.innerHTML = `<b style="color:#22ff55;">LIVE PIP-BOY PROTOCOL ONLINE</b> • ${comp.host}:${comp.port} (${comp.has_local_map ? 'Local Map Streaming' : 'Connected'})`;
+          txt.innerHTML = `<b style="color:#22ff55;">LIVE COMPANION STREAM ONLINE</b> • ${comp.host}:${comp.port} (${comp.has_local_map ? 'Local Map Streaming' : 'Connected'})`;
         } else {
           dot.className = 'companion-dot';
-          txt.innerText = `Pip-Boy Protocol: Probing ${comp.host || '127.0.0.1'}:${comp.port || 27000}...`;
+          txt.innerText = `Companion Protocol: Probing ${comp.host || '127.0.0.1'}:${comp.port || 27000}...`;
         }
       }
 
@@ -9680,6 +9789,11 @@ if (typeof HTMLDialogElement !== 'undefined' && !('closedBy' in HTMLDialogElemen
   }
 }
 
+const _initFaction = new URLSearchParams(window.location.search).get('faction');
+if (_initFaction && FACTION_THEATER_META[_initFaction]) {
+  openFactionTheater(_initFaction);
+}
+
 setInterval(fetchStatus, 1200);
 fetchStatus();
 </script>
@@ -9692,7 +9806,7 @@ STATE = RadarState()
 
 
 class RadarHTTPHandler(BaseHTTPRequestHandler):
-    """REST + Static HTML handler serving the single-page Pip-Boy 3000 dashboard and API endpoints."""
+    """REST + Static HTML handler serving the single-page Wasteland Scanner dashboard and API endpoints."""
 
     def log_message(self, format, *args):
         """Suppress noisy stdlib HTTP access logs in the console window."""
@@ -9778,15 +9892,17 @@ class RadarHTTPHandler(BaseHTTPRequestHandler):
             self._send_json(out_docs)
             return
 
-        if parsed.path == "/worldmap.png" and WORLDMAP_PNG.exists():
-            raw = WORLDMAP_PNG.read_bytes()
-            self.send_response(200)
-            self.send_header("Content-Type", "image/png")
-            self.send_header("Content-Length", str(len(raw)))
-            self.send_header("Cache-Control", "public, max-age=3600")
-            self.end_headers()
-            self.wfile.write(raw)
-            return
+        if parsed.path == "/worldmap.png":
+            map_path = resolve_worldmap_path()
+            if map_path.exists():
+                raw = map_path.read_bytes()
+                self.send_response(200)
+                self.send_header("Content-Type", "image/png")
+                self.send_header("Content-Length", str(len(raw)))
+                self.send_header("Cache-Control", "no-cache")
+                self.end_headers()
+                self.wfile.write(raw)
+                return
 
         raw = HTML_PAGE.encode("utf-8")
         self.send_response(200)
@@ -9936,7 +10052,7 @@ def kill_competing_radar_instances():
 
 
 def main():
-    """Start the Pip-Boy Companion client, save watcher, and multi-threaded web server on port 8080."""
+    """Start the Wasteland Scanner Companion client, save watcher, and multi-threaded web server on port 8080."""
     kill_competing_radar_instances()
     lan_ip = get_lan_ip()
     companion_client.start()
@@ -9954,7 +10070,7 @@ def main():
 
     server = ThreadingHTTPServer(("0.0.0.0", PORT), RadarHTTPHandler)
     print("=" * 68)
-    print("  PIP-BOY 3000 COLLECTIBLE RADAR & AUTOMAP SERVER IS RUNNING!")
+    print("  WASTELAND SCANNER — LIVE RADAR & AUTOMAP SERVER IS RUNNING!")
     print("=" * 68)
     print(f"  Open on this PC:                  http://localhost:{PORT}")
     print(f"  Open on Phone / Tablet (Wi-Fi):   http://{lan_ip}:{PORT}")

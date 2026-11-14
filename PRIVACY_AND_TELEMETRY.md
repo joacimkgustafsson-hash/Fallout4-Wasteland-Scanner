@@ -1,6 +1,6 @@
 # Privacy & Network Transparency Policy
 
-**Software:** Pip-Boy 3000 Collectible Radar & Live Automap  
+**Software:** Wasteland Scanner — Tactical Radar & Live Automap  
 **Effective Version:** 1.0  
 
 This document explains clearly what data the Software reads, stores, and transmits over your network.

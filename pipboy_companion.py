@@ -1,7 +1,7 @@
 """
-Fallout 4 Pip-Boy Companion App Protocol Client
-===============================================
-Reverse-engineered Bethesda Companion Protocol client for Fallout 4 (PC, PlayStation 4/5, and Xbox):
+Wasteland Scanner — Companion App Network Protocol Client
+=========================================================
+Interoperable Companion Protocol client for Fallout 4 (PC, PlayStation 4/5, and Xbox):
   - Broadcasts UDP autodiscovery probes on port 28000 to locate active Fallout 4 instances on LAN/Wi-Fi.
   - Connects via TCP port 27000 and maintains a background heartbeat (Channel 0).
   - Decodes live JSON handshakes (Channel 1), full/delta binary database trees (Channel 3: player stats,

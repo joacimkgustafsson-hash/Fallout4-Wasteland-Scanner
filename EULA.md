@@ -1,6 +1,6 @@
 # End-User License Agreement (EULA)
 
-**Software:** Pip-Boy 3000 Collectible Radar & Live Automap  
+**Software:** Wasteland Scanner — Tactical Radar & Live Automap  
 **Version:** 1.0  
 
 PLEASE READ THIS END-USER LICENSE AGREEMENT ("EULA") CAREFULLY BEFORE INSTALLING OR USING THIS SOFTWARE. BY RUNNING, COPYING, OR OTHERWISE USING THIS SOFTWARE, YOU AGREE TO BE BOUND BY THE TERMS OF THIS EULA AND THE ACCOMPANYING [`DISCLAIMER.md`](DISCLAIMER.md) AND [`PRIVACY_AND_TELEMETRY.md`](PRIVACY_AND_TELEMETRY.md).
@@ -16,7 +16,7 @@ Subject to your compliance with this EULA, the Author(s) grant you a **limited, 
 ## 2. Permitted Use
 
 You may:
-- Run the executable (`Fallout4_PipBoy_Radar.exe`) or Python source scripts on your personal PC.
+- Run the executable (`Wasteland_Scanner.exe`) or Python source scripts on your personal PC.
 - Connect second-screen browsers on devices within your private LAN/Wi-Fi.
 - Retain backup copies of your own locally generated `local_maps_db/` automap tiles and `collected_state.json` progress files.
 
