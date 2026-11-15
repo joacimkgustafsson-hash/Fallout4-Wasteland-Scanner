@@ -1534,7 +1534,7 @@ ALL_QUESTS = [
         "x": -27347.4,
         "y": -2568.4,
         "prereqs": "Enter Cambridge Polymer Labs and agree to the job interview with Molly.",
-        "desc": "Get locked inside the cleanrooms by Molly and either complete the Lithium Hydride + Gold isotope experiment in the polymer fabricator or escape via the ventilation shaft.",
+        "desc": "Get locked inside the cleanrooms by Molly and complete the polymer fabricator experiment using Unidentified Sample 611 (Gold), Unidentified Sample 3111 (Lithium Hydride), and U-238 (or escape via the ventilation shaft).",
         "rewards": "Piezonucleic Power Armor Chest Piece (+Action Point refresh in radiation) & Massachusetts Surgical Journal",
     },
     {

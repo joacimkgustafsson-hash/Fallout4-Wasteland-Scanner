@@ -44,7 +44,9 @@
       "mag_covert_4",
       "mag_covert_3",
       "mag_tesla_reeb",
-      "mag_wsg_8"
+      "mag_wsg_8",
+      "mag_msj_1",
+      "uniq_piezonucleic"
     ]
   },
   "unlocked_by_char": {
@@ -111,7 +113,8 @@
       930258,
       288349,
       2069908,
-      490669
+      490669,
+      1533454
     ]
   },
   "claimed_pa_by_char": {

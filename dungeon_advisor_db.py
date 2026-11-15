@@ -159,7 +159,7 @@ DUNGEON_QUEST_DATA = {
         "faction": "Side Quest",
         "quest_fid": 0x0284BC,
         "default_type": "LOCAL_QUEST",
-        "advice": "LOCAL QUEST ON ARRIVAL: Molly the robot locks you inside for an emergency research test. Finish the isotope experiment to craft the unique Piezonucleic Power Armor torso!"
+        "advice": "LOCAL QUEST ON ARRIVAL: Molly the robot locks you inside for an emergency research test. Load Unidentified Sample 611 (Gold), Unidentified Sample 3111 (Lithium Hydride), and U-238 into the fabricator to craft the unique Piezonucleic Power Armor torso!"
     },
     "beantown_brewery": {
         "quest_name": "Confidence Man",

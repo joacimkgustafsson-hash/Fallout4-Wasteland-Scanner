@@ -431,7 +431,7 @@ COLLECTIBLES_LOCATIONS = [
                 "type": "unique",
                 "title": "Piezonucleic Power Armor Chest",
                 "effect": "Radiation exposure increases Action Point refresh rate",
-                "where": "Complete the laboratory isotope synthesis experiment using Gold, Lithium Hydride, and U-238!"
+                "where": "Complete the polymer fabricator experiment using Unidentified Sample 611 (Gold), Unidentified Sample 3111 (Lithium Hydride), and U-238 (ignore decoy samples #49, #65, #413, #11317)!"
             }
         ]
     },
@@ -2962,6 +2962,7 @@ ITEM_FORMIDS = {
     "mag_grognak_5":          {"book_fid": 0x08E742, "refr_fid": 0x249A5E},  # Boylston Club
     "mag_grognak_6":          {"book_fid": 0x08E748, "refr_fid": 0x185CA5},  # Back Street Apparel
 
+    "mag_robco_1":            {"misc_fid": 0x000E5082, "custom_name": b"Red Menace"},  # Vault 111
     "mag_robcofun_2":         {"book_fid": 0x184DA1, "refr_fid": 0x249C7E},  # Museum of Freedom
     "mag_robcofun_3":         {"book_fid": 0x1C1418, "refr_fid": 0x249C81},  # Valentine Detective Agency
     "mag_robcofun_4":         {"book_fid": 0x184DB2, "refr_fid": 0x249C82},  # Memory Den
@@ -3095,8 +3096,24 @@ ITEM_FORMIDS = {
 
     # Unique Weapons & Equipment (static REFRs + CustomItemQuest dynamic named instances)
     "uniq_fatman_rdg":        {"refr_fid": 0x1C1450, "any_cf": True},         # Fat Man at Robotics Disposal Ground
-    "uniq_cryolator":         {"refr_fid": 0x198A16},                         # Cryolator in Vault 111
-    "uniq_junkjet":           {"refr_fid": 0x1BBE35},                         # Junk Jet in ArcJet Systems
+    "uniq_cryolator":         {"fid": 0x00171B2B, "refr_fid": 0x198A16, "custom_name": b"Cryolator"},  # Cryolator in Vault 111
+    "uniq_junkjet":           {"fid": 0x000E942B, "refr_fid": 0x1BBE35, "custom_name": b"Junk Jet"},   # Junk Jet in ArcJet Systems
+    "uniq_shishkebab":        {"fid": 0x000FA2FB, "custom_name": b"Shishkebab"},
+    "uniq_mascot_head":       {"fid": 0x0011E46D, "custom_name": b"Mascot Head"},
+    "uniq_freefall_legs":     {"custom_name": b"Freefall"},
+    "uniq_zetagun":           {"custom_name": b"Zeta Gun"},
+
+    # Far Harbor & Nuka-World Magazines
+    "mag_islander_1":         {"book_fid": 0x04EF8B},  # Islander's Almanac #1
+    "mag_islander_acadia":    {"book_fid": 0x04EF8D},  # Islander's Almanac #2
+    "mag_islander_3":         {"book_fid": 0x04EF8F},  # Islander's Almanac #3
+    "mag_islander_4":         {"book_fid": 0x04EF92},  # Islander's Almanac #4
+    "mag_islander_5":         {"book_fid": 0x04EF94},  # Islander's Almanac #5
+    "mag_scav_1":             {"book_fid": 0x02A9F3, "custom_name": b"SCAV! Issue #1"},
+    "mag_scav_2":             {"book_fid": 0x02A9F4, "custom_name": b"SCAV! Issue #2"},
+    "mag_scav_3":             {"book_fid": 0x02A9F5, "custom_name": b"SCAV! Issue #3"},
+    "mag_scav_4":             {"book_fid": 0x02A9F6, "custom_name": b"SCAV! Issue #4"},
+    "mag_scav_5":             {"book_fid": 0x02A9F7, "custom_name": b"SCAV! Issue #5"},
     "uniq_bigjim":            {"custom_name": b"Big Jim\x00"},
     "uniq_reba2":             {"custom_name": b"Reba II\x00"},
     "uniq_fusil_terribles":   {"custom_name": b"Le Fusil Terribles\x00"},
@@ -3111,6 +3128,7 @@ ITEM_FORMIDS = {
     "uniq_broadsider":        {"custom_name": b"Broadsider\x00"},
     "uniq_overseers_guardian":{"custom_name": b"Overseer's Guardian\x00"},
     "uniq_last_minute":       {"custom_name": b"The Last Minute\x00"},
+    "uniq_piezonucleic":      {"fid": 0x001C0382, "misc_fid": 0x001C0382, "custom_name": b"Piezonucleic"},
 
     # Eddie Winter Holotapes (Nick Valentine: "Long Time Coming")
     "holotape_eddie_0":       {"misc_fid": 0x000EBE77},  # BADTFL Regional Office

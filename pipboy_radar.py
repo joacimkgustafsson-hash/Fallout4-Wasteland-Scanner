@@ -1390,11 +1390,17 @@ class RadarState:
         inv_items = db_state.get("inventory_items") or []
         if inv_items:
             fid_to_item_ids: dict[int, list[str]] = {}
+            custom_name_to_item_ids: list[tuple[str, str]] = []
             for iid, meta in ITEM_FORMIDS.items():
-                for k in ("fid", "misc_fid"):
+                for k in ("fid", "misc_fid", "book_fid"):
                     fv = meta.get(k)
                     if fv:
                         fid_to_item_ids.setdefault(fv & 0x00FFFFFF, []).append(iid)
+                cn = meta.get("custom_name")
+                if cn:
+                    cn_str = cn.rstrip(b"\x00").decode("utf-8", errors="ignore").strip().lower()
+                    if len(cn_str) >= 5:
+                        custom_name_to_item_ids.append((cn_str, iid))
 
             title_to_item_id: dict[str, str] = {}
             for loc in COLLECTIBLES_LOCATIONS:
@@ -1424,6 +1430,10 @@ class RadarState:
                 matched_iids = list(fid_to_item_ids.get(low24, []))
                 if txt_l in title_to_item_id:
                     matched_iids.append(title_to_item_id[txt_l])
+                if txt_l:
+                    for cn_str, iid in custom_name_to_item_ids:
+                        if cn_str in txt_l:
+                            matched_iids.append(iid)
                 for iid in matched_iids:
                     if iid not in lst:
                         lst.append(iid)
