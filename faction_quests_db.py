@@ -1023,3 +1023,354 @@ NUKA_WORLD_LOCKOUT_GUIDE = {
         "8. Optional Full Redemption ('Open Season' LAST): Once you own Gage's perk, 2 Gang perks, 'Problem Solver', 'Aeternus', and Tribute Chests/Pick-Me-Up stations, talk to Mackenzie Bridgeman (or shoot a Raider Boss) for 'Open Season'. You wipe out the Raiders, free the Market traders, reclaim every Commonwealth settlement for the Minutemen, KEEP all unlocked perks & chests — and if you haven't joined Concord's Minutemen yet, Preston forgives you 100%!"
     ]
 }
+
+FAR_HARBOR_FACTION_QUESTS = {
+    "far_harbor": {
+        "id": "far_harbor",
+        "name": "Far Harbor Town (Harbormen)",
+        "icon": "⚓",
+        "color": "#7ce0ff",
+        "summary": "The resilient dockside townsfolk led by Captain Avery, Allen Lee, Old Longfellow, and The Mariner. Holding out behind Fog Condensers.",
+        "max_safe_quest": "Finish ALL Town quests (The Changing Tide, Hull Breach 1-3 — spare Machete Mike!) -> Keep Allen Lee away from Acadia!",
+        "key_rewards": [
+            "Far Harbor Survivalist (+5 DR) OR Peace Coexistence",
+            "Hunter's Wisdom (Old Longfellow Perk: -25% Animal/Sea Damage)",
+            "Defender's Harpoon Gun, Admiral's Friend & Captain's Hat",
+            "4 Island Settlements (Longfellow's, Dalton Farm, Echo Lake, Visitor's Center)"
+        ],
+        "quests": [
+            {
+                "id": "DLC03MQ01",
+                "esm": "DLCCoast.esm",
+                "fid": 0x001B3F,
+                "name": "Far From Home",
+                "giver": "Ellie Perkins / Kenji & Rei Nakano",
+                "location": "Nakano Residence (NE Commonwealth Coast)",
+                "x": 93942.1,
+                "y": 102910.2,
+                "prereqs": "Complete 'Getting a Clue' or walk directly to the Nakano Residence in far NE Commonwealth.",
+                "tier": "safe",
+                "desc": "Search the Nakano boathouse safe, take their boat north through the fog, and land at Far Harbor.",
+                "cutoff_warning": None
+            },
+            {
+                "id": "DLC03MQ02",
+                "esm": "DLCCoast.esm",
+                "fid": 0x001B40,
+                "name": "Walk in the Park",
+                "giver": "Captain Avery & Old Longfellow",
+                "location": "Far Harbor Docks -> Acadia",
+                "x": None,
+                "y": None,
+                "prereqs": "Arrive at Far Harbor docks.",
+                "tier": "safe",
+                "desc": "Help Captain Avery defend the Hull against Gulpers and hire Old Longfellow at The Last Plank to guide you through the Fog to Acadia.",
+                "cutoff_warning": None
+            },
+            {
+                "id": "DLC03FarHarborM03",
+                "esm": "DLCCoast.esm",
+                "fid": 0x04E779,
+                "alt_fids": [0x00A992, 0x00AEC3, 0x00A990, 0x00AEC4, 0x02039A, 0x02399F],
+                "name": "The Changing Tide & Town Side Quests (Spare Machete Mike!)",
+                "giver": "Avery, The Mariner, Mitch, Teddy Wright & Cassie",
+                "location": "Far Harbor Docks / Island Settlements",
+                "x": None,
+                "y": None,
+                "prereqs": "Finish Walk in the Park; speak to Avery, Mariner, Mitch, Teddy Wright, and Cassie Dalton.",
+                "tier": "caution",
+                "desc": "Complete Rite of Passage, Blood Tide, Turn Back the Fog, and Hull Breach 1-3 BEFORE finishing the main plot so the entire Island backs Avery and unlocks all 4 settlements.",
+                "cutoff_warning": "MACHETE MIKE TRAP: In Hull Breach 1, do NOT kill Machete Mike for his 2,000-3,000 caps! Killing him PERMANENTLY locks out Hull Breach 2 & 3 and The Great Hunt (Red Death)! Also finish these quests BEFORE judging DiMA so townsfolk spare Acadia if needed."
+            },
+            {
+                "id": "DLC03MQ05_FH",
+                "esm": "DLCCoast.esm",
+                "fid": 0x001B43,
+                "name": "The Way Life Should Be (Allen Lee vs Captain Avery)",
+                "giver": "Allen Lee / Captain Avery / DiMA",
+                "location": "Vim! Pop Factory -> Far Harbor",
+                "x": None,
+                "y": None,
+                "prereqs": "Recover DiMA's Memory #1 in 'Best Left Forgotten'.",
+                "tier": "danger",
+                "desc": "Uncover the real Captain Avery's remains and holotape in the Vim! Pop Factory basement and decide who learns the truth.",
+                "cutoff_warning": "POINT OF NO RETURN (ALLEN LEE): Showing the holotape/skull to Allen Lee incites an angry dock mob that slaughters everyone in Acadia! For 3-Faction Peace, keep DiMA's secret instead."
+            },
+            {
+                "id": "DLC03MQ06_FH",
+                "esm": "DLCCoast.esm",
+                "fid": 0x001B44,
+                "name": "Cleansing the Land (Wind Turbine Kill Switch Warning)",
+                "giver": "DiMA's Memory #3 / Tektus",
+                "location": "DiMA's Wind Farm Maintenance Building",
+                "x": None,
+                "y": None,
+                "prereqs": "Retrieve the Wind Farm Kill Switch code from Memory #3.",
+                "tier": "danger",
+                "desc": "Do NOT turn off the Fog Condenser Wind Turbines unless intentionally wiping out Far Harbor Town for the Children of Atom.",
+                "cutoff_warning": "TOTAL TOWN WIPEOUT: Using the Wind Turbine Kill Switch lets the Fog overwhelm Far Harbor permanently — killing Avery, Mariner, Allen, Mitch, and locking out all Town merchants & quests forever."
+            }
+        ]
+    },
+    "acadia": {
+        "id": "acadia",
+        "name": "Acadia (DiMA & Synths)",
+        "icon": "🧠",
+        "color": "#b8ffd0",
+        "summary": "Independent synth sanctuary atop the mountain led by DiMA, Faraday, and Chase — sheltering Kasumi Nakano.",
+        "max_safe_quest": "Complete all 4 Acadian Ideals + 5 VR Memories -> Keep DiMA's secret in The Way Life Should Be -> Finish Reformation!",
+        "key_rewards": [
+            "Protector of Acadia (+1000 DR & +1000 ER at <20% HP for 30s)",
+            "Destroyer of Acadia (4x Damage at <20% HP if Acadia wiped out)",
+            "Assault Marine Armor Caches (Memory #5) & Dejen's Merchant Discount",
+            "Acadia's Shield, Bloodletter & Admiral's Friend"
+        ],
+        "quests": [
+            {
+                "id": "DLC03MQ03",
+                "esm": "DLCCoast.esm",
+                "fid": 0x001B41,
+                "name": "Where You Belong (Meet DiMA & Kasumi)",
+                "giver": "DiMA & Kasumi Nakano",
+                "location": "Acadia Observatory",
+                "x": None,
+                "y": None,
+                "prereqs": "Complete 'Walk in the Park'. Bring Nick Valentine for special brother dialogue!",
+                "tier": "safe",
+                "desc": "Meet DiMA and Kasumi in Acadia, uncover DiMA's link to the Children of Atom submarine base, and begin investigating DiMA's hidden memories.",
+                "cutoff_warning": "SECRET ALERT: Talking about Acadia to BoS Captain Kells or Institute Dr. Moseley starts raids that destroy Acadia. Keep Acadia's secret until all quests & merchants are done!"
+            },
+            {
+                "id": "DLC03AcadiaQuestPointers",
+                "esm": "DLCCoast.esm",
+                "fid": 0x0456D3,
+                "alt_fids": [0x01536F, 0x04049B, 0x04B1F6, 0x04B95A],
+                "name": "Acadian Ideals (All 4 Acadia Side Quests)",
+                "giver": "Faraday, Chase, Cog & Jule",
+                "location": "Acadia",
+                "x": None,
+                "y": None,
+                "prereqs": "Complete 'Where You Belong'.",
+                "tier": "caution",
+                "desc": "Complete Data Recovery, The Arrival, The Price of Memory, and Hunting the Hunter to earn Dejen's permanent merchant discount, Bloodletter, and Acadia's Shield.",
+                "cutoff_warning": "FINISH BEFORE ANY RAID: If Acadia falls to Allen Lee, BoS, or Institute, all 4 side quests, Dejen's barter discount, and Brook's Head Lighthouse uniques become permanently unobtainable."
+            },
+            {
+                "id": "DLC03MQ04",
+                "esm": "DLCCoast.esm",
+                "fid": 0x001B42,
+                "name": "Best Left Forgotten (All 5 VR Memory Puzzles)",
+                "giver": "DiMA & Faraday",
+                "location": "The Nucleus Command Center",
+                "x": None,
+                "y": None,
+                "prereqs": "Gain access to The Nucleus via 'Visions in the Fog'.",
+                "tier": "safe",
+                "desc": "Solve all 5 Indexer puzzles inside Faraday's simulation of DiMA's memories. Puzzle #2 locates the Nuclear Launch Key; #3 locates Wind Farm Kill Switch; #5 reveals Assault Marine Armor caches.",
+                "cutoff_warning": "Complete ALL 5 puzzles (only #1-#3 are mandatory for story, #4-#5 unlock Nick dialogue & full Recon/Assault Marine Armor shipments)."
+            },
+            {
+                "id": "DLC03MQ05_Acadia",
+                "esm": "DLCCoast.esm",
+                "fid": 0x001B43,
+                "name": "The Way Life Should Be (DiMA's Secret Decision)",
+                "giver": "DiMA",
+                "location": "Acadia -> Far Harbor",
+                "x": None,
+                "y": None,
+                "prereqs": "Recover Captain Avery's skull & locket in Vim! Pop Factory.",
+                "tier": "caution",
+                "desc": "Confront DiMA quietly about replacing Avery. Keeping his secret unlocks 'Reformation'. Convincing him to confess triggers his public trial in Far Harbor.",
+                "cutoff_warning": "REFORMATION CUTOFF: Persuading DiMA to turn himself in gets DiMA executed (even if Far Harbor spares Acadia afterward, DiMA's death LOCKS OUT the peaceful 'Reformation' synth-Tektus ending!)."
+            },
+            {
+                "id": "DLC03MQ06a",
+                "esm": "DLCCoast.esm",
+                "fid": 0x02127F,
+                "name": "Reformation (3-Faction Peaceful Coexistence!)",
+                "giver": "DiMA",
+                "location": "Acadia -> Martin's Refuge -> The Nucleus",
+                "x": None,
+                "y": None,
+                "prereqs": "Keep DiMA's secret in 'The Way Life Should Be' and discuss sparing The Nucleus when holding the Launch Key.",
+                "tier": "endgame",
+                "desc": "Recover Confessor Martin's holotape, confront High Confessor Tektus to leave peacefully, and replace him with DiMA's cooperative synth.",
+                "cutoff_warning": "GOLDEN 3-FACTION PEACE: Keeps Far Harbor, Acadia, AND Children of Atom all alive & friendly forever, and grants 'Protector of Acadia'!"
+            }
+        ]
+    },
+    "children_of_atom": {
+        "id": "children_of_atom",
+        "name": "Children of Atom (Nucleus)",
+        "icon": "☢️",
+        "color": "#c2ff66",
+        "summary": "Devoted radiation worshippers inside the Nucleus submarine base under High Confessor Tektus and Grand Zealot Richter.",
+        "max_safe_quest": "Finish ALL 4 Nucleus quests (Atom's Judgement!) & buy Kiloton Radium Rifle BEFORE nuking Nucleus or picking Wind Turbines!",
+        "key_rewards": [
+            "Inquisitor / Crusader of Atom (Up to +100% Weapon Damage w/ Rads — ONLY if Far Harbor falls!)",
+            "Kiloton Radium Rifle (Buy from Kane BEFORE nuking!)",
+            "Atom's Judgement (Unique Fusion-Core Super Sledge) & Inquisitor's Cowl",
+            "Atom's Bulwark & Robe of Atom's Devoted"
+        ],
+        "quests": [
+            {
+                "id": "DLC03AtomM01",
+                "esm": "DLCCoast.esm",
+                "fid": 0x00AFB1,
+                "name": "Visions in the Fog",
+                "giver": "Grand Zealot Richter",
+                "location": "The Nucleus Entrance -> Spring Shrine",
+                "x": None,
+                "y": None,
+                "prereqs": "Travel to The Nucleus during 'Where You Belong'.",
+                "tier": "safe",
+                "desc": "Drink from the irradiated spring, follow the Mother of the Fog shadow to the hidden shrine, and recover the sacred icon to join the Children of Atom peacefully.",
+                "cutoff_warning": None
+            },
+            {
+                "id": "DLC03CoA_QuestPointers",
+                "esm": "DLCCoast.esm",
+                "fid": 0x0500E4,
+                "alt_fids": [0x01B0AF, 0x02C8B3, 0x01055C, 0x02B500],
+                "name": "What Atom Requires (Nucleus Side Quests & Vendors)",
+                "giver": "Tektus, Richter, Sister Mai & Zealot Ware",
+                "location": "The Nucleus",
+                "x": None,
+                "y": None,
+                "prereqs": "Complete 'Visions in the Fog'.",
+                "tier": "caution",
+                "desc": "Finish The Heretic ('Atom's Judgement'!), Witch Hunt (Inquisitor's Cowl), Brother Devin, and Ablutions ('Atom's Bulwark'). Buy 'Kiloton Radium Rifle' from Brother Kane!",
+                "cutoff_warning": "PRE-NUKE CHECKLIST: If you later detonate The Nucleus in 'Cleansing the Land', every Nucleus NPC, quest, Atom's Judgement, and Kiloton Radium Rifle disappears FOREVER. Finish all 4 quests and buy Kane's inventory FIRST!"
+            },
+            {
+                "id": "DLC03MQ06_CoA_Peace",
+                "esm": "DLCCoast.esm",
+                "fid": 0x02127F,
+                "name": "Reformation — Replace Tektus (Peaceful Nucleus)",
+                "giver": "DiMA & High Confessor Tektus",
+                "location": "Martin's Refuge -> Nucleus Command Tunnels",
+                "x": None,
+                "y": None,
+                "prereqs": "Keep DiMA alive in 'The Way Life Should Be' and pass speech/tapes check on Tektus.",
+                "tier": "caution",
+                "desc": "Show Tektus Confessor Martin's New Holotape inside Martin's Refuge and persuade him to seek Division quietly — keeping Richter, Kane, and Mai alive under a peaceful synth Tektus.",
+                "cutoff_warning": "Keeps ALL Nucleus merchants (Kiloton Radium Rifle / Zealot gear) accessible forever alongside Far Harbor and Acadia!"
+            },
+            {
+                "id": "DLC03MQ06_CoA_Nuke",
+                "esm": "DLCCoast.esm",
+                "fid": 0x001B44,
+                "name": "Cleansing the Land — Launch Key (Destroy Nucleus)",
+                "giver": "DiMA's Memory #2 / Allen Lee / Tektus",
+                "location": "Harbor Grand Hotel -> Nucleus Launch Key Console",
+                "x": None,
+                "y": None,
+                "prereqs": "Retrieve Nuclear Launch Key from Harbor Grand Hotel.",
+                "tier": "danger",
+                "desc": "Insert the Nuclear Launch Key into the Nucleus submarine reactor (either detonating or convincing Tektus to embrace Division) to obliterate The Nucleus.",
+                "cutoff_warning": "DESTROYS THE NUCLEUS: Rewards 'Far Harbor Survivalist' (+5 DR) & Far Harbor favor, but permanently wipes out The Nucleus, all Atom vendors, and 'Inquisitor of Atom'."
+            },
+            {
+                "id": "DLC03MQ06_CoA_Wind",
+                "esm": "DLCCoast.esm",
+                "fid": 0x001B44,
+                "name": "Cleansing the Land — Wind Turbines (Inquisitor / Crusader)",
+                "giver": "High Confessor Tektus",
+                "location": "DiMA's Wind Farm Building",
+                "x": None,
+                "y": None,
+                "prereqs": "Complete 'Witch Hunt' first if you want the upgraded 'Inquisitor of Atom' perk name.",
+                "tier": "endgame",
+                "desc": "Shut down Far Harbor's Fog Condensers on Tektus's orders, turning the Fog loose on Far Harbor Town.",
+                "cutoff_warning": "INQUISITOR OF ATOM EXCLUSIVITY: Grants up to +100% weapon damage scaling with Radiation! HOWEVER, Far Harbor Town dies completely and you lose 'Far Harbor Survivalist' and Town quests/vendors forever."
+            }
+        ]
+    },
+    "fh_commonwealth": {
+        "id": "fh_commonwealth",
+        "name": "Commonwealth Tie-Ins & Kasumi",
+        "icon": "🦅",
+        "color": "#ffb3b3",
+        "summary": "Reporting Acadia to the Commonwealth factions (BoS, Institute, Railroad) plus resolving Kasumi Nakano's fate.",
+        "max_safe_quest": "Tell Railroad ONLY if desired — NEVER report Acadia to BoS (Kells) or Institute (Moseley) until you are ready for Acadia to be wiped out!",
+        "key_rewards": [
+            "Saves Kasumi Nakano (Returns home safely to Parents)",
+            "Kenji Nakano's Legendary Weapon/Armor Stash + 800 Caps",
+            "Destroyer of Acadia (4x <20% HP dmg) if BoS/Institute wipe Acadia",
+            "Preserves Old Longfellow & Nick Valentine approvals"
+        ],
+        "quests": [
+            {
+                "id": "DLC03Acadia_RR",
+                "esm": "DLCCoast.esm",
+                "fid": 0x0203CC,
+                "name": "The Price of Freedom (Tell The Railroad)",
+                "giver": "Desdemona / Old Man Stockton",
+                "location": "Railroad HQ -> Acadia",
+                "x": -9446.0,
+                "y": 5379.0,
+                "prereqs": "Discover Acadia during 'Where You Belong'.",
+                "tier": "safe",
+                "desc": "Inform The Railroad about Acadia's synth refuge. A Railroad liaison visits peacefully without harming anyone.",
+                "cutoff_warning": "COMPLETELY SAFE: Unlike BoS and Institute, informing The Railroad causes zero hostility and does not interrupt any Far Harbor quests."
+            },
+            {
+                "id": "DLC03Acadia_BoS",
+                "esm": "DLCCoast.esm",
+                "fid": 0x013F39,
+                "name": "Search and Destroy (Report Acadia to Brotherhood)",
+                "giver": "Lancer-Captain Kells",
+                "location": "The Prydwen -> Acadia",
+                "x": 48073.9,
+                "y": -3332.0,
+                "prereqs": "Discover Acadia and speak to Captain Kells aboard The Prydwen.",
+                "tier": "danger",
+                "desc": "Lead a Brotherhood of Steel Knight/Paladin strike force into Acadia to purge every synth.",
+                "cutoff_warning": "HARD ACADIA LOCKOUT: Executing this raid kills DiMA, Faraday, Chase, Dejen, and Kasumi permanently! Fails unfinished Acadia side quests, locks 'Reformation' & 'Protector of Acadia', and upsets Nick/Longfellow."
+            },
+            {
+                "id": "DLC03Acadia_Institute",
+                "esm": "DLCCoast.esm",
+                "fid": 0x013F3A,
+                "name": "Forbidden Knowledge (Report Acadia to Institute)",
+                "giver": "Dr. William Moseley",
+                "location": "The Institute (SRB) -> Acadia",
+                "x": -16793.7,
+                "y": -2777.4,
+                "prereqs": "Discover Acadia and report to SRB inside The Institute.",
+                "tier": "danger",
+                "desc": "Deploy Institute Coursers to forcibly reset and reclaim every synth in Acadia.",
+                "cutoff_warning": "HARD ACADIA LOCKOUT: Destroys Acadia as a safe hub forever, kills/captures DiMA and Kasumi, and blocks 'Reformation' & Acadia merchants."
+            },
+            {
+                "id": "DLC03MQPostQuest",
+                "esm": "DLCCoast.esm",
+                "fid": 0x004F2C,
+                "name": "Close to Home (Kasumi Finale)",
+                "giver": "Kasumi Nakano / Kenji Nakano",
+                "location": "Acadia -> Nakano Residence (Commonwealth NE)",
+                "x": 93942.1,
+                "y": 102910.2,
+                "prereqs": "Resolve Far Harbor's main conflict ('Reformation' or 'Cleansing the Land').",
+                "tier": "endgame",
+                "desc": "Tell Kasumi the Island is safe so she returns home to Kenji & Rei Nakano, then dig up Kenji's buried reward stash beside the boathouse.",
+                "cutoff_warning": "If Acadia fell to Allen Lee, BoS, or Institute, Kasumi dies in the crossfire and cannot return home cleanly."
+            }
+        ]
+    }
+}
+
+FAR_HARBOR_LOCKOUT_GUIDE = {
+    "title": "Far Harbor Golden Peace Strategy: Keep Far Harbor, Acadia & Children of Atom ALL Alive!",
+    "rule": "Finish EVERY Town, Acadia & Nucleus side quest + spare Machete Mike FIRST, hide Acadia from BoS/Institute, keep DiMA's secret, and replace Tektus via 'Reformation'!",
+    "steps": [
+        "1. Far Harbor Town Side Quests FIRST (Spare Machete Mike!): Complete 'Walk in the Park', 'Rite of Passage', 'Blood Tide', 'Turn Back the Fog', 'The Changing Tide', and 'Hull Breach 1-3'. CRITICAL: Do NOT kill Machete Mike in Hull Breach 1 or Hull Breach 2-3 & Red Death lock out forever!",
+        "2. Old Longfellow & Settlements: Travel with Old Longfellow on the Island to earn 'Hunter's Wisdom' (-25% animal/sea damage) and claim all 4 Far Harbor settlements.",
+        "3. Acadia Side Quests + All 5 VR Memories: Finish all 4 'Acadian Ideals' missions (earning Dejen's discount + 'Acadia's Shield') and solve ALL 5 VR index puzzles in 'Best Left Forgotten' (Puzzle #5 unlocks the Assault Marine Armor caches!).",
+        "4. Children of Atom Side Quests & Vendors BEFORE Any Ending: Complete 'Visions in the Fog', 'The Heretic' (Atom's Judgement!), 'Witch Hunt', 'Brother Devin', and 'Ablutions' inside The Nucleus, and buy 'Kiloton Radium Rifle' from Brother Kane.",
+        "5. Hide Acadia from BoS & Institute: Do NOT report Acadia to Captain Kells ('Search and Destroy') or Dr. Moseley ('Forbidden Knowledge') — both wipe out Acadia, Kasumi, and 'Reformation'. (Telling The Railroad is safe.)",
+        "6. Keep DiMA's Secret in 'The Way Life Should Be': Recover Avery's holotape in Vim! Pop Factory, confront DiMA privately, and DO NOT tell Allen Lee (causes Acadia massacre) or push DiMA to turn himself in (locks out 'Reformation').",
+        "7. Complete 'Reformation' (3-Faction Peace Ending!): Bring the Nuclear Launch Key to DiMA to start 'Reformation', fetch Martin's New Holotape at Fringe Cove / Martin's Refuge, and convince Tektus to accept Division quietly. ALL 3 Island factions stay alive & peaceful and you earn 'Protector of Acadia'!",
+        "8. Note on Mutually Exclusive Perks & Kasumi Finale: End with 'Close to Home' at Nakano Residence for Kenji's stash! (Optional alternate endings: nuking Nucleus grants 'Far Harbor Survivalist' +5 DR; shutting down Wind Turbines wipes out Far Harbor Town for 'Inquisitor of Atom' up to +100% rad-scaled dmg; destroying Acadia grants 'Destroyer of Acadia'.)"
+    ]
+}

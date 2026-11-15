@@ -37,6 +37,8 @@ from faction_quests_db import (
     PEACE_ENDING_GUIDE,
     NUKA_WORLD_FACTION_QUESTS,
     NUKA_WORLD_LOCKOUT_GUIDE,
+    FAR_HARBOR_FACTION_QUESTS,
+    FAR_HARBOR_LOCKOUT_GUIDE,
 )
 from quests_db import ALL_QUESTS, QUEST_CATEGORIES
 from dungeon_advisor_db import evaluate_dungeon_decision
@@ -1445,7 +1447,7 @@ class RadarState:
                 esm_q = qd.get("esm", "Fallout4.esm")
                 for fv in [qd["fid"], *qd.get("alt_fids", [])]:
                     known_quest_fids.setdefault(fv & 0x00FFFFFF, []).append((esm_q, qd["name"].strip().lower()))
-            for fac_dict in (FACTION_QUESTS, NUKA_WORLD_FACTION_QUESTS):
+            for fac_dict in (FACTION_QUESTS, NUKA_WORLD_FACTION_QUESTS, FAR_HARBOR_FACTION_QUESTS):
                 for fac in fac_dict.values():
                     for qd in fac.get("quests", []):
                         esm_q = qd.get("esm", "Fallout4.esm")
@@ -2352,6 +2354,7 @@ class RadarState:
 
             factions_out = _build_factions_payload(FACTION_QUESTS)
             nuka_factions_out = _build_factions_payload(NUKA_WORLD_FACTION_QUESTS)
+            farharbor_factions_out = _build_factions_payload(FAR_HARBOR_FACTION_QUESTS)
 
             settlements_out.sort(
                 key=lambda x: (
@@ -2623,6 +2626,8 @@ class RadarState:
                 "peace_guide": PEACE_ENDING_GUIDE,
                 "nuka_factions": nuka_factions_out,
                 "nuka_lockout_guide": NUKA_WORLD_LOCKOUT_GUIDE,
+                "farharbor_factions": farharbor_factions_out,
+                "farharbor_lockout_guide": FAR_HARBOR_LOCKOUT_GUIDE,
                 "eddie_winter": eddie_winter_out,
                 "companions": companions_out,
                 "overdue_books": overdue_books_out,
@@ -3293,6 +3298,9 @@ HTML_PAGE = r"""<!DOCTYPE html>
     <button id="btnFactionToggle" class="amber" style="font-weight:bold; border-color:#e5b8ff; color:#f0d4ff;" onclick="toggleFactionGuide()">
       ⚔️ Faction Quests & Cutoffs
     </button>
+    <button id="btnFarHarborFactionJump" class="amber" style="font-weight:bold; border-color:#7ce0ff; color:#d8f6ff;" onclick="openFactionTheater('farharbor')">
+      🌫️ Far Harbor Cutoffs
+    </button>
     <button id="btnNukaFactionJump" class="amber" style="font-weight:bold; border-color:#ff9e64; color:#ffe0cc;" onclick="openFactionTheater('nukaworld')">
       🎡 Nuka-World Cutoffs
     </button>
@@ -3346,9 +3354,10 @@ HTML_PAGE = r"""<!DOCTYPE html>
       </div>
     </div>
 
-    <!-- Theater Switcher (Commonwealth vs Nuka-World DLC) -->
+    <!-- Theater Switcher (Commonwealth vs Far Harbor vs Nuka-World DLC) -->
     <div class="filter-tabs" style="margin-bottom:10px;">
       <button id="btnTheaterCommonwealth" class="armed" onclick="setFactionTheater('commonwealth')">🏛️ Commonwealth (4 Main Factions)</button>
+      <button id="btnTheaterFarHarbor" onclick="setFactionTheater('farharbor')" style="border-color:#7ce0ff; color:#d8f6ff;">🌫️ Far Harbor DLC (Town, Acadia & Children of Atom)</button>
       <button id="btnTheaterNukaWorld" onclick="setFactionTheater('nukaworld')" style="border-color:#ff9e64; color:#ffe0cc;">🎡 Nuka-World DLC (3 Raider Gangs + Open Season)</button>
     </div>
 
@@ -9032,6 +9041,9 @@ const FACTION_THEATER_META = {
   commonwealth: {
     title: '⚔️ FACTION QUESTLINES & POINT OF NO RETURN RADAR',
     icon: '🕊️',
+    btnId: 'btnTheaterCommonwealth',
+    factionsField: 'factions',
+    guideField: 'peace_guide',
     keys: ['brotherhood', 'railroad', 'institute', 'minutemen'],
     tabs: [
       ['all', '🌐 All 4 Factions'],
@@ -9041,9 +9053,27 @@ const FACTION_THEATER_META = {
       ['minutemen', '🏛️ The Minutemen']
     ]
   },
+  farharbor: {
+    title: '🌫️ FAR HARBOR FACTIONS & POINT OF NO RETURN RADAR',
+    icon: '⚓',
+    btnId: 'btnTheaterFarHarbor',
+    factionsField: 'farharbor_factions',
+    guideField: 'farharbor_lockout_guide',
+    keys: ['far_harbor', 'acadia', 'children_of_atom', 'fh_commonwealth'],
+    tabs: [
+      ['all', '🌐 All 4 Far Harbor Paths'],
+      ['far_harbor', '⚓ Far Harbor Town'],
+      ['acadia', '🧠 Acadia (DiMA)'],
+      ['children_of_atom', '☢️ Children of Atom'],
+      ['fh_commonwealth', '🦅 Commonwealth & Kasumi']
+    ]
+  },
   nukaworld: {
     title: '🎡 NUKA-WORLD FACTIONS & POINT OF NO RETURN RADAR',
     icon: '🎢',
+    btnId: 'btnTheaterNukaWorld',
+    factionsField: 'nuka_factions',
+    guideField: 'nuka_lockout_guide',
     keys: ['operators', 'pack', 'disciples', 'traders'],
     tabs: [
       ['all', '🌐 All 4 Nuka-World Factions'],
@@ -9070,10 +9100,10 @@ function setFactionTheater(theater) {
   if (!FACTION_THEATER_META[theater]) return;
   currentFactionTheater = theater;
   currentFactionView = 'all';
-  const btnCw = document.getElementById('btnTheaterCommonwealth');
-  const btnNw = document.getElementById('btnTheaterNukaWorld');
-  if (btnCw) btnCw.className = (theater === 'commonwealth') ? 'armed' : '';
-  if (btnNw) btnNw.className = (theater === 'nukaworld') ? 'armed' : '';
+  for (const [k, m] of Object.entries(FACTION_THEATER_META)) {
+    const el = document.getElementById(m.btnId);
+    if (el) el.className = (k === theater) ? 'armed' : '';
+  }
   renderFactionGuide();
 }
 
@@ -9104,10 +9134,9 @@ function setFactionView(fKey) {
 
 function renderFactionGuide() {
   if (!appData) return;
-  const isNuka = (currentFactionTheater === 'nukaworld');
   const meta = FACTION_THEATER_META[currentFactionTheater] || FACTION_THEATER_META.commonwealth;
-  const facMap = isNuka ? appData.nuka_factions : appData.factions;
-  const guide = isNuka ? appData.nuka_lockout_guide : appData.peace_guide;
+  const facMap = appData[meta.factionsField];
+  const guide = appData[meta.guideField];
   if (!facMap) return;
 
   const panelTitleEl = document.getElementById('factionPanelTitle');
