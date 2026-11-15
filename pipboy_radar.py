@@ -7505,7 +7505,7 @@ function renderActiveDungeon() {
       const sn = norm(s.name);
       if (sn && locNorm && (sn === locNorm || locNorm.startsWith(sn + ' ') || sn.startsWith(locNorm + ' '))) return true;
       if (lx !== null && ly !== null && s.x !== undefined && s.y !== undefined) {
-        return Math.hypot(lx - s.x, ly - s.y) < 4500;
+        return Math.hypot(lx - s.x, ly - s.y) < 1200;
       }
       return false;
     }) || null;

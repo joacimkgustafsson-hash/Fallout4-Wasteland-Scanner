@@ -208,8 +208,8 @@ COLLECTIBLES_LOCATIONS = [
             {
                 "id": "mag_wsg_1",
                 "type": "magazine",
-                "title": "Wasteland Survival Guide #1",
-                "effect": "Take 5% less damage from insect attacks permanently",
+                "title": "Wasteland Survival Guide (Guide to Diamond City)",
+                "effect": "Diamond City is permanently marked on your map",
                 "where": "Gorski Cabin – downstairs in the underground fallout shelter beneath the floor hatch, on the desk beside the terminal."
             }
         ]
@@ -575,8 +575,8 @@ COLLECTIBLES_LOCATIONS = [
             {
                 "id": "mag_wsg_3",
                 "type": "magazine",
-                "title": "Wasteland Survival Guide #3",
-                "effect": "Permanently gain a discount on food and drink from merchants",
+                "title": "Wasteland Survival Guide (The Scrapyard)",
+                "effect": "Access new decoration items in workshop settlements",
                 "where": "Inside the largest wooden shack at the base of the stone tower, on the floor beside the sleeping bag."
             }
         ]
@@ -1920,8 +1920,8 @@ COLLECTIBLES_LOCATIONS = [
             {
                 "id": "mag_wsg_4",
                 "type": "magazine",
-                "title": "Wasteland Survival Guide #4",
-                "effect": "Unlocks unique decorative items for your settlements",
+                "title": "Wasteland Survival Guide (Farming the Wastes)",
+                "effect": "Heal 50% more from fruits and vegetables",
                 "where": "Under the bridge inside the pilothouse of the grounded tugboat, on the table."
             }
         ]
@@ -1937,8 +1937,8 @@ COLLECTIBLES_LOCATIONS = [
             {
                 "id": "mag_wsg_5",
                 "type": "magazine",
-                "title": "Wasteland Survival Guide #5",
-                "effect": "Take 50% less radiation damage from food and drink permanently",
+                "title": "Wasteland Survival Guide (The Bright Side of Radiation Poisoning)",
+                "effect": "Heal +50% from irradiated packaged food and drink",
                 "where": "Inside the small waterfront diner out on the pier – on the counter next to the cash register."
             }
         ]
@@ -1954,8 +1954,8 @@ COLLECTIBLES_LOCATIONS = [
             {
                 "id": "mag_wsg_6",
                 "type": "magazine",
-                "title": "Wasteland Survival Guide #6",
-                "effect": "Permanently gain 5% cheaper food and drink prices",
+                "title": "Wasteland Survival Guide (Insect Repellent Special)",
+                "effect": "Take 5% less damage from insects",
                 "where": "In the stilt shack down in the radioactive crater (Children of Atom), on the table beneath the sleeping loft."
             }
         ]
@@ -1972,8 +1972,8 @@ COLLECTIBLES_LOCATIONS = [
             {
                 "id": "mag_wsg_7",
                 "type": "magazine",
-                "title": "Wasteland Survival Guide #7",
-                "effect": "Permanently swim +25% faster",
+                "title": "Wasteland Survival Guide (Coupon Crazy)",
+                "effect": "+10% discount from food and drink vendors",
                 "where": "In the main building, inside the ground-floor office – on the metal desk."
             }
         ]
@@ -1990,8 +1990,8 @@ COLLECTIBLES_LOCATIONS = [
             {
                 "id": "mag_wsg_8",
                 "type": "magazine",
-                "title": "Wasteland Survival Guide #8",
-                "effect": "Take 5% less damage from melee attacks permanently",
+                "title": "Wasteland Survival Guide (Water Aerobics for Ghouls)",
+                "effect": "Permanently swim +25% faster",
                 "where": "Drop down into the flooded sinkhole cavern (beware the Deathclaw!) – on a concrete block next to the cooking spit."
             }
         ]
