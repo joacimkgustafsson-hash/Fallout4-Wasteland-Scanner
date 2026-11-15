@@ -385,8 +385,8 @@ COLLECTIBLES_LOCATIONS = [
             {
                 "id": "mag_live_love_1",
                 "type": "magazine",
-                "title": "Live & Love #1",
-                "effect": "Companions permanently gain +10 Max Health",
+                "title": "Live & Love #2",
+                "effect": "Companions do +5% damage.",
                 "where": "Down in College Square Station, behind the ticket counter to the left before heading down the stairs – resting on top of the wall safe."
             }
         ]
@@ -484,7 +484,7 @@ COLLECTIBLES_LOCATIONS = [
             {
                 "id": "mag_picket_2",
                 "type": "magazine",
-                "title": "Picket Fences #2",
+                "title": "Picket Fences #5",
                 "effect": "Unlocks high-tech patio lighting in settlement workshop mode",
                 "where": "Take the elevator down and enter the observation office above the generator floor – on top of a filing cabinet."
             }
@@ -782,8 +782,8 @@ COLLECTIBLES_LOCATIONS = [
             {
                 "id": "mag_live_love_2",
                 "type": "magazine",
-                "title": "Live & Love #2",
-                "effect": "Companions inflict +5% damage permanently",
+                "title": "Live & Love #5",
+                "effect": "Gain +1 Luck from alcohol when adventuring with a companion.",
                 "where": "Inside the boiler room on the upper promenade of the subway station, resting on top of crates."
             }
         ]
@@ -828,8 +828,8 @@ COLLECTIBLES_LOCATIONS = [
             {
                 "id": "mag_live_love_3",
                 "type": "magazine",
-                "title": "Live & Love #3",
-                "effect": "Companions inflict +5% damage when player is below 25% health",
+                "title": "Live & Love #7",
+                "effect": "Gain +25% XP from persuading men.",
                 "where": "At the very top of the Bunker Hill Monument, on a small table next to the wall."
             }
         ]
@@ -903,8 +903,8 @@ COLLECTIBLES_LOCATIONS = [
             {
                 "id": "mag_awesome_4",
                 "type": "magazine",
-                "title": "Astoundingly Awesome Tales #6",
-                "effect": "Inflict +5% damage against Super Mutants permanently",
+                "title": "Astoundingly Awesome Tales #10",
+                "effect": "Gain +5 Poison Resistance.",
                 "where": "In the cavern chamber at the bottom, on the right side of the metal staircase next to an overturned barrel."
             },
             {
@@ -930,8 +930,8 @@ COLLECTIBLES_LOCATIONS = [
             {
                 "id": "mag_awesome_5",
                 "type": "magazine",
-                "title": "Astoundingly Awesome Tales #10",
-                "effect": "Inflict +5% damage with scoped weapons permanently",
+                "title": "Astoundingly Awesome Tales #5",
+                "effect": "Do +5% damage with the Cryolator.",
                 "where": "Inside Railroad HQ (password: RAILROAD on Freedom Trail ring in catacombs) – on the metal desk in the back of HQ, next to Tinker Tom's terminal."
             }
         ]
@@ -1116,8 +1116,8 @@ COLLECTIBLES_LOCATIONS = [
             {
                 "id": "mag_live_love_4",
                 "type": "magazine",
-                "title": "Live & Love #4",
-                "effect": "Companions permanently gain +10 Carry Weight",
+                "title": "Live & Love #9",
+                "effect": "Robot companions inflict +5% damage.",
                 "where": "Inside the Diamond City Schoolhouse, on the ground floor in the sleeping quarters – on the nightstand between the bunk beds."
             }
         ]
@@ -1145,8 +1145,8 @@ COLLECTIBLES_LOCATIONS = [
             {
                 "id": "mag_awesome_6",
                 "type": "magazine",
-                "title": "Astoundingly Awesome Tales #2",
-                "effect": "Inflict +5% damage against Feral Ghouls permanently",
+                "title": "Astoundingly Awesome Tales #7",
+                "effect": "Gain +5 Action Points.",
                 "where": "In the blocked hallway in the residential wing beneath the 'Laundry' sign, resting on a shipping container."
             }
         ]
@@ -1188,8 +1188,8 @@ COLLECTIBLES_LOCATIONS = [
             {
                 "id": "mag_awesome_7",
                 "type": "magazine",
-                "title": "Astoundingly Awesome Tales #12",
-                "effect": "Dogmeat permanently takes 10% less damage!",
+                "title": "Astoundingly Awesome Tales #4",
+                "effect": "Do +5% damage with the Alien Blaster.",
                 "where": "On the top floor (4th floor, just before the TV studio with the Glowing One ghoul), in the star dressing room – on the vanity table."
             },
             {
@@ -1315,7 +1315,7 @@ COLLECTIBLES_LOCATIONS = [
                 "id": "mag_live_love_6",
                 "type": "magazine",
                 "title": "Live & Love #6",
-                "effect": "Robot companions permanently inflict +5% more damage",
+                "effect": "Companions gain +5 Damage Resistance and Energy Resistance.",
                 "where": "Inside The Third Rail bar in Goodneighbor: go down the stairs and into the men's restroom (door behind bartender Whitechapel Charlie) – on the vanity table in the back."
             }
         ]
@@ -1332,8 +1332,8 @@ COLLECTIBLES_LOCATIONS = [
             {
                 "id": "mag_live_love_7",
                 "type": "magazine",
-                "title": "Live & Love #7",
-                "effect": "Companions permanently gain +5 Damage Resistance & Energy Resistance",
+                "title": "Live & Love #1",
+                "effect": "Companions gain +10 health.",
                 "where": "At the top in the attic of Faneuil Hall (just before the door leading to the roof) – on a small side table by the sofa."
             }
         ]
@@ -1842,8 +1842,8 @@ COLLECTIBLES_LOCATIONS = [
             {
                 "id": "mag_awesome_institute",
                 "type": "magazine",
-                "title": "Astoundingly Awesome Tales #13",
-                "effect": "Reduced V.A.T.S. AP cost / +5% damage with the Alien Blaster",
+                "title": "Astoundingly Awesome Tales #9",
+                "effect": "Your canine companion permanently takes 10% less damage.",
                 "where": "In Madison Holdren's private quarters (reached from the Concourse via the stairs above BioScience) – out on the small triangular balcony, resting on the table."
             }
         ]
@@ -2008,7 +2008,7 @@ COLLECTIBLES_LOCATIONS = [
             {
                 "id": "mag_picket_5",
                 "type": "magazine",
-                "title": "Picket Fences #5",
+                "title": "Picket Fences #2",
                 "effect": "Unlocks patio furniture in settlement workshop mode",
                 "where": "In the upstairs office overlooking the store showroom floor in Hardware Town, on the center desk."
             }
@@ -2240,8 +2240,8 @@ COLLECTIBLES_LOCATIONS = [
             {
                 "id": "mag_awesome_sentinel",
                 "type": "magazine",
-                "title": "Astoundingly Awesome Tales #4",
-                "effect": "Inflict +5% damage with the Alien Blaster permanently",
+                "title": "Astoundingly Awesome Tales #13",
+                "effect": "Gain +5 Radiation Resistance.",
                 "where": "In the control booth at the bottom beside the nuclear silos – on the metal desk."
             }
         ]
@@ -2284,8 +2284,8 @@ COLLECTIBLES_LOCATIONS = [
             {
                 "id": "mag_awesome_coastguard",
                 "type": "magazine",
-                "title": "Astoundingly Awesome Tales #9",
-                "effect": "Inflict +5% damage with the Cryolator permanently",
+                "title": "Astoundingly Awesome Tales #11",
+                "effect": "Do +5% damage with scoped weapons.",
                 "where": "Inside the locked holding cell (unlocked via adjacent terminal) – on the toilet."
             },
             {
@@ -2308,8 +2308,8 @@ COLLECTIBLES_LOCATIONS = [
             {
                 "id": "mag_awesome_skylanes",
                 "type": "magazine",
-                "title": "Astoundingly Awesome Tales #7",
-                "effect": "Inflict +5% damage during nighttime hours permanently",
+                "title": "Astoundingly Awesome Tales #1",
+                "effect": "Do +5% damage against Mirelurks.",
                 "where": "Beneath the cockpit of the crashed airliner, inside the small lavatory on top of the sink."
             }
         ]
@@ -2325,8 +2325,8 @@ COLLECTIBLES_LOCATIONS = [
             {
                 "id": "mag_awesome_zimonja",
                 "type": "magazine",
-                "title": "Astoundingly Awesome Tales #5",
-                "effect": "Permanently gain +5 Action Points during nighttime hours",
+                "title": "Astoundingly Awesome Tales #3",
+                "effect": "Do +5% damage at night.",
                 "where": "On the workshop bench beneath the radio broadcast tower (beware Raider boss Boomer wielding a Fat Man!)."
             }
         ]
@@ -2343,8 +2343,8 @@ COLLECTIBLES_LOCATIONS = [
             {
                 "id": "mag_awesome_ebprep",
                 "type": "magazine",
-                "title": "Astoundingly Awesome Tales #11",
-                "effect": "Take 5% less radiation damage permanently",
+                "title": "Astoundingly Awesome Tales #14",
+                "effect": "RadAway heals +5% radiation damage.",
                 "where": "On the top floor (3rd floor) in the computer lab in the southeast corner – on the desk."
             }
         ]
@@ -2360,8 +2360,8 @@ COLLECTIBLES_LOCATIONS = [
             {
                 "id": "mag_awesome_crater",
                 "type": "magazine",
-                "title": "Astoundingly Awesome Tales #14",
-                "effect": "Inflict +5% damage against Mirelurks permanently",
+                "title": "Astoundingly Awesome Tales #12",
+                "effect": "Do +5% damage against Ghouls.",
                 "where": "At the top inside the central metal shack (where Mother Isolde resides) – on a table on the top floor."
             }
         ]
@@ -2642,8 +2642,8 @@ COLLECTIBLES_LOCATIONS = [
             {
                 "id": "mag_awesome_trinity",
                 "type": "magazine",
-                "title": "Astoundingly Awesome Tales",
-                "effect": "+5 Action Points permanently",
+                "title": "Astoundingly Awesome Tales #2",
+                "effect": "Do +5% damage against Super Mutants.",
                 "where": "Trinity Plaza (Trinity Church) – on the central church pulpit on the lectern next to the microphone."
             }
         ]
@@ -2660,8 +2660,8 @@ COLLECTIBLES_LOCATIONS = [
             {
                 "id": "mag_live_love_wrvr",
                 "type": "magazine",
-                "title": "Live & Love #4",
-                "effect": "Gain +25% XP from persuading women permanently",
+                "title": "Live & Love #3",
+                "effect": "Companions have +10 carry weight.",
                 "where": "WRVR Broadcast Station – on the soundboard desk directly in front of George Cooper inside the radio studio."
             }
         ]
@@ -2678,8 +2678,8 @@ COLLECTIBLES_LOCATIONS = [
             {
                 "id": "mag_live_love_fiddlers",
                 "type": "magazine",
-                "title": "Live & Love",
-                "effect": "+1 Luck from alcohol when traveling with a companion",
+                "title": "Live & Love #4",
+                "effect": "Gain +25% XP from persuading women.",
                 "where": "Fiddler's Green Trailer Estates – inside the locked silver mobile home in the center of the park, on a nightstand."
             }
         ]

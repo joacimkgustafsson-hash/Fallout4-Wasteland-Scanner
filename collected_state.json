@@ -47,7 +47,11 @@
       "mag_wsg_8",
       "mag_msj_1",
       "uniq_piezonucleic",
-      "mag_wsg_4"
+      "mag_wsg_4",
+      "mag_tumblers_1",
+      "ob_f4_217ab6",
+      "mag_picket_5",
+      "mag_taboo_5"
     ]
   },
   "unlocked_by_char": {
@@ -116,7 +120,13 @@
       2069908,
       490669,
       1533454,
-      1139462
+      1139462,
+      1620509,
+      167457,
+      938802,
+      938804,
+      408023,
+      630124
     ]
   },
   "claimed_pa_by_char": {

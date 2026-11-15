@@ -716,6 +716,14 @@ def _build_cell_name_index() -> dict[str, str]:
                 clean_k = "".join(ch for ch in key.lower() if ch.isalnum())
                 if clean_k:
                     idx.setdefault(clean_k, canon)
+    for grp in OVERDUE_BOOK_GROUPS:
+        cid = grp.get("cell_id", "")
+        if cid in INTERIOR_MARKERS_BY_CELL:
+            clean_k = "".join(ch for ch in (grp.get("name") or "").lower() if ch.isalnum())
+            if clean_k:
+                idx.setdefault(clean_k, cid)
+    # Explicit in-game FULL cell display names whose EditorID differs
+    idx.setdefault("apartmentbuilding", "FensParkviewApartments01")
     return idx
 
 
@@ -970,6 +978,7 @@ def scan_save_binary_state(fos_path: Path) -> tuple[set[str], set[int], set[int]
         p_size = struct.unpack_from("<I", data, off)[0]
         p_off = off + 4
         plugins: list[str] = []
+        light_plugins: list[str] = []
         n_data = len(data)
         if p_size > 0 and p_off < n_data:
             p_cnt = data[p_off]
@@ -984,6 +993,18 @@ def scan_save_binary_state(fos_path: Path) -> tuple[set[str], set[int], set[int]
                     break
                 plugins.append(data[pp : pp + slen].decode("utf-8", errors="replace"))
                 pp += slen
+            if pp + 2 <= p_end:
+                lp_cnt = struct.unpack_from("<H", data, pp)[0]
+                pp += 2
+                for _ in range(lp_cnt):
+                    if pp + 2 > p_end:
+                        break
+                    slen = struct.unpack_from("<H", data, pp)[0]
+                    pp += 2
+                    if pp + slen > p_end:
+                        break
+                    light_plugins.append(data[pp : pp + slen].decode("utf-8", errors="replace"))
+                    pp += slen
         off += 4 + p_size
 
         flt = struct.unpack_from("<25I", data, off)
@@ -1030,7 +1051,19 @@ def scan_save_binary_state(fos_path: Path) -> tuple[set[str], set[int], set[int]
 
         pos = cf_off
         cf_map: dict[int, tuple[int, int, bytes]] = {}
-        dlc_plugins = {"DLCCoast.esm", "DLCNukaWorld.esm", "DLCRobot.esm", "DLCworkshop03.esm"}
+        dlc_plugins = {
+            "DLCCoast.esm",
+            "DLCNukaWorld.esm",
+            "DLCRobot.esm",
+            "DLCworkshop03.esm",
+            "ccBGSFO4115-X02.esl",
+            "ccOTMFO4001-Remnants.esl",
+            "ccBGSFO4044-HellfirePowerArmor.esl",
+            "ccBGSFO4046-TesCan.esl",
+            "ccBGSFO4116-HeavyFlamer.esl",
+            "ccSBJFO4003-Grenade.esl",
+            "ccFSVFO4007-Halloween.esl",
+        }
         dlc_cf_map: dict[tuple[str, int], tuple[int, int, bytes]] = {}
         picked_dynamic_blobs: list[bytes] = []
         pending_dyn: list[tuple[int, bytes]] = []
@@ -1083,9 +1116,17 @@ def scan_save_binary_state(fos_path: Path) -> tuple[set[str], set[int], set[int]
                 if fid_idx < fid_cnt:
                     full_fid = fids[fid_idx]
                     midx = full_fid >> 24
-                    if midx < len(plugins) and plugins[midx] in dlc_plugins:
+                    esm_name = None
+                    dlc_fid = None
+                    if midx == 0xFE:
+                        lidx = (full_fid >> 12) & 0xFFF
+                        if lidx < len(light_plugins) and light_plugins[lidx] in dlc_plugins:
+                            esm_name = light_plugins[lidx]
+                            dlc_fid = full_fid & 0xFFF
+                    elif midx < len(plugins) and plugins[midx] in dlc_plugins:
                         esm_name = plugins[midx]
                         dlc_fid = full_fid & 0xFFFFFF
+                    if esm_name is not None and dlc_fid is not None:
                         dlc_cf_map[(esm_name, dlc_fid)] = (rec_type, cf_flags, payload)
                         if rec_type == 8 and (cf_flags & 0x2) != 0 and len(payload) >= 1:
                             qb0 = payload[0]
@@ -1286,6 +1327,7 @@ def scan_save_binary_state(fos_path: Path) -> tuple[set[str], set[int], set[int]
             overdue_live["held_books"] = _read_player_inv_count(player_pl, 0x0FE257)
             overdue_live["held_tokens"] = _read_player_inv_count(player_pl, 0x10DEE5)
         overdue_live["quest_states"] = quest_states_live
+        overdue_live["loaded_plugins"] = [p.lower() for p in (*plugins, *light_plugins)]
 
     except Exception:
         pass
@@ -1557,6 +1599,8 @@ class RadarState:
                 self.latest_dungeon_save = fake_info
                 self.latest_matched_location = matched
                 self._trigger_alert_locked(fake_info, matched, simulated=False)
+            else:
+                self._last_announced_loc_key = None
 
     def load_state(self):
         if STATE_FILE.exists():
@@ -1774,6 +1818,8 @@ class RadarState:
                     self.latest_dungeon_save = info
                     self.latest_matched_location = matched
                     self._trigger_alert_locked(info, matched, simulated=False)
+                else:
+                    self._last_announced_loc_key = None
         except Exception:
             pass
 
@@ -1889,6 +1935,12 @@ class RadarState:
 
         if not uncollected and not locked_locks and not simulated:
             return
+
+        loc_key = (char_name, matched_loc["id"])
+        if not simulated and getattr(self, "_last_announced_loc_key", None) == loc_key:
+            return
+        if not simulated:
+            self._last_announced_loc_key = loc_key
 
         parts = [f"Attention {char_name}! You are at {matched_loc['name']}."]
         if uncollected:
@@ -2544,7 +2596,40 @@ class RadarState:
             }
 
             # Build Comprehensive Quest Tracker data
+            installed_plugins: set[str] | None = None
+            if ob_live.get("loaded_plugins"):
+                installed_plugins = set(ob_live["loaded_plugins"])
+            else:
+                for cand_dir in (
+                    Path(r"C:\Program Files (x86)\Steam\steamapps\common\Fallout 4\Data"),
+                    Path(r"C:\Program Files\Steam\steamapps\common\Fallout 4\Data"),
+                    Path(r"C:\Program Files (x86)\GOG Galaxy\Games\Fallout 4\Data"),
+                    Path(r"C:\GOG Games\Fallout 4\Data"),
+                ):
+                    if cand_dir.is_dir():
+                        installed_plugins = {
+                            p.name.lower()
+                            for pat in ("*.esm", "*.esl", "*.esp")
+                            for p in cand_dir.glob(pat)
+                        }
+                        break
+
+            addon_requirements = {
+                "dlcrobot.esm": "Requires Automatron DLC (DLCRobot.esm)",
+                "dlccoast.esm": "Requires Far Harbor DLC (DLCCoast.esm)",
+                "dlcworkshop03.esm": "Requires Vault-Tec Workshop DLC (DLCworkshop03.esm)",
+                "dlcnukaworld.esm": "Requires Nuka-World DLC (DLCNukaWorld.esm)",
+                "ccbgsfo4115-x02.esl": "Requires Next-Gen Update (Apr 2024) or Creation Club 'X-02 Power Armor'",
+                "ccotmfo4001-remnants.esl": "Requires Next-Gen Update (Apr 2024) — Enclave Remnants",
+                "ccbgsfo4044-hellfirepowerarmor.esl": "Requires Next-Gen Update (Apr 2024) or Creation Club 'Hellfire Power Armor'",
+                "ccbgsfo4046-tescan.esl": "Requires Next-Gen Update (Apr 2024) or Creation Club 'Tesla Cannon'",
+                "ccbgsfo4116-heavyflamer.esl": "Requires Next-Gen Update (Apr 2024) or Creation Club 'Heavy Incinerator'",
+                "ccsbjfo4003-grenade.esl": "Requires Next-Gen Update (Apr 2024) or Creation Club 'Makeshift Weapon Pack'",
+                "ccfsvfo4007-halloween.esl": "Requires Next-Gen Update (Apr 2024) or Creation Club 'Halloween Workshop Pack'",
+            }
+
             quests_items_out = []
+            missing_addons = []
             qt_completed = 0
             qt_active = 0
             qt_failed = 0
@@ -2553,6 +2638,16 @@ class RadarState:
                 cat_stats[cat["id"]] = {"completed": 0, "active": 0, "failed": 0, "total": 0}
 
             for idx, q in enumerate(ALL_QUESTS):
+                q_esm_l = q["esm"].lower()
+                if installed_plugins is not None and q_esm_l != "fallout4.esm" and q_esm_l not in installed_plugins:
+                    missing_addons.append({
+                        "id": q["id"],
+                        "name": q["name"],
+                        "esm": q["esm"],
+                        "requirement": addon_requirements.get(q_esm_l, f"Requires plugin {q['esm']}"),
+                    })
+                    continue
+
                 fids_to_check = [q["fid"], *q.get("alt_fids", [])]
                 st = _resolve_quest_status(q["esm"], fids_to_check, q["id"])
                 if st == "completed":
@@ -2600,6 +2695,7 @@ class RadarState:
             quests_tracker_out = {
                 "categories": qt_categories_out,
                 "items": quests_items_out,
+                "missing_addons": missing_addons,
                 "completed_count": qt_completed,
                 "active_count": qt_active,
                 "failed_count": qt_failed,
@@ -8661,6 +8757,16 @@ function renderQuestsTrackerSection() {
         ${catPillsHtml}
       </div>
     </div>
+    ${(qt.missing_addons && qt.missing_addons.length > 0) ? `
+      <details style="border:1px solid rgba(255,184,43,0.45); border-radius:8px; padding:10px 12px; background:rgba(36,24,4,0.82); margin-bottom:12px;">
+        <summary style="cursor:pointer; font-size:0.84rem; font-weight:bold; color:#ffe08a;">
+          ℹ️ ${qt.missing_addons.length} add-on / Next-Gen quest${qt.missing_addons.length === 1 ? '' : 's'} hidden (not detected in your active game/save) — click to see requirements
+        </summary>
+        <div style="margin-top:8px; font-size:0.79rem; color:#ffefc2; line-height:1.5;">
+          ${qt.missing_addons.map(m => `<div>• <b>${m.name}</b> — ${m.requirement}</div>`).join('')}
+        </div>
+      </details>
+    ` : ''}
   `;
 
   const filtered = items.filter(qItem => {
