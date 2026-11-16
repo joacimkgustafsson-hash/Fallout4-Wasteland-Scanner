@@ -2483,16 +2483,16 @@
     "refr_fid": 117464,
     "name": "Diamond City Market",
     "edid": "DiamondCityMarketMapMarkerREF",
-    "x": 1373.4,
-    "y": 410.8,
+    "x": -13664.3,
+    "y": -29759.4,
     "type": 13
   },
   {
     "refr_fid": 117461,
     "name": "Diamond City",
     "edid": "DiamondCityMapMarkerRef",
-    "x": -1080.9,
-    "y": -2097.6,
+    "x": -13664.3,
+    "y": -29759.4,
     "type": 2
   },
   {
