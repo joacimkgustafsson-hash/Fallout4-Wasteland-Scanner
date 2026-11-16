@@ -1850,32 +1850,39 @@ class PipBoyCompanionClient:
                 else:
                     tgt_id, tgt_name = self._sanitize_cell_id(curr_cell), curr_cell
             else:
-                tgt_id, tgt_name = "Commonwealth", (curr_world or "Commonwealth Exterior")
+                cw_clean = self._sanitize_cell_id(curr_world) if curr_world else "Commonwealth"
+                if not cw_clean or cw_clean.lower() == "commonwealth":
+                    tgt_id, tgt_name = "Commonwealth", (curr_world or "Commonwealth Exterior")
+                else:
+                    tgt_id, tgt_name = cw_clean, curr_world
 
             if tgt_id and tgt_id != self.active_cell_id:
                 self.set_active_cell(tgt_id, tgt_name)
 
         # Keep live player coordinates & exact Pip-Boy compass heading updated between map snapshots
-        live_p = local_player if is_interior else world_player
-        if live_p:
+        world_or_local = local_player if is_interior else world_player
+        local_pos = local_player or world_player
+        if world_or_local or local_pos:
             with self.lock:
-                self.last_known_coords = {
-                    "x": live_p["x"],
-                    "y": live_p["y"],
-                    "is_exterior": not is_interior,
-                }
-                cur_z = self.current_player_z
-                fl = 0 if not is_interior else (self._classify_z_floor(cur_z, is_exterior=False) or 0)
-                self.player_marker = {
-                    "x": live_p["x"],
-                    "y": live_p["y"],
-                    "z": round(cur_z, 1) if cur_z is not None else 0.0,
-                    "floor": fl,
-                    "heading": live_p["rotation"] % 360.0,
-                    "updated_at": now,
-                    "cell_id": self.active_cell_id,
-                    "is_exterior": not is_interior,
-                }
+                if world_or_local:
+                    self.last_known_coords = {
+                        "x": world_or_local["x"],
+                        "y": world_or_local["y"],
+                        "is_exterior": not is_interior,
+                    }
+                if local_pos:
+                    cur_z = self.current_player_z
+                    fl = 0 if not is_interior else (self._classify_z_floor(cur_z, is_exterior=False) or 0)
+                    self.player_marker = {
+                        "x": local_pos["x"],
+                        "y": local_pos["y"],
+                        "z": round(cur_z, 1) if cur_z is not None else 0.0,
+                        "floor": fl,
+                        "heading": local_pos["rotation"] % 360.0,
+                        "updated_at": now,
+                        "cell_id": self.active_cell_id,
+                        "is_exterior": not is_interior,
+                    }
 
         quests_out = self.db_state.get("quests", [])
         inv_out = self.db_state.get("inventory_items", [])
@@ -1891,6 +1898,15 @@ class PipBoyCompanionClient:
                         if not isinstance(q, dict) or not q.get("formID"):
                             continue
                         objs = q.get("objectives") or []
+                        obj_list = []
+                        for o in objs:
+                            if isinstance(o, dict) and o.get("text"):
+                                obj_list.append({
+                                    "text": str(o["text"]),
+                                    "completed": bool(o.get("completed")),
+                                    "enabled": bool(o.get("enabled", True)),
+                                    "failed": bool(o.get("failed")),
+                                })
                         all_done = bool(objs) and all(bool(o.get("completed")) for o in objs if isinstance(o, dict))
                         any_failed = any(bool(o.get("failed")) for o in objs if isinstance(o, dict))
                         quests_out.append({
@@ -1900,6 +1916,7 @@ class PipBoyCompanionClient:
                             "active": bool(q.get("active", False)),
                             "all_obj_done": all_done,
                             "any_obj_failed": any_failed,
+                            "objectives": obj_list,
                         })
 
             inv_id = self._get_db_child_id(0, "Inventory")

@@ -31,8 +31,8 @@ import requests
 import sys
 import webbrowser
 
-from collectibles_db import COLLECTIBLES_LOCATIONS, ITEM_FORMIDS, match_location
-from faction_quests_db import (
+from db.collectibles_db import COLLECTIBLES_LOCATIONS, ITEM_FORMIDS, match_location
+from db.faction_quests_db import (
     FACTION_QUESTS,
     PEACE_ENDING_GUIDE,
     NUKA_WORLD_FACTION_QUESTS,
@@ -40,10 +40,10 @@ from faction_quests_db import (
     FAR_HARBOR_FACTION_QUESTS,
     FAR_HARBOR_LOCKOUT_GUIDE,
 )
-from quests_db import ALL_QUESTS, QUEST_CATEGORIES
-from dungeon_advisor_db import evaluate_dungeon_decision
-from dungeon_floorplans_db import DUNGEON_FLOORPLANS
-from overdue_books_db import (
+from db.quests_db import ALL_QUESTS, QUEST_CATEGORIES
+from db.dungeon_advisor_db import evaluate_dungeon_decision
+from db.dungeon_floorplans_db import DUNGEON_FLOORPLANS
+from db.overdue_books_db import (
     OVERDUE_BOOK_GROUPS,
     BOOK_RETURN_MACHINES,
     BOOK_RETURN_PRIZE_POOL,
@@ -51,10 +51,13 @@ from overdue_books_db import (
     XP_PER_RETURN,
 )
 from pipboy_companion import companion_client
-from interior_markers_db import INTERIOR_MARKERS_BY_CELL
+from db.interior_markers_db import INTERIOR_MARKERS_BY_CELL
+from db.door_markers_db import DOOR_MARKERS_BY_CELL
 from ba2_map_extractor import extract_local_worldmap_png
 
 INTERIOR_CELL_LOOKUP = {k.lower(): k for k in INTERIOR_MARKERS_BY_CELL}
+for _dk in DOOR_MARKERS_BY_CELL:
+    INTERIOR_CELL_LOOKUP.setdefault(_dk.lower(), _dk)
 
 if getattr(sys, 'frozen', False):
     BUNDLE_DIR = Path(sys._MEIPASS)
@@ -64,12 +67,13 @@ else:
     DATA_DIR = BUNDLE_DIR
 
 BASE_DIR = BUNDLE_DIR
+STATIC_DATA_DIR = BUNDLE_DIR / "data"
 STATE_FILE = DATA_DIR / "collected_state.json"
-META_FILE = BUNDLE_DIR / "locations_meta.json"
-MARKERS_FILE = BUNDLE_DIR / "all_map_markers.json"
-PA_SETTLEMENTS_FILE = BUNDLE_DIR / "power_armors_and_settlements.json"
-POI_LORE_FILE = BUNDLE_DIR / "all_poi_lore.json"
-UNMARKED_SECRETS_FILE = BUNDLE_DIR / "unmarked_secrets.json"
+META_FILE = STATIC_DATA_DIR / "locations_meta.json"
+MARKERS_FILE = STATIC_DATA_DIR / "all_map_markers.json"
+PA_SETTLEMENTS_FILE = STATIC_DATA_DIR / "power_armors_and_settlements.json"
+POI_LORE_FILE = STATIC_DATA_DIR / "all_poi_lore.json"
+UNMARKED_SECRETS_FILE = STATIC_DATA_DIR / "unmarked_secrets.json"
 WORLDMAP_PNG = BUNDLE_DIR / "worldmap.png"
 _BA2_MAP_CHECKED = False
 
@@ -1506,10 +1510,13 @@ class RadarState:
                         for fv in [qd["fid"], *qd.get("alt_fids", [])]:
                             known_quest_fids.setdefault(fv & 0x00FFFFFF, []).append((esm_q, qd["name"].strip().lower()))
 
+            live_misc_list: list[dict] = []
+            live_radiant_list: list[dict] = []
             for cq in ch3_quests:
                 fid = int(cq.get("fid") or 0)
                 low24 = fid & 0x00FFFFFF
-                cname = (cq.get("text") or "").strip().lower()
+                raw_text = (cq.get("text") or "").strip()
+                cname = raw_text.lower()
                 if cq.get("enabled"):
                     st_val = "active"
                     active_fids.add(low24)
@@ -1518,6 +1525,36 @@ class RadarState:
                     st_val = "failed"
                 else:
                     st_val = "completed"
+
+                # Extract Miscellaneous objectives & unlisted Radiant quests
+                objs = cq.get("objectives") or []
+                if cname == "miscellaneous" or low24 == 0x0003A457:
+                    for obj in objs:
+                        ot = (obj.get("text") or "").strip()
+                        if not ot:
+                            continue
+                        if obj.get("failed"):
+                            ost = "failed"
+                        elif obj.get("completed"):
+                            ost = "completed"
+                        else:
+                            ost = "active"
+                        live_misc_list.append({"text": ot, "status": ost})
+                else:
+                    matched_known = False
+                    for esm_cand, qname_cand in known_quest_fids.get(low24, []):
+                        if fid <= 0x00FFFFFF and esm_cand == "Fallout4.esm":
+                            matched_known = True
+                        elif cname and (cname == qname_cand or cname in qname_cand or qname_cand in cname):
+                            matched_known = True
+                    if not matched_known and raw_text and (cq.get("enabled") or objs):
+                        active_objs = [o.get("text", "").strip() for o in objs if o.get("text") and not o.get("completed") and not o.get("failed")]
+                        live_radiant_list.append({
+                            "fid": fid,
+                            "text": raw_text,
+                            "status": st_val,
+                            "objective": active_objs[0] if active_objs else "",
+                        })
 
                 # Direct Fallout4.esm mapping when in base range, plus DLC-safe name verification
                 if fid <= 0x00FFFFFF:
@@ -1529,7 +1566,9 @@ class RadarState:
                         quest_states_live[(esm_cand, low24)] = st_val
 
             self.quests_by_char[char_name] = active_fids
-            self.overdue_by_char.setdefault(char_name, {})["quest_states"] = quest_states_live
+            ob_char = self.overdue_by_char.setdefault(char_name, {})
+            ob_char["quest_states"] = quest_states_live
+            ob_char["live_misc_quests"] = {"misc": live_misc_list, "radiant": live_radiant_list}
 
         # 3. Sync live Settlements from Workshop list
         ch3_workshops = db_state.get("workshops") or []
@@ -1871,7 +1910,10 @@ class RadarState:
         """Return interior markers for a given CELL EDID with live collected/unlocked status (caller holds self.lock)."""
         if not cell_id:
             return []
-        canonical = INTERIOR_CELL_LOOKUP.get(str(cell_id).strip().lower())
+        cid_low = str(cell_id).strip().lower()
+        canonical = INTERIOR_CELL_LOOKUP.get(cid_low)
+        if not canonical and cid_low == "commonwealth":
+            canonical = "DiamondCity"
         if not canonical:
             return []
         cname = (char_name or self._active_char_name_locked() or "Default").strip()
@@ -1879,7 +1921,7 @@ class RadarState:
         unlocked_set = set(self.unlocked_by_char.get(cname, []))
         claimed_pa_set = set(self.claimed_pa_by_char.get(cname, []))
         out = []
-        for m in INTERIOR_MARKERS_BY_CELL.get(canonical, []):
+        for m in (*INTERIOR_MARKERS_BY_CELL.get(canonical, []), *DOOR_MARKERS_BY_CELL.get(canonical, [])):
             kind = m.get("kind")
             rfid = m.get("refr_fid")
             iid = m.get("id")
@@ -1887,7 +1929,7 @@ class RadarState:
                 done = bool(rfid in unlocked_set) if rfid is not None else False
             elif kind == "power_armor":
                 done = bool(rfid in claimed_pa_set) if rfid is not None else False
-            elif kind == "book_machine":
+            elif kind in ("book_machine", "door"):
                 done = False
             else:
                 done = bool(iid in collected_set) if iid else False
@@ -2696,6 +2738,7 @@ class RadarState:
                 "categories": qt_categories_out,
                 "items": quests_items_out,
                 "missing_addons": missing_addons,
+                "live_misc_quests": ob_live.get("live_misc_quests", {"misc": [], "radiant": []}),
                 "completed_count": qt_completed,
                 "active_count": qt_active,
                 "failed_count": qt_failed,
@@ -3588,6 +3631,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
         <button id="btnIntBooks" onclick="toggleAutomapLayer('books')" style="padding:3px 9px; font-size:0.72rem; border-color:#ffa94d; color:#ffe0b8; background:rgba(255,169,77,0.18); border-radius:3px; cursor:pointer; font-weight:bold;">📖 Overdue Books &amp; Terminals: ON</button>
         <button id="btnIntLocks" onclick="toggleAutomapLayer('locks')" style="padding:3px 9px; font-size:0.72rem; border-color:#ff5c5c; color:#ffb8b8; background:rgba(255,92,92,0.18); border-radius:3px; cursor:pointer; font-weight:bold;">🔐 Locks &amp; Terminals: ON</button>
         <button id="btnIntPA" onclick="toggleAutomapLayer('pa')" style="padding:3px 9px; font-size:0.72rem; border-color:#bb86fc; color:#e9d6ff; background:rgba(187,134,252,0.18); border-radius:3px; cursor:pointer; font-weight:bold;">🛡️ Power Armor: ON</button>
+<button id="btnIntDoors" onclick="toggleAutomapLayer('doors')" style="padding:3px 9px; font-size:0.72rem; border-color:#00e5ff; color:#b8f7ff; background:rgba(0,229,255,0.18); border-radius:3px; cursor:pointer; font-weight:bold;">🚪 Doors &amp; Exits: ON</button>
         <button id="btnIntHideDone" onclick="toggleAutomapLayer('hideDone')" style="padding:3px 9px; font-size:0.72rem; border-color:rgba(34,255,85,0.45); color:#88d89e; background:rgba(10,30,14,0.65); border-radius:3px; cursor:pointer;">✅ Hide Done: OFF</button>
         <span id="automapMarkerSummary" style="margin-left:auto; font-size:0.72rem; color:#9effb5;">0 markers mapped in cell</span>
       </div>
@@ -3963,8 +4007,8 @@ fetch('/api/markers').then(r => r.json()).then(d => { allMarkersData = d.markers
 
 // Calibrated Commonwealth World Map projection for worldmap.png / worldmap_extracted.png (2048x2048 px)
 // Grounded against WorldMap_d.DDS landmarks & Fallout4.esm coords: Sanctuary, Red Rocket, Beantown Brewery, C.I.T. Ruins, Charles View, Castle, Spectacle Island
-const WORLD_MIN_X = -148273.3;
-const WORLD_MAX_Y = 111380.3;
+const WORLD_MIN_X = -148973.3;
+const WORLD_MAX_Y = 111980.3;
 const WORLD_SPAN_X = 280301.0;
 const WORLD_SPAN_Y = 269121.4;
 const WORLD_SPAN = 280301.0;
@@ -4195,6 +4239,7 @@ let showIntCollectibles = true;
 let showIntBooks = true;
 let showIntLocks = true;
 let showIntPA = true;
+let showIntDoors = true;
 let hideIntDone = false;
 const automapMarkersCache = new Map(); // cell_id -> array of markers
 let automapMarkerHitboxes = [];        // [{ marker, floorRel, dzM, sx, sy, r }]
@@ -4238,6 +4283,7 @@ function toggleAutomapLayer(layer) {
   else if (layer === 'books') showIntBooks = !showIntBooks;
   else if (layer === 'locks') showIntLocks = !showIntLocks;
   else if (layer === 'pa') showIntPA = !showIntPA;
+  else if (layer === 'doors') showIntDoors = !showIntDoors;
   else if (layer === 'hideDone') hideIntDone = !hideIntDone;
   updateAutomapOverlayButtonsUI();
   drawAutomapCanvas();
@@ -4256,6 +4302,7 @@ function updateAutomapOverlayButtonsUI() {
   setBtn('btnIntBooks', showIntBooks, '📖 Overdue Books & Terminals: ON', '📖 Overdue Books & Terminals: OFF', 'rgba(255,169,77,0.18)', '#ffe0b8', '#ffa94d');
   setBtn('btnIntLocks', showIntLocks, '🔐 Locks & Terminals: ON', '🔐 Locks & Terminals: OFF', 'rgba(255,92,92,0.18)', '#ffb8b8', '#ff5c5c');
   setBtn('btnIntPA', showIntPA, '🛡️ Power Armor: ON', '🛡️ Power Armor: OFF', 'rgba(187,134,252,0.18)', '#e9d6ff', '#bb86fc');
+  setBtn('btnIntDoors', showIntDoors, '🚪 Doors & Exits: ON', '🚪 Doors & Exits: OFF', 'rgba(0,229,255,0.18)', '#b8f7ff', '#00e5ff');
   setBtn('btnIntHideDone', hideIntDone, '✅ Hide Done: ON', '✅ Hide Done: OFF', 'rgba(34,255,85,0.25)', '#ffffff', '#22ff55');
 }
 
@@ -4268,12 +4315,13 @@ function isAutomapMarkerVisible(m) {
   if (k === 'overdue_book' || k === 'book_machine') return showIntBooks;
   if (k === 'lock') return showIntLocks;
   if (k === 'power_armor') return showIntPA;
+  if (k === 'door') return showIntDoors;
   return true;
 }
 
 function isAutomapMarkerToggleable(m) {
   if (!m || !m.id) return false;
-  if (m.kind === 'lock' || m.kind === 'power_armor' || m.kind === 'book_machine') return false;
+  if (m.kind === 'lock' || m.kind === 'power_armor' || m.kind === 'book_machine' || m.kind === 'door') return false;
   if (m.id.startsWith('star_core_int_')) return false;
   return true;
 }
@@ -4306,6 +4354,7 @@ function getAutomapMarkerStyle(m) {
     case 'overdue_book': return { color: '#ffa94d', fill: '#331c00', icon: 'B', shape: 'square', label: 'Overdue Book', priority: 3 };
     case 'book_machine': return { color: '#38d6e8', fill: '#002a33', icon: '▤', shape: 'square', label: 'Book Return Terminal', priority: 2 };
     case 'power_armor':  return { color: '#bb86fc', fill: '#240f3d', icon: '🛡', shape: 'shield', label: 'Power Armor', priority: 2 };
+    case 'door':         return { color: '#00e5ff', fill: 'rgba(0,20,28,0.92)', icon: '🚪', shape: 'doorway', label: 'Door / Transition', priority: 4 };
     case 'lock': {
       const isTerm = (m.lock_kind || '').toLowerCase().includes('terminal');
       return { color: '#ff5c5c', fill: '#330808', icon: isTerm ? '⌘' : '🔒', shape: 'square', label: `${m.lock_level || 'Locked'} ${m.lock_kind || 'Lock'}`, priority: 4 };
@@ -5060,7 +5109,7 @@ function drawAutomapCanvas() {
     if (m.done) {
       alpha = onFloor ? 0.42 : 0.22;
     } else if (!onFloor) {
-      alpha = 0.50;
+      alpha = (m.kind === 'door') ? 0.88 : 0.50;
     }
     if (isHovered) alpha = 1.0;
 
@@ -5072,7 +5121,7 @@ function drawAutomapCanvas() {
     ctx.globalAlpha = alpha;
 
     // Outer pulse / highlight ring on uncollected priority markers on active floor
-    if (!m.done && onFloor && m.kind !== 'lock') {
+    if (!m.done && onFloor && m.kind !== 'lock' && m.kind !== 'door') {
       const pulse = 0.5 + 0.5 * Math.sin(Date.now() / 360 + sx * 0.02);
       ctx.strokeStyle = style.color;
       ctx.lineWidth = isHovered ? 2.5 : 1.3;
@@ -5083,32 +5132,52 @@ function drawAutomapCanvas() {
       ctx.globalAlpha = alpha;
     }
 
-    // Marker background shape
-    ctx.fillStyle = fillCol;
-    ctx.strokeStyle = isHovered ? '#ffffff' : strokeCol;
-    ctx.lineWidth = isHovered ? 2.4 : 1.7;
-    ctx.beginPath();
-    if (style.shape === 'diamond') {
-      ctx.moveTo(sx, sy - radius);
-      ctx.lineTo(sx + radius, sy);
-      ctx.lineTo(sx, sy + radius);
-      ctx.lineTo(sx - radius, sy);
-      ctx.closePath();
-    } else if (style.shape === 'square') {
-      const r = radius * 0.86;
-      ctx.rect(sx - r, sy - r, r * 2, r * 2);
+    if (style.shape === 'doorway') {
+      // High-contrast cyan Fallout 4 Pip-Boy Local Map [ ] doorway frame
+      const dw = isHovered ? 10 : 8;
+      const dh = isHovered ? 12 : 10;
+      ctx.fillStyle = fillCol;
+      ctx.fillRect(sx - dw, sy - dh, dw * 2, dh * 2);
+      ctx.strokeStyle = isHovered ? '#ffffff' : '#00e5ff';
+      ctx.lineWidth = isHovered ? 2.6 : 2.1;
+      ctx.beginPath();
+      ctx.moveTo(sx - dw, sy + dh);
+      ctx.lineTo(sx - dw, sy - dh);
+      ctx.lineTo(sx + dw, sy - dh);
+      ctx.lineTo(sx + dw, sy + dh);
+      ctx.stroke();
+      ctx.fillStyle = isHovered ? '#ffffff' : '#00e5ff';
+      ctx.beginPath();
+      ctx.arc(sx + dw * 0.45, sy + 1, 1.7, 0, Math.PI * 2);
+      ctx.fill();
     } else {
-      ctx.arc(sx, sy, radius, 0, Math.PI * 2);
-    }
-    ctx.fill();
-    ctx.stroke();
+      // Marker background shape
+      ctx.fillStyle = fillCol;
+      ctx.strokeStyle = isHovered ? '#ffffff' : strokeCol;
+      ctx.lineWidth = isHovered ? 2.4 : 1.7;
+      ctx.beginPath();
+      if (style.shape === 'diamond') {
+        ctx.moveTo(sx, sy - radius);
+        ctx.lineTo(sx + radius, sy);
+        ctx.lineTo(sx, sy + radius);
+        ctx.lineTo(sx - radius, sy);
+        ctx.closePath();
+      } else if (style.shape === 'square') {
+        const r = radius * 0.86;
+        ctx.rect(sx - r, sy - r, r * 2, r * 2);
+      } else {
+        ctx.arc(sx, sy, radius, 0, Math.PI * 2);
+      }
+      ctx.fill();
+      ctx.stroke();
 
-    // Inner symbol or checkmark
-    ctx.fillStyle = m.done ? '#22ff55' : '#ffffff';
-    ctx.font = m.kind === 'lock' ? 'bold 10px Consolas, sans-serif' : 'bold 11px Consolas, sans-serif';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText(m.done ? '✓' : style.icon, sx, sy + 0.5);
+      // Inner symbol or checkmark
+      ctx.fillStyle = m.done ? '#22ff55' : '#ffffff';
+      ctx.font = m.kind === 'lock' ? 'bold 10px Consolas, sans-serif' : 'bold 11px Consolas, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(m.done ? '✓' : style.icon, sx, sy + 0.5);
+    }
 
     // Elevation arrow badge (upstairs / downstairs) when not on active floor
     if (floorRel !== 0) {
@@ -5155,7 +5224,7 @@ function drawAutomapCanvas() {
     const { marker: m, floorRel, sx, sy, style } = item;
     if (sx < -40 || sx > W + 40 || sy < -40 || sy > H + 40) continue;
     const isHovered = (hoveredAutomapMarkerKey === getAutomapMarkerKey(m));
-    const isPriorityLabel = !m.done && (floorRel === 0 || isAllFloorsMode) && m.kind !== 'lock';
+    const isPriorityLabel = !m.done && (floorRel === 0 || isAllFloorsMode || m.kind === 'door') && m.kind !== 'lock' && (m.kind !== 'door' || automapZoom >= 0.05);
     if (!isHovered && !isPriorityLabel) continue;
     if (!isHovered && automapZoom < 0.06 && m.kind === 'overdue_book') continue;
 
@@ -5199,7 +5268,7 @@ function drawAutomapCanvas() {
   const msEl = document.getElementById('automapMarkerSummary');
   if (msEl) {
     const cidNow = getEffectiveAutomapCellId() || 'Zone';
-    const remCol = allCellMarkers.filter(m => !m.done && m.kind !== 'lock' && m.kind !== 'book_machine').length;
+    const remCol = allCellMarkers.filter(m => !m.done && m.kind !== 'lock' && m.kind !== 'book_machine' && m.kind !== 'door').length;
     const lockCount = allCellMarkers.filter(m => !m.done && m.kind === 'lock').length;
     if (allCellMarkers.length === 0) {
       msEl.innerText = `No indoor markers in ${cidNow}`;
@@ -6126,6 +6195,7 @@ function drawPipboyMap() {
         if (!isAct && !showAllQuestMarkers) continue;
         if (currentFilter === 'quests_tracker') {
           if (typeof questCategoryFilter !== 'undefined' && questCategoryFilter !== 'ALL' && qItem.category !== questCategoryFilter) continue;
+          if (typeof matchesQuestHubAndSubgroup === 'function' && !matchesQuestHubAndSubgroup(qItem)) continue;
           if (typeof questStatusFilter !== 'undefined') {
             if (questStatusFilter === 'ACTIVE' && qItem.status !== 'active') continue;
             if (questStatusFilter === 'AVAILABLE' && qItem.status !== 'not_started') continue;
@@ -8655,9 +8725,49 @@ function renderOverdueBooksSection() {
 let questCategoryFilter = 'ALL';
 let questStatusFilter = 'ALL';
 let questSortMode = 'SMART';
+let questHubFilter = 'ALL';
+let questSubgroupFilter = 'ALL';
+
+const QUEST_HUB_FILTERS = [
+  { id: 'ALL', label: '🌐 All Hubs / Pickups', match: null },
+  { id: 'DIAMOND_CITY', label: '🏙️ Diamond City', match: ['diamond city', 'valentine detective', 'kellogg'] },
+  { id: 'GOODNEIGHBOR', label: '🏮 Goodneighbor', match: ['goodneighbor'] },
+  { id: 'BUNKER_HILL', label: '🏛️ Bunker Hill', match: ['bunker hill'] },
+  { id: 'VAULT_81', label: '⚙️ Vault 81', match: ['vault 81'] },
+  { id: 'CABOT_HOUSE', label: '🎩 Cabot House', match: ['cabot house', 'parsons'] },
+  { id: 'SANCTUARY_CONCORD', label: '📍 Sanctuary & Concord', match: ['sanctuary', 'concord', 'museum of freedom'] },
+  { id: 'NEXT_GEN', label: '☢️ Next-Gen / Enclave', match: ['next-gen update'] }
+];
+
+function matchesQuestHubAndSubgroup(qItem) {
+  if (questHubFilter !== 'ALL') {
+    const hub = QUEST_HUB_FILTERS.find(h => h.id === questHubFilter);
+    if (hub && hub.match) {
+      const hay = `${qItem.sub_group || ''} ${qItem.location || ''} ${qItem.giver || ''} ${qItem.prereqs || ''}`.toLowerCase();
+      if (!hub.match.some(kw => hay.includes(kw))) return false;
+    }
+  }
+  if (questSubgroupFilter !== 'ALL' && (qItem.sub_group || '') !== questSubgroupFilter) {
+    return false;
+  }
+  return true;
+}
 
 function setQuestCategoryFilter(catId) {
   questCategoryFilter = catId;
+  questSubgroupFilter = 'ALL';
+  renderLocationsList();
+  drawPipboyMap();
+}
+
+function setQuestHubFilter(hubId) {
+  questHubFilter = hubId;
+  renderLocationsList();
+  drawPipboyMap();
+}
+
+function setQuestSubgroupFilter(subName) {
+  questSubgroupFilter = subName || 'ALL';
   renderLocationsList();
   drawPipboyMap();
 }
@@ -8756,6 +8866,22 @@ function renderQuestsTrackerSection() {
       <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:10px; padding-top:9px; border-top:1px dashed rgba(92,225,230,0.28);">
         ${catPillsHtml}
       </div>
+      <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center; justify-content:space-between; margin-top:8px; padding-top:8px; border-top:1px dashed rgba(92,225,230,0.2);">
+        <div style="display:flex; gap:5px; flex-wrap:wrap; align-items:center;">
+          <span style="font-size:0.74rem; color:#8ce0ec; margin-right:2px;">📍 Pickup Hub:</span>
+          ${QUEST_HUB_FILTERS.map(h => {
+            const isSel = (questHubFilter === h.id);
+            return `<button style="padding:3px 8px; font-size:0.73rem; border-color:${isSel ? '#00e5ff' : 'rgba(92,225,230,0.28)'}; background:${isSel ? 'rgba(0,229,255,0.22)' : 'rgba(6,18,22,0.72)'}; color:${isSel ? '#ffffff' : '#9fe8f5'}; font-weight:${isSel ? 'bold' : 'normal'};" onclick="setQuestHubFilter('${h.id}')">${h.label}</button>`;
+          }).join('')}
+        </div>
+        <div style="display:flex; gap:5px; align-items:center;">
+          <span style="font-size:0.74rem; color:#8ce0ec;">📂 Sub-group:</span>
+          <select onchange="setQuestSubgroupFilter(this.value)" style="background:#051418; color:#d0f8ff; border:1px solid rgba(92,225,230,0.4); border-radius:4px; padding:3px 7px; font-size:0.74rem; max-width:230px;">
+            <option value="ALL">All Sub-groups</option>
+            ${Array.from(new Set(items.filter(q => questCategoryFilter === 'ALL' || q.category === questCategoryFilter).map(q => q.sub_group).filter(Boolean))).sort().map(sg => `<option value="${sg.replace(/"/g, '&quot;')}" ${questSubgroupFilter === sg ? 'selected' : ''}>${sg}</option>`).join('')}
+          </select>
+        </div>
+      </div>
     </div>
     ${(qt.missing_addons && qt.missing_addons.length > 0) ? `
       <details style="border:1px solid rgba(255,184,43,0.45); border-radius:8px; padding:10px 12px; background:rgba(36,24,4,0.82); margin-bottom:12px;">
@@ -8769,8 +8895,60 @@ function renderQuestsTrackerSection() {
     ` : ''}
   `;
 
+  let liveMiscHtml = '';
+  if (questCategoryFilter === 'ALL' || questCategoryFilter === 'misc') {
+    const lm = qt.live_misc_quests || { misc: [], radiant: [] };
+    const filterLive = (arr) => (arr || []).filter(x => {
+      if (questStatusFilter === 'ACTIVE' && x.status !== 'active') return false;
+      if (questStatusFilter === 'AVAILABLE') return false;
+      if (questStatusFilter === 'COMPLETED' && x.status !== 'completed' && x.status !== 'failed') return false;
+      if (qSearch && !`${x.text} ${x.objective || ''}`.toLowerCase().includes(qSearch)) return false;
+      return true;
+    });
+    const radList = filterLive(lm.radiant);
+    const miscList = filterLive(lm.misc);
+    const activeRad = radList.filter(x => x.status === 'active');
+    const activeMisc = miscList.filter(x => x.status === 'active');
+    const doneMisc = miscList.filter(x => x.status !== 'active');
+    const totalLive = radList.length + miscList.length;
+
+    if (totalLive > 0) {
+      const renderRow = (item, kindLabel) => {
+        const isAct = item.status === 'active';
+        const isFail = item.status === 'failed';
+        const icon = isAct ? '⚡' : (isFail ? '❌' : '✅');
+        const col = isAct ? '#ffe8b3' : (isFail ? '#ffb3b3' : '#9effb5');
+        const objTxt = item.objective ? ` <span style="color:#a9d8df;">— ${item.objective}</span>` : '';
+        return `<div style="padding:5px 8px; border-bottom:1px dashed rgba(184,233,148,0.18); font-size:0.82rem; color:${col};">
+          <span>${icon} <b>${item.text}</b>${objTxt}</span>
+          <span style="float:right; font-size:0.71rem; opacity:0.8;">${kindLabel}</span>
+        </div>`;
+      };
+      liveMiscHtml = `
+        <details ${(questCategoryFilter === 'misc' || activeMisc.length > 0 || activeRad.length > 0) ? 'open' : ''} style="border:1px solid #b8e994; border-radius:8px; padding:10px 12px; background:rgba(14, 28, 16, 0.86); margin-bottom:12px;">
+          <summary style="cursor:pointer; font-size:0.88rem; font-weight:bold; color:#d8ffbe;">
+            📌 LIVE PIP-BOY MISCELLANEOUS &amp; RADIANT QUESTS (${activeMisc.length + activeRad.length} active • ${doneMisc.length} completed)
+          </summary>
+          <div style="margin-top:8px; max-height:320px; overflow-y:auto;">
+            ${activeRad.map(x => renderRow(x, 'Radiant')).join('')}
+            ${activeMisc.map(x => renderRow(x, 'Misc Objective')).join('')}
+            ${doneMisc.map(x => renderRow(x, 'Done')).join('')}
+            ${radList.filter(x => x.status !== 'active').map(x => renderRow(x, 'Radiant Done')).join('')}
+          </div>
+        </details>
+      `;
+    } else if (questCategoryFilter === 'misc') {
+      liveMiscHtml = `
+        <div style="border:1px dashed rgba(184,233,148,0.45); border-radius:8px; padding:10px 12px; background:rgba(12,24,14,0.65); margin-bottom:12px; font-size:0.81rem; color:#c8ebb2;">
+          📌 <b>Live Miscellaneous &amp; Radiant Quests:</b> Connect the Pip-Boy Companion stream (in-game Pip-Boy App enabled) to auto-sync your active Miscellaneous objectives &amp; Radiant tasks here.
+        </div>
+      `;
+    }
+  }
+
   const filtered = items.filter(qItem => {
     if (questCategoryFilter !== 'ALL' && qItem.category !== questCategoryFilter) return false;
+    if (!matchesQuestHubAndSubgroup(qItem)) return false;
     if (questStatusFilter === 'ACTIVE' && qItem.status !== 'active') return false;
     if (questStatusFilter === 'AVAILABLE' && qItem.status !== 'not_started') return false;
     if (questStatusFilter === 'COMPLETED' && qItem.status !== 'completed' && qItem.status !== 'failed') return false;
@@ -8895,7 +9073,7 @@ function renderQuestsTrackerSection() {
         `;
       }).join('');
 
-  listEl.innerHTML = headerHtml + cardsHtml;
+  listEl.innerHTML = headerHtml + liveMiscHtml + cardsHtml;
 }
 
 function renderLocationsList() {

@@ -56,7 +56,11 @@
       "ob_f4_1c5eea",
       "ob_f4_1c5eeb",
       "ob_f4_1c5ee9",
-      "ob_f4_1c5ee8"
+      "ob_f4_1c5ee8",
+      "bbh_melee",
+      "mag_live_love_4",
+      "mag_robcofun_3",
+      "mag_picket_1"
     ]
   },
   "unlocked_by_char": {
@@ -136,7 +140,12 @@
       1025374,
       1025375,
       105825,
-      1025388
+      1025388,
+      1025402,
+      189347,
+      417659,
+      307389,
+      909163
     ]
   },
   "claimed_pa_by_char": {
