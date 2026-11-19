@@ -60,7 +60,11 @@
       "bbh_melee",
       "mag_live_love_4",
       "mag_robcofun_3",
-      "mag_picket_1"
+      "mag_picket_1",
+      "mag_taboo_3",
+      "mag_grognak_6",
+      "holotape_eddie_8",
+      "uniq_overseers_guardian"
     ]
   },
   "unlocked_by_char": {
@@ -145,7 +149,15 @@
       189347,
       417659,
       307389,
-      909163
+      909163,
+      585406,
+      585433,
+      1691023,
+      585598,
+      897082,
+      321540,
+      412534,
+      1701364
     ]
   },
   "claimed_pa_by_char": {
