@@ -15,6 +15,7 @@ a = Analysis(
         ('data/all_poi_lore.json', 'data'),
         ('data/power_armors_and_settlements.json', 'data'),
         ('data/unmarked_secrets.json', 'data'),
+        ('data/freedom_trail.json', 'data'),
         ('worldmap.png', '.'),
         ('README.md', '.'),
         ('DISCLAIMER.md', '.'),

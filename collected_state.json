@@ -64,7 +64,9 @@
       "mag_taboo_3",
       "mag_grognak_6",
       "holotape_eddie_8",
-      "uniq_overseers_guardian"
+      "uniq_overseers_guardian",
+      "bbh_medicine",
+      "mag_grognak_boston_common"
     ]
   },
   "unlocked_by_char": {
@@ -157,7 +159,20 @@
       897082,
       321540,
       412534,
-      1701364
+      1701364,
+      2035634,
+      1493554,
+      1423584,
+      700689,
+      1535312,
+      2157526,
+      706998,
+      606527,
+      604295,
+      432094,
+      304985,
+      1599008,
+      603387
     ]
   },
   "claimed_pa_by_char": {

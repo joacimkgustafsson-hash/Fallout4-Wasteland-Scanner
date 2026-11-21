@@ -74,6 +74,7 @@ MARKERS_FILE = STATIC_DATA_DIR / "all_map_markers.json"
 PA_SETTLEMENTS_FILE = STATIC_DATA_DIR / "power_armors_and_settlements.json"
 POI_LORE_FILE = STATIC_DATA_DIR / "all_poi_lore.json"
 UNMARKED_SECRETS_FILE = STATIC_DATA_DIR / "unmarked_secrets.json"
+FREEDOM_TRAIL_FILE = STATIC_DATA_DIR / "freedom_trail.json"
 WORLDMAP_PNG = BUNDLE_DIR / "worldmap.png"
 _BA2_MAP_CHECKED = False
 
@@ -130,6 +131,13 @@ if UNMARKED_SECRETS_FILE.exists():
         UNMARKED_SECRETS = json.loads(UNMARKED_SECRETS_FILE.read_text(encoding="utf-8"))
     except Exception:
         UNMARKED_SECRETS = []
+
+FREEDOM_TRAIL_DATA: dict = {"path": [], "markers": []}
+if FREEDOM_TRAIL_FILE.exists():
+    try:
+        FREEDOM_TRAIL_DATA = json.loads(FREEDOM_TRAIL_FILE.read_text(encoding="utf-8"))
+    except Exception:
+        FREEDOM_TRAIL_DATA = {"path": [], "markers": []}
 
 ALL_POI_LORE: dict = {}
 if POI_LORE_FILE.exists():
@@ -2771,6 +2779,7 @@ class RadarState:
                 "settlements": settlements_out,
                 "facility_catalog": list(WORKSHOP_FACILITY_BY_KIND.values()),
                 "unmarked_secrets": unmarked_secrets_out,
+                "freedom_trail": FREEDOM_TRAIL_DATA,
                 "factions": factions_out,
                 "peace_guide": PEACE_ENDING_GUIDE,
                 "nuka_factions": nuka_factions_out,
@@ -3577,6 +3586,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
       <button id="btnLayerLocks" class="armed" style="padding:4px 9px; font-size:0.75rem; border-color:#ff5c5c; color:#ffb8b8;" onclick="toggleMapLayer('locks')">🔐 Locks &amp; Terminals: ON</button>
       <button id="btnPAMarkers" class="armed" style="padding:4px 9px; font-size:0.75rem; border-color:#c466ff; color:#e9c7ff;" onclick="togglePAMapMarkers()">🛡️ Power Armors: ON</button>
       <button id="btnUnmarkedSecrets" class="armed" style="padding:4px 9px; font-size:0.75rem; border-color:#00e5ff; color:#b3f7ff;" onclick="toggleUnmarkedSecrets()">👁️ Unmarked Secrets: ON</button>
+      <button id="btnFreedomTrail" class="armed" style="padding:4px 9px; font-size:0.75rem; border-color:#ff4d4d; color:#ffc2c2;" onclick="toggleMapLayer('freedom_trail')">🧱 Freedom Trail: ON</button>
       <button id="btnLayerSettlements" class="armed" style="padding:4px 9px; font-size:0.75rem; border-color:#22ff55; color:#b8ffc9;" onclick="toggleMapLayer('settlements')">🏠 Settlements: ON</button>
       <button id="btnLayerBaseStations" class="armed" style="padding:4px 9px; font-size:0.75rem; border-color:#ffd166; color:#fff2cc;" onclick="toggleMapLayer('base_stations')">🛠️ Stations &amp; Stores: ON</button>
       <button id="btnLayerActiveQuests" class="armed" style="padding:4px 9px; font-size:0.75rem; border-color:#ffb82b; color:#ffe8b3;" onclick="toggleMapLayer('active_quests')">⚡ Active Quests: ON</button>
@@ -3846,6 +3856,7 @@ let allMarkersData = [];
 let showAll314Markers = true;
 let showPAMarkers = true;
 let showUnmarkedSecrets = true;
+let showFreedomTrail = true;
 let showBobbleMarkers = true;
 let showCollectibleMarkers = true;
 let showLockMarkers = true;
@@ -3862,6 +3873,7 @@ function saveMapLayerPrefs() {
       showAll314Markers,
       showPAMarkers,
       showUnmarkedSecrets,
+      showFreedomTrail,
       showBobbleMarkers,
       showCollectibleMarkers,
       showLockMarkers,
@@ -3888,6 +3900,7 @@ function syncMapLayerButtons() {
   setBtn('btnLayerLocks', showLockMarkers, `🔐 Locks & Terminals: ${showLockMarkers ? 'ON' : 'OFF'}`);
   setBtn('btnPAMarkers', showPAMarkers, `🛡️ Power Armors: ${showPAMarkers ? 'ON' : 'OFF'}`);
   setBtn('btnUnmarkedSecrets', showUnmarkedSecrets, `👁️ Unmarked Secrets (${secretCnt}): ${showUnmarkedSecrets ? 'ON' : 'OFF'}`);
+  setBtn('btnFreedomTrail', showFreedomTrail, `🧱 Freedom Trail: ${showFreedomTrail ? 'ON' : 'OFF'}`);
   setBtn('btnLayerSettlements', showSettlementMarkers, `🏠 Settlements: ${showSettlementMarkers ? 'ON' : 'OFF'}`);
   setBtn('btnLayerBaseStations', showBaseStations, `🛠️ Stations & Stores: ${showBaseStations ? 'ON' : 'OFF'}`);
   setBtn('btnLayerActiveQuests', showActiveQuestMarkers, `⚡ Active Quests: ${showActiveQuestMarkers ? 'ON' : 'OFF'}`);
@@ -3906,6 +3919,7 @@ function toggleMapLayer(layer) {
   else if (layer === 'base_stations') showBaseStations = !showBaseStations;
   else if (layer === 'active_quests') showActiveQuestMarkers = !showActiveQuestMarkers;
   else if (layer === 'all_quests') showAllQuestMarkers = !showAllQuestMarkers;
+  else if (layer === 'freedom_trail') showFreedomTrail = !showFreedomTrail;
   saveMapLayerPrefs();
   syncMapLayerButtons();
   drawPipboyMap();
@@ -3966,6 +3980,7 @@ try {
     if (typeof savedLayers.showAll314Markers === 'boolean') showAll314Markers = savedLayers.showAll314Markers;
     if (typeof savedLayers.showPAMarkers === 'boolean') showPAMarkers = savedLayers.showPAMarkers;
     if (typeof savedLayers.showUnmarkedSecrets === 'boolean') showUnmarkedSecrets = savedLayers.showUnmarkedSecrets;
+    if (typeof savedLayers.showFreedomTrail === 'boolean') showFreedomTrail = savedLayers.showFreedomTrail;
     if (typeof savedLayers.showBobbleMarkers === 'boolean') showBobbleMarkers = savedLayers.showBobbleMarkers;
     if (typeof savedLayers.showCollectibleMarkers === 'boolean') showCollectibleMarkers = savedLayers.showCollectibleMarkers;
     if (typeof savedLayers.showLockMarkers === 'boolean') showLockMarkers = savedLayers.showLockMarkers;
@@ -5933,6 +5948,46 @@ function drawPipboyMap() {
         });
       }
     }
+  }
+
+  // 3b. Draw Freedom Trail red-brick route (Boston Common -> Old North Church -> Bunker Hill)
+  if (showFreedomTrail && appData && appData.freedom_trail && Array.isArray(appData.freedom_trail.path) && appData.freedom_trail.path.length > 1) {
+    const ftPts = appData.freedom_trail.path;
+    ctx.save();
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.beginPath();
+    for (let i = 0; i < ftPts.length; i++) {
+      const uv = worldToUV(ftPts[i][0], ftPts[i][1]);
+      const px = originX + uv.u * side;
+      const py = originY + uv.v * side;
+      if (i === 0) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
+    }
+    ctx.strokeStyle = 'rgba(20, 0, 0, 0.78)';
+    ctx.lineWidth = Math.max(3.5, Math.min(6.5, mapZoom * 1.4));
+    ctx.stroke();
+    ctx.setLineDash([7, 5]);
+    ctx.strokeStyle = '#ff4444';
+    ctx.lineWidth = Math.max(2.0, Math.min(4.2, mapZoom * 0.9));
+    ctx.stroke();
+    ctx.setLineDash([]);
+    if (Array.isArray(appData.freedom_trail.markers) && mapZoom >= 2.0) {
+      for (const fm of appData.freedom_trail.markers) {
+        const uv = worldToUV(fm.x, fm.y);
+        const fx = originX + uv.u * side;
+        const fy = originY + uv.v * side;
+        if (fx < -20 || fx > W + 20 || fy < -20 || fy > H + 20) continue;
+        ctx.fillStyle = '#ff4444';
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.arc(fx, fy, 4.2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+      }
+    }
+    ctx.restore();
   }
 
   // 4. Draw Unmarked Secrets as bright cyan circles with eye glyphs
