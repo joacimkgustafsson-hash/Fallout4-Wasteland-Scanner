@@ -5199,15 +5199,15 @@ function drawAutomapCanvas() {
     const onFloor = (floorRel === 0 || isAllFloorsMode);
     let alpha = 1.0;
     if (m.done) {
-      alpha = onFloor ? 0.42 : 0.22;
+      alpha = onFloor ? 0.82 : 0.55;
     } else if (!onFloor) {
       alpha = (m.kind === 'door') ? 0.88 : 0.50;
     }
     if (isHovered) alpha = 1.0;
 
     const radius = isHovered ? 13 : (m.kind === 'lock' ? 9 : 11);
-    const strokeCol = m.done ? '#22ff55' : style.color;
-    const fillCol = m.done ? '#06200b' : style.fill;
+    const strokeCol = m.done ? '#d0e2f2' : style.color;
+    const fillCol = m.done ? '#18222c' : style.fill;
 
     ctx.save();
     ctx.globalAlpha = alpha;
@@ -5264,7 +5264,7 @@ function drawAutomapCanvas() {
       ctx.stroke();
 
       // Inner symbol or checkmark
-      ctx.fillStyle = m.done ? '#22ff55' : '#ffffff';
+      ctx.fillStyle = m.done ? '#ffffff' : '#ffffff';
       ctx.font = m.kind === 'lock' ? 'bold 10px Consolas, sans-serif' : 'bold 11px Consolas, sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';

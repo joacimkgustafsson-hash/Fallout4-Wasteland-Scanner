@@ -1214,7 +1214,7 @@ ALL_QUESTS = [
         "x": 20826.1,
         "y": -11904.7,
         "prereqs": "Tune in to Silver Shroud Radio near Goodneighbor and speak to Kent Connolly inside The Memory Den.",
-        "desc": "Retrieve the Silver Shroud costume from Hubris Comics, dispense vigilante justice as the Shroud across Boston, and rescue Kent from Sinjin's gang at Milton General Hospital.",
+        "desc": "Retrieve the Silver Shroud Costume (plus optional Silver Shroud Photo & Silver Submachine Gun Prop for bonus rewards!) from Hubris Comics, dispense vigilante justice as the Shroud across Boston, and rescue Kent from Sinjin's gang at Milton General Hospital.",
         "rewards": "Silver Shroud Armor & Hat (Kent upgrades it at Levels 25, 30, 45!), Silver Submachine Gun",
     },
     {

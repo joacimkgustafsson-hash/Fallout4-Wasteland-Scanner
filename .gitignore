@@ -24,3 +24,5 @@ worldmap_extracted.png
 .DS_Store
 Thumbs.db
 
+# my collected items
+collected_state.json

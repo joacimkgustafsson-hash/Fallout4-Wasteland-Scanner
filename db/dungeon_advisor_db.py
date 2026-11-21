@@ -213,11 +213,18 @@ DUNGEON_QUEST_DATA = {
         "advice": "LOCAL QUEST ON ARRIVAL: Located in the Malden Middle School basement. Entering the vault triggers the standalone quest. Safe to do anytime!"
     },
     "med_tek_research": {
-        "quest_name": "Long Road Ahead",
+        "quest_name": "Long Road Ahead (Part 2)",
         "faction": "Companion (MacCready)",
         "quest_fid": 0x027411,
         "default_type": "WAIT",
-        "advice": "WAIT: MacCready's personal companion quest! The lower executive laboratories and cure for his son are locked until MacCready enters with his password."
+        "advice": "WAIT: MacCready's personal companion quest (Part 2 at 750+ affinity)! The lower executive laboratories and cure for his son are locked until MacCready enters with his password."
+    },
+    "mass_pike_interchange": {
+        "quest_name": "Long Road Ahead (Part 1)",
+        "faction": "Companion (MacCready)",
+        "quest_fid": 0x027411,
+        "default_type": "WAIT",
+        "advice": "WAIT: Part 1 of MacCready's personal companion quest (at 250+ affinity) sends you up the Mass Pike Interchange overpass to eliminate Gunner commanders Barnes and Winlock. Safe to grab Grognak, or wait to clear the top camp with MacCready!"
     },
     "parsons_state_insane_asylum": {
         "quest_name": "The Secret of Cabot House",

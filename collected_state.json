@@ -68,7 +68,17 @@
       "bbh_medicine",
       "mag_grognak_boston_common",
       "mag_live_love_6",
-      "mag_live_love_5"
+      "mag_live_love_5",
+      "mag_live_love_7",
+      "ob_f4_21fb54",
+      "mag_grognak_masspike",
+      "ob_f4_217ac5",
+      "bbh_speech",
+      "mag_unstoppables_1",
+      "uniq_silver_shroud_photo",
+      "mag_awesome_7",
+      "uniq_grognak_axe",
+      "uniq_silver_shroud_prop_gun"
     ]
   },
   "unlocked_by_char": {
@@ -165,7 +175,15 @@
       603387,
       466777,
       606527,
-      419570
+      419570,
+      310305,
+      1292011,
+      712837,
+      383974,
+      403162,
+      420699,
+      420242,
+      419700
     ]
   },
   "claimed_pa_by_char": {

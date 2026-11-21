@@ -1205,6 +1205,27 @@ COLLECTIBLES_LOCATIONS = [
                 "title": "Grognak's Axe (Unique Battleaxe)",
                 "effect": "Hits cause stagger and targets take bleeding damage with reduced AP cost",
                 "where": "Hubris Comics – in the display case behind the front register on the ground floor (Advanced lock)."
+            },
+            {
+                "id": "uniq_silver_shroud_costume",
+                "type": "unique",
+                "title": "Silver Shroud Costume & Hat",
+                "effect": "Quest item for Kent Connolly ('The Silver Shroud') — upgraded by Kent into high-DR Silver Shroud Armor (+1 AGI, +1 PER, -15% human dmg)",
+                "where": "Hubris Comics – on the top floor (4th floor) TV studio, on the mannequin next to the camera."
+            },
+            {
+                "id": "uniq_silver_shroud_prop_gun",
+                "type": "special",
+                "title": "Silver Submachine Gun Prop",
+                "effect": "Optional Silver Shroud collectible for Kent Connolly — Kent converts it into a working Silver Submachine Gun!",
+                "where": "Hubris Comics – on the top floor (4th floor) TV studio, inside the studio display/set area."
+            },
+            {
+                "id": "uniq_silver_shroud_photo",
+                "type": "special",
+                "title": "Silver Shroud Photo (Kent Connolly)",
+                "effect": "Optional Silver Shroud memorabilia for Kent Connolly in The Memory Den (bonus caps & dialogue during 'The Silver Shroud')",
+                "where": "Hubris Comics – on the 2nd floor, on a table/desk in the display room."
             }
         ]
     },
@@ -3129,6 +3150,9 @@ ITEM_FORMIDS = {
     "uniq_overseers_guardian":{"custom_name": b"Overseer's Guardian\x00"},
     "uniq_last_minute":       {"custom_name": b"The Last Minute\x00"},
     "uniq_piezonucleic":      {"fid": 0x001C0382, "misc_fid": 0x001C0382, "custom_name": b"Piezonucleic"},
+    "uniq_silver_shroud_costume":  {"fid": 0x000E1A25, "misc_fid": 0x0003450A, "custom_name": b"Silver Shroud Costume"},
+    "uniq_silver_shroud_prop_gun": {"fid": 0x0008BB31, "misc_fid": 0x0008BB31, "custom_name": b"Silver Submachine Gun"},
+    "uniq_silver_shroud_photo":    {"book_fid": 0x0018AC1E, "refr_fid": 0x0018AC51, "custom_name": b"Silver Shroud Photo"},
 
     # Eddie Winter Holotapes (Nick Valentine: "Long Time Coming")
     "holotape_eddie_0":       {"misc_fid": 0x000EBE77},  # BADTFL Regional Office
