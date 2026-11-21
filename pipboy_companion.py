@@ -352,22 +352,9 @@ class PipBoyCompanionClient:
                 self.player_marker["floor"] = fl
 
     def _estimate_floor_from_overlap(self, cx: float, cy: float) -> int:
-        """Fallback when no Z telemetry is available: assign a distinct floor if a new non-composite
-        tile overlaps an existing keyframe directly underneath/above."""
-        floors_used = set()
-        for t in self.local_map_tiles:
-            if t.get("is_composite") or str(t.get("id", "")).startswith("composite"):
-                continue
-            tcx = t.get("anchor_x", (t["min_x"] + t["max_x"]) / 2.0)
-            tcy = t.get("anchor_y", (t["min_y"] + t["max_y"]) / 2.0)
-            if math.hypot(cx - tcx, cy - tcy) < 420.0:
-                floors_used.add(t.get("floor", 0))
-        if not floors_used:
-            return 0
-        cand = 0
-        while cand in floors_used:
-            cand -= 1
-        return cand
+        """Fallback when no Z telemetry is available: keep tiles on Floor 0 instead of
+        creating runaway phantom negative floors (-1 .. -99) on every snapshot."""
+        return 0
 
     def set_host(self, host: str, port: int = FALLOUT_TCP_PORT) -> bool:
         """Change target Fallout 4 host (PC, PlayStation, or Xbox LAN IP) and reconnect."""

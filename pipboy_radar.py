@@ -1222,7 +1222,10 @@ def scan_save_binary_state(fos_path: Path) -> tuple[set[str], set[int], set[int]
                 rfid = lk.get("refr_fid")
                 if rfid and rfid in cf_map:
                     flg = cf_map[rfid][1]
-                    if (flg & 0x10001000) != 0:
+                    # Containers set 0x10000000 merely when leveled loot initializes on cell load;
+                    # require CHANGE_REFR_EXTRA_LOCK (0x00001000) for Containers.
+                    mask = 0x00001000 if lk.get("kind") == "Container" else 0x10001000
+                    if (flg & mask) != 0:
                         unlocked_refrs.add(rfid)
 
         # 3. Check Power Armor spawn frames
@@ -1311,16 +1314,26 @@ def scan_save_binary_state(fos_path: Path) -> tuple[set[str], set[int], set[int]
                 if b3 in player_pl:
                     unlocked = True
             aff = None
+            comp_pos = None
             for afid in comp.get("achr_fids", []):
                 if afid in cf_map:
-                    val = _read_av_float(cf_map[afid][2], 0x000A1B80, None)
+                    c_flg = cf_map[afid][1]
+                    c_pl = cf_map[afid][2]
+                    val = _read_av_float(c_pl, 0x000A1B80, None)
                     if val is not None:
                         aff = val if aff is None else max(aff, val)
+                    if (c_flg & 0x02) != 0 and len(c_pl) >= 15:
+                        cb0, cb1, cb2 = c_pl[0], c_pl[1], c_pl[2]
+                        if (cb0 >> 6) == 1:
+                            cfid = ((cb0 & 0x3F) << 16) | (cb1 << 8) | cb2
+                            cx, cy, cz = struct.unpack_from("<fff", c_pl, 3)
+                            comp_pos = {"cell_fid": cfid, "x": round(cx, 1), "y": round(cy, 1), "z": round(cz, 1)}
             if aff is None:
                 aff = 1000.0 if unlocked else 0.0
             companions_live[cid] = {
                 "affinity": max(0.0, min(1000.0, aff)),
                 "unlocked": unlocked,
+                "pos": comp_pos,
             }
 
         # 6. Check Overdue Books (placed Base/DLC books + held books/tokens)
@@ -1920,16 +1933,26 @@ class RadarState:
             return []
         cid_low = str(cell_id).strip().lower()
         canonical = INTERIOR_CELL_LOOKUP.get(cid_low)
-        if not canonical and cid_low == "commonwealth":
-            canonical = "DiamondCity"
-        if not canonical:
+        if not canonical and cid_low != "commonwealth":
             return []
         cname = (char_name or self._active_char_name_locked() or "Default").strip()
         collected_set = set(self.collected_by_char.get(cname, []))
         unlocked_set = set(self.unlocked_by_char.get(cname, []))
         claimed_pa_set = set(self.claimed_pa_by_char.get(cname, []))
         out = []
-        for m in (*INTERIOR_MARKERS_BY_CELL.get(canonical, []), *DOOR_MARKERS_BY_CELL.get(canonical, [])):
+        if cid_low == "commonwealth":
+            raw_markers = [
+                m for m in (*DOOR_MARKERS_BY_CELL.get("DiamondCity", []), *DOOR_MARKERS_BY_CELL.get("Goodneighbor", []))
+                if m.get("title") != "Quick Test Cell"
+            ]
+            out_cell = "Commonwealth"
+        else:
+            raw_markers = [
+                m for m in (*INTERIOR_MARKERS_BY_CELL.get(canonical, []), *DOOR_MARKERS_BY_CELL.get(canonical, []))
+                if m.get("title") != "Quick Test Cell"
+            ]
+            out_cell = canonical
+        for m in raw_markers:
             kind = m.get("kind")
             rfid = m.get("refr_fid")
             iid = m.get("id")
@@ -1941,7 +1964,7 @@ class RadarState:
                 done = False
             else:
                 done = bool(iid in collected_set) if iid else False
-            out.append({**m, "cell_id": canonical, "done": done})
+            out.append({**m, "cell_id": out_cell, "done": done})
         return out
 
     def get_enriched_interior_markers(self, cell_id: str, char_name: str | None = None) -> list[dict]:
@@ -2519,6 +2542,24 @@ class RadarState:
             }
 
             live_comps = self.companions_by_char.get(char_name, {})
+            COMPANION_CELL_NAMES = {
+                0x00003C: "Commonwealth",
+                0x000F94: "Diamond City",
+                0x054BD5: "Goodneighbor",
+                0x001E65: "Publick Occurrences (Diamond City)",
+                0x001E47: "Valentine Detective Agency (Diamond City)",
+                0x07BEF3: "Vault 114",
+                0x02263E: "The Third Rail (Goodneighbor)",
+                0x0225EF: "Old State House (Goodneighbor)",
+                0x01FA25: "Cambridge Police Station",
+                0x05C92E: "The Prydwen",
+                0x02A728: "Vault 81",
+                0x05226E: "Secret Vault 81",
+                0x01FBA6: "Combat Zone",
+                0x017E4D: "Trinity Tower",
+                0x092B21: "Railroad HQ (Old North Church)",
+                0x02A199: "The Institute",
+            }
             companions_items = []
             comp_unlocked_count = 0
             for comp in COMPANION_PERKS:
@@ -2541,6 +2582,40 @@ class RadarState:
                     tier = "Liked"
                 else:
                     tier = "Neutral"
+
+                # Resolve Current Location from live .fos ACHR coordinates
+                c_pos = c_live.get("pos")
+                curr_loc = "At Pickup Location" if comp.get("perk_fid") is not None else "Manual / DLC (not auto-tracked)"
+                curr_coords = None
+                if c_pos:
+                    cfid = c_pos.get("cell_fid")
+                    cx, cy = c_pos.get("x"), c_pos.get("y")
+                    if cfid == 0x00003C and cx is not None and cy is not None:
+                        curr_coords = {"x": cx, "y": cy}
+                        if px is not None and py is not None and math.hypot(cx - px, cy - py) < 1500.0:
+                            curr_loc = "Following you (Commonwealth)"
+                        else:
+                            best_s, best_sd = None, 6500.0
+                            for s in PA_AND_SETTLEMENTS.get("settlements", []):
+                                d_s = math.hypot(cx - s["x"], cy - s["y"])
+                                if d_s < best_sd:
+                                    best_sd = d_s
+                                    best_s = s["name"]
+                            if best_s:
+                                curr_loc = f"{best_s} (Settlement)"
+                            else:
+                                best_m, best_md = None, 999999.0
+                                for m in ALL_MAP_MARKERS:
+                                    d_m = math.hypot(cx - m["x"], cy - m["y"])
+                                    if d_m < best_md:
+                                        best_md = d_m
+                                        best_m = m["name"]
+                                curr_loc = f"Near {best_m}" if best_m else "Commonwealth Exterior"
+                    elif cfid in COMPANION_CELL_NAMES:
+                        curr_loc = COMPANION_CELL_NAMES[cfid]
+                    else:
+                        curr_loc = "Inside an interior (with you or last visited)"
+
                 companions_items.append({
                     "id": cid,
                     "companion": comp["companion"],
@@ -2549,6 +2624,8 @@ class RadarState:
                     "likes": comp["likes"],
                     "dislikes": comp["dislikes"],
                     "location": comp["location"],
+                    "current_location": curr_loc,
+                    "current_coords": curr_coords,
                     "quest_note": comp.get("quest_note"),
                     "dlc": comp.get("dlc"),
                     "affinity": round(aff, 1),
@@ -4389,7 +4466,7 @@ function updateAutomapTooltipDOM(hit, mouseCssX, mouseCssY, wrapRect) {
   const st = getAutomapMarkerStyle(m);
   const doneBadge = m.done
     ? `<span style="color:#22ff55; font-weight:bold;">✓ ${m.kind === 'lock' ? 'UNLOCKED' : (m.kind === 'power_armor' ? 'CLAIMED' : 'COLLECTED')}</span>`
-    : `<span style="color:${st.color}; font-weight:bold;">● ${m.kind === 'lock' ? 'LOCKED' : (m.kind === 'book_machine' ? 'BOOK RETURN TERMINAL' : 'UNCOLLECTED')}</span>`;
+    : `<span style="color:${st.color}; font-weight:bold;">● ${m.kind === 'lock' ? 'LOCKED' : (m.kind === 'book_machine' ? 'BOOK RETURN TERMINAL' : (m.kind === 'door' ? 'ENTRANCE / EXIT' : 'UNCOLLECTED'))}</span>`;
   let elevText = '<span style="color:#9effb5;">● Same Floor Level</span>';
   if (hit.floorRel > 0) elevText = `<span style="color:#ffd166;">▲ +${Math.max(1, Math.round(hit.dzM))}m Upstairs</span>`;
   else if (hit.floorRel < 0) elevText = `<span style="color:#7ae7f5;">▼ -${Math.max(1, Math.round(Math.abs(hit.dzM)))}m Downstairs</span>`;
@@ -8009,7 +8086,7 @@ function renderCompanionsSection() {
   const items = compData.items
     .filter(c => {
       if (!q) return true;
-      return (c.companion + ' ' + c.perk_name + ' ' + c.effect + ' ' + c.likes + ' ' + c.location + ' ' + (c.dlc || '')).toLowerCase().includes(q);
+      return (c.companion + ' ' + c.perk_name + ' ' + c.effect + ' ' + c.likes + ' ' + c.location + ' ' + (c.current_location || '') + ' ' + (c.dlc || '')).toLowerCase().includes(q);
     })
     .slice()
     .sort((a, b) => {
@@ -8063,7 +8140,8 @@ function renderCompanionsSection() {
             <div style="font-size:1.0rem; font-weight:bold; color:#ffffff;">
               👤 ${c.companion} <span style="color:#ff9ed5;">➔ 🏆 ${c.perk_name}</span> ${dlcBadge}
             </div>
-            <div style="font-size:0.78rem; color:#9effb5; margin-top:2px;">📍 Location: ${c.location}</div>
+            <div style="font-size:0.78rem; color:#9effb5; margin-top:3px;">📍 <b>Pickup Location:</b> ${c.location}</div>
+            <div style="font-size:0.78rem; color:${(c.current_location || '').startsWith('Following') ? '#ffe08a' : '#7ae7f5'}; margin-top:2px;">🧭 <b>Current Location:</b> ${c.current_location || 'Unknown'}</div>
           </div>
           <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
             ${statusBadge}
