@@ -190,11 +190,11 @@ DUNGEON_QUEST_DATA = {
         "advice": "WAIT: The basement contains the secret escape elevator into The Switchboard. Wait until starting 'Tradecraft' with Deacon."
     },
     "wattz_consumer_electronics": {
-        "quest_name": "None (Standalone)",
-        "faction": "None",
+        "quest_name": "Speak of the Devil (Black Devil / X-02 Power Armor)",
+        "faction": "Next-Gen Update / Enclave",
         "quest_fid": None,
-        "default_type": "STANDALONE",
-        "advice": "SAFE TO CLEAR NOW: Robotics factory with protectrons and synths. Grab Total Hack terminal magazine #1 in the basement hacker room."
+        "default_type": "LOCAL_QUEST",
+        "advice": "LOCAL QUEST START (SAFE TO CLEAR): Read Connie's Terminal & clues inside Wattz Consumer Electronics to start/advance the 'Speak of the Devil' questline (Black Devil / X-02 Enclave Power Armor). Robotics showroom guarded by Protectrons, Mr. Handys & Synths — also grab Total Hack #3 (Control Protectrons) in the locked basement server room!"
     },
 
     # ---------------- NORTHEAST COMMONWEALTH (Malden / Salem / Coastal) ----------------

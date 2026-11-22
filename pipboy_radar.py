@@ -50,14 +50,17 @@ from db.overdue_books_db import (
     TOKENS_PER_BOOK,
     XP_PER_RETURN,
 )
+from db.perks_db import PERK_GUIDE_DATA
 from pipboy_companion import companion_client
-from db.interior_markers_db import INTERIOR_MARKERS_BY_CELL
+from db.interior_markers_db import INTERIOR_MARKERS_BY_CELL, CELL_DISPLAY_TO_EDID
 from db.door_markers_db import DOOR_MARKERS_BY_CELL
 from ba2_map_extractor import extract_local_worldmap_png
 
 INTERIOR_CELL_LOOKUP = {k.lower(): k for k in INTERIOR_MARKERS_BY_CELL}
 for _dk in DOOR_MARKERS_BY_CELL:
     INTERIOR_CELL_LOOKUP.setdefault(_dk.lower(), _dk)
+for _disp_k, _canon_edid in CELL_DISPLAY_TO_EDID.items():
+    INTERIOR_CELL_LOOKUP.setdefault(_disp_k.lower(), _canon_edid)
 
 if getattr(sys, 'frozen', False):
     BUNDLE_DIR = Path(sys._MEIPASS)
@@ -75,6 +78,8 @@ PA_SETTLEMENTS_FILE = STATIC_DATA_DIR / "power_armors_and_settlements.json"
 POI_LORE_FILE = STATIC_DATA_DIR / "all_poi_lore.json"
 UNMARKED_SECRETS_FILE = STATIC_DATA_DIR / "unmarked_secrets.json"
 FREEDOM_TRAIL_FILE = STATIC_DATA_DIR / "freedom_trail.json"
+CAPS_STASHES_FILE = STATIC_DATA_DIR / "caps_stashes.json"
+EXTERIOR_LOCKS_FILE = STATIC_DATA_DIR / "exterior_locks.json"
 WORLDMAP_PNG = BUNDLE_DIR / "worldmap.png"
 _BA2_MAP_CHECKED = False
 
@@ -138,6 +143,20 @@ if FREEDOM_TRAIL_FILE.exists():
         FREEDOM_TRAIL_DATA = json.loads(FREEDOM_TRAIL_FILE.read_text(encoding="utf-8"))
     except Exception:
         FREEDOM_TRAIL_DATA = {"path": [], "markers": []}
+
+CAPS_STASHES_EXTERIOR: list = []
+if CAPS_STASHES_FILE.exists():
+    try:
+        CAPS_STASHES_EXTERIOR = json.loads(CAPS_STASHES_FILE.read_text(encoding="utf-8"))
+    except Exception:
+        CAPS_STASHES_EXTERIOR = []
+
+EXTERIOR_LOCKS: list = []
+if EXTERIOR_LOCKS_FILE.exists():
+    try:
+        EXTERIOR_LOCKS = json.loads(EXTERIOR_LOCKS_FILE.read_text(encoding="utf-8"))
+    except Exception:
+        EXTERIOR_LOCKS = []
 
 ALL_POI_LORE: dict = {}
 if POI_LORE_FILE.exists():
@@ -1216,17 +1235,29 @@ def scan_save_binary_state(fos_path: Path) -> tuple[set[str], set[int], set[int]
                     detected_items.add(item_id)
                     continue
 
-        # 2. Check locks and terminals across all locations
+        # 2. Check locks and terminals across all locations AND all interior cell markers
+        checked_lock_fids: set[int] = set()
         for loc_meta in LOCATIONS_META.values():
             for lk in loc_meta.get("locks", []):
                 rfid = lk.get("refr_fid")
-                if rfid and rfid in cf_map:
-                    flg = cf_map[rfid][1]
-                    # Containers set 0x10000000 merely when leveled loot initializes on cell load;
-                    # require CHANGE_REFR_EXTRA_LOCK (0x00001000) for Containers.
-                    mask = 0x00001000 if lk.get("kind") == "Container" else 0x10001000
-                    if (flg & mask) != 0:
-                        unlocked_refrs.add(rfid)
+                if rfid:
+                    checked_lock_fids.add(rfid)
+        for _cell_items in INTERIOR_MARKERS_BY_CELL.values():
+            for _it in _cell_items:
+                if _it.get("kind") == "lock" and _it.get("refr_fid"):
+                    checked_lock_fids.add(_it["refr_fid"])
+        for _elk in EXTERIOR_LOCKS:
+            if _elk.get("refr_fid"):
+                checked_lock_fids.add(_elk["refr_fid"])
+        for rfid in checked_lock_fids:
+            if rfid in cf_map:
+                flg = cf_map[rfid][1]
+                # 0x10000000 (CHANGE_REFR_ANIMATION) is set automatically on cell load when
+                # doors/terminals initialize their "Close" / BShkbAnimationGraph state — NOT
+                # when picked/hacked. Require CHANGE_REFR_EXTRA_LOCK (0x00001000) for all
+                # Containers, Doors, and Terminals.
+                if (flg & 0x00001000) != 0:
+                    unlocked_refrs.add(rfid)
 
         # 3. Check Power Armor spawn frames
         for pa in PA_AND_SETTLEMENTS.get("power_armors", []):
@@ -1351,6 +1382,48 @@ def scan_save_binary_state(fos_path: Path) -> tuple[set[str], set[int], set[int]
         if player_pl:
             overdue_live["held_books"] = _read_player_inv_count(player_pl, 0x0FE257)
             overdue_live["held_tokens"] = _read_player_inv_count(player_pl, 0x10DEE5)
+            # 7. Detect live player Perk ranks & Base S.P.E.C.I.A.L. from player_pl ChangeForm bytes
+            player_perks_live: dict[str, int] = {}
+            for pk in PERK_GUIDE_DATA:
+                highest_rank = 0
+                for idx, pfid in enumerate(pk.get("rank_fids", []), start=1):
+                    b3 = bytes([0x40 | ((pfid >> 16) & 0x3F), (pfid >> 8) & 0xFF, pfid & 0xFF])
+                    if b3 in player_pl:
+                        highest_rank = idx
+                if highest_rank > 0:
+                    player_perks_live[pk["id"]] = highest_rank
+            overdue_live["player_perks"] = player_perks_live
+
+            player_special_live: dict[str, int] = {}
+            for sp_key, av_fid in (
+                ("STR", 0x000002C2),
+                ("PER", 0x000002C3),
+                ("END", 0x000002C4),
+                ("CHA", 0x000002C5),
+                ("INT", 0x000002C6),
+                ("AGI", 0x000002C7),
+                ("LCK", 0x000002C8),
+            ):
+                sp_val = _read_av_float(player_pl, av_fid, 1.0)
+                player_special_live[sp_key] = max(1, int(round(sp_val)))
+            overdue_live["player_special"] = player_special_live
+
+        # 8. Detect looted Caps Stashes (both exterior Commonwealth & interior cells)
+        # CapsStash Papyrus script calls Disable() on loot -> sets CHANGE_FORM_FLAGS (0x01) or 0x400.
+        all_caps_fids: set[int] = {cs["refr_fid"] for cs in CAPS_STASHES_EXTERIOR if cs.get("refr_fid")}
+        for _cell_items in INTERIOR_MARKERS_BY_CELL.values():
+            for _it in _cell_items:
+                if _it.get("kind") == "caps_stash" and _it.get("refr_fid"):
+                    all_caps_fids.add(_it["refr_fid"])
+        looted_caps_stashes: list[int] = []
+        for cfid in all_caps_fids:
+            ent = cf_map.get(cfid)
+            if not ent:
+                continue
+            cflg = ent[1]
+            if (cflg & 0x401) != 0:
+                looted_caps_stashes.append(cfid)
+        overdue_live["looted_caps_stashes"] = sorted(looted_caps_stashes)
         overdue_live["quest_states"] = quest_states_live
         overdue_live["loaded_plugins"] = [p.lower() for p in (*plugins, *light_plugins)]
 
@@ -1753,10 +1826,12 @@ class RadarState:
                 lst.append(item_id)
                 changed = True
 
-        for rfid in auto_locks:
-            if rfid not in ulst:
-                ulst.append(rfid)
-                changed = True
+        # Locks/terminals are 100% auto-detected from the live .fos save ChangeForms;
+        # replace rather than append so reloaded saves and detector fixes immediately self-heal.
+        new_unlocked = sorted(auto_locks)
+        if sorted(ulst) != new_unlocked:
+            self.unlocked_by_char[char_key] = new_unlocked
+            changed = True
 
         for pfid in auto_pa:
             if pfid not in palst:
@@ -1932,13 +2007,20 @@ class RadarState:
         if not cell_id:
             return []
         cid_low = str(cell_id).strip().lower()
-        canonical = INTERIOR_CELL_LOOKUP.get(cid_low)
+        canonical = INTERIOR_CELL_LOOKUP.get(cid_low) or INTERIOR_CELL_LOOKUP.get(re.sub(r"[^a-z0-9]", "", cid_low))
+        if not canonical and cid_low != "commonwealth":
+            # Fallback to latest interior .fos save cell_id if live Pip-Boy display name wasn't mapped
+            ls = self.latest_save or {}
+            if not ls.get("is_exterior") and ls.get("cell_id"):
+                ls_cid = str(ls["cell_id"]).strip().lower()
+                canonical = INTERIOR_CELL_LOOKUP.get(ls_cid)
         if not canonical and cid_low != "commonwealth":
             return []
         cname = (char_name or self._active_char_name_locked() or "Default").strip()
         collected_set = set(self.collected_by_char.get(cname, []))
         unlocked_set = set(self.unlocked_by_char.get(cname, []))
         claimed_pa_set = set(self.claimed_pa_by_char.get(cname, []))
+        looted_caps_set = set((self.overdue_by_char.get(cname) or {}).get("looted_caps_stashes") or [])
         out = []
         if cid_low == "commonwealth":
             raw_markers = [
@@ -1960,6 +2042,8 @@ class RadarState:
                 done = bool(rfid in unlocked_set) if rfid is not None else False
             elif kind == "power_armor":
                 done = bool(rfid in claimed_pa_set) if rfid is not None else False
+            elif kind == "caps_stash":
+                done = bool(rfid in looted_caps_set) if rfid is not None else False
             elif kind in ("book_machine", "door"):
                 done = False
             else:
@@ -2641,6 +2725,55 @@ class RadarState:
                 "total_count": len(COMPANION_PERKS),
             }
 
+            # Build Perk Guide & Hidden Unlocks data (live ranks & Base S.P.E.C.I.A.L. from .fos save)
+            player_perks_live = ob_live.get("player_perks") or {}
+            player_special_live = ob_live.get("player_special") or {}
+            perks_guide_items = []
+            perks_unlocked_count = 0
+            perks_available_now_count = 0
+            perks_stat_locked_count = 0
+            perks_unlocked_ranks = 0
+            perks_total_ranks = 0
+            for pk in PERK_GUIDE_DATA:
+                cur_rank = int(player_perks_live.get(pk["id"], 0))
+                max_rank = int(pk["max_rank"])
+                sp_stat = player_special_live.get(pk["special"])
+                req_val = int(pk["req"])
+                missing_pts = max(0, req_val - sp_stat) if sp_stat is not None else 0
+                eligible = (cur_rank > 0) or (sp_stat is None) or (sp_stat >= req_val)
+                perks_total_ranks += max_rank
+                perks_unlocked_ranks += min(cur_rank, max_rank)
+                if cur_rank > 0:
+                    perks_unlocked_count += 1
+                elif eligible:
+                    perks_available_now_count += 1
+                else:
+                    perks_stat_locked_count += 1
+                perks_guide_items.append({
+                    "id": pk["id"],
+                    "name": pk["name"],
+                    "special": pk["special"],
+                    "req": req_val,
+                    "player_stat": sp_stat,
+                    "eligible": eligible,
+                    "missing_points": missing_pts,
+                    "max_rank": max_rank,
+                    "current_rank": cur_rank,
+                    "tags": pk["tags"],
+                    "official": pk["official"],
+                    "hidden_unlocks": pk["hidden_unlocks"],
+                })
+            perks_guide_out = {
+                "items": perks_guide_items,
+                "special": player_special_live,
+                "unlocked_perks": perks_unlocked_count,
+                "available_now_perks": perks_available_now_count,
+                "stat_locked_perks": perks_stat_locked_count,
+                "total_perks": len(PERK_GUIDE_DATA),
+                "unlocked_ranks": perks_unlocked_ranks,
+                "total_ranks": perks_total_ranks,
+            }
+
             # Build Overdue Books & Book Return Terminals data
             ob_groups_out = []
             ob_col_total = 0
@@ -2830,6 +2963,43 @@ class RadarState:
                 "total_count": len(quests_items_out),
             }
 
+            # Build exterior Caps Stashes data (live looted status from .fos save)
+            looted_caps_set = set(ob_live.get("looted_caps_stashes") or [])
+            caps_stashes_items = []
+            caps_collected_cnt = 0
+            for cs in CAPS_STASHES_EXTERIOR:
+                is_col = cs["refr_fid"] in looted_caps_set
+                if is_col:
+                    caps_collected_cnt += 1
+                dist_m = None
+                direction = None
+                if px is not None and py is not None:
+                    dx = cs["x"] - px
+                    dy = cs["y"] - py
+                    dist_m = int(round(math.hypot(dx, dy) / 70.0))
+                    direction = compass_direction(dx, dy)
+                caps_stashes_items.append({
+                    **cs,
+                    "collected": is_col,
+                    "dist_m": dist_m,
+                    "direction": direction,
+                })
+            caps_stashes_out = {
+                "items": caps_stashes_items,
+                "collected_count": caps_collected_cnt,
+                "total_count": len(caps_stashes_items),
+            }
+
+            # Build exterior Commonwealth locks & terminals (live unlocked status from .fos save)
+            ext_unlocked_set = set(self.unlocked_by_char.get(char_name, []))
+            exterior_locks_out = [
+                {
+                    **elk,
+                    "unlocked": elk["refr_fid"] in ext_unlocked_set,
+                }
+                for elk in EXTERIOR_LOCKS
+            ]
+
             comp_status = companion_client.get_status()
             active_cell_id = comp_status.get("active_cell_id") or ""
             return {
@@ -2857,6 +3027,8 @@ class RadarState:
                 "facility_catalog": list(WORKSHOP_FACILITY_BY_KIND.values()),
                 "unmarked_secrets": unmarked_secrets_out,
                 "freedom_trail": FREEDOM_TRAIL_DATA,
+                "caps_stashes": caps_stashes_out,
+                "exterior_locks": exterior_locks_out,
                 "factions": factions_out,
                 "peace_guide": PEACE_ENDING_GUIDE,
                 "nuka_factions": nuka_factions_out,
@@ -2865,6 +3037,7 @@ class RadarState:
                 "farharbor_lockout_guide": FAR_HARBOR_LOCKOUT_GUIDE,
                 "eddie_winter": eddie_winter_out,
                 "companions": companions_out,
+                "perks_guide": perks_guide_out,
                 "overdue_books": overdue_books_out,
                 "quests_tracker": quests_tracker_out,
                 "collected_ids": sorted(collected_tape_set),
@@ -3545,6 +3718,9 @@ HTML_PAGE = r"""<!DOCTYPE html>
     <button onclick="jumpToTab('tabCompanions', 'companions')" style="border-color:#ff79c6; color:#ffd6ee; background:rgba(255,121,198,0.16); font-weight:bold;">
       🤝 Companion Perks
     </button>
+    <button onclick="jumpToTab('tabPerks', 'perks_guide')" style="border-color:#ffe066; color:#fff5cc; background:rgba(255,224,102,0.16); font-weight:bold;">
+      ⭐ Perk Guide
+    </button>
     <button onclick="jumpToTab('tabBobble', 'bobblehead')" style="border-color:#ffd700; color:#fff0a6; background:rgba(255,215,0,0.14); font-weight:bold;">
       🎯 Bobbleheads
     </button>
@@ -3663,6 +3839,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
       <button id="btnLayerLocks" class="armed" style="padding:4px 9px; font-size:0.75rem; border-color:#ff5c5c; color:#ffb8b8;" onclick="toggleMapLayer('locks')">🔐 Locks &amp; Terminals: ON</button>
       <button id="btnPAMarkers" class="armed" style="padding:4px 9px; font-size:0.75rem; border-color:#c466ff; color:#e9c7ff;" onclick="togglePAMapMarkers()">🛡️ Power Armors: ON</button>
       <button id="btnUnmarkedSecrets" class="armed" style="padding:4px 9px; font-size:0.75rem; border-color:#00e5ff; color:#b3f7ff;" onclick="toggleUnmarkedSecrets()">👁️ Unmarked Secrets: ON</button>
+      <button id="btnCapsStashes" class="armed" style="padding:4px 9px; font-size:0.75rem; border-color:#ffd700; color:#fff2a6;" onclick="toggleMapLayer('caps_stashes')">🪙 Caps Stashes: ON</button>
       <button id="btnFreedomTrail" class="armed" style="padding:4px 9px; font-size:0.75rem; border-color:#ff4d4d; color:#ffc2c2;" onclick="toggleMapLayer('freedom_trail')">🧱 Freedom Trail: ON</button>
       <button id="btnLayerSettlements" class="armed" style="padding:4px 9px; font-size:0.75rem; border-color:#22ff55; color:#b8ffc9;" onclick="toggleMapLayer('settlements')">🏠 Settlements: ON</button>
       <button id="btnLayerBaseStations" class="armed" style="padding:4px 9px; font-size:0.75rem; border-color:#ffd166; color:#fff2cc;" onclick="toggleMapLayer('base_stations')">🛠️ Stations &amp; Stores: ON</button>
@@ -3810,6 +3987,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
       <button id="tabOverdueBooks" style="border-color:#ffa94d; color:#ffe3c2; background:rgba(255,169,77,0.13); font-weight:bold;" onclick="setFilter('overdue_books')">📖 Overdue Books (<span id="overdueTabCount">0/114</span>)</button>
       <button id="tabQuests" style="border-color:#5ce1e6; color:#d0f8ff; background:rgba(92,225,230,0.14); font-weight:bold;" onclick="setFilter('quests_tracker')">📜 Quest Tracker (<span id="questTabCount">0/135</span>)</button>
       <button id="tabCompanions" style="border-color:#ff79c6; color:#ffd6ee; background:rgba(255,121,198,0.13); font-weight:bold;" onclick="setFilter('companions')">🤝 Companion Perks (<span id="compTabCount">0/14</span>)</button>
+      <button id="tabPerks" style="border-color:#ffe066; color:#fff5cc; background:rgba(255,224,102,0.13); font-weight:bold;" onclick="setFilter('perks_guide')">⭐ Perk Guide (<span id="perkTabCount">0/32</span>)</button>
       <button id="tabAll" onclick="setFilter('all')">🗺️ All Locations with Loot</button>
     </div>
 
@@ -3933,6 +4111,7 @@ let allMarkersData = [];
 let showAll314Markers = true;
 let showPAMarkers = true;
 let showUnmarkedSecrets = true;
+let showCapsStashes = true;
 let showFreedomTrail = true;
 let showBobbleMarkers = true;
 let showCollectibleMarkers = true;
@@ -3950,6 +4129,7 @@ function saveMapLayerPrefs() {
       showAll314Markers,
       showPAMarkers,
       showUnmarkedSecrets,
+      showCapsStashes,
       showFreedomTrail,
       showBobbleMarkers,
       showCollectibleMarkers,
@@ -3972,11 +4152,13 @@ function syncMapLayerButtons() {
     el.innerText = text;
   };
   const secretCnt = appData?.unmarked_secrets ? appData.unmarked_secrets.length : 13;
+  const capsRem = appData?.caps_stashes ? (appData.caps_stashes.total_count - appData.caps_stashes.collected_count) : 119;
   setBtn('btnLayerBobble', showBobbleMarkers, `🎯 Bobbleheads: ${showBobbleMarkers ? 'ON' : 'OFF'}`);
   setBtn('btnLayerCollectibles', showCollectibleMarkers, `📚 Mags & Gear: ${showCollectibleMarkers ? 'ON' : 'OFF'}`);
   setBtn('btnLayerLocks', showLockMarkers, `🔐 Locks & Terminals: ${showLockMarkers ? 'ON' : 'OFF'}`);
   setBtn('btnPAMarkers', showPAMarkers, `🛡️ Power Armors: ${showPAMarkers ? 'ON' : 'OFF'}`);
   setBtn('btnUnmarkedSecrets', showUnmarkedSecrets, `👁️ Unmarked Secrets (${secretCnt}): ${showUnmarkedSecrets ? 'ON' : 'OFF'}`);
+  setBtn('btnCapsStashes', showCapsStashes, `🪙 Caps Stashes (${capsRem}): ${showCapsStashes ? 'ON' : 'OFF'}`);
   setBtn('btnFreedomTrail', showFreedomTrail, `🧱 Freedom Trail: ${showFreedomTrail ? 'ON' : 'OFF'}`);
   setBtn('btnLayerSettlements', showSettlementMarkers, `🏠 Settlements: ${showSettlementMarkers ? 'ON' : 'OFF'}`);
   setBtn('btnLayerBaseStations', showBaseStations, `🛠️ Stations & Stores: ${showBaseStations ? 'ON' : 'OFF'}`);
@@ -3996,6 +4178,7 @@ function toggleMapLayer(layer) {
   else if (layer === 'base_stations') showBaseStations = !showBaseStations;
   else if (layer === 'active_quests') showActiveQuestMarkers = !showActiveQuestMarkers;
   else if (layer === 'all_quests') showAllQuestMarkers = !showAllQuestMarkers;
+  else if (layer === 'caps_stashes') showCapsStashes = !showCapsStashes;
   else if (layer === 'freedom_trail') showFreedomTrail = !showFreedomTrail;
   saveMapLayerPrefs();
   syncMapLayerButtons();
@@ -4018,6 +4201,7 @@ function setMapLayerPreset(preset) {
     showLockMarkers = false;
     showPAMarkers = false;
     showUnmarkedSecrets = false;
+    showCapsStashes = false;
     showSettlementMarkers = false;
     showBaseStations = false;
     showActiveQuestMarkers = true;
@@ -4030,6 +4214,7 @@ function setMapLayerPreset(preset) {
     showLockMarkers = true;
     showPAMarkers = true;
     showUnmarkedSecrets = true;
+    showCapsStashes = true;
     showSettlementMarkers = true;
     showBaseStations = true;
     showActiveQuestMarkers = true;
@@ -4057,6 +4242,7 @@ try {
     if (typeof savedLayers.showAll314Markers === 'boolean') showAll314Markers = savedLayers.showAll314Markers;
     if (typeof savedLayers.showPAMarkers === 'boolean') showPAMarkers = savedLayers.showPAMarkers;
     if (typeof savedLayers.showUnmarkedSecrets === 'boolean') showUnmarkedSecrets = savedLayers.showUnmarkedSecrets;
+    if (typeof savedLayers.showCapsStashes === 'boolean') showCapsStashes = savedLayers.showCapsStashes;
     if (typeof savedLayers.showFreedomTrail === 'boolean') showFreedomTrail = savedLayers.showFreedomTrail;
     if (typeof savedLayers.showBobbleMarkers === 'boolean') showBobbleMarkers = savedLayers.showBobbleMarkers;
     if (typeof savedLayers.showCollectibleMarkers === 'boolean') showCollectibleMarkers = savedLayers.showCollectibleMarkers;
@@ -4098,12 +4284,13 @@ loadCommonwealthOutdoorTiles();
 fetch('/api/markers').then(r => r.json()).then(d => { allMarkersData = d.markers || []; drawPipboyMap(); }).catch(() => {});
 
 // Calibrated Commonwealth World Map projection for worldmap.png / worldmap_extracted.png (2048x2048 px)
-// Grounded against WorldMap_d.DDS landmarks & Fallout4.esm coords: Sanctuary, Red Rocket, Beantown Brewery, C.I.T. Ruins, Charles View, Castle, Spectacle Island
-const WORLD_MIN_X = -148973.3;
-const WORLD_MAX_Y = 111980.3;
-const WORLD_SPAN_X = 280301.0;
-const WORLD_SPAN_Y = 269121.4;
-const WORLD_SPAN = 280301.0;
+// Grounded against WorldMap_d.DDS isotropic 62.5px square grid (2048 / 62.5 * 8192 = 268435.5) &
+// verified across Sanctuary, Beantown Brewery, Mystic River Bridge, Poseiden #18-F, Bunker Hill & The Castle
+const WORLD_MIN_X = -144451.0;
+const WORLD_MAX_Y = 111707.0;
+const WORLD_SPAN_X = 268435.5;
+const WORLD_SPAN_Y = 268435.5;
+const WORLD_SPAN = 268435.5;
 
 let currentMapMode = 'world'; // 'world' or 'local'
 let autoDoorSwitch = true;
@@ -4401,7 +4588,7 @@ function updateAutomapOverlayButtonsUI() {
 function isAutomapMarkerVisible(m) {
   if (hideIntDone && m.done) return false;
   const k = m.kind;
-  if (k === 'bobblehead' || k === 'magazine' || k === 'unique' || k === 'special' || k === 'eddie_tape' || k === 'star_core') {
+  if (k === 'bobblehead' || k === 'magazine' || k === 'unique' || k === 'special' || k === 'eddie_tape' || k === 'star_core' || k === 'caps_stash') {
     return showIntCollectibles;
   }
   if (k === 'overdue_book' || k === 'book_machine') return showIntBooks;
@@ -4413,7 +4600,7 @@ function isAutomapMarkerVisible(m) {
 
 function isAutomapMarkerToggleable(m) {
   if (!m || !m.id) return false;
-  if (m.kind === 'lock' || m.kind === 'power_armor' || m.kind === 'book_machine' || m.kind === 'door') return false;
+  if (m.kind === 'lock' || m.kind === 'power_armor' || m.kind === 'book_machine' || m.kind === 'door' || m.kind === 'caps_stash') return false;
   if (m.id.startsWith('star_core_int_')) return false;
   return true;
 }
@@ -4445,6 +4632,7 @@ function getAutomapMarkerStyle(m) {
     case 'star_core':  return { color: '#66d9ff', fill: '#002636', icon: '⭐', shape: 'circle', label: 'Star Core', priority: 2 };
     case 'overdue_book': return { color: '#ffa94d', fill: '#331c00', icon: 'B', shape: 'square', label: 'Overdue Book', priority: 3 };
     case 'book_machine': return { color: '#38d6e8', fill: '#002a33', icon: '▤', shape: 'square', label: 'Book Return Terminal', priority: 2 };
+    case 'caps_stash':   return { color: '#ffd700', fill: '#3a2b00', icon: '🪙', shape: 'circle', label: 'Caps Stash', priority: 3 };
     case 'power_armor':  return { color: '#bb86fc', fill: '#240f3d', icon: '🛡', shape: 'shield', label: 'Power Armor', priority: 2 };
     case 'door':         return { color: '#00e5ff', fill: 'rgba(0,20,28,0.92)', icon: '🚪', shape: 'doorway', label: 'Door / Transition', priority: 4 };
     case 'lock': {
@@ -4465,8 +4653,8 @@ function updateAutomapTooltipDOM(hit, mouseCssX, mouseCssY, wrapRect) {
   const m = hit.marker;
   const st = getAutomapMarkerStyle(m);
   const doneBadge = m.done
-    ? `<span style="color:#22ff55; font-weight:bold;">✓ ${m.kind === 'lock' ? 'UNLOCKED' : (m.kind === 'power_armor' ? 'CLAIMED' : 'COLLECTED')}</span>`
-    : `<span style="color:${st.color}; font-weight:bold;">● ${m.kind === 'lock' ? 'LOCKED' : (m.kind === 'book_machine' ? 'BOOK RETURN TERMINAL' : (m.kind === 'door' ? 'ENTRANCE / EXIT' : 'UNCOLLECTED'))}</span>`;
+    ? `<span style="color:#22ff55; font-weight:bold;">✓ ${m.kind === 'lock' ? 'UNLOCKED' : (m.kind === 'power_armor' ? 'CLAIMED' : (m.kind === 'caps_stash' ? 'LOOTED' : 'COLLECTED'))}</span>`
+    : `<span style="color:${st.color}; font-weight:bold;">● ${m.kind === 'lock' ? 'LOCKED' : (m.kind === 'book_machine' ? 'BOOK RETURN TERMINAL' : (m.kind === 'door' ? 'ENTRANCE / EXIT' : (m.kind === 'caps_stash' ? 'CAPS STASH' : 'UNCOLLECTED')))}</span>`;
   let elevText = '<span style="color:#9effb5;">● Same Floor Level</span>';
   if (hit.floorRel > 0) elevText = `<span style="color:#ffd166;">▲ +${Math.max(1, Math.round(hit.dzM))}m Upstairs</span>`;
   else if (hit.floorRel < 0) elevText = `<span style="color:#7ae7f5;">▼ -${Math.max(1, Math.round(Math.abs(hit.dzM)))}m Downstairs</span>`;
@@ -6104,6 +6292,87 @@ function drawPipboyMap() {
     }
   }
 
+  // 4b. Draw unlooted exterior Caps Stashes as crisp gold coin pins
+  if (showCapsStashes && appData && appData.caps_stashes && appData.caps_stashes.items) {
+    ctx.save();
+    for (const cs of appData.caps_stashes.items) {
+      if (cs.collected) continue;
+      const uv = worldToUV(cs.x, cs.y);
+      const sx = originX + uv.u * side;
+      const sy = originY + uv.v * side;
+      if (sx < -30 || sx > W + 30 || sy < -30 || sy > H + 30) continue;
+
+      const r = mapZoom >= 2.6 ? 5.2 : 4.2;
+      ctx.fillStyle = '#ffd700';
+      ctx.strokeStyle = '#3b2600';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.arc(sx, sy, r, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // Inner coin highlight
+      ctx.fillStyle = '#fff5b8';
+      ctx.beginPath();
+      ctx.arc(sx - r * 0.25, sy - r * 0.25, Math.max(1.0, r * 0.28), 0, Math.PI * 2);
+      ctx.fill();
+
+      if (mapZoom >= 2.6) {
+        labelCandidates.push({
+          id: cs.id,
+          name: `Caps Stash (${cs.location})`,
+          displayTitle: `🪙 Caps Stash`,
+          sx: sx,
+          sy: sy,
+          color: '#ffe566',
+          isSelected: false,
+          priority: 42,
+          kind: 'caps_stash',
+          raw: cs
+        });
+      }
+    }
+    ctx.restore();
+  }
+
+  // 4c. Draw individual exterior Commonwealth locked safes, containers, doors & terminals
+  if (showLockMarkers && appData && appData.exterior_locks) {
+    ctx.save();
+    for (const lk of appData.exterior_locks) {
+      if (lk.unlocked) continue;
+      const uv = worldToUV(lk.x, lk.y);
+      const sx = originX + uv.u * side;
+      const sy = originY + uv.v * side;
+      if (sx < -30 || sx > W + 30 || sy < -30 || sy > H + 30) continue;
+
+      const isTerm = (lk.kind === 'Terminal');
+      const sz = mapZoom >= 2.6 ? 5.0 : 3.8;
+      const col = lk.level === 'Master' ? '#ff3b3b' : (lk.level === 'Expert' ? '#ff6b4a' : (lk.level === 'Advanced' ? '#ff944d' : '#ffb84d'));
+      ctx.fillStyle = col;
+      ctx.strokeStyle = '#1f0505';
+      ctx.lineWidth = 1.4;
+      ctx.fillRect(sx - sz, sy - sz, sz * 2, sz * 2);
+      ctx.strokeRect(sx - sz, sy - sz, sz * 2, sz * 2);
+
+      if (mapZoom >= 2.4) {
+        const glyph = isTerm ? '⌘' : '🔒';
+        labelCandidates.push({
+          id: lk.id,
+          name: `${lk.level}: ${lk.name} (${lk.location})`,
+          displayTitle: `${glyph} ${lk.level}: ${lk.name}`,
+          sx: sx,
+          sy: sy,
+          color: '#ffb8b8',
+          isSelected: false,
+          priority: lk.level === 'Master' ? 56 : (lk.level === 'Expert' ? 50 : 40),
+          kind: 'exterior_lock',
+          raw: lk
+        });
+      }
+    }
+    ctx.restore();
+  }
+
   // 5. Draw collectible & lock locations
   if (appData && appData.locations && (showBobbleMarkers || showCollectibleMarkers || showLockMarkers)) {
     for (const loc of appData.locations) {
@@ -7428,7 +7697,7 @@ function renderLocksBar(locks) {
     const status = lk.unlocked ? ' (Unlocked ✓)' : '';
     return `<span class="${cls}">${icon} <b>${lk.level}</b>: ${lk.name}${status}</span>`;
   }).join('');
-  return `<div class="locks-bar"><span style="font-size:0.78rem; color:#9effb5; align-self:center;">Advanced locks/terminals:</span> ${chips}</div>`;
+  return `<div class="locks-bar"><span style="font-size:0.78rem; color:#9effb5; align-self:center;">Locks &amp; terminals:</span> ${chips}</div>`;
 }
 
 async function toggleCollectible(itemId) {
@@ -7545,6 +7814,7 @@ function setFilter(f) {
     'overdue_books': 'tabOverdueBooks',
     'quests_tracker': 'tabQuests',
     'companions': 'tabCompanions',
+    'perks_guide': 'tabPerks',
     'all': 'tabAll'
   };
   Object.keys(tabs).forEach(k => {
@@ -8167,6 +8437,227 @@ function renderCompanionsSection() {
           <span style="color:#69ff94;">👍 <b>Likes:</b></span> ${c.likes}<br>
           <span style="color:#ff8f8f;">👎 <b>Dislikes:</b></span> ${c.dislikes}
           ${c.quest_note ? `<br><span style="color:#ffd180;">⚠️ <b>Requirement:</b> ${c.quest_note}</span>` : ''}
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  listEl.innerHTML = headerHtml + cardsHtml;
+}
+
+let activePerkSpecial = 'ALL';
+let activePerkTag = 'ALL';
+let activePerkOwned = 'ALL'; // 'ALL', 'UNLOCKED', 'AVAILABLE', 'STAT_LOCKED'
+
+function setPerkSpecialFilter(sp) {
+  activePerkSpecial = sp;
+  renderPerksGuideSection();
+}
+
+function setPerkTagFilter(tg) {
+  activePerkTag = tg;
+  renderPerksGuideSection();
+}
+
+function setPerkOwnedFilter(ow) {
+  activePerkOwned = ow;
+  renderPerksGuideSection();
+}
+
+function renderPerksGuideSection() {
+  if (!appData || !appData.perks_guide) return;
+  const pg = appData.perks_guide;
+  const spStats = pg.special || {};
+  const hasSpecial = Object.keys(spStats).length > 0;
+  const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+  const listEl = document.getElementById('locationsList');
+
+  const specials = [
+    { id: 'ALL', label: 'ALL S.P.E.C.I.A.L.' },
+    { id: 'STR', label: hasSpecial && spStats.STR != null ? `STR ${spStats.STR}` : 'STR' },
+    { id: 'PER', label: hasSpecial && spStats.PER != null ? `PER ${spStats.PER}` : 'PER' },
+    { id: 'END', label: hasSpecial && spStats.END != null ? `END ${spStats.END}` : 'END' },
+    { id: 'CHA', label: hasSpecial && spStats.CHA != null ? `CHA ${spStats.CHA}` : 'CHA' },
+    { id: 'INT', label: hasSpecial && spStats.INT != null ? `INT ${spStats.INT}` : 'INT' },
+    { id: 'AGI', label: hasSpecial && spStats.AGI != null ? `AGI ${spStats.AGI}` : 'AGI' },
+    { id: 'LCK', label: hasSpecial && spStats.LCK != null ? `LCK ${spStats.LCK}` : 'LCK' }
+  ];
+  const tags = [
+    { id: 'ALL', label: 'All Hidden Unlocks' },
+    { id: 'recipes', label: '🧪 Recipes & Crafting' },
+    { id: 'settlement', label: '🏗️ Settlement & Workshop' },
+    { id: 'combat', label: '⚔️ Combat & Crits' },
+    { id: 'survival', label: '☢️ Survival & Utility' }
+  ];
+  const specialColors = {
+    STR: '#ff7070', PER: '#5ce1e6', END: '#7dff9b',
+    CHA: '#ff9ed5', INT: '#ffe066', AGI: '#66b3ff', LCK: '#d59bff'
+  };
+  const tagLabels = {
+    recipes: '🧪 Recipes',
+    settlement: '🏗️ Settlement',
+    combat: '⚔️ Combat',
+    survival: '☢️ Survival'
+  };
+
+  const filtered = pg.items.filter(p => {
+    if (activePerkSpecial !== 'ALL' && p.special !== activePerkSpecial) return false;
+    if (activePerkTag !== 'ALL' && !(p.tags || []).includes(activePerkTag)) return false;
+    if (activePerkOwned === 'UNLOCKED' && p.current_rank <= 0) return false;
+    if (activePerkOwned === 'AVAILABLE' && !(p.current_rank <= 0 && p.eligible)) return false;
+    if (activePerkOwned === 'STAT_LOCKED' && !(p.current_rank <= 0 && !p.eligible)) return false;
+    if (q) {
+      const hay = (
+        p.name + ' ' + p.special + ' ' + p.official + ' ' +
+        (p.tags || []).join(' ') + ' ' + (p.hidden_unlocks || []).join(' ')
+      ).toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  }).slice().sort((a, b) => {
+    // 1. Unlocked first, 2. Available Now (meets S.P.E.C.I.A.L.), 3. Needs Higher S.P.E.C.I.A.L. (fewest missing points first)
+    const tier = (p) => (p.current_rank > 0 ? 0 : (p.eligible ? 1 : 2));
+    const td = tier(a) - tier(b);
+    if (td !== 0) return td;
+    if (tier(a) === 2 && a.missing_points !== b.missing_points) {
+      return a.missing_points - b.missing_points;
+    }
+    const spOrder = ['STR', 'PER', 'END', 'CHA', 'INT', 'AGI', 'LCK'];
+    const sd = spOrder.indexOf(a.special) - spOrder.indexOf(b.special);
+    if (sd !== 0) return sd;
+    return a.req - b.req;
+  });
+
+  const spBtns = specials.map(s => {
+    const active = activePerkSpecial === s.id;
+    const col = specialColors[s.id] || '#ffe066';
+    return `<button onclick="setPerkSpecialFilter('${s.id}')" style="padding:4px 9px; font-size:0.76rem; font-weight:bold; border-color:${active ? col : 'rgba(255,224,102,0.35)'}; color:${active ? '#071209' : col}; background:${active ? col : 'rgba(0,0,0,0.35)'};">${s.label}</button>`;
+  }).join('');
+
+  const tagBtns = tags.map(t => {
+    const active = activePerkTag === t.id;
+    return `<button onclick="setPerkTagFilter('${t.id}')" style="padding:4px 9px; font-size:0.76rem; border-color:${active ? '#22ff55' : 'rgba(34,255,85,0.35)'}; color:${active ? '#071209' : '#b8ffca'}; background:${active ? '#22ff55' : 'rgba(0,0,0,0.35)'}; font-weight:${active ? 'bold' : 'normal'};">${t.label}</button>`;
+  }).join('');
+
+  const availCnt = pg.available_now_perks ?? pg.items.filter(p => p.current_rank <= 0 && p.eligible).length;
+  const lockedCnt = pg.stat_locked_perks ?? pg.items.filter(p => p.current_rank <= 0 && !p.eligible).length;
+  const ownedBtns = [
+    { id: 'ALL', label: `All (${pg.total_perks})`, col: '#00e5ff' },
+    { id: 'UNLOCKED', label: `⭐ Unlocked (${pg.unlocked_perks})`, col: '#ffe066' },
+    { id: 'AVAILABLE', label: `🟢 Available Now (${availCnt})`, col: '#22ff55' },
+    { id: 'STAT_LOCKED', label: `🔒 Need Higher S.P.E.C.I.A.L. (${lockedCnt})`, col: '#ff7b7b' }
+  ].map(o => {
+    const active = activePerkOwned === o.id;
+    return `<button onclick="setPerkOwnedFilter('${o.id}')" style="padding:4px 9px; font-size:0.75rem; border-color:${active ? o.col : 'rgba(255,255,255,0.28)'}; color:${active ? '#071209' : o.col}; background:${active ? o.col : 'rgba(0,0,0,0.35)'}; font-weight:${active ? 'bold' : 'normal'};">${o.label}</button>`;
+  }).join('');
+
+  const specialSummaryHtml = hasSpecial ? `
+    <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-top:8px; padding:7px 10px; background:rgba(0,0,0,0.36); border:1px solid rgba(255,224,102,0.3); border-radius:5px; font-size:0.78rem;">
+      <span style="color:#ffe066; font-weight:bold;">🧬 Base S.P.E.C.I.A.L. (Live from Save):</span>
+      ${['STR','PER','END','CHA','INT','AGI','LCK'].map(k => {
+        const col = specialColors[k];
+        return `<span style="padding:2px 7px; border-radius:4px; border:1px solid ${col}; color:${col}; background:rgba(0,0,0,0.45); font-weight:bold;">${k} ${spStats[k] ?? '?'}</span>`;
+      }).join('')}
+      <span style="color:#9effb5; font-size:0.74rem; margin-left:4px;">(Perk Chart uses Base stats + Bobbleheads, not temporary gear/chem buffs)</span>
+    </div>
+  ` : '';
+
+  const headerHtml = `
+    <div style="border:2px solid #ffe066; border-radius:8px; padding:14px; background:rgba(32, 26, 8, 0.88); margin-bottom:12px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <div style="font-size:1.1rem; font-weight:bold; color:#ffe066;">⭐ PERK GUIDE &amp; HIDDEN UNLOCKS</div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <span class="badge" style="background:rgba(255,224,102,0.2); border:1px solid #ffe066; color:#fff5cc; font-size:0.84rem;">
+            ${pg.unlocked_perks} / ${pg.total_perks} Active
+          </span>
+          <span class="badge" style="background:rgba(34,255,85,0.16); border:1px solid #22ff55; color:#b8ffca; font-size:0.84rem;">
+            🟢 ${availCnt} Available Now
+          </span>
+          <span class="badge" style="background:rgba(255,107,107,0.16); border:1px solid #ff7b7b; color:#ffd6d6; font-size:0.84rem;">
+            🔒 ${lockedCnt} Need Higher S.P.E.C.I.A.L.
+          </span>
+        </div>
+      </div>
+      <div style="font-size:0.82rem; color:#fff3c4; line-height:1.45; margin-top:8px;">
+        Many Fallout 4 perks silently unlock <b>Chemistry Station recipes</b> (Refreshing Beverage, Antibiotics, Overdrive, Poisoned Caltrops), <b>Settlement workshop structures</b> (Industrial Water Purifier, Clinics, Heavy/Missile Turrets, Scavenging &amp; Stores), <b>Automatron robot parts</b>, and unlisted combat mechanics that never appear on the Perk Chart.<br>
+        <span style="color:#a8ffbe;">⚡ Perk ranks &amp; S.P.E.C.I.A.L. eligibility are synced live from your latest <code>.fos</code> save file. Use the search bar above to search any recipe or mechanic (e.g. <i>"Refreshing Beverage"</i>, <i>"Jet Pack"</i>, <i>"Dogmeat"</i>, <i>"Turret"</i>).</span>
+      </div>
+      ${specialSummaryHtml}
+      <div style="display:flex; flex-wrap:wrap; gap:5px; margin-top:10px;">${spBtns}</div>
+      <div style="display:flex; flex-wrap:wrap; gap:5px; margin-top:6px;">${tagBtns}</div>
+      <div style="display:flex; flex-wrap:wrap; gap:5px; margin-top:6px;">${ownedBtns}</div>
+    </div>
+  `;
+
+  if (filtered.length === 0) {
+    listEl.innerHTML = headerHtml + '<div style="padding:12px; color:#fff5cc;">No perks matched your current filter/search.</div>';
+    return;
+  }
+
+  const cardsHtml = filtered.map(p => {
+    const spCol = specialColors[p.special] || '#ffe066';
+    const isMax = p.current_rank >= p.max_rank;
+    const isUnlocked = p.current_rank > 0;
+    const isEligible = p.eligible !== false;
+    const missing = p.missing_points || 0;
+    const playerStat = p.player_stat;
+
+    const borderCol = isMax
+      ? '#22ff55'
+      : (isUnlocked
+        ? '#ffe066'
+        : (isEligible ? '#00e5ff' : 'rgba(255,107,107,0.42)'));
+    const bgCol = isUnlocked
+      ? 'rgba(20, 26, 12, 0.86)'
+      : (isEligible ? 'rgba(10, 24, 22, 0.82)' : 'rgba(22, 12, 14, 0.72)');
+    const cardOpacity = (!isUnlocked && !isEligible) ? '0.82' : '1.0';
+    const stars = '★'.repeat(p.current_rank) + '☆'.repeat(Math.max(0, p.max_rank - p.current_rank));
+
+    const rankBadge = isMax
+      ? `<span class="badge" style="background:rgba(34,255,85,0.22); border:1px solid #22ff55; color:#a8ffbe; font-size:0.8rem;">✅ MAXED (${stars} ${p.current_rank}/${p.max_rank})</span>`
+      : (isUnlocked
+        ? `<span class="badge" style="background:rgba(255,224,102,0.2); border:1px solid #ffe066; color:#fff5cc; font-size:0.8rem;">⭐ RANK ${p.current_rank}/${p.max_rank} (${stars})</span>`
+        : (isEligible
+          ? `<span class="badge" style="background:rgba(34,255,85,0.18); border:1px solid #22ff55; color:#a8ffbe; font-size:0.78rem;">🟢 AVAILABLE NOW (${stars})</span>`
+          : `<span class="badge" style="background:rgba(255,85,85,0.2); border:1px solid #ff7b7b; color:#ffd6d6; font-size:0.78rem;">🔒 NEED +${missing} ${p.special} (Have ${playerStat} / Need ${p.req})</span>`));
+
+    const reqPillStyle = (!isUnlocked && !isEligible)
+      ? `background:rgba(255,85,85,0.22); border:1px solid #ff7b7b; color:#ffb8b8;`
+      : `background:rgba(0,0,0,0.45); border:1px solid ${spCol}; color:${spCol};`;
+    const reqPillText = (playerStat != null)
+      ? `${p.special} ${p.req} (You: ${playerStat})`
+      : `${p.special} ${p.req}`;
+
+    const tagBadges = (p.tags || []).map(t =>
+      `<span class="badge" style="background:rgba(0,229,255,0.12); border:1px solid rgba(0,229,255,0.4); color:#c7f7ff; font-size:0.72rem;">${tagLabels[t] || t}</span>`
+    ).join(' ');
+
+    const hiddenItems = (p.hidden_unlocks || []).map(u =>
+      `<li style="margin-bottom:4px;">${u}</li>`
+    ).join('');
+
+    return `
+      <div style="border:1px solid ${borderCol}; border-radius:7px; padding:12px; background:${bgCol}; opacity:${cardOpacity}; margin-bottom:8px;">
+        <div class="loc-header" style="align-items:flex-start; gap:8px;">
+          <div>
+            <div style="font-size:1.02rem; font-weight:bold; color:#ffffff; display:flex; align-items:center; flex-wrap:wrap; gap:7px;">
+              <span class="badge" style="${reqPillStyle} font-size:0.76rem;">${reqPillText}</span>
+              <span>${p.name}</span>
+              ${tagBadges}
+            </div>
+          </div>
+          <div>${rankBadge}</div>
+        </div>
+
+        <div style="margin:8px 0 6px 0; padding:7px 10px; background:rgba(0,0,0,0.3); border-left:3px solid rgba(255,255,255,0.35); border-radius:3px; font-size:0.82rem; color:#c8e6cf;">
+          <b style="color:#ffffff;">Official Chart Description:</b> ${p.official}
+        </div>
+
+        <div style="margin-top:7px; padding:9px 11px; background:rgba(255,224,102,0.08); border:1px solid rgba(255,224,102,0.38); border-left:3px solid #ffe066; border-radius:4px;">
+          <div style="font-size:0.82rem; font-weight:bold; color:#ffe066; margin-bottom:5px;">🔍 Hidden Unlocks &amp; Unlisted Benefits</div>
+          <ul style="margin:0; padding-left:18px; font-size:0.83rem; line-height:1.45; color:#f4ffe8;">
+            ${hiddenItems}
+          </ul>
         </div>
       </div>
     `;
@@ -9226,6 +9717,12 @@ function renderLocationsList() {
     return;
   }
 
+  // Special mode: Perk Guide & Hidden Unlocks tab
+  if (currentFilter === 'perks_guide') {
+    renderPerksGuideSection();
+    return;
+  }
+
   // Special mode: Bobbleheads tab
   if (currentFilter === 'bobblehead') {
     renderBobbleheadsSection();
@@ -9748,6 +10245,10 @@ async function fetchStatus() {
     if (data.companions) {
       const compEl = document.getElementById('compTabCount');
       if (compEl) compEl.innerText = `${data.companions.unlocked_count}/${data.companions.total_count}`;
+    }
+    if (data.perks_guide) {
+      const pkEl = document.getElementById('perkTabCount');
+      if (pkEl) pkEl.innerText = `${data.perks_guide.unlocked_perks}/${data.perks_guide.total_perks}`;
     }
     if (data.locations) {
       let bCol = 0, bTot = 0, mCol = 0, mTot = 0, uCol = 0, uTot = 0;

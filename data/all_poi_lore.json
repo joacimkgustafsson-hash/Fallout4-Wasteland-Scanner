@@ -2477,10 +2477,10 @@
   "178678": {
     "refr_fid": 178678,
     "name": "Wattz Consumer Electronics",
-    "category": "Urban Ruins / Business District",
+    "category": "Electronics Store / Robotics Showroom",
     "threat": "Moderate",
-    "enemies": "Super Mutants & Raiders",
-    "lore": "Wattz Consumer Electronics — A ruined city block lined with brick storefronts, offices, and rooftop sniper perches.",
+    "enemies": "Protectrons, Mr. Handys & Synths",
+    "lore": "A pre-War consumer electronics flagship filled with malfunctioning Protectrons, Mr. Handys, and a locked basement server room holding Total Hack #3. In the Next-Gen Update, Connie's Terminal & clues inside kick off the 'Speak of the Devil' (Black Devil / X-02 Power Armor) questline.",
     "x": -6048.0,
     "y": 22912.0,
     "type": 9

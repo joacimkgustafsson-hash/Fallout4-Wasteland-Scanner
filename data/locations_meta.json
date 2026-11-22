@@ -57,6 +57,24 @@
         "kind": "Container",
         "name": "Safe",
         "level": "Expert"
+      },
+      {
+        "refr_fid": 141987,
+        "kind": "Terminal",
+        "name": "Museum Operations Terminal",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 378476,
+        "kind": "Door",
+        "name": "Security Gate",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 528653,
+        "kind": "Terminal",
+        "name": "Computer Terminal",
+        "level": "Novice"
       }
     ]
   },
@@ -83,6 +101,18 @@
         "kind": "Container",
         "name": "Wall Safe",
         "level": "Expert"
+      },
+      {
+        "refr_fid": 415050,
+        "kind": "Container",
+        "name": "Toolbox",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 978722,
+        "kind": "Container",
+        "name": "Wooden Crate",
+        "level": "Novice"
       }
     ]
   },
@@ -97,6 +127,30 @@
         "kind": "Terminal",
         "name": "Guard Terminal",
         "level": "Advanced"
+      },
+      {
+        "refr_fid": 446449,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 480293,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 454884,
+        "kind": "Container",
+        "name": "Chem Box",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 479778,
+        "kind": "Container",
+        "name": "Wooden Crate",
+        "level": "Novice"
       }
     ]
   },
@@ -119,7 +173,14 @@
       "x": -63734.5,
       "y": 58183.4
     },
-    "locks": []
+    "locks": [
+      {
+        "refr_fid": 978932,
+        "kind": "Terminal",
+        "name": "Personal Terminal",
+        "level": "Novice"
+      }
+    ]
   },
   "walden_pond": {
     "coords": {
@@ -183,6 +244,36 @@
         "kind": "Container",
         "name": "Safe",
         "level": "Advanced"
+      },
+      {
+        "refr_fid": 967103,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 966948,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 973688,
+        "kind": "Container",
+        "name": "Wooden Crate",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 1451874,
+        "kind": "Container",
+        "name": "First Aid",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 1878216,
+        "kind": "Terminal",
+        "name": "Terminal",
+        "level": "Novice"
       }
     ]
   },
@@ -221,6 +312,18 @@
         "kind": "Door",
         "name": "Security Gate",
         "level": "Advanced"
+      },
+      {
+        "refr_fid": 1032425,
+        "kind": "Terminal",
+        "name": "Terminal",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 1040731,
+        "kind": "Terminal",
+        "name": "Terminal",
+        "level": "Novice"
       }
     ]
   },
@@ -241,6 +344,48 @@
         "kind": "Container",
         "name": "Safe",
         "level": "Advanced"
+      },
+      {
+        "refr_fid": 2209547,
+        "kind": "Terminal",
+        "name": "Terminal",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 2132692,
+        "kind": "Container",
+        "name": "Explosives Box",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 2133178,
+        "kind": "Container",
+        "name": "Wooden Crate",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 2133278,
+        "kind": "Container",
+        "name": "Tool Case",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 2133499,
+        "kind": "Container",
+        "name": "Ammo Box",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 2133698,
+        "kind": "Container",
+        "name": "Chem Box",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 2134445,
+        "kind": "Container",
+        "name": "Toolbox",
+        "level": "Novice"
       }
     ]
   },
@@ -279,6 +424,72 @@
         "kind": "Container",
         "name": "Wall Safe",
         "level": "Advanced"
+      },
+      {
+        "refr_fid": 1933205,
+        "kind": "Terminal",
+        "name": "Receptionist's Terminal",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 906043,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 905330,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 912710,
+        "kind": "Terminal",
+        "name": "Repair Department Terminal",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 1174146,
+        "kind": "Terminal",
+        "name": "Repair Department Terminal",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 1560072,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 345521,
+        "kind": "Container",
+        "name": "Large Toolbox",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 1023182,
+        "kind": "Terminal",
+        "name": "Facilities Terminal",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 898830,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 1169275,
+        "kind": "Terminal",
+        "name": "Project Manager's Terminal",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 342527,
+        "kind": "Container",
+        "name": "Large Toolbox",
+        "level": "Novice"
       }
     ]
   },
@@ -317,6 +528,12 @@
         "kind": "Container",
         "name": "Safe",
         "level": "Advanced"
+      },
+      {
+        "refr_fid": 1352055,
+        "kind": "Terminal",
+        "name": "Cambridge Police Evidence Terminal",
+        "level": "Novice"
       }
     ]
   },
@@ -361,6 +578,42 @@
         "kind": "Container",
         "name": "Safe",
         "level": "Advanced"
+      },
+      {
+        "refr_fid": 399320,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 1077995,
+        "kind": "Container",
+        "name": "Suitcase",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 1078195,
+        "kind": "Terminal",
+        "name": "Security Terminal",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 1077289,
+        "kind": "Container",
+        "name": "Suitcase",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 1077427,
+        "kind": "Container",
+        "name": "Suitcase",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 1673779,
+        "kind": "Terminal",
+        "name": "Security Terminal",
+        "level": "Novice"
       }
     ]
   },
@@ -369,7 +622,38 @@
       "x": -26528.0,
       "y": 3104.0
     },
-    "locks": []
+    "locks": [
+      {
+        "refr_fid": 282915,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 835984,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 835654,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 835651,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 1149973,
+        "kind": "Terminal",
+        "name": "Executive Terminal",
+        "level": "Novice"
+      }
+    ]
   },
   "cambridge_polymer_labs": {
     "coords": {
@@ -394,6 +678,24 @@
         "kind": "Terminal",
         "name": "Door Control Terminal",
         "level": "Expert"
+      },
+      {
+        "refr_fid": 2069907,
+        "kind": "Terminal",
+        "name": "Terminal",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 629967,
+        "kind": "Terminal",
+        "name": "Isotope Containment Terminal",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 2274568,
+        "kind": "Container",
+        "name": "Ammo Box",
+        "level": "Novice"
       }
     ]
   },
@@ -444,6 +746,78 @@
         "kind": "Container",
         "name": "Mayor's Safe",
         "level": "Advanced"
+      },
+      {
+        "refr_fid": 355744,
+        "kind": "Terminal",
+        "name": "Terminal",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 355743,
+        "kind": "Terminal",
+        "name": "Terminal",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 355766,
+        "kind": "Container",
+        "name": "Toolbox",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 435069,
+        "kind": "Terminal",
+        "name": "Terminal",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 1540836,
+        "kind": "Container",
+        "name": "Toolbox",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 1531377,
+        "kind": "Container",
+        "name": "Toolbox",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 622984,
+        "kind": "Container",
+        "name": "Chem Cooler",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 349654,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 1407649,
+        "kind": "Container",
+        "name": "Explosives Box",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 760499,
+        "kind": "Terminal",
+        "name": "Terminal",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 760483,
+        "kind": "Terminal",
+        "name": "Terminal",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 760551,
+        "kind": "Terminal",
+        "name": "Terminal",
+        "level": "Novice"
       }
     ]
   },
@@ -464,6 +838,18 @@
         "kind": "Door",
         "name": "Door",
         "level": "Advanced"
+      },
+      {
+        "refr_fid": 1827528,
+        "kind": "Terminal",
+        "name": "Tower Tom's Terminal",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 908437,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Novice"
       }
     ]
   },
@@ -496,6 +882,12 @@
         "kind": "Container",
         "name": "Safe",
         "level": "Expert"
+      },
+      {
+        "refr_fid": 495348,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Novice"
       }
     ]
   },
@@ -528,6 +920,18 @@
         "kind": "Door",
         "name": "Sliding Door",
         "level": "Advanced"
+      },
+      {
+        "refr_fid": 865827,
+        "kind": "Container",
+        "name": "Toolbox",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 1729385,
+        "kind": "Container",
+        "name": "Wooden Crate",
+        "level": "Novice"
       }
     ]
   },
@@ -542,6 +946,12 @@
         "kind": "Container",
         "name": "Safe",
         "level": "Advanced"
+      },
+      {
+        "refr_fid": 1873135,
+        "kind": "Container",
+        "name": "Desk",
+        "level": "Novice"
       }
     ]
   },
@@ -550,7 +960,50 @@
       "x": 23112.8,
       "y": 54460.9
     },
-    "locks": []
+    "locks": [
+      {
+        "refr_fid": 1052361,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 775758,
+        "kind": "Door",
+        "name": "Security Gate",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 2280341,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 749350,
+        "kind": "Container",
+        "name": "Large Toolbox",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 751063,
+        "kind": "Terminal",
+        "name": "Cell Terminal",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 751238,
+        "kind": "Terminal",
+        "name": "Cell Terminal",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 751239,
+        "kind": "Terminal",
+        "name": "Cell Terminal",
+        "level": "Novice"
+      }
+    ]
   },
   "parsons_state_insane_asylum": {
     "coords": {
@@ -581,6 +1034,12 @@
         "kind": "Container",
         "name": "Safe",
         "level": "Advanced"
+      },
+      {
+        "refr_fid": 443638,
+        "kind": "Container",
+        "name": "Suitcase",
+        "level": "Novice"
       }
     ]
   },
@@ -622,6 +1081,30 @@
         "kind": "Terminal",
         "name": "Terminal",
         "level": "Advanced"
+      },
+      {
+        "refr_fid": 2260684,
+        "kind": "Terminal",
+        "name": "Terminal",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 489040,
+        "kind": "Container",
+        "name": "Toolbox",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 1579114,
+        "kind": "Container",
+        "name": "First Aid",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 1859454,
+        "kind": "Terminal",
+        "name": "Slag's Terminal",
+        "level": "Novice"
       }
     ]
   },
@@ -630,7 +1113,32 @@
       "x": 66904.7,
       "y": 69940.0
     },
-    "locks": []
+    "locks": [
+      {
+        "refr_fid": 1293987,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 1829623,
+        "kind": "Terminal",
+        "name": "Bedlam's Terminal",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 471944,
+        "kind": "Container",
+        "name": "Chem Cooler",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 480561,
+        "kind": "Container",
+        "name": "Chem Box",
+        "level": "Novice"
+      }
+    ]
   },
   "rook_family_house": {
     "coords": {
@@ -657,6 +1165,18 @@
         "kind": "Container",
         "name": "Safe",
         "level": "Expert"
+      },
+      {
+        "refr_fid": 1444617,
+        "kind": "Container",
+        "name": "Wooden Crate",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 1444638,
+        "kind": "Container",
+        "name": "Toolbox",
+        "level": "Novice"
       }
     ]
   },
@@ -665,7 +1185,26 @@
       "x": 89531.3,
       "y": 79111.7
     },
-    "locks": []
+    "locks": [
+      {
+        "refr_fid": 1160314,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 1168702,
+        "kind": "Terminal",
+        "name": "Terminal",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 156474,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Novice"
+      }
+    ]
   },
   "longneck_lukowskis": {
     "coords": {
@@ -690,6 +1229,36 @@
         "kind": "Container",
         "name": "Safe",
         "level": "Expert"
+      },
+      {
+        "refr_fid": 2388231,
+        "kind": "Terminal",
+        "name": "Terminal",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 148298,
+        "kind": "Container",
+        "name": "First Aid",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 1041910,
+        "kind": "Container",
+        "name": "First Aid",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 1042130,
+        "kind": "Container",
+        "name": "Ammo Box",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 1042182,
+        "kind": "Container",
+        "name": "Ammo Box",
+        "level": "Novice"
       }
     ]
   },
@@ -716,6 +1285,48 @@
         "kind": "Door",
         "name": "Door",
         "level": "Advanced"
+      },
+      {
+        "refr_fid": 2209545,
+        "kind": "Terminal",
+        "name": "Terminal",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 2203960,
+        "kind": "Container",
+        "name": "Tool Chest",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 918345,
+        "kind": "Container",
+        "name": "First Aid",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 918346,
+        "kind": "Container",
+        "name": "Ammo Box",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 918352,
+        "kind": "Container",
+        "name": "Toolbox",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 918359,
+        "kind": "Container",
+        "name": "Ammo Box",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 1843185,
+        "kind": "Container",
+        "name": "Toolbox",
+        "level": "Novice"
       }
     ]
   },
@@ -749,6 +1360,42 @@
         "kind": "Container",
         "name": "Steamer Trunk",
         "level": "Master"
+      },
+      {
+        "refr_fid": 2203978,
+        "kind": "Container",
+        "name": "Explosives Box",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 426530,
+        "kind": "Container",
+        "name": "Tool Case",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 436055,
+        "kind": "Container",
+        "name": "Toolbox",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 238876,
+        "kind": "Container",
+        "name": "Chem Cooler",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 1083179,
+        "kind": "Terminal",
+        "name": "Terminal",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 1085094,
+        "kind": "Terminal",
+        "name": "Terminal",
+        "level": "Novice"
       }
     ]
   },
@@ -774,6 +1421,12 @@
         "refr_fid": 930258,
         "kind": "Door",
         "name": "Door",
+        "level": "Master"
+      },
+      {
+        "refr_fid": 468862,
+        "kind": "Terminal",
+        "name": "Armory Management Terminal",
         "level": "Master"
       }
     ]
@@ -865,6 +1518,48 @@
         "kind": "Terminal",
         "name": "Terminal",
         "level": "Expert"
+      },
+      {
+        "refr_fid": 277318,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 1043374,
+        "kind": "Terminal",
+        "name": "Terminal",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 1043554,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 1043318,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 175756,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 277308,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 1674239,
+        "kind": "Terminal",
+        "name": "Terminal",
+        "level": "Novice"
       }
     ]
   },
@@ -891,6 +1586,18 @@
         "kind": "Container",
         "name": "Safe",
         "level": "Expert"
+      },
+      {
+        "refr_fid": 566617,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 945828,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Novice"
       }
     ]
   },
@@ -963,6 +1670,36 @@
         "kind": "Terminal",
         "name": "Terminal",
         "level": "Master"
+      },
+      {
+        "refr_fid": 2142477,
+        "kind": "Container",
+        "name": "Large Toolbox",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 2032821,
+        "kind": "Container",
+        "name": "Ammo Box",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 1032620,
+        "kind": "Container",
+        "name": "Explosives Box",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 1439401,
+        "kind": "Terminal",
+        "name": "Terminal",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 1439492,
+        "kind": "Container",
+        "name": "Toolbox",
+        "level": "Novice"
       }
     ]
   },
@@ -1001,6 +1738,108 @@
         "kind": "Terminal",
         "name": "Terminal",
         "level": "Expert"
+      },
+      {
+        "refr_fid": 1287005,
+        "kind": "Container",
+        "name": "Explosives Box",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 2209553,
+        "kind": "Terminal",
+        "name": "Terminal",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 1758132,
+        "kind": "Container",
+        "name": "Toolbox",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 1566480,
+        "kind": "Container",
+        "name": "Suitcase",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 840864,
+        "kind": "Container",
+        "name": "First Aid",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 1255630,
+        "kind": "Container",
+        "name": "Ammo Box",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 1287001,
+        "kind": "Container",
+        "name": "Ammo Box",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 1287010,
+        "kind": "Container",
+        "name": "Ammo Box",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 1287012,
+        "kind": "Container",
+        "name": "Chem Cooler",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 627062,
+        "kind": "Door",
+        "name": "Security Gate",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 1765851,
+        "kind": "Container",
+        "name": "Large Toolbox",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 633803,
+        "kind": "Container",
+        "name": "Toolbox",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 630122,
+        "kind": "Door",
+        "name": "Security Gate",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 643743,
+        "kind": "Terminal",
+        "name": "Terminal",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 643745,
+        "kind": "Container",
+        "name": "First Aid",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 643765,
+        "kind": "Container",
+        "name": "Explosives Box",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 2186694,
+        "kind": "Container",
+        "name": "Ammo Box",
+        "level": "Novice"
       }
     ]
   },
@@ -1027,6 +1866,30 @@
         "kind": "Terminal",
         "name": "Storage Lockup Terminal",
         "level": "Master"
+      },
+      {
+        "refr_fid": 1723988,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 1829608,
+        "kind": "Terminal",
+        "name": "Red Tourette's Terminal",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 144640,
+        "kind": "Container",
+        "name": "Tool Case",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 144799,
+        "kind": "Container",
+        "name": "Ammo Box",
+        "level": "Novice"
       }
     ]
   },
@@ -1065,6 +1928,30 @@
         "kind": "Terminal",
         "name": "Vault 81 Secure Access Terminal",
         "level": "Expert"
+      },
+      {
+        "refr_fid": 1127854,
+        "kind": "Terminal",
+        "name": "Terminal",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 1682639,
+        "kind": "Terminal",
+        "name": "Terminal",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 1699942,
+        "kind": "Container",
+        "name": "Tool Case",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 1698747,
+        "kind": "Container",
+        "name": "Wooden Crate",
+        "level": "Novice"
       }
     ]
   },
@@ -1135,6 +2022,42 @@
         "kind": "Container",
         "name": "Safe",
         "level": "Master"
+      },
+      {
+        "refr_fid": 518052,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 1807723,
+        "kind": "Container",
+        "name": "Large Toolbox",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 1807707,
+        "kind": "Container",
+        "name": "Large Toolbox",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 711192,
+        "kind": "Terminal",
+        "name": "Door Terminal",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 384869,
+        "kind": "Door",
+        "name": "Sliding Door",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 403131,
+        "kind": "Container",
+        "name": "Wooden Crate",
+        "level": "Novice"
       }
     ]
   },
@@ -1161,6 +2084,30 @@
         "kind": "Door",
         "name": "Door",
         "level": "Master"
+      },
+      {
+        "refr_fid": 1617559,
+        "kind": "Container",
+        "name": "Chem Box",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 1048930,
+        "kind": "Container",
+        "name": "Suitcase",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 1052067,
+        "kind": "Terminal",
+        "name": "Terminal",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 1052068,
+        "kind": "Terminal",
+        "name": "Terminal",
+        "level": "Novice"
       }
     ]
   },
@@ -1193,6 +2140,24 @@
         "kind": "Door",
         "name": "Door",
         "level": "Expert"
+      },
+      {
+        "refr_fid": 419693,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 420343,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 1056210,
+        "kind": "Container",
+        "name": "Suitcase",
+        "level": "Novice"
       }
     ]
   },
@@ -1243,6 +2208,24 @@
         "kind": "Container",
         "name": "Safe",
         "level": "Expert"
+      },
+      {
+        "refr_fid": 1308848,
+        "kind": "Terminal",
+        "name": "Terminal",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 1025370,
+        "kind": "Container",
+        "name": "Toolbox",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 1025386,
+        "kind": "Container",
+        "name": "Toolbox",
+        "level": "Novice"
       }
     ]
   },
@@ -1329,6 +2312,36 @@
         "kind": "Door",
         "name": "Door",
         "level": "Advanced"
+      },
+      {
+        "refr_fid": 644459,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 1002722,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 1019378,
+        "kind": "Terminal",
+        "name": "Security Office Terminal",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 1002703,
+        "kind": "Container",
+        "name": "Suitcase",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 644850,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Novice"
       }
     ]
   },
@@ -1355,6 +2368,12 @@
         "kind": "Container",
         "name": "Wall Safe",
         "level": "Expert"
+      },
+      {
+        "refr_fid": 736879,
+        "kind": "Container",
+        "name": "Toolbox",
+        "level": "Novice"
       }
     ]
   },
@@ -1381,6 +2400,30 @@
         "kind": "Container",
         "name": "Floor Safe",
         "level": "Expert"
+      },
+      {
+        "refr_fid": 1850103,
+        "kind": "Terminal",
+        "name": "Fred Allen's Terminal",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 1094082,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 141446,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 1850109,
+        "kind": "Terminal",
+        "name": "Irma's Terminal",
+        "level": "Novice"
       }
     ]
   },
@@ -1425,6 +2468,18 @@
         "kind": "Container",
         "name": "Safe",
         "level": "Advanced"
+      },
+      {
+        "refr_fid": 409316,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 1108126,
+        "kind": "Terminal",
+        "name": "Security Terminal",
+        "level": "Novice"
       }
     ]
   },
@@ -1445,6 +2500,18 @@
         "kind": "Container",
         "name": "Safe",
         "level": "Expert"
+      },
+      {
+        "refr_fid": 2275971,
+        "kind": "Container",
+        "name": "Ammo Box",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 1136714,
+        "kind": "Container",
+        "name": "First Aid",
+        "level": "Novice"
       }
     ]
   },
@@ -1459,6 +2526,12 @@
         "kind": "Container",
         "name": "Safe",
         "level": "Expert"
+      },
+      {
+        "refr_fid": 1759011,
+        "kind": "Terminal",
+        "name": "Boylston Club Terminal",
+        "level": "Novice"
       }
     ]
   },
@@ -1497,6 +2570,36 @@
         "kind": "Container",
         "name": "Safe",
         "level": "Advanced"
+      },
+      {
+        "refr_fid": 2251776,
+        "kind": "Terminal",
+        "name": "Terminal",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 2263396,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 2260588,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 2251900,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 2251901,
+        "kind": "Terminal",
+        "name": "Terminal",
+        "level": "Novice"
       }
     ]
   },
@@ -1529,6 +2632,30 @@
         "kind": "Terminal",
         "name": "Facilities Wing Terminal",
         "level": "Master"
+      },
+      {
+        "refr_fid": 917246,
+        "kind": "Door",
+        "name": "Sliding Door",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 120761,
+        "kind": "Container",
+        "name": "Tool Case",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 1247690,
+        "kind": "Container",
+        "name": "Ammo Box",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 605673,
+        "kind": "Terminal",
+        "name": "Private Terminal",
+        "level": "Novice"
       }
     ]
   },
@@ -1549,6 +2676,30 @@
         "kind": "Door",
         "name": "Door",
         "level": "Master"
+      },
+      {
+        "refr_fid": 1182350,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 1188884,
+        "kind": "Terminal",
+        "name": "Security Terminal",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 1215365,
+        "kind": "Terminal",
+        "name": "Security Terminal",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 624255,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Novice"
       }
     ]
   },
@@ -1581,6 +2732,12 @@
         "kind": "Container",
         "name": "Steamer Trunk",
         "level": "Expert"
+      },
+      {
+        "refr_fid": 1848613,
+        "kind": "Container",
+        "name": "First Aid",
+        "level": "Novice"
       }
     ]
   },
@@ -1659,6 +2816,60 @@
         "kind": "Container",
         "name": "Safe",
         "level": "Master"
+      },
+      {
+        "refr_fid": 513986,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 2209558,
+        "kind": "Terminal",
+        "name": "Terminal",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 1099583,
+        "kind": "Container",
+        "name": "Cooler",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 1734070,
+        "kind": "Terminal",
+        "name": "Terminal",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 1734082,
+        "kind": "Terminal",
+        "name": "Terminal",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 1734108,
+        "kind": "Terminal",
+        "name": "Terminal",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 530664,
+        "kind": "Container",
+        "name": "Large Toolbox",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 2032697,
+        "kind": "Container",
+        "name": "Tool Chest",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 2092189,
+        "kind": "Container",
+        "name": "Tool Case",
+        "level": "Novice"
       }
     ]
   },
@@ -1691,6 +2902,24 @@
         "kind": "Container",
         "name": "Safe",
         "level": "Advanced"
+      },
+      {
+        "refr_fid": 702655,
+        "kind": "Container",
+        "name": "Explosives Box",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 701875,
+        "kind": "Container",
+        "name": "Suitcase",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 1440140,
+        "kind": "Container",
+        "name": "Suitcase",
+        "level": "Novice"
       }
     ]
   },
@@ -1765,6 +2994,48 @@
         "kind": "Container",
         "name": "Safe",
         "level": "Advanced"
+      },
+      {
+        "refr_fid": 1342023,
+        "kind": "Container",
+        "name": "Explosives Box",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 648173,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 2251600,
+        "kind": "Container",
+        "name": "Ammo Box",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 636546,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 1875648,
+        "kind": "Terminal",
+        "name": "Terminal",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 2220165,
+        "kind": "Terminal",
+        "name": "Terminal",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 2220170,
+        "kind": "Terminal",
+        "name": "Terminal",
+        "level": "Novice"
       }
     ]
   },
@@ -1823,6 +3094,36 @@
         "kind": "Terminal",
         "name": "Terminal",
         "level": "Expert"
+      },
+      {
+        "refr_fid": 2199525,
+        "kind": "Terminal",
+        "name": "Terminal",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 181104,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 183603,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 678300,
+        "kind": "Container",
+        "name": "Wooden Crate",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 1653128,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Novice"
       }
     ]
   },
@@ -1891,6 +3192,42 @@
         "kind": "Container",
         "name": "Safe",
         "level": "Expert"
+      },
+      {
+        "refr_fid": 545638,
+        "kind": "Container",
+        "name": "Ammo Box",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 574499,
+        "kind": "Terminal",
+        "name": "Gerald's Terminal",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 574573,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 582966,
+        "kind": "Container",
+        "name": "Toolbox",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 652480,
+        "kind": "Container",
+        "name": "Toolbox",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 1032208,
+        "kind": "Terminal",
+        "name": "Vault Control Terminal",
+        "level": "Novice"
       }
     ]
   },
@@ -1935,6 +3272,12 @@
         "kind": "Door",
         "name": "Door",
         "level": "Advanced"
+      },
+      {
+        "refr_fid": 476150,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Novice"
       }
     ]
   },
@@ -1981,6 +3324,54 @@
         "kind": "Door",
         "name": "Door",
         "level": "Advanced"
+      },
+      {
+        "refr_fid": 1029813,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 1615630,
+        "kind": "Terminal",
+        "name": "Bar Terminal",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 1615686,
+        "kind": "Terminal",
+        "name": "Terminal",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 889934,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Expert"
+      },
+      {
+        "refr_fid": 1630078,
+        "kind": "Terminal",
+        "name": "Terminal",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 920106,
+        "kind": "Terminal",
+        "name": "Brewery Terminal",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 920346,
+        "kind": "Container",
+        "name": "Toolbox",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 1615584,
+        "kind": "Container",
+        "name": "Locker",
+        "level": "Novice"
       }
     ]
   },
@@ -2050,6 +3441,24 @@
         "kind": "Container",
         "name": "Safe",
         "level": "Master"
+      },
+      {
+        "refr_fid": 1026380,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 641011,
+        "kind": "Container",
+        "name": "Explosives Box",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 1733547,
+        "kind": "Terminal",
+        "name": "Terminal",
+        "level": "Novice"
       }
     ]
   },
@@ -2119,6 +3528,42 @@
         "kind": "Door",
         "name": "Door",
         "level": "Master"
+      },
+      {
+        "refr_fid": 561764,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 1044921,
+        "kind": "Terminal",
+        "name": "Research Terminal",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 674421,
+        "kind": "Container",
+        "name": "Large Toolbox",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 944543,
+        "kind": "Terminal",
+        "name": "Test Chamber Terminal",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 931910,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 1044927,
+        "kind": "Terminal",
+        "name": "Mainframe Access Terminal",
+        "level": "Novice"
       }
     ]
   },
@@ -2176,6 +3621,66 @@
         "kind": "Terminal",
         "name": "FEV Lab Entry Terminal",
         "level": "Master"
+      },
+      {
+        "refr_fid": 1591532,
+        "kind": "Terminal",
+        "name": "Terminal",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 2203932,
+        "kind": "Terminal",
+        "name": "Terminal",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 1698586,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 2209534,
+        "kind": "Terminal",
+        "name": "Terminal",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 2241377,
+        "kind": "Terminal",
+        "name": "Terminal",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 1699654,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 1907115,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 1906946,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 2241018,
+        "kind": "Terminal",
+        "name": "Terminal",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 1455022,
+        "kind": "Door",
+        "name": "Sliding Doors",
+        "level": "Novice"
       }
     ]
   },
@@ -2305,6 +3810,18 @@
         "kind": "Container",
         "name": "Wall Safe",
         "level": "Advanced"
+      },
+      {
+        "refr_fid": 1698184,
+        "kind": "Terminal",
+        "name": "Research Terminal",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 524887,
+        "kind": "Container",
+        "name": "First Aid",
+        "level": "Novice"
       }
     ]
   },
@@ -2345,6 +3862,12 @@
         "kind": "Container",
         "name": "Safe",
         "level": "Advanced"
+      },
+      {
+        "refr_fid": 927489,
+        "kind": "Container",
+        "name": "Toolbox",
+        "level": "Novice"
       }
     ]
   },
@@ -2371,6 +3894,24 @@
         "kind": "Container",
         "name": "Safe",
         "level": "Master"
+      },
+      {
+        "refr_fid": 320897,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 484722,
+        "kind": "Container",
+        "name": "Cooler",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 412488,
+        "kind": "Container",
+        "name": "Large Toolbox",
+        "level": "Novice"
       }
     ]
   },
@@ -2408,6 +3949,54 @@
         "refr_fid": 889515,
         "kind": "Door",
         "name": "Door",
+        "level": "Expert"
+      },
+      {
+        "refr_fid": 1681318,
+        "kind": "Terminal",
+        "name": "Terminal",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 953096,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 952871,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 1631110,
+        "kind": "Terminal",
+        "name": "Terminal",
+        "level": "Expert"
+      },
+      {
+        "refr_fid": 953503,
+        "kind": "Container",
+        "name": "Tool Case",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 953097,
+        "kind": "Terminal",
+        "name": "Terminal",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 952893,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 955671,
+        "kind": "Container",
+        "name": "Safe",
         "level": "Expert"
       }
     ]
@@ -2459,6 +4048,18 @@
         "kind": "Terminal",
         "name": "Mayor's Terminal",
         "level": "Expert"
+      },
+      {
+        "refr_fid": 957324,
+        "kind": "Terminal",
+        "name": "Treasures Access Terminal",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 1330830,
+        "kind": "Container",
+        "name": "Large Toolbox",
+        "level": "Novice"
       }
     ]
   },
@@ -2579,6 +4180,18 @@
         "kind": "Container",
         "name": "Safe",
         "level": "Master"
+      },
+      {
+        "refr_fid": 607738,
+        "kind": "Container",
+        "name": "Toolbox",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 607739,
+        "kind": "Container",
+        "name": "First Aid",
+        "level": "Novice"
       }
     ]
   },
@@ -2599,6 +4212,36 @@
         "kind": "Door",
         "name": "Door",
         "level": "Advanced"
+      },
+      {
+        "refr_fid": 2210017,
+        "kind": "Terminal",
+        "name": "Terminal",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 614533,
+        "kind": "Container",
+        "name": "Large Toolbox",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 614436,
+        "kind": "Container",
+        "name": "Suitcase",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 614409,
+        "kind": "Container",
+        "name": "Suitcase",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 302976,
+        "kind": "Container",
+        "name": "Suitcase",
+        "level": "Novice"
       }
     ]
   },
@@ -2625,6 +4268,12 @@
         "kind": "Door",
         "name": "Security Gate",
         "level": "Expert"
+      },
+      {
+        "refr_fid": 662860,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Novice"
       }
     ]
   },
@@ -2639,6 +4288,12 @@
         "kind": "Door",
         "name": "Door",
         "level": "Master"
+      },
+      {
+        "refr_fid": 229924,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Novice"
       }
     ]
   },
@@ -2659,6 +4314,24 @@
         "kind": "Terminal",
         "name": "Terminal",
         "level": "Advanced"
+      },
+      {
+        "refr_fid": 630119,
+        "kind": "Terminal",
+        "name": "Terminal",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 630123,
+        "kind": "Terminal",
+        "name": "Terminal",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 794516,
+        "kind": "Container",
+        "name": "Steamer Trunk",
+        "level": "Novice"
       }
     ]
   },
@@ -2667,21 +4340,66 @@
       "x": 23639.4,
       "y": 10968.2
     },
-    "locks": []
+    "locks": [
+      {
+        "refr_fid": 1705515,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Expert"
+      },
+      {
+        "refr_fid": 1705645,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Novice"
+      }
+    ]
   },
   "sentinel_site": {
     "coords": {
       "x": -79765.6,
       "y": -141218.4
     },
-    "locks": []
+    "locks": [
+      {
+        "refr_fid": 1327152,
+        "kind": "Container",
+        "name": "Suitcase",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 1366796,
+        "kind": "Container",
+        "name": "Wooden Crate",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 1366836,
+        "kind": "Container",
+        "name": "Wooden Crate",
+        "level": "Novice"
+      }
+    ]
   },
   "federal_surveillance_center": {
     "coords": {
       "x": -104787.4,
       "y": -84110.8
     },
-    "locks": []
+    "locks": [
+      {
+        "refr_fid": 179965,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 1055063,
+        "kind": "Terminal",
+        "name": "Mainframe Terminal",
+        "level": "Novice"
+      }
+    ]
   },
   "coast_guard_pier": {
     "coords": {
@@ -2759,6 +4477,36 @@
         "kind": "Container",
         "name": "Safe",
         "level": "Advanced"
+      },
+      {
+        "refr_fid": 468521,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 229304,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 605854,
+        "kind": "Container",
+        "name": "Explosives Box",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 1275170,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 468532,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Novice"
       }
     ]
   },
@@ -2815,7 +4563,26 @@
       "x": 76976.0,
       "y": -17488.0
     },
-    "locks": []
+    "locks": [
+      {
+        "refr_fid": 271353,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 355210,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Master"
+      },
+      {
+        "refr_fid": 271604,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Novice"
+      }
+    ]
   },
   "boston_common": {
     "coords": {
@@ -2857,14 +4624,76 @@
       "x": 33400.3,
       "y": -32500.0
     },
-    "locks": []
+    "locks": [
+      {
+        "refr_fid": 1111197,
+        "kind": "Terminal",
+        "name": "Terminal",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 440053,
+        "kind": "Container",
+        "name": "Tool Case",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 1114394,
+        "kind": "Door",
+        "name": "Security Gate",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 1114395,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Expert"
+      }
+    ]
   },
   "west_roxbury_station": {
     "coords": {
       "x": -7894.2,
       "y": -63110.2
     },
-    "locks": []
+    "locks": [
+      {
+        "refr_fid": 469139,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Expert"
+      },
+      {
+        "refr_fid": 1233337,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 1233452,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 1233453,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Expert"
+      },
+      {
+        "refr_fid": 1233525,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Expert"
+      },
+      {
+        "refr_fid": 258210,
+        "kind": "Door",
+        "name": "Security Gate",
+        "level": "Novice"
+      }
+    ]
   },
   "poseidon_energy_turbine": {
     "coords": {
@@ -2878,7 +4707,56 @@
       "x": 37859.4,
       "y": -35456.2
     },
-    "locks": []
+    "locks": [
+      {
+        "refr_fid": 685845,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 532892,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Expert"
+      },
+      {
+        "refr_fid": 629506,
+        "kind": "Container",
+        "name": "Wooden Crate",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 629756,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Advanced"
+      },
+      {
+        "refr_fid": 629760,
+        "kind": "Container",
+        "name": "Toolbox",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 1082342,
+        "kind": "Terminal",
+        "name": "Terminal",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 1082338,
+        "kind": "Terminal",
+        "name": "Terminal",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 1681422,
+        "kind": "Terminal",
+        "name": "Terminal",
+        "level": "Expert"
+      }
+    ]
   },
   "reeb_marina": {
     "coords": {
@@ -2892,7 +4770,20 @@
       "x": 1342.8,
       "y": -22208.7
     },
-    "locks": []
+    "locks": [
+      {
+        "refr_fid": 950130,
+        "kind": "Container",
+        "name": "Tool Case",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 950144,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Advanced"
+      }
+    ]
   },
   "wrvr_broadcast_station": {
     "coords": {
@@ -2913,7 +4804,26 @@
       "x": -53690.1,
       "y": 15973.7
     },
-    "locks": []
+    "locks": [
+      {
+        "refr_fid": 2334310,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Expert"
+      },
+      {
+        "refr_fid": 1468452,
+        "kind": "Container",
+        "name": "Toolbox",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 1468505,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Advanced"
+      }
+    ]
   },
   "natick_police_department": {
     "coords": {
@@ -2941,7 +4851,32 @@
       "x": 26155.5,
       "y": -42843.3
     },
-    "locks": []
+    "locks": [
+      {
+        "refr_fid": 817433,
+        "kind": "Door",
+        "name": "Door",
+        "level": "Expert"
+      },
+      {
+        "refr_fid": 817400,
+        "kind": "Container",
+        "name": "Safe",
+        "level": "Expert"
+      },
+      {
+        "refr_fid": 1936420,
+        "kind": "Terminal",
+        "name": "Terminal",
+        "level": "Expert"
+      },
+      {
+        "refr_fid": 1936428,
+        "kind": "Terminal",
+        "name": "Terminal",
+        "level": "Novice"
+      }
+    ]
   },
   "police_precinct_8": {
     "coords": {
@@ -2997,6 +4932,24 @@
         "kind": "Terminal",
         "name": "Terminal",
         "level": "Advanced"
+      },
+      {
+        "refr_fid": 2199536,
+        "kind": "Terminal",
+        "name": "Terminal",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 689191,
+        "kind": "Container",
+        "name": "Ammo Box",
+        "level": "Novice"
+      },
+      {
+        "refr_fid": 689212,
+        "kind": "Container",
+        "name": "Tool Case",
+        "level": "Novice"
       }
     ]
   }

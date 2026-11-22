@@ -1,0 +1,1073 @@
+[
+  {
+    "id": "caps_stash_1f050a",
+    "refr_fid": 2032906,
+    "title": "Caps Stash",
+    "location": "Near Red Rocket Truck Stop (~162 m)",
+    "x": -60698.2,
+    "y": 87472.2,
+    "z": 8314.0
+  },
+  {
+    "id": "caps_stash_1f0509",
+    "refr_fid": 2032905,
+    "title": "Caps Stash",
+    "location": "Near Red Rocket Truck Stop (~162 m)",
+    "x": -60711.8,
+    "y": 87491.4,
+    "z": 8315.5
+  },
+  {
+    "id": "caps_stash_1f0508",
+    "refr_fid": 2032904,
+    "title": "Caps Stash",
+    "location": "Near Red Rocket Truck Stop (~162 m)",
+    "x": -60724.1,
+    "y": 87508.8,
+    "z": 8316.9
+  },
+  {
+    "id": "caps_stash_165523",
+    "refr_fid": 1463587,
+    "title": "Caps Stash",
+    "location": "Near Irish Pride Industries Shipyard (~45 m)",
+    "x": 16835.8,
+    "y": 23833.5,
+    "z": 467.0
+  },
+  {
+    "id": "caps_stash_2493e9",
+    "refr_fid": 2397161,
+    "title": "Caps Stash",
+    "location": "Near Bunker Hill (~63 m)",
+    "x": 19736.8,
+    "y": 18554.1,
+    "z": 792.1
+  },
+  {
+    "id": "caps_stash_2493e0",
+    "refr_fid": 2397152,
+    "title": "Caps Stash",
+    "location": "Near BADTFL Regional Office (~57 m)",
+    "x": 14347.1,
+    "y": 18560.1,
+    "z": 543.6
+  },
+  {
+    "id": "caps_stash_2493d4",
+    "refr_fid": 2397140,
+    "title": "Caps Stash",
+    "location": "Near Cambridge Construction Site (~67 m)",
+    "x": 14002.2,
+    "y": 11308.5,
+    "z": 776.0
+  },
+  {
+    "id": "caps_stash_1cfdcd",
+    "refr_fid": 1899981,
+    "title": "Caps Stash",
+    "location": "Near Pizza Parlour (~33 m)",
+    "x": 26720.4,
+    "y": 6310.2,
+    "z": 568.6
+  },
+  {
+    "id": "caps_stash_1cfde1",
+    "refr_fid": 1900001,
+    "title": "Caps Stash",
+    "location": "At Boxing Gym",
+    "x": 26974.0,
+    "y": 2308.8,
+    "z": 1664.9
+  },
+  {
+    "id": "caps_stash_1a66a1",
+    "refr_fid": 1730209,
+    "title": "Caps Stash",
+    "location": "At Boxing Gym",
+    "x": 27702.1,
+    "y": 1358.5,
+    "z": 1284.9
+  },
+  {
+    "id": "caps_stash_20c2a0",
+    "refr_fid": 2146976,
+    "title": "Caps Stash",
+    "location": "Near Med-Tek Research (~99 m)",
+    "x": 27033.0,
+    "y": 60161.5,
+    "z": 1905.1
+  },
+  {
+    "id": "caps_stash_0948ae",
+    "refr_fid": 608430,
+    "title": "Caps Stash",
+    "location": "At West Everett Estates",
+    "x": 14663.0,
+    "y": 37677.6,
+    "z": 1028.7
+  },
+  {
+    "id": "caps_stash_1138cd",
+    "refr_fid": 1128653,
+    "title": "Caps Stash",
+    "location": "Near West Everett Estates (~29 m)",
+    "x": 11595.6,
+    "y": 38511.8,
+    "z": 1024.8
+  },
+  {
+    "id": "caps_stash_191d24",
+    "refr_fid": 1645860,
+    "title": "Caps Stash",
+    "location": "Near West Everett Estates (~29 m)",
+    "x": 12653.5,
+    "y": 36825.8,
+    "z": 1102.5
+  },
+  {
+    "id": "caps_stash_08499e",
+    "refr_fid": 543134,
+    "title": "Caps Stash",
+    "location": "Near West Everett Estates (~35 m)",
+    "x": 13344.7,
+    "y": 36140.2,
+    "z": 1024.5
+  },
+  {
+    "id": "caps_stash_1ffc51",
+    "refr_fid": 2096209,
+    "title": "Caps Stash",
+    "location": "Near Medford Memorial Hospital (~125 m)",
+    "x": 2422.9,
+    "y": 60774.0,
+    "z": 2619.5
+  },
+  {
+    "id": "caps_stash_1ffc52",
+    "refr_fid": 2096210,
+    "title": "Caps Stash",
+    "location": "Near Medford Memorial Hospital (~121 m)",
+    "x": 2671.0,
+    "y": 60394.3,
+    "z": 2544.1
+  },
+  {
+    "id": "caps_stash_157a7e",
+    "refr_fid": 1407614,
+    "title": "Caps Stash",
+    "location": "At General Atomics Galleria",
+    "x": 6747.8,
+    "y": 80768.3,
+    "z": 2018.4
+  },
+  {
+    "id": "caps_stash_1c6323",
+    "refr_fid": 1860387,
+    "title": "Caps Stash",
+    "location": "At Old Gullet Sinkhole",
+    "x": 20738.1,
+    "y": 67792.9,
+    "z": 520.1
+  },
+  {
+    "id": "caps_stash_23c7c6",
+    "refr_fid": 2344902,
+    "title": "Caps Stash",
+    "location": "Near Revere Beach Station (~45 m)",
+    "x": 59319.0,
+    "y": 32021.4,
+    "z": 542.4
+  },
+  {
+    "id": "caps_stash_23c7c3",
+    "refr_fid": 2344899,
+    "title": "Caps Stash",
+    "location": "Near Revere Beach Station (~56 m)",
+    "x": 54668.5,
+    "y": 26837.4,
+    "z": 1020.5
+  },
+  {
+    "id": "caps_stash_13c376",
+    "refr_fid": 1295222,
+    "title": "Caps Stash",
+    "location": "Near Easy City Downs (~29 m)",
+    "x": 54908.5,
+    "y": 14380.5,
+    "z": 1216.2
+  },
+  {
+    "id": "caps_stash_13c7fd",
+    "refr_fid": 1296381,
+    "title": "Caps Stash",
+    "location": "Near Easy City Downs (~43 m)",
+    "x": 52228.7,
+    "y": 14322.3,
+    "z": 1282.0
+  },
+  {
+    "id": "caps_stash_13c0a6",
+    "refr_fid": 1294502,
+    "title": "Caps Stash",
+    "location": "Near Easy City Downs (~31 m)",
+    "x": 52503.8,
+    "y": 11695.6,
+    "z": 988.1
+  },
+  {
+    "id": "caps_stash_1cfdd2",
+    "refr_fid": 1899986,
+    "title": "Caps Stash",
+    "location": "Near Railroad HQ (~29 m)",
+    "x": 33540.0,
+    "y": 1975.9,
+    "z": 842.1
+  },
+  {
+    "id": "caps_stash_028b76",
+    "refr_fid": 166774,
+    "title": "Caps Stash",
+    "location": "Near Saugus Ironworks (~39 m)",
+    "x": 52777.8,
+    "y": 56868.2,
+    "z": 980.2
+  },
+  {
+    "id": "caps_stash_1e81f8",
+    "refr_fid": 1999352,
+    "title": "Caps Stash",
+    "location": "At Reeb Marina",
+    "x": 58699.4,
+    "y": 38230.5,
+    "z": 956.3
+  },
+  {
+    "id": "caps_stash_1c4938",
+    "refr_fid": 1853752,
+    "title": "Caps Stash",
+    "location": "At Nahant Sherrif's Department",
+    "x": 83396.6,
+    "y": 27905.4,
+    "z": 1111.8
+  },
+  {
+    "id": "caps_stash_14417a",
+    "refr_fid": 1327482,
+    "title": "Caps Stash",
+    "location": "Near Kingsport Lighthouse (~28 m)",
+    "x": 91460.1,
+    "y": 59489.8,
+    "z": 645.3
+  },
+  {
+    "id": "caps_stash_1a76bf",
+    "refr_fid": 1734335,
+    "title": "Caps Stash",
+    "location": "Near Gibson Point Pier (~28 m)",
+    "x": 66877.2,
+    "y": 42655.9,
+    "z": 520.1
+  },
+  {
+    "id": "caps_stash_195372",
+    "refr_fid": 1659762,
+    "title": "Caps Stash",
+    "location": "At Croup Manor",
+    "x": 91083.8,
+    "y": 38358.8,
+    "z": 1318.2
+  },
+  {
+    "id": "caps_stash_217564",
+    "refr_fid": 2192740,
+    "title": "Caps Stash",
+    "location": "Near Croup Manor (~100 m)",
+    "x": 84207.2,
+    "y": 36411.5,
+    "z": 452.5
+  },
+  {
+    "id": "caps_stash_05258f",
+    "refr_fid": 337295,
+    "title": "Caps Stash",
+    "location": "Near Salem (~38 m)",
+    "x": 93395.5,
+    "y": 83210.2,
+    "z": 1164.8
+  },
+  {
+    "id": "caps_stash_04ce9f",
+    "refr_fid": 315039,
+    "title": "Caps Stash",
+    "location": "At Salem",
+    "x": 94395.1,
+    "y": 80229.4,
+    "z": 2319.1
+  },
+  {
+    "id": "caps_stash_04cea3",
+    "refr_fid": 315043,
+    "title": "Caps Stash",
+    "location": "At Salem",
+    "x": 94290.7,
+    "y": 80417.8,
+    "z": 1637.0
+  },
+  {
+    "id": "caps_stash_051bbb",
+    "refr_fid": 334779,
+    "title": "Caps Stash",
+    "location": "Near Salem (~71 m)",
+    "x": 98226.4,
+    "y": 79273.6,
+    "z": 549.1
+  },
+  {
+    "id": "caps_stash_195371",
+    "refr_fid": 1659761,
+    "title": "Caps Stash",
+    "location": "At Sandy Coves Convalescent Home",
+    "x": 91047.4,
+    "y": 79301.4,
+    "z": 1147.4
+  },
+  {
+    "id": "caps_stash_1e815a",
+    "refr_fid": 1999194,
+    "title": "Caps Stash",
+    "location": "Near Hugo's Hole (~120 m)",
+    "x": 72855.6,
+    "y": 80587.3,
+    "z": 1511.9
+  },
+  {
+    "id": "caps_stash_1440f0",
+    "refr_fid": 1327344,
+    "title": "Caps Stash",
+    "location": "At Crater House",
+    "x": 89587.2,
+    "y": 70175.1,
+    "z": 526.8
+  },
+  {
+    "id": "caps_stash_1eb19d",
+    "refr_fid": 2011549,
+    "title": "Caps Stash",
+    "location": "Near Mahkra Fishpacking (~203 m)",
+    "x": 70974.7,
+    "y": 105450.6,
+    "z": 972.0
+  },
+  {
+    "id": "caps_stash_196491",
+    "refr_fid": 1664145,
+    "title": "Caps Stash",
+    "location": "Near Jamaica Plain (~51 m)",
+    "x": 11998.3,
+    "y": -65924.3,
+    "z": 705.6
+  },
+  {
+    "id": "caps_stash_23aef5",
+    "refr_fid": 2338549,
+    "title": "Caps Stash",
+    "location": "Near Neponset Park (~75 m)",
+    "x": 16465.4,
+    "y": -72340.0,
+    "z": 621.8
+  },
+  {
+    "id": "caps_stash_19d797",
+    "refr_fid": 1693591,
+    "title": "Caps Stash",
+    "location": "At Quincy Quarries",
+    "x": 14995.3,
+    "y": -81459.6,
+    "z": 520.2
+  },
+  {
+    "id": "caps_stash_05568f",
+    "refr_fid": 349839,
+    "title": "Caps Stash",
+    "location": "At Quincy Ruins",
+    "x": 27813.4,
+    "y": -87251.5,
+    "z": 1359.4
+  },
+  {
+    "id": "caps_stash_1d83d7",
+    "refr_fid": 1934295,
+    "title": "Caps Stash",
+    "location": "Near Wilson Atomatoys Factory (~82 m)",
+    "x": 20620.0,
+    "y": -96869.3,
+    "z": 656.2
+  },
+  {
+    "id": "caps_stash_10e097",
+    "refr_fid": 1106071,
+    "title": "Caps Stash",
+    "location": "Near Hyde Park (~75 m)",
+    "x": 2440.5,
+    "y": -77496.8,
+    "z": 1120.8
+  },
+  {
+    "id": "caps_stash_1f7b22",
+    "refr_fid": 2063138,
+    "title": "Caps Stash",
+    "location": "Near Andrew Station (~48 m)",
+    "x": 20858.4,
+    "y": -46184.9,
+    "z": 2490.1
+  },
+  {
+    "id": "caps_stash_23aee7",
+    "refr_fid": 2338535,
+    "title": "Caps Stash",
+    "location": "Near University Point (~66 m)",
+    "x": 21354.3,
+    "y": -61269.8,
+    "z": 1424.4
+  },
+  {
+    "id": "caps_stash_1d8418",
+    "refr_fid": 1934360,
+    "title": "Caps Stash",
+    "location": "Near Jamaica Plain (~94 m)",
+    "x": 3452.3,
+    "y": -62347.4,
+    "z": 452.8
+  },
+  {
+    "id": "caps_stash_1cfdf0",
+    "refr_fid": 1900016,
+    "title": "Caps Stash",
+    "location": "At Paul Revere House",
+    "x": 32488.3,
+    "y": -2188.5,
+    "z": 769.0
+  },
+  {
+    "id": "caps_stash_093ea1",
+    "refr_fid": 605857,
+    "title": "Caps Stash",
+    "location": "At Valenti Station",
+    "x": 28643.8,
+    "y": -3772.9,
+    "z": 619.0
+  },
+  {
+    "id": "caps_stash_0940b4",
+    "refr_fid": 606388,
+    "title": "Caps Stash",
+    "location": "At Garden Terrace",
+    "x": 23531.0,
+    "y": -5187.8,
+    "z": 884.8
+  },
+  {
+    "id": "caps_stash_20ebeb",
+    "refr_fid": 2157547,
+    "title": "Caps Stash",
+    "location": "Near Commonwealth Bank (~33 m)",
+    "x": 26272.5,
+    "y": -10134.8,
+    "z": 2112.0
+  },
+  {
+    "id": "caps_stash_09737e",
+    "refr_fid": 619390,
+    "title": "Caps Stash",
+    "location": "Near Goodneighbor (~33 m)",
+    "x": 18499.0,
+    "y": -12111.0,
+    "z": 639.9
+  },
+  {
+    "id": "caps_stash_1d1d50",
+    "refr_fid": 1908048,
+    "title": "Caps Stash",
+    "location": "At Charles View Amphitheater",
+    "x": 6602.2,
+    "y": -8231.8,
+    "z": 606.3
+  },
+  {
+    "id": "caps_stash_051d12",
+    "refr_fid": 335122,
+    "title": "Caps Stash",
+    "location": "At HalluciGen, Inc.",
+    "x": 6013.7,
+    "y": -13196.9,
+    "z": 1070.5
+  },
+  {
+    "id": "caps_stash_0939c0",
+    "refr_fid": 604608,
+    "title": "Caps Stash",
+    "location": "Near The Shamrock Taphouse (~31 m)",
+    "x": 29348.2,
+    "y": -17477.8,
+    "z": 627.7
+  },
+  {
+    "id": "caps_stash_093ab0",
+    "refr_fid": 604848,
+    "title": "Caps Stash",
+    "location": "Near Harbormaster Hotel (~48 m)",
+    "x": 26254.7,
+    "y": -18367.9,
+    "z": 660.0
+  },
+  {
+    "id": "caps_stash_09748f",
+    "refr_fid": 619663,
+    "title": "Caps Stash",
+    "location": "Near Fallen Skybridge (~26 m)",
+    "x": 23148.4,
+    "y": -16879.5,
+    "z": 1529.2
+  },
+  {
+    "id": "caps_stash_066961",
+    "refr_fid": 420193,
+    "title": "Caps Stash",
+    "location": "At Swan's Pond",
+    "x": 10811.9,
+    "y": -17775.5,
+    "z": 612.0
+  },
+  {
+    "id": "caps_stash_0fa574",
+    "refr_fid": 1025396,
+    "title": "Caps Stash",
+    "location": "At Trinity Tower",
+    "x": 4336.6,
+    "y": -23908.1,
+    "z": 8075.5
+  },
+  {
+    "id": "caps_stash_1bb371",
+    "refr_fid": 1815409,
+    "title": "Caps Stash",
+    "location": "Near Hesters Consumer Robotics (~68 m)",
+    "x": 25108.7,
+    "y": -26209.1,
+    "z": 651.4
+  },
+  {
+    "id": "caps_stash_1102ac",
+    "refr_fid": 1114796,
+    "title": "Caps Stash",
+    "location": "At Four Leaf Fishpacking Plant",
+    "x": 32470.5,
+    "y": -31623.7,
+    "z": 1704.3
+  },
+  {
+    "id": "caps_stash_247190",
+    "refr_fid": 2388368,
+    "title": "Caps Stash",
+    "location": "Near Wilson Atomatoys Corporate HQ (~32 m)",
+    "x": 7357.3,
+    "y": -31633.7,
+    "z": 1173.5
+  },
+  {
+    "id": "caps_stash_066b89",
+    "refr_fid": 420745,
+    "title": "Caps Stash",
+    "location": "At Wilson Atomatoys Corporate HQ",
+    "x": 6949.7,
+    "y": -30041.2,
+    "z": 2528.0
+  },
+  {
+    "id": "caps_stash_0fa57c",
+    "refr_fid": 1025404,
+    "title": "Caps Stash",
+    "location": "At Trinity Tower",
+    "x": 2983.2,
+    "y": -24602.8,
+    "z": 8836.6
+  },
+  {
+    "id": "caps_stash_0fa577",
+    "refr_fid": 1025399,
+    "title": "Caps Stash",
+    "location": "At Trinity Tower",
+    "x": 2963.9,
+    "y": -24867.8,
+    "z": 8301.2
+  },
+  {
+    "id": "caps_stash_23b2bd",
+    "refr_fid": 2339517,
+    "title": "Caps Stash",
+    "location": "Near Poseidon Energy (~188 m)",
+    "x": 50885.7,
+    "y": -99660.4,
+    "z": 674.1
+  },
+  {
+    "id": "caps_stash_1de4f9",
+    "refr_fid": 1959161,
+    "title": "Caps Stash",
+    "location": "Near Poseidon Energy (~152 m)",
+    "x": 48777.4,
+    "y": -82036.1,
+    "z": 454.9
+  },
+  {
+    "id": "caps_stash_055751",
+    "refr_fid": 350033,
+    "title": "Caps Stash",
+    "location": "Near Quincy Ruins (~82 m)",
+    "x": 32886.4,
+    "y": -83613.6,
+    "z": 986.9
+  },
+  {
+    "id": "caps_stash_11d1a4",
+    "refr_fid": 1167780,
+    "title": "Caps Stash",
+    "location": "At Peabody House",
+    "x": 35031.0,
+    "y": -93821.4,
+    "z": 871.7
+  },
+  {
+    "id": "caps_stash_15a18c",
+    "refr_fid": 1417612,
+    "title": "Caps Stash",
+    "location": "Near Fort Strong (~67 m)",
+    "x": 79552.6,
+    "y": -13554.0,
+    "z": 575.9
+  },
+  {
+    "id": "caps_stash_1de77a",
+    "refr_fid": 1959802,
+    "title": "Caps Stash",
+    "location": "Near Federal Ration Stockpile (~110 m)",
+    "x": -79445.1,
+    "y": 16903.5,
+    "z": 3877.3
+  },
+  {
+    "id": "caps_stash_1d2cb6",
+    "refr_fid": 1911990,
+    "title": "Caps Stash",
+    "location": "Near Federal Ration Stockpile (~150 m)",
+    "x": -92719.0,
+    "y": 17558.4,
+    "z": 5566.7
+  },
+  {
+    "id": "caps_stash_1e632e",
+    "refr_fid": 1991470,
+    "title": "Caps Stash",
+    "location": "Near ArcJet Systems (~91 m)",
+    "x": -66310.5,
+    "y": 13796.7,
+    "z": 3160.7
+  },
+  {
+    "id": "caps_stash_1de79e",
+    "refr_fid": 1959838,
+    "title": "Caps Stash",
+    "location": "Near Fiddler's Green Trailer Estates (~142 m)",
+    "x": -72549.1,
+    "y": 8837.8,
+    "z": 1925.4
+  },
+  {
+    "id": "caps_stash_23fcaa",
+    "refr_fid": 2358442,
+    "title": "Caps Stash",
+    "location": "Near Wicked Shipping Fleet Lockup (~177 m)",
+    "x": -93549.7,
+    "y": 55667.3,
+    "z": 6149.3
+  },
+  {
+    "id": "caps_stash_1a7670",
+    "refr_fid": 1734256,
+    "title": "Caps Stash",
+    "location": "Near Walden Pond (~68 m)",
+    "x": -73532.7,
+    "y": 41971.1,
+    "z": 4401.2
+  },
+  {
+    "id": "caps_stash_1a766f",
+    "refr_fid": 1734255,
+    "title": "Caps Stash",
+    "location": "Near Walden Pond (~64 m)",
+    "x": -73626.7,
+    "y": 42880.3,
+    "z": 4598.2
+  },
+  {
+    "id": "caps_stash_0d51d2",
+    "refr_fid": 872914,
+    "title": "Caps Stash",
+    "location": "Near Sunshine Tidings Co-op (~40 m)",
+    "x": -89350.2,
+    "y": 37473.0,
+    "z": 7049.3
+  },
+  {
+    "id": "caps_stash_0670b4",
+    "refr_fid": 422068,
+    "title": "Caps Stash",
+    "location": "Near Sanctuary (~95 m)",
+    "x": -76036.6,
+    "y": 92848.9,
+    "z": 7832.3
+  },
+  {
+    "id": "caps_stash_05881a",
+    "refr_fid": 362522,
+    "title": "Caps Stash",
+    "location": "Near Sanctuary (~34 m)",
+    "x": -81840.9,
+    "y": 90285.3,
+    "z": 7774.2
+  },
+  {
+    "id": "caps_stash_058819",
+    "refr_fid": 362521,
+    "title": "Caps Stash",
+    "location": "Near Sanctuary (~48 m)",
+    "x": -78254.3,
+    "y": 85896.4,
+    "z": 7599.3
+  },
+  {
+    "id": "caps_stash_058813",
+    "refr_fid": 362515,
+    "title": "Caps Stash",
+    "location": "At Red Rocket Truck Stop",
+    "x": -69891.5,
+    "y": 79045.4,
+    "z": 7416.4
+  },
+  {
+    "id": "caps_stash_0a2cb2",
+    "refr_fid": 666802,
+    "title": "Caps Stash",
+    "location": "Near Red Rocket Truck Stop (~60 m)",
+    "x": -67404.3,
+    "y": 76410.4,
+    "z": 6604.6
+  },
+  {
+    "id": "caps_stash_1903ba",
+    "refr_fid": 1639354,
+    "title": "Caps Stash",
+    "location": "Near Super Duper Mart (~55 m)",
+    "x": -37960.9,
+    "y": 41437.4,
+    "z": 3257.7
+  },
+  {
+    "id": "caps_stash_1d1f0c",
+    "refr_fid": 1908492,
+    "title": "Caps Stash",
+    "location": "Near Robotics Disposal Ground (~149 m)",
+    "x": -54914.6,
+    "y": 88954.7,
+    "z": 7956.0
+  },
+  {
+    "id": "caps_stash_112620",
+    "refr_fid": 1123872,
+    "title": "Caps Stash",
+    "location": "Near Thicket Excavations (~56 m)",
+    "x": -41897.3,
+    "y": 80099.0,
+    "z": 4845.3
+  },
+  {
+    "id": "caps_stash_06adcb",
+    "refr_fid": 437707,
+    "title": "Caps Stash",
+    "location": "Near Thicket Excavations (~50 m)",
+    "x": -44985.7,
+    "y": 78776.2,
+    "z": 4414.5
+  },
+  {
+    "id": "caps_stash_06adf7",
+    "refr_fid": 437751,
+    "title": "Caps Stash",
+    "location": "Near Thicket Excavations (~55 m)",
+    "x": -41878.6,
+    "y": 80213.9,
+    "z": 4681.2
+  },
+  {
+    "id": "caps_stash_0e46a7",
+    "refr_fid": 935591,
+    "title": "Caps Stash",
+    "location": "Near Concord (~74 m)",
+    "x": -62432.5,
+    "y": 77694.2,
+    "z": 6339.7
+  },
+  {
+    "id": "caps_stash_0e465c",
+    "refr_fid": 935516,
+    "title": "Caps Stash",
+    "location": "Near Museum of Freedom (~71 m)",
+    "x": -52887.7,
+    "y": 73217.2,
+    "z": 6348.7
+  },
+  {
+    "id": "caps_stash_058816",
+    "refr_fid": 362518,
+    "title": "Caps Stash",
+    "location": "At Concord",
+    "x": -60227.6,
+    "y": 71821.5,
+    "z": 6183.0
+  },
+  {
+    "id": "caps_stash_058810",
+    "refr_fid": 362512,
+    "title": "Caps Stash",
+    "location": "At Concord",
+    "x": -58850.3,
+    "y": 73578.5,
+    "z": 6199.9
+  },
+  {
+    "id": "caps_stash_058817",
+    "refr_fid": 362519,
+    "title": "Caps Stash",
+    "location": "Near Museum of Freedom (~37 m)",
+    "x": -55687.1,
+    "y": 68157.8,
+    "z": 6820.5
+  },
+  {
+    "id": "caps_stash_086614",
+    "refr_fid": 550420,
+    "title": "Caps Stash",
+    "location": "Near Collegiate Administration Building (~50 m)",
+    "x": -23811.2,
+    "y": 19434.9,
+    "z": 2102.3
+  },
+  {
+    "id": "caps_stash_19b0ea",
+    "refr_fid": 1683690,
+    "title": "Caps Stash",
+    "location": "Near College Square (~31 m)",
+    "x": -28597.3,
+    "y": 16813.9,
+    "z": 2560.2
+  },
+  {
+    "id": "caps_stash_0bd547",
+    "refr_fid": 775495,
+    "title": "Caps Stash",
+    "location": "At Cambridge Raider Base",
+    "x": -12084.1,
+    "y": 16048.4,
+    "z": 1467.4
+  },
+  {
+    "id": "caps_stash_19b239",
+    "refr_fid": 1684025,
+    "title": "Caps Stash",
+    "location": "At College Square",
+    "x": -28066.7,
+    "y": 15083.5,
+    "z": 2532.1
+  },
+  {
+    "id": "caps_stash_1a7dbc",
+    "refr_fid": 1736124,
+    "title": "Caps Stash",
+    "location": "At College Square",
+    "x": -29733.3,
+    "y": 14391.1,
+    "z": 2270.8
+  },
+  {
+    "id": "caps_stash_198921",
+    "refr_fid": 1673505,
+    "title": "Caps Stash",
+    "location": "Near Cambridge Police Station (~27 m)",
+    "x": -29191.5,
+    "y": 8330.2,
+    "z": 1830.5
+  },
+  {
+    "id": "caps_stash_1a4c36",
+    "refr_fid": 1723446,
+    "title": "Caps Stash",
+    "location": "Near Bedford Station (~70 m)",
+    "x": -30214.7,
+    "y": 64867.3,
+    "z": 4165.9
+  },
+  {
+    "id": "caps_stash_1e98f9",
+    "refr_fid": 2005241,
+    "title": "Caps Stash",
+    "location": "Near Wildwood Cemetery (~148 m)",
+    "x": -9066.6,
+    "y": 57810.3,
+    "z": 2078.6
+  },
+  {
+    "id": "caps_stash_1e4350",
+    "refr_fid": 1983312,
+    "title": "Caps Stash",
+    "location": "Near Rotten Landfill (~67 m)",
+    "x": -27069.0,
+    "y": 60990.1,
+    "z": 3360.6
+  },
+  {
+    "id": "caps_stash_0714f6",
+    "refr_fid": 464118,
+    "title": "Caps Stash",
+    "location": "At Covenant",
+    "x": -6998.3,
+    "y": 47803.9,
+    "z": 1138.2
+  },
+  {
+    "id": "caps_stash_1d4276",
+    "refr_fid": 1917558,
+    "title": "Caps Stash",
+    "location": "Near Tenpines Bluff (~127 m)",
+    "x": -30666.9,
+    "y": 91658.8,
+    "z": 6302.5
+  },
+  {
+    "id": "caps_stash_1d4275",
+    "refr_fid": 1917557,
+    "title": "Caps Stash",
+    "location": "Near Tenpines Bluff (~127 m)",
+    "x": -30659.0,
+    "y": 91658.1,
+    "z": 6296.7
+  },
+  {
+    "id": "caps_stash_198542",
+    "refr_fid": 1672514,
+    "title": "Caps Stash",
+    "location": "At Skylanes Flight 1981",
+    "x": -4319.8,
+    "y": 78906.8,
+    "z": 2792.0
+  },
+  {
+    "id": "caps_stash_19536d",
+    "refr_fid": 1659757,
+    "title": "Caps Stash",
+    "location": "At Mass Pike Interchange",
+    "x": -67941.5,
+    "y": -35838.2,
+    "z": 5487.6
+  },
+  {
+    "id": "caps_stash_1a62b5",
+    "refr_fid": 1729205,
+    "title": "Caps Stash",
+    "location": "At Greater Mass Blood Clinic",
+    "x": -88114.2,
+    "y": -12484.8,
+    "z": 6274.3
+  },
+  {
+    "id": "caps_stash_195370",
+    "refr_fid": 1659760,
+    "title": "Caps Stash",
+    "location": "Near Forest Grove Marsh (~34 m)",
+    "x": -62713.0,
+    "y": -17004.2,
+    "z": 1894.1
+  },
+  {
+    "id": "caps_stash_1f97e3",
+    "refr_fid": 2070499,
+    "title": "Caps Stash",
+    "location": "Near West Roxbury Station (~124 m)",
+    "x": -6690.3,
+    "y": -71681.0,
+    "z": 883.0
+  },
+  {
+    "id": "caps_stash_19536f",
+    "refr_fid": 1659759,
+    "title": "Caps Stash",
+    "location": "At Cutler Bend",
+    "x": -27474.0,
+    "y": -73901.2,
+    "z": 1346.9
+  },
+  {
+    "id": "caps_stash_13f705",
+    "refr_fid": 1308421,
+    "title": "Caps Stash",
+    "location": "Near Mass Pike Tunnel West (~37 m)",
+    "x": -30325.8,
+    "y": -35194.8,
+    "z": 2190.0
+  },
+  {
+    "id": "caps_stash_1e1f37",
+    "refr_fid": 1974071,
+    "title": "Caps Stash",
+    "location": "Near Fairline Hill Estates (~90 m)",
+    "x": -18320.5,
+    "y": -47007.5,
+    "z": 2862.9
+  },
+  {
+    "id": "caps_stash_20df0b",
+    "refr_fid": 2154251,
+    "title": "Caps Stash",
+    "location": "Near Milton General Hospital (~47 m)",
+    "x": -11055.8,
+    "y": -58963.6,
+    "z": 1100.0
+  },
+  {
+    "id": "caps_stash_19536e",
+    "refr_fid": 1659758,
+    "title": "Caps Stash",
+    "location": "At Egret Tours Marina",
+    "x": -30787.4,
+    "y": -62363.8,
+    "z": 1797.9
+  },
+  {
+    "id": "caps_stash_1a7ed4",
+    "refr_fid": 1736404,
+    "title": "Caps Stash",
+    "location": "At Chestnut Hillock Reservoir",
+    "x": -30387.2,
+    "y": -25004.2,
+    "z": 846.6
+  },
+  {
+    "id": "caps_stash_1a7eef",
+    "refr_fid": 1736431,
+    "title": "Caps Stash",
+    "location": "Near Chestnut Hillock Reservoir (~42 m)",
+    "x": -30219.2,
+    "y": -27460.7,
+    "z": 932.6
+  }
+]
