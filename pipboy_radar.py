@@ -8448,6 +8448,8 @@ function renderCompanionsSection() {
 let activePerkSpecial = 'ALL';
 let activePerkTag = 'ALL';
 let activePerkOwned = 'ALL'; // 'ALL', 'UNLOCKED', 'AVAILABLE', 'STAT_LOCKED'
+let hideMaxedPerks = false;
+try { hideMaxedPerks = localStorage.getItem('pipboy_hide_maxed_perks') === '1'; } catch (e) {}
 
 function setPerkSpecialFilter(sp) {
   activePerkSpecial = sp;
@@ -8461,6 +8463,12 @@ function setPerkTagFilter(tg) {
 
 function setPerkOwnedFilter(ow) {
   activePerkOwned = ow;
+  renderPerksGuideSection();
+}
+
+function toggleHideMaxedPerks() {
+  hideMaxedPerks = !hideMaxedPerks;
+  try { localStorage.setItem('pipboy_hide_maxed_perks', hideMaxedPerks ? '1' : '0'); } catch (e) {}
   renderPerksGuideSection();
 }
 
@@ -8501,6 +8509,7 @@ function renderPerksGuideSection() {
   };
 
   const filtered = pg.items.filter(p => {
+    if (hideMaxedPerks && p.current_rank >= p.max_rank) return false;
     if (activePerkSpecial !== 'ALL' && p.special !== activePerkSpecial) return false;
     if (activePerkTag !== 'ALL' && !(p.tags || []).includes(activePerkTag)) return false;
     if (activePerkOwned === 'UNLOCKED' && p.current_rank <= 0) return false;
@@ -8541,6 +8550,8 @@ function renderPerksGuideSection() {
 
   const availCnt = pg.available_now_perks ?? pg.items.filter(p => p.current_rank <= 0 && p.eligible).length;
   const lockedCnt = pg.stat_locked_perks ?? pg.items.filter(p => p.current_rank <= 0 && !p.eligible).length;
+  const maxedCnt = pg.items.filter(p => p.current_rank >= p.max_rank).length;
+  const hideMaxedBtn = `<button onclick="toggleHideMaxedPerks()" style="padding:4px 9px; font-size:0.75rem; border-color:${hideMaxedPerks ? '#22ff55' : 'rgba(34,255,85,0.4)'}; color:${hideMaxedPerks ? '#071209' : '#b8ffca'}; background:${hideMaxedPerks ? '#22ff55' : 'rgba(0,0,0,0.35)'}; font-weight:${hideMaxedPerks ? 'bold' : 'normal'};">✅ Hide Maxed (${maxedCnt}): ${hideMaxedPerks ? 'ON' : 'OFF'}</button>`;
   const ownedBtns = [
     { id: 'ALL', label: `All (${pg.total_perks})`, col: '#00e5ff' },
     { id: 'UNLOCKED', label: `⭐ Unlocked (${pg.unlocked_perks})`, col: '#ffe066' },
@@ -8549,7 +8560,7 @@ function renderPerksGuideSection() {
   ].map(o => {
     const active = activePerkOwned === o.id;
     return `<button onclick="setPerkOwnedFilter('${o.id}')" style="padding:4px 9px; font-size:0.75rem; border-color:${active ? o.col : 'rgba(255,255,255,0.28)'}; color:${active ? '#071209' : o.col}; background:${active ? o.col : 'rgba(0,0,0,0.35)'}; font-weight:${active ? 'bold' : 'normal'};">${o.label}</button>`;
-  }).join('');
+  }).join('') + hideMaxedBtn;
 
   const specialSummaryHtml = hasSpecial ? `
     <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-top:8px; padding:7px 10px; background:rgba(0,0,0,0.36); border:1px solid rgba(255,224,102,0.3); border-radius:5px; font-size:0.78rem;">
