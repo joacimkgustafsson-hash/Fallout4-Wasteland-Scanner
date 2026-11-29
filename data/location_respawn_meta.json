@@ -1,0 +1,1056 @@
+{
+  "andrew_station": {
+    "cell_fids": [
+      478504
+    ],
+    "lctn_fid": 292347,
+    "never_resets": false
+  },
+  "arcjet_systems": {
+    "cell_fids": [
+      516802,
+      525413
+    ],
+    "lctn_fid": 526314,
+    "never_resets": false
+  },
+  "atomatoys_corporate_hq": {
+    "cell_fids": [
+      591998
+    ],
+    "lctn_fid": 152300,
+    "never_resets": false
+  },
+  "back_street_apparel": {
+    "cell_fids": [
+      320726
+    ],
+    "lctn_fid": 320727,
+    "never_resets": false
+  },
+  "badtfel_regional_office": {
+    "cell_fids": [
+      157760
+    ],
+    "lctn_fid": 202730,
+    "never_resets": false
+  },
+  "beantown_brewery": {
+    "cell_fids": [
+      238360
+    ],
+    "lctn_fid": 238856,
+    "never_resets": false
+  },
+  "boston_mayoral_shelter": {
+    "cell_fids": [
+      298467
+    ],
+    "lctn_fid": 298470,
+    "never_resets": false
+  },
+  "boston_public_library": {
+    "cell_fids": [
+      966290,
+      966291
+    ],
+    "lctn_fid": 591944,
+    "never_resets": false
+  },
+  "boy_lston_club": {
+    "cell_fids": [
+      640885,
+      866623
+    ],
+    "lctn_fid": 1759039,
+    "never_resets": false
+  },
+  "bunker_hill": {
+    "cell_fids": [
+      970368
+    ],
+    "lctn_fid": 284410,
+    "never_resets": false
+  },
+  "cabot_house": {
+    "cell_fids": [
+      238359
+    ],
+    "lctn_fid": 103862,
+    "never_resets": false
+  },
+  "cambridge_police_station": {
+    "cell_fids": [
+      129573
+    ],
+    "lctn_fid": 129610,
+    "never_resets": false
+  },
+  "cambridge_polymer_labs": {
+    "cell_fids": [
+      352494
+    ],
+    "lctn_fid": 152928,
+    "never_resets": false
+  },
+  "charlestown_laundromat": {
+    "cell_fids": [
+      654129
+    ],
+    "lctn_fid": null,
+    "never_resets": false
+  },
+  "college_square": {
+    "cell_fids": [
+      141451
+    ],
+    "lctn_fid": 144323,
+    "never_resets": false
+  },
+  "combat_zone": {
+    "cell_fids": [
+      129958
+    ],
+    "lctn_fid": 102491,
+    "never_resets": false
+  },
+  "concord_speakeasy": {
+    "cell_fids": [
+      227181,
+      493780
+    ],
+    "lctn_fid": 151461,
+    "never_resets": false
+  },
+  "corvega_assembly_plant": {
+    "cell_fids": [
+      356647
+    ],
+    "lctn_fid": 151443,
+    "never_resets": false
+  },
+  "covenant": {
+    "cell_fids": [
+      235238
+    ],
+    "lctn_fid": 235484,
+    "never_resets": false
+  },
+  "croup_manor": {
+    "cell_fids": [
+      246000
+    ],
+    "lctn_fid": 246014,
+    "never_resets": false
+  },
+  "db_technical_high_school": {
+    "cell_fids": [
+      240749,
+      926029
+    ],
+    "lctn_fid": 240778,
+    "never_resets": false
+  },
+  "diamond_city": {
+    "cell_fids": [
+      7763,
+      7780,
+      7782,
+      7751
+    ],
+    "lctn_fid": 14686,
+    "never_resets": false
+  },
+  "dunwich_borers": {
+    "cell_fids": [
+      301938
+    ],
+    "lctn_fid": 301944,
+    "never_resets": false
+  },
+  "east_boston_preparatory_school": {
+    "cell_fids": [
+      227782
+    ],
+    "lctn_fid": 273203,
+    "never_resets": false
+  },
+  "fallons_department_store": {
+    "cell_fids": [
+      251868
+    ],
+    "lctn_fid": 251876,
+    "never_resets": false
+  },
+  "faneuil_hall": {
+    "cell_fids": [
+      362572
+    ],
+    "lctn_fid": 362591,
+    "never_resets": false
+  },
+  "federal_ration_stockpile": {
+    "cell_fids": [
+      221172
+    ],
+    "lctn_fid": 221200,
+    "never_resets": false
+  },
+  "federal_surveillance_center": {
+    "cell_fids": [
+      296518
+    ],
+    "lctn_fid": 297322,
+    "never_resets": false
+  },
+  "fens_street_sewer": {
+    "cell_fids": [
+      242561
+    ],
+    "lctn_fid": 272398,
+    "never_resets": false
+  },
+  "fort_hagen": {
+    "cell_fids": [
+      766072,
+      840366
+    ],
+    "lctn_fid": 764618,
+    "never_resets": false
+  },
+  "fort_strong": {
+    "cell_fids": [
+      236702
+    ],
+    "lctn_fid": 236943,
+    "never_resets": false
+  },
+  "four_leaf_fishpacking": {
+    "cell_fids": [
+      251465
+    ],
+    "lctn_fid": 272401,
+    "never_resets": false
+  },
+  "fraternal_post_115": {
+    "cell_fids": [
+      237933
+    ],
+    "lctn_fid": 273216,
+    "never_resets": false
+  },
+  "general_atomics_factory": {
+    "cell_fids": [
+      272397
+    ],
+    "lctn_fid": 272610,
+    "never_resets": false
+  },
+  "goodneighbor": {
+    "cell_fids": [
+      140933,
+      140931,
+      140783,
+      141444,
+      140862
+    ],
+    "lctn_fid": 140974,
+    "never_resets": false
+  },
+  "gorski_cabin": {
+    "cell_fids": [
+      184229
+    ],
+    "lctn_fid": 151465,
+    "never_resets": false
+  },
+  "graygarden_homestead": {
+    "cell_fids": [
+      1407650
+    ],
+    "lctn_fid": 1607378,
+    "never_resets": false
+  },
+  "greenetech_genetics": {
+    "cell_fids": [
+      615788,
+      1460872
+    ],
+    "lctn_fid": 513720,
+    "never_resets": false
+  },
+  "gunners_plaza": {
+    "cell_fids": [
+      168393,
+      194364
+    ],
+    "lctn_fid": 168398,
+    "never_resets": false
+  },
+  "gwinnett_brewery": {
+    "cell_fids": [
+      313325,
+      328646
+    ],
+    "lctn_fid": 298386,
+    "never_resets": false
+  },
+  "halluci_gen": {
+    "cell_fids": [
+      213707
+    ],
+    "lctn_fid": 213735,
+    "never_resets": false
+  },
+  "harbormaster_hotel": {
+    "cell_fids": [
+      651426
+    ],
+    "lctn_fid": 2247975,
+    "never_resets": false
+  },
+  "hardware_town": {
+    "cell_fids": [
+      159499
+    ],
+    "lctn_fid": 254156,
+    "never_resets": false
+  },
+  "hubris_comics": {
+    "cell_fids": [
+      283693
+    ],
+    "lctn_fid": 284176,
+    "never_resets": false
+  },
+  "irish_pride_industries": {
+    "cell_fids": [
+      293267
+    ],
+    "lctn_fid": 293269,
+    "never_resets": false
+  },
+  "jamaica_plain": {
+    "cell_fids": [
+      189817
+    ],
+    "lctn_fid": 330760,
+    "never_resets": false
+  },
+  "longneck_lukowskis": {
+    "cell_fids": [
+      243437
+    ],
+    "lctn_fid": 243443,
+    "never_resets": false
+  },
+  "mach_bpl_main": {
+    "cell_fids": [
+      966291
+    ],
+    "lctn_fid": 591944,
+    "never_resets": false
+  },
+  "mach_bpl_se": {
+    "cell_fids": [
+      966291
+    ],
+    "lctn_fid": 591944,
+    "never_resets": false
+  },
+  "mach_dbtech": {
+    "cell_fids": [
+      240749
+    ],
+    "lctn_fid": 240778,
+    "never_resets": false
+  },
+  "mach_east_boston": {
+    "cell_fids": [
+      227782
+    ],
+    "lctn_fid": 273203,
+    "never_resets": false
+  },
+  "mach_kendall": {
+    "cell_fids": [
+      851363
+    ],
+    "lctn_fid": 1692664,
+    "never_resets": false
+  },
+  "mach_sandy_coves": {
+    "cell_fids": [
+      152255
+    ],
+    "lctn_fid": 159127,
+    "never_resets": false
+  },
+  "mach_shaw": {
+    "cell_fids": [
+      246001
+    ],
+    "lctn_fid": 246012,
+    "never_resets": false
+  },
+  "mach_suffolk": {
+    "cell_fids": [
+      161449
+    ],
+    "lctn_fid": 173241,
+    "never_resets": false
+  },
+  "mahkra_fishpacking": {
+    "cell_fids": [
+      287755
+    ],
+    "lctn_fid": 343451,
+    "never_resets": false
+  },
+  "malden_center": {
+    "cell_fids": [
+      232588
+    ],
+    "lctn_fid": 232921,
+    "never_resets": false
+  },
+  "mass_bay_medical_center": {
+    "cell_fids": [
+      1600706
+    ],
+    "lctn_fid": 1692651,
+    "never_resets": false
+  },
+  "mass_fusion_building": {
+    "cell_fids": [
+      1002484,
+      543321
+    ],
+    "lctn_fid": 543342,
+    "never_resets": false
+  },
+  "mass_pike_interchange": {
+    "cell_fids": [
+      866623
+    ],
+    "lctn_fid": 868772,
+    "never_resets": false
+  },
+  "mass_pike_tunnel": {
+    "cell_fids": [
+      514278
+    ],
+    "lctn_fid": 514352,
+    "never_resets": false
+  },
+  "med_tek_research": {
+    "cell_fids": [
+      253748,
+      502328
+    ],
+    "lctn_fid": 273218,
+    "never_resets": false
+  },
+  "medford_memorial_hospital": {
+    "cell_fids": [
+      306754
+    ],
+    "lctn_fid": 306759,
+    "never_resets": false
+  },
+  "milton_general_hospital": {
+    "cell_fids": [
+      213773
+    ],
+    "lctn_fid": 213779,
+    "never_resets": false
+  },
+  "monsignor_plaza": {
+    "cell_fids": [
+      679997
+    ],
+    "lctn_fid": 1692666,
+    "never_resets": false
+  },
+  "museum_of_freedom": {
+    "cell_fids": [
+      97783
+    ],
+    "lctn_fid": 120839,
+    "never_resets": false
+  },
+  "museum_of_witchcraft": {
+    "cell_fids": [
+      1417699
+    ],
+    "lctn_fid": 180548,
+    "never_resets": false
+  },
+  "nahant_oceanological_society": {
+    "cell_fids": [
+      282965
+    ],
+    "lctn_fid": 287144,
+    "never_resets": false
+  },
+  "national_guard_training_yard": {
+    "cell_fids": [
+      340662,
+      929648
+    ],
+    "lctn_fid": 340904,
+    "never_resets": false
+  },
+  "ob_grp_arcjet_int": {
+    "cell_fids": [
+      516802
+    ],
+    "lctn_fid": 526314,
+    "never_resets": false
+  },
+  "ob_grp_beacon_hill_apts": {
+    "cell_fids": [
+      673330
+    ],
+    "lctn_fid": 2021250,
+    "never_resets": false
+  },
+  "ob_grp_boston_mayoral": {
+    "cell_fids": [
+      298467
+    ],
+    "lctn_fid": 298470,
+    "never_resets": false
+  },
+  "ob_grp_bpl_int": {
+    "cell_fids": [
+      966291
+    ],
+    "lctn_fid": 591944,
+    "never_resets": false
+  },
+  "ob_grp_charlestown_house": {
+    "cell_fids": [
+      654130
+    ],
+    "lctn_fid": null,
+    "never_resets": false
+  },
+  "ob_grp_collegiate_admin": {
+    "cell_fids": [
+      670427
+    ],
+    "lctn_fid": 1692658,
+    "never_resets": false
+  },
+  "ob_grp_dbtech_int": {
+    "cell_fids": [
+      240749
+    ],
+    "lctn_fid": 240778,
+    "never_resets": false
+  },
+  "ob_grp_east_boston_prep": {
+    "cell_fids": [
+      227782
+    ],
+    "lctn_fid": 273203,
+    "never_resets": false
+  },
+  "ob_grp_faneuil_hall": {
+    "cell_fids": [
+      362572
+    ],
+    "lctn_fid": 362591,
+    "never_resets": false
+  },
+  "ob_grp_fens_cafe": {
+    "cell_fids": [
+      788369
+    ],
+    "lctn_fid": null,
+    "never_resets": false
+  },
+  "ob_grp_greenetech": {
+    "cell_fids": [
+      615788
+    ],
+    "lctn_fid": 513720,
+    "never_resets": false
+  },
+  "ob_grp_harbormaster": {
+    "cell_fids": [
+      651426
+    ],
+    "lctn_fid": 2247975,
+    "never_resets": false
+  },
+  "ob_grp_kendall_hospital": {
+    "cell_fids": [
+      851363
+    ],
+    "lctn_fid": 1692664,
+    "never_resets": false
+  },
+  "ob_grp_kenmore_station": {
+    "cell_fids": [
+      1814017
+    ],
+    "lctn_fid": 1826290,
+    "never_resets": false
+  },
+  "ob_grp_lex_laundromat": {
+    "cell_fids": [
+      1757217
+    ],
+    "lctn_fid": 2395535,
+    "never_resets": false
+  },
+  "ob_grp_lexington_apts": {
+    "cell_fids": [
+      1276345
+    ],
+    "lctn_fid": 2395534,
+    "never_resets": false
+  },
+  "ob_grp_malden_center": {
+    "cell_fids": [
+      232588
+    ],
+    "lctn_fid": 232921,
+    "never_resets": false
+  },
+  "ob_grp_mass_fusion_bldg": {
+    "cell_fids": [
+      1002484
+    ],
+    "lctn_fid": 543342,
+    "never_resets": false
+  },
+  "ob_grp_mass_fusion_reactor": {
+    "cell_fids": [
+      543321
+    ],
+    "lctn_fid": 543342,
+    "never_resets": false
+  },
+  "ob_grp_milton_general": {
+    "cell_fids": [
+      213773
+    ],
+    "lctn_fid": 213779,
+    "never_resets": false
+  },
+  "ob_grp_museum_witchcraft": {
+    "cell_fids": [
+      1417699
+    ],
+    "lctn_fid": 180548,
+    "never_resets": false
+  },
+  "ob_grp_north_end_apartment": {
+    "cell_fids": [
+      690155
+    ],
+    "lctn_fid": 1756391,
+    "never_resets": false
+  },
+  "ob_grp_park_street": {
+    "cell_fids": [
+      272612
+    ],
+    "lctn_fid": 272644,
+    "never_resets": false
+  },
+  "ob_grp_parkview_apartments": {
+    "cell_fids": [
+      819265
+    ],
+    "lctn_fid": 1805398,
+    "never_resets": false
+  },
+  "ob_grp_parsons_state": {
+    "cell_fids": [
+      308439
+    ],
+    "lctn_fid": 260675,
+    "never_resets": false
+  },
+  "ob_grp_public_works": {
+    "cell_fids": [
+      1377615
+    ],
+    "lctn_fid": 1396661,
+    "never_resets": false
+  },
+  "ob_grp_quincy_pd": {
+    "cell_fids": [
+      1350866
+    ],
+    "lctn_fid": 104942,
+    "never_resets": false
+  },
+  "ob_grp_sandy_coves": {
+    "cell_fids": [
+      152255
+    ],
+    "lctn_fid": 159127,
+    "never_resets": false
+  },
+  "ob_grp_saugus": {
+    "cell_fids": [
+      269491
+    ],
+    "lctn_fid": 270739,
+    "never_resets": false
+  },
+  "ob_grp_shaw_high": {
+    "cell_fids": [
+      246001
+    ],
+    "lctn_fid": 246012,
+    "never_resets": false
+  },
+  "ob_grp_state_house": {
+    "cell_fids": [
+      826660
+    ],
+    "lctn_fid": 1774975,
+    "never_resets": false
+  },
+  "ob_grp_suffolk": {
+    "cell_fids": [
+      161449
+    ],
+    "lctn_fid": 173241,
+    "never_resets": false
+  },
+  "ob_grp_the_dig": {
+    "cell_fids": [
+      320552
+    ],
+    "lctn_fid": 320584,
+    "never_resets": false
+  },
+  "ob_grp_third_rail": {
+    "cell_fids": [
+      140862
+    ],
+    "lctn_fid": 140927,
+    "never_resets": false
+  },
+  "ob_grp_ticker_tape": {
+    "cell_fids": [
+      606687
+    ],
+    "lctn_fid": 1692649,
+    "never_resets": false
+  },
+  "ob_grp_trinity_church": {
+    "cell_fids": [
+      938165
+    ],
+    "lctn_fid": 258748,
+    "never_resets": false
+  },
+  "ob_grp_usaf_olivia": {
+    "cell_fids": [
+      429948
+    ],
+    "lctn_fid": 378147,
+    "never_resets": false
+  },
+  "old_gullet_sinkhole": {
+    "cell_fids": [
+      239728
+    ],
+    "lctn_fid": 239729,
+    "never_resets": false
+  },
+  "old_north_church": {
+    "cell_fids": [
+      421619,
+      600865,
+      1277063
+    ],
+    "lctn_fid": 421629,
+    "never_resets": false
+  },
+  "parsons_state_insane_asylum": {
+    "cell_fids": [
+      377431,
+      392117,
+      308439
+    ],
+    "lctn_fid": 260675,
+    "never_resets": false
+  },
+  "pickman_gallery": {
+    "cell_fids": [
+      227781
+    ],
+    "lctn_fid": 273220,
+    "never_resets": false
+  },
+  "poseidon_energy": {
+    "cell_fids": [
+      307904
+    ],
+    "lctn_fid": 307906,
+    "never_resets": false
+  },
+  "quincy_ruins": {
+    "cell_fids": [
+      1350866
+    ],
+    "lctn_fid": 104942,
+    "never_resets": false
+  },
+  "revere_beach_station": {
+    "cell_fids": [
+      402232
+    ],
+    "lctn_fid": 402695,
+    "never_resets": false
+  },
+  "rook_family_house": {
+    "cell_fids": [
+      260659
+    ],
+    "lctn_fid": 260691,
+    "never_resets": false
+  },
+  "sanctuary_hills": {
+    "cell_fids": [
+      669418
+    ],
+    "lctn_fid": 127528,
+    "never_resets": false
+  },
+  "sandy_coves": {
+    "cell_fids": [
+      152255
+    ],
+    "lctn_fid": 159127,
+    "never_resets": false
+  },
+  "saugus_ironworks": {
+    "cell_fids": [
+      269491,
+      1327294
+    ],
+    "lctn_fid": 270739,
+    "never_resets": false
+  },
+  "sentinel_site": {
+    "cell_fids": [
+      1205562
+    ],
+    "lctn_fid": 1317250,
+    "never_resets": false
+  },
+  "shamrock_taphouse": {
+    "cell_fids": [
+      282966
+    ],
+    "lctn_fid": 283599,
+    "never_resets": false
+  },
+  "shaw_high_school": {
+    "cell_fids": [
+      246001
+    ],
+    "lctn_fid": 246012,
+    "never_resets": false
+  },
+  "slocums_joe_hq": {
+    "cell_fids": [
+      1872689
+    ],
+    "lctn_fid": 332705,
+    "never_resets": false
+  },
+  "south_boston_police_department": {
+    "cell_fids": [
+      634408
+    ],
+    "lctn_fid": 1674458,
+    "never_resets": false
+  },
+  "suffolk_county_charter_school": {
+    "cell_fids": [
+      161449
+    ],
+    "lctn_fid": 173241,
+    "never_resets": false
+  },
+  "super_duper_mart": {
+    "cell_fids": [
+      204962
+    ],
+    "lctn_fid": 205202,
+    "never_resets": false
+  },
+  "switchboard": {
+    "cell_fids": [
+      738020
+    ],
+    "lctn_fid": 739199,
+    "never_resets": false
+  },
+  "the_institute": {
+    "cell_fids": [
+      1390487,
+      172441,
+      1699496,
+      185836
+    ],
+    "lctn_fid": 1817635,
+    "never_resets": false
+  },
+  "thicket_excavations": {
+    "cell_fids": [
+      210664
+    ],
+    "lctn_fid": 151470,
+    "never_resets": false
+  },
+  "ticonderoga": {
+    "cell_fids": [
+      513299
+    ],
+    "lctn_fid": 178944,
+    "never_resets": false
+  },
+  "trinity_plaza": {
+    "cell_fids": [
+      938165
+    ],
+    "lctn_fid": 258748,
+    "never_resets": false
+  },
+  "trinity_tower": {
+    "cell_fids": [
+      97869
+    ],
+    "lctn_fid": 121591,
+    "never_resets": false
+  },
+  "university_point": {
+    "cell_fids": [
+      9076,
+      1028709
+    ],
+    "lctn_fid": 137119,
+    "never_resets": false
+  },
+  "usaf_olivia": {
+    "cell_fids": [
+      429948
+    ],
+    "lctn_fid": 378147,
+    "never_resets": false
+  },
+  "uss_constitution": {
+    "cell_fids": [
+      256005
+    ],
+    "lctn_fid": 594822,
+    "never_resets": false
+  },
+  "vault_111": {
+    "cell_fids": [
+      5848,
+      5849
+    ],
+    "lctn_fid": 127998,
+    "never_resets": false
+  },
+  "vault_114": {
+    "cell_fids": [
+      272612,
+      507635
+    ],
+    "lctn_fid": 272644,
+    "never_resets": false
+  },
+  "vault_75": {
+    "cell_fids": [
+      786855
+    ],
+    "lctn_fid": 886485,
+    "never_resets": false
+  },
+  "vault_81": {
+    "cell_fids": [
+      173864,
+      336494
+    ],
+    "lctn_fid": 179853,
+    "never_resets": false
+  },
+  "vault_95": {
+    "cell_fids": [
+      392967
+    ],
+    "lctn_fid": 393054,
+    "never_resets": false
+  },
+  "virgils_laboratory": {
+    "cell_fids": [
+      1403918
+    ],
+    "lctn_fid": 1474212,
+    "never_resets": false
+  },
+  "walden_pond": {
+    "cell_fids": [
+      202704
+    ],
+    "lctn_fid": 151471,
+    "never_resets": false
+  },
+  "wattz_consumer_electronics": {
+    "cell_fids": [
+      452723
+    ],
+    "lctn_fid": 452767,
+    "never_resets": false
+  },
+  "west_everett_estates": {
+    "cell_fids": [
+      232588,
+      304038
+    ],
+    "lctn_fid": 232921,
+    "never_resets": false
+  },
+  "west_roxbury_station": {
+    "cell_fids": [
+      368919
+    ],
+    "lctn_fid": 368920,
+    "never_resets": false
+  },
+  "weston_water": {
+    "cell_fids": [
+      458287
+    ],
+    "lctn_fid": 295627,
+    "never_resets": false
+  },
+  "wicked_shipping_fleet_lockup": {
+    "cell_fids": [
+      866623
+    ],
+    "lctn_fid": 868772,
+    "never_resets": false
+  },
+  "wrvr_broadcast_station": {
+    "cell_fids": [
+      258629
+    ],
+    "lctn_fid": 258788,
+    "never_resets": false
+  }
+}

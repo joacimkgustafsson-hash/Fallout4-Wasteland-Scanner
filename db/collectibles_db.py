@@ -1111,7 +1111,7 @@ COLLECTIBLES_LOCATIONS = [
                 "type": "holotape",
                 "title": "Eddie Winter Holotape 1",
                 "effect": "Nick Valentine Case File - Keypad Code Part 1",
-                "where": "In the Valentine Detective Agency in Diamond City, on Nick Valentine's desk next to Ellie Perkins."
+                "where": "Given to you directly by Nick Valentine when you reach high affinity (750+ / Admired) and he starts his personal quest 'Long Time Coming' (originally filed in his Diamond City agency)."
             },
             {
                 "id": "mag_live_love_4",

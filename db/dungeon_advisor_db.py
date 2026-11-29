@@ -512,6 +512,13 @@ DUNGEON_QUEST_DATA = {
     },
 
     # ---------------- SOUTHEAST COMMONWEALTH & QUINCY ----------------
+    "egret_tours_marina": {
+        "quest_name": "Phyllis Daily (Settlement Unlock)",
+        "faction": "Settlement / Unmarked Encounter",
+        "quest_fid": None,
+        "default_type": "LOCAL_QUEST",
+        "advice": "GOOD-GUY UNLOCK: Read Phyllis Daily's terminal upstairs (Novice) before confronting her about her grandson Samuel, then pass the peaceful Charisma speech checks (persuade her she's human & forgive herself). She stays peacefully and unlocks Egret Tours Marina's Workshop! Also grab Wasteland Survival Guide #5 on the diner counter."
+    },
     "the_castle": {
         "quest_name": "Taking Independence / Old Guns",
         "faction": "Minutemen",

@@ -18,6 +18,8 @@ a = Analysis(
         ('data/freedom_trail.json', 'data'),
         ('data/caps_stashes.json', 'data'),
         ('data/exterior_locks.json', 'data'),
+        ('data/exterior_collectibles.json', 'data'),
+        ('data/location_respawn_meta.json', 'data'),
         ('worldmap.png', '.'),
         ('README.md', '.'),
         ('DISCLAIMER.md', '.'),

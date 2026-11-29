@@ -313,6 +313,78 @@ PERK_GUIDE_DATA = [
             "Rank 2 unlocks Weapons, Armor, Chemistry, Cooking & Power Armor workbenches plus all 6 Vendor Store types"
         ],
     },
+    {
+        "id": "perk_animal_friend",
+        "name": "Animal Friend",
+        "special": "CHA",
+        "req": 5,
+        "max_rank": 3,
+        "rank_fids": [0x01E67F, 0x04A0D9, 0x1D2450],
+        "tags": ["settlement", "combat"],
+        "official": "Aim at an animal below your level to pacify it (1), incite it to attack (2), or give it specific commands (3).",
+        "hidden_unlocks": [
+            "Rank 1 is REQUIRED to craft the Beta Wave Emitter in Wasteland Workshop (tames captured Deathclaws, Yao Guai, Radscorpions & Mirelurks in settlements so they never attack settlers!).",
+            "Works on dogs, Yao Guai, Molerats, Radstags, and Brahmin — even mid-combat if you haven't damaged them yet."
+        ],
+    },
+    {
+        "id": "perk_party_boy",
+        "name": "Party Boy / Party Girl",
+        "special": "CHA",
+        "req": 7,
+        "max_rank": 3,
+        "rank_fids": [0x04D887, 0x1D2473, 0x1D2474],
+        "alt_rank_fids": [0x04D888, 0x1D2475, 0x1D2476],
+        "tags": ["combat", "survival"],
+        "official": "No alcohol addiction (1); double alcohol effects (2); +3 Luck while under the influence of alcohol (3).",
+        "hidden_unlocks": [
+            "Rank 2 doubles Dirty Wastelander to +6 STR (+60 Carry Weight & huge melee damage) and Rum/Wine/Bobrov's to +4 CHA for guaranteed speech checks!",
+            "Stacks with food/chem buffs and Nuka-World/Far Harbor alcohol variants."
+        ],
+    },
+    {
+        "id": "perk_inspirational",
+        "name": "Inspirational",
+        "special": "CHA",
+        "req": 8,
+        "max_rank": 3,
+        "rank_fids": [0x1D2461, 0x1D2462, 0x1D2463],
+        "tags": ["combat", "survival"],
+        "official": "Companions deal more damage & cannot hurt you (1); take less damage & cannot hurt you with explosives (2); +20 Carry Weight (3).",
+        "hidden_unlocks": [
+            "Rank 1 completely disables friendly-fire from your companion — you can give them Fat Mans, Missile Launchers, or Spray n' Pray without blowing yourself up!",
+            "Rank 2 stops you from hurting your companion with your own grenades/explosives (and stops Companion Affinity drops from accidental friendly fire)."
+        ],
+    },
+    {
+        "id": "perk_wasteland_whisperer",
+        "name": "Wasteland Whisperer",
+        "special": "CHA",
+        "req": 9,
+        "max_rank": 3,
+        "rank_fids": [0x1D248A, 0x1D248B, 0x1D248C],
+        "tags": ["settlement", "combat"],
+        "official": "Aim at a Wasteland creature below your level to pacify it (1), incite it (2), or command it (3).",
+        "hidden_unlocks": [
+            "Rank 1 is REQUIRED alongside Animal Friend 1 to build the Beta Wave Emitter for non-animal creatures (Deathclaws, Mirelurk Queens, Behemoths, Radscorpions, Ghouls).",
+            "Can pacify Legendary creatures, Deathclaws & Feral Ghouls at range — pacified targets can be pickpocketed or safely walked past!"
+        ],
+    },
+    {
+        "id": "perk_intimidation",
+        "name": "Intimidation",
+        "special": "CHA",
+        "req": 10,
+        "max_rank": 3,
+        "rank_fids": [0x1D02B5, 0x1D02B6, 0x1D02B7],
+        "tags": ["combat", "survival"],
+        "official": "Aim at any human opponent below your level with your weapon to pacify them (1), incite them to attack (2), or give them specific commands (3).",
+        "hidden_unlocks": [
+            "WORKS WITH SCOPES: You can pacify Raiders, Gunners & Trappers from sniper range through a scoped rifle before combat even starts!",
+            "Pacified humans drop their weapons, can be traded with / pickpocketed freely, and stay pacified as long as you keep your gun drawn (holstering breaks pacify).",
+            "Works on Legendary human enemies and Raider/Gunner bosses as long as their level is strictly lower than yours (CHA gear/chem buffs do NOT raise success rate — only player level & perk rank matter)."
+        ],
+    },
 
     # --- AGILITY ---
     {
@@ -375,6 +447,7 @@ PERK_GUIDE_DATA = [
         "req": 5,
         "max_rank": 2,
         "rank_fids": [0x04D869, 0x065DF5],
+        "alt_rank_fids": [0x04D872, 0x065DF6],
         "tags": ["combat", "survival"],
         "official": "Action Points regenerate 25% / 50% faster (75% at Rank 3 with Far Harbor).",
         "hidden_unlocks": [
@@ -461,6 +534,457 @@ PERK_GUIDE_DATA = [
         "official": "Critical hits deal +50% / +100% / +150% extra damage.",
         "hidden_unlocks": [
             "Stacks with Chem 'Overdrive' (from Chemist Rank 1) which gives +25% crit chance OUTSIDE V.A.T.S., plus weapon Calibrated receivers & Righteous Authority!"
+        ],
+    },
+
+    # --- REMAINING S.P.E.C.I.A.L. PERKS (COMPLETE 70/70 COVERAGE) ---
+    # STRENGTH (1, 7, 8, 9, 10)
+    {
+        "id": "perk_iron_fist",
+        "name": "Iron Fist",
+        "special": "STR",
+        "req": 1,
+        "max_rank": 5,
+        "rank_fids": [0x01DAFE, 0x01DAFF, 0x01DB00, 0x065E42, 0x065E43],
+        "tags": ["combat"],
+        "official": "Punching attacks do +20% to +100% more damage; disarm (2), cripple (3–4), paralyze on V.A.T.S. crit (5).",
+        "hidden_unlocks": [
+            "Applies to Power Fist, Deathclaw Gauntlet & Knuckles — AND works with Unarmed Power Armor mods (Tesla Bracers / Hydraulic Bracers / Rusty Knuckles)!"
+        ],
+    },
+    {
+        "id": "perk_steady_aim",
+        "name": "Steady Aim",
+        "special": "STR",
+        "req": 7,
+        "max_rank": 2,
+        "rank_fids": [0x1D2487, 0x1D2488],
+        "tags": ["combat"],
+        "official": "Hip-fire accuracy is improved when firing any gun (1–2).",
+        "hidden_unlocks": [
+            "Dramatically tightens Shotgun pellet spread and Heavy Weapon (Minigun / Gatling Laser) hip-fire accuracy when running & gunning."
+        ],
+    },
+    {
+        "id": "perk_basher",
+        "name": "Basher",
+        "special": "STR",
+        "req": 8,
+        "max_rank": 4,
+        "rank_fids": [0x065DF9, 0x065DFA, 0x065DFB, 0x065DFC],
+        "tags": ["combat"],
+        "official": "Gun bashing does +25% to +100% damage, may cripple (3), and may inflict Critical Hits (4).",
+        "hidden_unlocks": [
+            "SECRET MINIGUN SHREDDER SYNERGY: A Minigun with the Shredder barrel mod and ZERO 5mm ammo spins as a chainsaw melee weapon that counts as Gun Bashing — Basher doubles its DPS and shreds enemies without spending a single bullet!"
+        ],
+    },
+    {
+        "id": "perk_rooted",
+        "name": "Rooted",
+        "special": "STR",
+        "req": 9,
+        "max_rank": 3,
+        "rank_fids": [0x1D247F, 0x1D2480, 0x1D2482],
+        "tags": ["combat"],
+        "official": "While standing still, gain +25/+50 Damage Resistance and +25%/+50% melee & unarmed damage; may disarm melee attackers (3).",
+        "hidden_unlocks": [
+            "WORKS DURING V.A.T.S. BLITZ: Because your character is technically 'standing still' during V.A.T.S. melee animations, Rooted triggers on every V.A.T.S. Blitz teleport strike!"
+        ],
+    },
+    {
+        "id": "perk_pain_train",
+        "name": "Pain Train",
+        "special": "STR",
+        "req": 10,
+        "max_rank": 3,
+        "rank_fids": [0x04D89B, 0x065E3C, 0x065E3D],
+        "tags": ["combat"],
+        "official": "While wearing Power Armor, sprinting into enemies hurts & staggers them (1–2), or knocks them down with a massive impact (3).",
+        "hidden_unlocks": [
+            "Works in mid-air with a Power Armor Jet Pack — dropping onto enemies triggers the impact stagger!",
+            "Careful around friendly NPCs & settlers: sprinting into them in Power Armor can deal damage and turn them hostile!"
+        ],
+    },
+
+    # PERCEPTION (1, 3, 6, 7, 8, 9, 10)
+    {
+        "id": "perk_pickpocket",
+        "name": "Pickpocket",
+        "special": "PER",
+        "req": 1,
+        "max_rank": 4,
+        "rank_fids": [0x04D88A, 0x0E3702, 0x0E3703, 0x1D248F],
+        "tags": ["combat", "survival"],
+        "official": "+25% to +100% easier pickpocketing; place live grenades in pockets (2); steal equipped weapons (3) and equipped items (4).",
+        "hidden_unlocks": [
+            "Rank 2 ('Shady' grenade reverse-pickpocket) silently insta-kills almost any NPC without alerting allies!",
+            "Rank 4 lets you steal Fusion Cores right out of enemy Power Armor frames (forcing them to eject so you can claim the frame!), plus unique outfits like Maxson's Battlecoat."
+        ],
+    },
+    {
+        "id": "perk_awareness",
+        "name": "Awareness",
+        "special": "PER",
+        "req": 3,
+        "max_rank": 1,
+        "rank_fids": [0x0D2287],
+        "tags": ["combat"],
+        "official": "View a target's specific damage resistances and level in V.A.T.S.",
+        "hidden_unlocks": [
+            "Immediately reveals hidden Legendary Synths / disguised enemies' exact level & resistances (Far Harbor adds Rank 2 for +5% V.A.T.S. hit chance & damage)."
+        ],
+    },
+    {
+        "id": "perk_night_person",
+        "name": "Night Person",
+        "special": "PER",
+        "req": 6,
+        "max_rank": 2,
+        "rank_fids": [0x04C93B, 0x1D2495],
+        "tags": ["survival"],
+        "official": "Gain +2/+3 Intelligence & Perception between 6 PM and 6 AM; Night Vision when sneaking (2).",
+        "hidden_unlocks": [
+            "The +3 INT bonus at night directly boosts ALL XP gained from quests, kills, and crafting by ~9% (turn in big quests after 6 PM!).",
+            "Note: Rank 2's sneak Night Vision tint can be bright in already-lit interiors."
+        ],
+    },
+    {
+        "id": "perk_refractor",
+        "name": "Refractor",
+        "special": "PER",
+        "req": 7,
+        "max_rank": 5,
+        "rank_fids": [0x0CA99D, 0x0CA99E, 0x0CA99F, 0x065E4B, 0x065E4C],
+        "tags": ["survival"],
+        "official": "Instantly gain +10 to +50 Energy Resistance permanently.",
+        "hidden_unlocks": [
+            "Applies even without armor (great when wearing Charisma/dialogue outfits or a Hazmat Suit)."
+        ],
+    },
+    {
+        "id": "perk_sniper",
+        "name": "Sniper",
+        "special": "PER",
+        "req": 8,
+        "max_rank": 3,
+        "rank_fids": [0x04C92A, 0x04C92B, 0x04C92C],
+        "tags": ["combat"],
+        "official": "Improved control & longer breath-hold with scopes (1); knock down targets with scoped non-automatic rifles (2); +25% V.A.T.S. headshot accuracy with scoped rifles (3).",
+        "hidden_unlocks": [
+            "Rank 2 knockdown works on HUGE enemies (Deathclaws, Behemoths, Sentry Bots) even with rapid semi-auto scoped rifles!",
+            "Rank 3 stacks multiplicatively with MacCready's Killshot (+20% V.A.T.S. headshot accuracy)."
+        ],
+    },
+    {
+        "id": "perk_penetrator",
+        "name": "Penetrator",
+        "special": "PER",
+        "req": 9,
+        "max_rank": 2,
+        "rank_fids": [0x024AFF, 0x1D2477],
+        "tags": ["combat"],
+        "official": "Target enemy body parts blocked by cover in V.A.T.S. with decreased (1) or zero (2) accuracy penalty.",
+        "hidden_unlocks": [
+            "LETS YOU SNIPE FUSION CORES & COMBAT INHIBITORS THROUGH ENEMIES' BODIES from the front — insta-cripples Sentry Bots, Power Armor Raiders & Mirelurks through their shells!"
+        ],
+    },
+    {
+        "id": "perk_concentrated_fire",
+        "name": "Concentrated Fire",
+        "special": "PER",
+        "req": 10,
+        "max_rank": 3,
+        "rank_fids": [0x04D890, 0x1D2459, 0x1D245A],
+        "tags": ["combat"],
+        "official": "Every V.A.T.S. attack on the same body part gains +10%/+15%/+20% accuracy and +20% damage (3).",
+        "hidden_unlocks": [
+            "With low-AP pistols like Deliverer, you can queue 10+ shots on a distant head at 1% hit chance and watch accuracy jump to 95% by shot #5!"
+        ],
+    },
+
+    # ENDURANCE (1, 3, 4, 6, 7, 8, 9, 10)
+    {
+        "id": "perk_toughness",
+        "name": "Toughness",
+        "special": "END",
+        "req": 1,
+        "max_rank": 5,
+        "rank_fids": [0x04A0AB, 0x04A0AE, 0x04A0AF, 0x065E5D, 0x065E5E],
+        "tags": ["survival"],
+        "official": "Instantly gain +10 to +50 Damage Resistance permanently.",
+        "hidden_unlocks": [
+            "Flat DR is always active even inside a Hazmat Suit or tuxedo (though Railroad Ballistic Weave gives +110/+110 DR on regular clothes later)."
+        ],
+    },
+    {
+        "id": "perk_life_giver",
+        "name": "Life Giver",
+        "special": "END",
+        "req": 3,
+        "max_rank": 3,
+        "rank_fids": [0x04A0CF, 0x1D2465, 0x1D2467],
+        "tags": ["survival"],
+        "official": "Gain +20 / +40 / +60 maximum Health, plus slow passive HP regeneration out of combat (3).",
+        "hidden_unlocks": [
+            "Rank 3 passive health regeneration saves huge amounts of Stimpaks & healing food in Survival Mode!"
+        ],
+    },
+    {
+        "id": "perk_chem_resistant",
+        "name": "Chem Resistant",
+        "special": "END",
+        "req": 4,
+        "max_rank": 2,
+        "rank_fids": [0x04A0D5, 0x065E0C],
+        "tags": ["survival", "combat"],
+        "official": "50% less likely to get addicted to chems (1); completely immune to chem addiction (2).",
+        "hidden_unlocks": [
+            "Rank 2 pairs with Chemist so you can spam PsychoJet, Overdrive, and Bufftats every fight with zero addiction penalty (no need to carry Addictol)."
+        ],
+    },
+    {
+        "id": "perk_rad_resistant",
+        "name": "Rad Resistant",
+        "special": "END",
+        "req": 6,
+        "max_rank": 3,
+        "rank_fids": [0x1D2479, 0x1D247A, 0x1D247B],
+        "tags": ["survival"],
+        "official": "Instantly gain +10 / +20 / +30 Radiation Resistance (+40 at Rank 4 with Far Harbor).",
+        "hidden_unlocks": [
+            "Helps reduce passive radiation from Radstorms and irradiated water without swapping into a Hazmat Suit."
+        ],
+    },
+    {
+        "id": "perk_adamantium_skeleton",
+        "name": "Adamantium Skeleton",
+        "special": "END",
+        "req": 7,
+        "max_rank": 3,
+        "rank_fids": [0x04C92D, 0x024AFD, 0x024AFE],
+        "tags": ["survival", "combat"],
+        "official": "Limb damage reduced by 30% (1), 60% (2), or completely eliminated (3).",
+        "hidden_unlocks": [
+            "Rank 3 prevents ALL crippled limbs — including your own explosive splash damage and hard falls (in Survival Mode, limbs no longer auto-heal after combat, making this huge!)."
+        ],
+    },
+    {
+        "id": "perk_cannibal",
+        "name": "Cannibal",
+        "special": "END",
+        "req": 8,
+        "max_rank": 3,
+        "rank_fids": [0x04B259, 0x1D1A62, 0x1D1A63],
+        "tags": ["survival"],
+        "official": "Eat human corpses to restore Health (1), plus Ghouls & Super Mutants (2), and restore significantly more Health (3).",
+        "hidden_unlocks": [
+            "STRONG LIKES IT: Strong gains affinity every time you eat a corpse! (Most other good-aligned companions dislike it.)",
+            "SURVIVAL WARNING: Eating corpses in Survival Mode triggers the 'Dark Craving' addiction (only cured by Refreshing Beverage or Addictol/doctors)."
+        ],
+    },
+    {
+        "id": "perk_ghoulish",
+        "name": "Ghoulish",
+        "special": "END",
+        "req": 9,
+        "max_rank": 3,
+        "rank_fids": [0x04D89E, 0x065E22, 0x065E23],
+        "tags": ["survival"],
+        "official": "Radiation now regenerates your lost Health (1–3); some Feral Ghouls may randomly become friendly (3).",
+        "hidden_unlocks": [
+            "Nuka-World adds Rank 4 which slowly removes stored Radiation over time!"
+        ],
+    },
+    {
+        "id": "perk_solar_powered",
+        "name": "Solar Powered",
+        "special": "END",
+        "req": 10,
+        "max_rank": 3,
+        "rank_fids": [0x04D8A7, 0x1D2484, 0x1D2485],
+        "tags": ["survival", "combat"],
+        "official": "+2 STR & END in sunlight 6 AM–6 PM (1); sunlight slowly heals radiation (2) and health (3).",
+        "hidden_unlocks": [
+            "Rank 2+3 literally eliminates the need for RadAway & Stimpaks outdoors during daytime — free rad-scrubbing & healing even in Survival Mode!"
+        ],
+    },
+
+    # CHARISMA (2, 4)
+    {
+        "id": "perk_lady_killer",
+        "name": "Lady Killer / Black Widow",
+        "special": "CHA",
+        "req": 2,
+        "max_rank": 3,
+        "rank_fids": [0x019AA3, 0x065E33, 0x065E34],
+        "alt_rank_fids": [0x04A0D4, 0x065E31, 0x065E32],
+        "tags": ["combat"],
+        "official": "+5%/+10%/+15% damage and easier persuasion in dialogue against the opposite sex (Intimidation boost at Rank 3).",
+        "hidden_unlocks": [
+            "Majority of human Raiders/Gunners/Trappers are male, making Black Widow (for female characters) a near-universal +15% human damage boost plus bonus dialogue persuasion!"
+        ],
+    },
+    {
+        "id": "perk_attack_dog",
+        "name": "Attack Dog",
+        "special": "CHA",
+        "req": 4,
+        "max_rank": 3,
+        "rank_fids": [0x04B26D, 0x1D244D, 0x1D244E],
+        "tags": ["combat"],
+        "official": "Dogmeat can hold enemies (1), chance to cripple (2), and cause bleeding (3); Nuka-World adds Rank 4 (-10% dmg taken).",
+        "hidden_unlocks": [
+            "SYNERGY: Stacks with Lone Wanderer! You can take BOTH Attack Dog + Lone Wanderer while traveling with Dogmeat."
+        ],
+    },
+
+    # INTELLIGENCE (1, 10)
+    {
+        "id": "perk_vans",
+        "name": "V.A.N.S.",
+        "special": "INT",
+        "req": 1,
+        "max_rank": 1,
+        "rank_fids": [0x0207D1],
+        "tags": ["survival"],
+        "official": "Hold V.A.T.S. to display the path to your closest active quest target (Nuka-World Rank 2 gives +2 Perception).",
+        "hidden_unlocks": [
+            "Useful inside maze-like interiors when quest doors are tucked away; with Nuka-World DLC, Rank 2 grants a permanent +2 PER bonus!"
+        ],
+    },
+    {
+        "id": "perk_nerd_rage",
+        "name": "Nerd Rage!",
+        "special": "INT",
+        "req": 10,
+        "max_rank": 3,
+        "rank_fids": [0x04D886, 0x065E37, 0x065E38],
+        "tags": ["combat", "survival"],
+        "official": "When Health drops below 20%, time slows down and you gain +20/+30/+40 DR and +20%/+30%/+40% damage (kills restore HP at Rank 3).",
+        "hidden_unlocks": [
+            "Triggers automatic Jet-style slow-motion rescue whenever you take lethal-range burst damage — huge safety net against surprise Mini Nukes or Assaultrons!"
+        ],
+    },
+
+    # AGILITY (6, 8, 9, 10)
+    {
+        "id": "perk_moving_target",
+        "name": "Moving Target",
+        "special": "AGI",
+        "req": 6,
+        "max_rank": 3,
+        "rank_fids": [0x04DDEE, 0x1D2492, 0x1E0791],
+        "tags": ["survival", "combat"],
+        "official": "Gain +25/+50 Damage & Energy Resistance while sprinting; sprinting costs 50% less AP (3).",
+        "hidden_unlocks": [
+            "Rank 3 (-50% sprint AP cost) ALSO halves AP drain while overencumbered with Strong Back Rank 3 — lets you jog/sprint across the map carrying 1,000+ lbs of loot!"
+        ],
+    },
+    {
+        "id": "perk_quick_hands",
+        "name": "Quick Hands",
+        "special": "AGI",
+        "req": 8,
+        "max_rank": 2,
+        "rank_fids": [0x0221FC, 0x1D2478],
+        "tags": ["combat"],
+        "official": "Reload all guns faster (1); reloading in V.A.T.S. costs zero Action Points (2) (Nuka-World Rank 3: +10 AP).",
+        "hidden_unlocks": [
+            "Huge DPS boost for slow-reloading weapons like Double-Barrel Shotguns, Lever-Action Rifles, Missile Launchers & Fat Mans!"
+        ],
+    },
+    {
+        "id": "perk_blitz",
+        "name": "Blitz",
+        "special": "AGI",
+        "req": 9,
+        "max_rank": 2,
+        "rank_fids": [0x1D2451, 0x1D2452],
+        "tags": ["combat"],
+        "official": "Find the gap and make the tackle: V.A.T.S. melee distance is increased significantly (1) and even further + extra damage by distance (2).",
+        "hidden_unlocks": [
+            "TELEPORT THROUGH HAZARDS & ELEVATION: Blitz teleports you across catwalks, over mines, and up/down ledges directly to the target in V.A.T.S.!",
+            "Stacks with Rooted (+50% melee damage) & Ninja (10x melee sneak damage) on every V.A.T.S. Blitz strike!"
+        ],
+    },
+    {
+        "id": "perk_gun_fu",
+        "name": "Gun Fu",
+        "special": "AGI",
+        "req": 10,
+        "max_rank": 3,
+        "rank_fids": [0x04D881, 0x1D244F, 0x1D245C],
+        "tags": ["combat"],
+        "official": "Do +25%/+50% damage to your 2nd/3rd V.A.T.S. target, and automatically score Critical Hits on your 4th+ target (3).",
+        "hidden_unlocks": [
+            "At Rank 3, you can queue 3 cheap 1-AP shots on throwaway targets/limbs and then dump guaranteed FREE Crits onto a boss on targets 4+ without spending your Crit Meter!"
+        ],
+    },
+
+    # LUCK (4, 7, 8, 9, 10)
+    {
+        "id": "perk_mysterious_stranger",
+        "name": "Mysterious Stranger",
+        "special": "LCK",
+        "req": 4,
+        "max_rank": 3,
+        "rank_fids": [0x04C929, 0x1D2493, 0x1D2494],
+        "tags": ["combat"],
+        "official": "The Mysterious Stranger appears occasionally in V.A.T.S. to lend a hand with deadly accuracy (fills Crit meter on kill at Rank 3).",
+        "hidden_unlocks": [
+            "NICK VALENTINE EASTER EGG: Nick has special unique voice lines whenever the Mysterious Stranger appears while Nick is your companion — he's been tracking the Stranger for years (see the case file under Nick's bed)!"
+        ],
+    },
+    {
+        "id": "perk_critical_banker",
+        "name": "Critical Banker",
+        "special": "LCK",
+        "req": 7,
+        "max_rank": 3,
+        "rank_fids": [0x04C91F, 0x04C920, 0x04C921],
+        "tags": ["combat"],
+        "official": "Save 1 / 2 / 3 Critical Hits in V.A.T.S. to use whenever you need them (chance for extra crit at Rank 3).",
+        "hidden_unlocks": [
+            "Banked Crits NEVER expire and are 100% guaranteed to hit in V.A.T.S. regardless of range or 1% hit chance — ideal for sniping distant bosses or mini-nuke carriers!"
+        ],
+    },
+    {
+        "id": "perk_grim_reapers_sprint",
+        "name": "Grim Reaper's Sprint",
+        "special": "LCK",
+        "req": 8,
+        "max_rank": 3,
+        "rank_fids": [0x04D8A2, 0x065E3E, 0x065E3F],
+        "tags": ["combat"],
+        "official": "Kills in V.A.T.S. have a 15% / 25% / 35% chance to restore all Action Points (and refill Crit meter at Rank 3).",
+        "hidden_unlocks": [
+            "Rank 3 refills BOTH full AP and your Critical Meter — creating an infinite V.A.T.S. chain-kill loop in crowded dungeons."
+        ],
+    },
+    {
+        "id": "perk_four_leaf_clover",
+        "name": "Four Leaf Clover",
+        "special": "LCK",
+        "req": 9,
+        "max_rank": 4,
+        "rank_fids": [0x04D895, 0x065E20, 0x065E21, 0x1D245B],
+        "tags": ["combat"],
+        "official": "Each hit in V.A.T.S. has a chance to fill your Critical Meter (up to Rank 4).",
+        "hidden_unlocks": [
+            "MULTI-PELLET SHOTGUNS & AUTOMATIC BURSTS: Each individual shotgun pellet or V.A.T.S. burst hit rolls the Four Leaf Clover chance independently — shotguns fill your Crit meter almost every shot!"
+        ],
+    },
+    {
+        "id": "perk_ricochet",
+        "name": "Ricochet",
+        "special": "LCK",
+        "req": 10,
+        "max_rank": 3,
+        "rank_fids": [0x1D247C, 0x1D247D, 0x1D247E],
+        "tags": ["combat"],
+        "official": "An enemy's ranged attack will sometimes ricochet back and instantly kill them; closer to death increases chance (fills Crit meter at Rank 3).",
+        "hidden_unlocks": [
+            "Can even ricochet and insta-kill high-level Gunners or Legendary enemies on a lucky trigger while filling your Critical Meter at Rank 3."
         ],
     },
 ]

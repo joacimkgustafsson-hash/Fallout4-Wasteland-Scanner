@@ -2114,10 +2114,10 @@
   "181931": {
     "refr_fid": 181931,
     "name": "Egret Tours Marina",
-    "category": "Harbor / Coastal",
-    "threat": "Moderate",
-    "enemies": "Mirelurks",
-    "lore": "Egret Tours Marina borders the waters of Massachusetts Bay. Watch the shoreline mudflats for concealed Mirelurk clutches.",
+    "category": "Settlement / Marina",
+    "threat": "Low",
+    "enemies": "Phyllis Daily (NPC) / Nearby Mirelurks",
+    "lore": "A riverside marina home to Phyllis Daily, a grieving grandmother convinced she is a synth after accidentally killing her grandson Samuel. Read her terminal upstairs (Novice) before talking to her to pass the peaceful Charisma checks — she'll forgive herself, stay as a settler, and unlock the Egret Tours Marina Workshop! Also grab Wasteland Survival Guide #5 on the diner counter.",
     "x": -31166.3,
     "y": -62889.0,
     "type": 38

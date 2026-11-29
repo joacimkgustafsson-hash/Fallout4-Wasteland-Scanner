@@ -80,6 +80,8 @@ UNMARKED_SECRETS_FILE = STATIC_DATA_DIR / "unmarked_secrets.json"
 FREEDOM_TRAIL_FILE = STATIC_DATA_DIR / "freedom_trail.json"
 CAPS_STASHES_FILE = STATIC_DATA_DIR / "caps_stashes.json"
 EXTERIOR_LOCKS_FILE = STATIC_DATA_DIR / "exterior_locks.json"
+EXTERIOR_COLLECTIBLES_FILE = STATIC_DATA_DIR / "exterior_collectibles.json"
+RESPAWN_META_FILE = STATIC_DATA_DIR / "location_respawn_meta.json"
 WORLDMAP_PNG = BUNDLE_DIR / "worldmap.png"
 _BA2_MAP_CHECKED = False
 
@@ -157,6 +159,27 @@ if EXTERIOR_LOCKS_FILE.exists():
         EXTERIOR_LOCKS = json.loads(EXTERIOR_LOCKS_FILE.read_text(encoding="utf-8"))
     except Exception:
         EXTERIOR_LOCKS = []
+
+EXTERIOR_COLLECTIBLES: list = []
+if EXTERIOR_COLLECTIBLES_FILE.exists():
+    try:
+        EXTERIOR_COLLECTIBLES = json.loads(EXTERIOR_COLLECTIBLES_FILE.read_text(encoding="utf-8"))
+    except Exception:
+        EXTERIOR_COLLECTIBLES = []
+
+LOCATION_RESPAWN_META: dict = {}
+if RESPAWN_META_FILE.exists():
+    try:
+        LOCATION_RESPAWN_META = json.loads(RESPAWN_META_FILE.read_text(encoding="utf-8"))
+    except Exception:
+        LOCATION_RESPAWN_META = {}
+
+TRACKED_RESPAWN_CELL_FIDS: set[int] = {
+    cfid for v in LOCATION_RESPAWN_META.values() for cfid in v.get("cell_fids", [])
+}
+TRACKED_RESPAWN_LCTN_FIDS: set[int] = {
+    v["lctn_fid"] for v in LOCATION_RESPAWN_META.values() if v.get("lctn_fid")
+}
 
 ALL_POI_LORE: dict = {}
 if POI_LORE_FILE.exists():
@@ -438,8 +461,8 @@ EDDIE_WINTER_TAPES = [
         "title": "Eddie Winter Holotape 1",
         "fid": 0x000EBE78,
         "loc_id": "diamond_city",
-        "loc_name": "Valentine Detective Agency (Diamond City)",
-        "where": "Inside the Valentine Detective Agency in Diamond City, on Nick Valentine's desk next to Ellie Perkins.",
+        "loc_name": "Nick Valentine (Long Time Coming) / Diamond City",
+        "where": "Given to you directly by Nick Valentine when you reach high affinity (750+ / Admired) and he starts his personal quest 'Long Time Coming' (originally filed at Valentine Detective Agency).",
         "x": -13312.0,
         "y": -21504.0,
     },
@@ -1075,6 +1098,8 @@ def scan_save_binary_state(fos_path: Path) -> tuple[set[str], set[int], set[int]
                         overdue_live["terminal_token_count"] = int(round(struct.unpack_from("<f", data, gp + 3)[0]))
                     elif b3 == b"\x4f\xe2\x58":
                         overdue_live["total_returned"] = int(round(struct.unpack_from("<f", data, gp + 3)[0]))
+                    elif b3 == b"\x40\x00\x39":
+                        overdue_live["game_days_passed"] = float(struct.unpack_from("<f", data, gp + 3)[0])
                     gp += 7
             gd_pos += glen
 
@@ -1099,6 +1124,8 @@ def scan_save_binary_state(fos_path: Path) -> tuple[set[str], set[int], set[int]
         picked_dynamic_blobs: list[bytes] = []
         pending_dyn: list[tuple[int, bytes]] = []
         built_facilities_raw: list[tuple[float, float, dict]] = []
+        cell_detach_hrs: dict[int, int] = {}
+        lctn_states: dict[int, tuple[bool, bool]] = {}
 
         for _ in range(cf_count):
             if pos + 9 > n_data:
@@ -1142,6 +1169,14 @@ def scan_save_binary_state(fos_path: Path) -> tuple[set[str], set[int], set[int]
                 # Container/Workshop/Vendor chest (rec_type==0) or Player inventory (fid==0x14)
                 if (cf_flags & 0x08000000) != 0 and len(payload) > 32 and (rec_type == 0 or fid_low == 0x14):
                     picked_dynamic_blobs.append(payload)
+                # CELL (rec_type==6) DetachTime in in-game hours (bit 0x80000000 = CHANGE_CELL_DETACHTIME)
+                if rec_type == 6 and fid_low in TRACKED_RESPAWN_CELL_FIDS and (cf_flags & 0x80000000) != 0 and len(payload) >= 4:
+                    cell_detach_hrs[fid_low] = struct.unpack_from("<I", payload, 0)[0]
+                # LCTN (rec_type==37) Cleared / EverCleared state
+                if rec_type == 37 and fid_low in TRACKED_RESPAWN_LCTN_FIDS and len(payload) >= 1:
+                    b_clr = (payload[0] == 1)
+                    b_ever = (len(payload) >= 2 and payload[1] == 1)
+                    lctn_states[fid_low] = (b_clr, b_ever)
             elif rt == 0:
                 fid_idx = ref_val & 0x3FFFFF
                 if fid_idx < fid_cnt:
@@ -1251,12 +1286,13 @@ def scan_save_binary_state(fos_path: Path) -> tuple[set[str], set[int], set[int]
                 checked_lock_fids.add(_elk["refr_fid"])
         for rfid in checked_lock_fids:
             if rfid in cf_map:
-                flg = cf_map[rfid][1]
+                flg, r_pl = cf_map[rfid][1], cf_map[rfid][2]
                 # 0x10000000 (CHANGE_REFR_ANIMATION) is set automatically on cell load when
                 # doors/terminals initialize their "Close" / BShkbAnimationGraph state — NOT
-                # when picked/hacked. Require CHANGE_REFR_EXTRA_LOCK (0x00001000) for all
-                # Containers, Doors, and Terminals.
-                if (flg & 0x00001000) != 0:
+                # when picked/hacked. Require CHANGE_REFR_EXTRA_LOCK (0x00001000), OR if the
+                # object was scrapped/deleted in a settlement (0x400 or CHANGE_FORM_FLAGS 0x01
+                # with Deleted bit 0x20 in byte 0).
+                if (flg & 0x00001400) != 0 or ((flg & 0x1) != 0 and len(r_pl) >= 4 and (r_pl[0] & 0x20) != 0):
                     unlocked_refrs.add(rfid)
 
         # 3. Check Power Armor spawn frames
@@ -1386,10 +1422,11 @@ def scan_save_binary_state(fos_path: Path) -> tuple[set[str], set[int], set[int]
             player_perks_live: dict[str, int] = {}
             for pk in PERK_GUIDE_DATA:
                 highest_rank = 0
-                for idx, pfid in enumerate(pk.get("rank_fids", []), start=1):
-                    b3 = bytes([0x40 | ((pfid >> 16) & 0x3F), (pfid >> 8) & 0xFF, pfid & 0xFF])
-                    if b3 in player_pl:
-                        highest_rank = idx
+                for fid_list in (pk.get("rank_fids", []), pk.get("alt_rank_fids", [])):
+                    for idx, pfid in enumerate(fid_list, start=1):
+                        b3 = bytes([0x40 | ((pfid >> 16) & 0x3F), (pfid >> 8) & 0xFF, pfid & 0xFF])
+                        if b3 in player_pl:
+                            highest_rank = max(highest_rank, idx)
                 if highest_rank > 0:
                     player_perks_live[pk["id"]] = highest_rank
             overdue_live["player_perks"] = player_perks_live
@@ -1424,6 +1461,11 @@ def scan_save_binary_state(fos_path: Path) -> tuple[set[str], set[int], set[int]
             if (cflg & 0x401) != 0:
                 looted_caps_stashes.append(cfid)
         overdue_live["looted_caps_stashes"] = sorted(looted_caps_stashes)
+        overdue_live["respawn"] = {
+            "game_hours": float(overdue_live.get("game_days_passed") or 0.0) * 24.0,
+            "cell_detach_hrs": cell_detach_hrs,
+            "lctn_states": lctn_states,
+        }
         overdue_live["quest_states"] = quest_states_live
         overdue_live["loaded_plugins"] = [p.lower() for p in (*plugins, *light_plugins)]
 
@@ -2235,10 +2277,77 @@ class RadarState:
                     direction = compass_direction(dx, dy)
 
                 advisor = evaluate_dungeon_decision(loc["id"], loc["name"], user_quests)
+                # Compute live Dungeon Respawn & Cleared status from .fos save
+                respawn_obj = None
+                rmeta = LOCATION_RESPAWN_META.get(loc["id"])
+                resp_data = (self.overdue_by_char.get(char_name) or {}).get("respawn") or {}
+                game_hrs = float(resp_data.get("game_hours") or 0.0)
+                if rmeta and game_hrs > 0.0:
+                    c_det = resp_data.get("cell_detach_hrs") or {}
+                    l_st = resp_data.get("lctn_states") or {}
+                    lfid = rmeta.get("lctn_fid")
+                    cleared_now, ever_cleared = l_st.get(lfid, (False, False)) if lfid else (False, False)
+                    never_resets = bool(rmeta.get("never_resets", False))
+                    dhrs = [c_det[cfid] for cfid in rmeta.get("cell_fids", []) if cfid in c_det]
+                    valid_dhrs = [d for d in dhrs if d != 0xFFFFFFFF and d <= game_hrs + 24.0]
+                    has_reset_marker = any(d == 0xFFFFFFFF for d in dhrs)
+                    respawn_days = 20 if cleared_now else 7
+                    respawn_hrs = respawn_days * 24.0
+                    if never_resets:
+                        respawn_obj = {
+                            "status": "never_resets",
+                            "badge_text": "🛡️ Never Respawns",
+                            "color": "#7dff9b",
+                            "cleared": cleared_now,
+                            "never_resets": True,
+                        }
+                    elif valid_dhrs:
+                        last_dhr = max(valid_dhrs)
+                        hrs_ago = max(0.0, game_hrs - last_dhr)
+                        days_ago = round(hrs_ago / 24.0, 1)
+                        hrs_rem = respawn_hrs - hrs_ago
+                        if hrs_rem <= 0.0:
+                            respawn_obj = {
+                                "status": "respawn_ready",
+                                "badge_text": f"🔄 Respawns on Next Visit ({days_ago}d ago)",
+                                "color": "#ff9e64",
+                                "cleared": cleared_now,
+                                "days_since_visit": days_ago,
+                                "days_remaining": 0.0,
+                                "respawn_days": respawn_days,
+                            }
+                        else:
+                            days_rem = round(hrs_rem / 24.0, 1)
+                            prefix = "Cleared • " if cleared_now else "Visited • "
+                            respawn_obj = {
+                                "status": "timer_active",
+                                "badge_text": f"⏳ {prefix}Respawns in {days_rem}d ({days_ago}/{respawn_days}d)",
+                                "color": "#22ff55" if cleared_now else "#5ce1e6",
+                                "cleared": cleared_now,
+                                "days_since_visit": days_ago,
+                                "days_remaining": days_rem,
+                                "respawn_days": respawn_days,
+                            }
+                    elif has_reset_marker or (ever_cleared and not cleared_now):
+                        respawn_obj = {
+                            "status": "respawned",
+                            "badge_text": "⚔️ Enemies Respawned",
+                            "color": "#ff7b7b",
+                            "cleared": False,
+                            "respawn_days": respawn_days,
+                        }
+                    else:
+                        respawn_obj = {
+                            "status": "unvisited",
+                            "badge_text": "🆕 Unvisited",
+                            "color": "#a8c7b0",
+                            "cleared": False,
+                        }
                 enriched_locations.append(
                     {
                         "id": loc["id"],
                         "quest_advisor": advisor,
+                        "respawn": respawn_obj,
                         "name": loc["name"],
                         "region": loc.get("region", ""),
                         "aliases": loc["aliases"],
@@ -2638,6 +2747,7 @@ class RadarState:
                 0x01FA25: "Cambridge Police Station",
                 0x05C92E: "The Prydwen",
                 0x02A728: "Vault 81",
+                0x0A9B62: "Vault 81 (Entry)",
                 0x05226E: "Secret Vault 81",
                 0x01FBA6: "Combat Zone",
                 0x017E4D: "Trinity Tower",
@@ -3000,6 +3110,14 @@ class RadarState:
                 for elk in EXTERIOR_LOCKS
             ]
 
+            exterior_collectibles_out = [
+                {
+                    **ec,
+                    "collected": ec["id"] in collected_tape_set,
+                }
+                for ec in EXTERIOR_COLLECTIBLES
+            ]
+
             comp_status = companion_client.get_status()
             active_cell_id = comp_status.get("active_cell_id") or ""
             return {
@@ -3029,6 +3147,7 @@ class RadarState:
                 "freedom_trail": FREEDOM_TRAIL_DATA,
                 "caps_stashes": caps_stashes_out,
                 "exterior_locks": exterior_locks_out,
+                "exterior_collectibles": exterior_collectibles_out,
                 "factions": factions_out,
                 "peace_guide": PEACE_ENDING_GUIDE,
                 "nuka_factions": nuka_factions_out,
@@ -4331,14 +4450,17 @@ function setMapMode(mode) {
   } else {
     renderLocalInteriorMap();
     setTimeout(() => {
-      if (automapTiles.size > 0 && (!automapInitialFitted || (automapCenterWx === 0 && automapCenterWy === 0))) {
-        fitAllAutomapTiles();
-      } else {
-        const p = getLocalPlayerPosition();
-        if (p && (!automapCenterWx && !automapCenterWy)) {
+      const p = (viewedAutomapCellId === 'auto') ? getLocalPlayerPosition() : null;
+      if (p) {
+        if (automapNeedsPlayerCenter || (automapCenterWx === 0 && automapCenterWy === 0)) {
+          if (automapZoom < 0.08 || automapZoom > 1.8) automapZoom = 0.28;
           automapCenterWx = p.x;
           automapCenterWy = p.y;
+          automapNeedsPlayerCenter = false;
+          automapInitialFitted = true;
         }
+      } else if (automapTiles.size > 0 && (!automapInitialFitted || (automapCenterWx === 0 && automapCenterWy === 0))) {
+        fitAllAutomapTiles();
       }
       drawAutomapCanvas();
       startAutomapAnimation();
@@ -4522,6 +4644,7 @@ let showIntDoors = true;
 let hideIntDone = false;
 const automapMarkersCache = new Map(); // cell_id -> array of markers
 let automapMarkerHitboxes = [];        // [{ marker, floorRel, dzM, sx, sy, r }]
+let automapNeedsPlayerCenter = true;
 let hoveredAutomapMarkerKey = null;    // string key of hovered marker
 let automapDownX = 0, automapDownY = 0;
 let automapWasDragged = false;
@@ -4663,7 +4786,9 @@ function updateAutomapTooltipDOM(hit, mouseCssX, mouseCssY, wrapRect) {
   const whereHtml = (m.where && m.where !== m.subtitle) ? `<div style="color:#7fc490; margin-top:3px; font-size:0.70rem;">${m.where}</div>` : '';
   const actionHint = isAutomapMarkerToggleable(m)
     ? `<div style="color:#ffe88a; margin-top:4px; font-size:0.68rem; border-top:1px solid rgba(255,255,255,0.12); padding-top:3px;">Click marker to toggle collected state</div>`
-    : '';
+    : ((m.kind === 'door' && m.target_cell_id)
+      ? `<div style="color:#7ae7f5; margin-top:4px; font-size:0.68rem; border-top:1px solid rgba(255,255,255,0.12); padding-top:3px;">🚪 Click door to switch map to ${m.target_cell_id === 'Commonwealth' ? 'Commonwealth (World Map)' : (m.title || m.target_cell_id)}</div>`
+      : '');
 
   tip.style.borderColor = m.done ? '#22ff55' : st.color;
   tip.innerHTML = `
@@ -4769,7 +4894,9 @@ function initAutomapEvents() {
       const cssX = e.clientX - rect.left;
       const cssY = e.clientY - rect.top;
       const hit = hitTestAutomapMarker(cssX, cssY);
-      if (hit && isAutomapMarkerToggleable(hit.marker)) {
+      if (hit && hit.marker.kind === 'door' && hit.marker.target_cell_id) {
+        openDoorDestination(hit.marker);
+      } else if (hit && isAutomapMarkerToggleable(hit.marker)) {
         const mId = hit.marker.id;
         toggleCollectible(mId).then(() => {
           const cid = getEffectiveAutomapCellId();
@@ -4797,7 +4924,7 @@ function initAutomapEvents() {
     const cursorWy = automapCenterWy - (mouseSy - canvas.height / 2) / automapZoom;
 
     const factor = e.deltaY < 0 ? 1.25 : 0.8;
-    automapZoom = Math.max(0.01, Math.min(25.0, automapZoom * factor));
+    automapZoom = Math.max(0.01, Math.min(60.0, automapZoom * factor));
 
     automapCenterWx = cursorWx - (mouseSx - canvas.width / 2) / automapZoom;
     automapCenterWy = cursorWy + (mouseSy - canvas.height / 2) / automapZoom;
@@ -4835,7 +4962,7 @@ function initAutomapEvents() {
       const newDist = Math.hypot(dx, dy);
       if (automapPinchDist > 5) {
         const factor = newDist / automapPinchDist;
-        automapZoom = Math.max(0.01, Math.min(25.0, automapZoom * factor));
+        automapZoom = Math.max(0.01, Math.min(60.0, automapZoom * factor));
         drawAutomapCanvas();
       }
       automapPinchDist = newDist;
@@ -4853,7 +4980,7 @@ function initAutomapEvents() {
 }
 
 function zoomAutomap(factor) {
-  automapZoom = Math.max(0.01, Math.min(25.0, automapZoom * factor));
+  automapZoom = Math.max(0.01, Math.min(60.0, automapZoom * factor));
   drawAutomapCanvas();
 }
 
@@ -4976,7 +5103,7 @@ function startAutomapAnimation() {
 
 function fitAllAutomapTiles() {
   const canvas = document.getElementById('localAutomapCanvas');
-  if (!canvas || automapTiles.size === 0) return;
+  if (!canvas || (automapTiles.size === 0 && (!automapMarkers || automapMarkers.length === 0))) return;
 
   const rect = canvas.getBoundingClientRect();
   if (rect.width < 10 || rect.height < 10) {
@@ -4987,11 +5114,28 @@ function fitAllAutomapTiles() {
   let minX = Infinity, maxX = -Infinity;
   let minY = Infinity, maxY = -Infinity;
 
-  for (const t of automapTiles.values()) {
+  const effFloor = getEffectiveAutomapFloor();
+  const floorTiles = Array.from(automapTiles.values()).filter(t => ((typeof t.floor === 'number') ? t.floor : 0) === effFloor);
+  const tilesToFit = floorTiles.length > 0 ? floorTiles : Array.from(automapTiles.values());
+  for (const t of tilesToFit) {
     if (t.min_x < minX) minX = t.min_x;
     if (t.max_x > maxX) maxX = t.max_x;
     if (t.min_y < minY) minY = t.min_y;
     if (t.max_y > maxY) maxY = t.max_y;
+  }
+
+  if (minX === Infinity && automapMarkers && automapMarkers.length > 0) {
+    for (const m of automapMarkers) {
+      if (typeof m.x !== 'number' || typeof m.y !== 'number') continue;
+      if (m.x < minX) minX = m.x;
+      if (m.x > maxX) maxX = m.x;
+      if (m.y < minY) minY = m.y;
+      if (m.y > maxY) maxY = m.y;
+    }
+    if (minX !== Infinity) {
+      minX -= 600; maxX += 600;
+      minY -= 600; maxY += 600;
+    }
   }
 
   if (minX === Infinity) return;
@@ -5062,6 +5206,27 @@ async function consolidateCurrentAutomapCell() {
   }
 }
 
+async function openDoorDestination(marker) {
+  const target = marker?.target_cell_id;
+  if (!target) return;
+  if (target === 'Commonwealth') {
+    exitToWorldMap();
+    return;
+  }
+  const sel = document.getElementById('automapFacilitySelect');
+  if (sel) {
+    let opt = Array.from(sel.options).find(o => o.value === target);
+    if (!opt) {
+      opt = document.createElement('option');
+      opt.value = target;
+      opt.text = `🚪 ${marker.title || target} (${target})`;
+      sel.appendChild(opt);
+    }
+    sel.value = target;
+  }
+  await switchAutomapFacility(target);
+}
+
 async function switchAutomapFacility(cellId) {
   if (!cellId) return;
   viewedAutomapCellId = cellId;
@@ -5071,7 +5236,7 @@ async function switchAutomapFacility(cellId) {
   updateAutomapTooltipDOM(null);
 
   const targetCell = (cellId === 'auto') ? (appData?.companion?.active_cell_id || 'Commonwealth') : cellId;
-  fetchAutomapMarkers(targetCell);
+  await fetchAutomapMarkers(targetCell);
 
   try {
     const res = await fetch('/api/local_map/tiles/' + encodeURIComponent(targetCell));
@@ -5911,7 +6076,7 @@ function centerOnCoords(wx, wy, z, questId) {
 }
 
 function zoomMap(factor) {
-  mapZoom = Math.max(1.0, Math.min(45.0, mapZoom * factor));
+  mapZoom = Math.max(1.0, Math.min(180.0, mapZoom * factor));
   drawPipboyMap();
 }
 
@@ -6135,6 +6300,7 @@ function drawPipboyMap() {
         for (let fi = 0; fi < st.facilities.length; fi++) {
           const fac = st.facilities[fi];
           if (fac.x === undefined || fac.y === undefined) continue;
+          if (fac.kind === 'barber' || fac.kind === 'surgery') continue;
           const fuv = worldToUV(fac.x, fac.y);
           const fsx = originX + fuv.u * side;
           const fsy = originY + fuv.v * side;
@@ -6331,6 +6497,55 @@ function drawPipboyMap() {
           raw: cs
         });
       }
+    }
+    ctx.restore();
+  }
+
+  // 4d. Draw exact-coordinate exterior Commonwealth Bobbleheads, Skill Magazines & Unique Gear when zoomed in
+  if (appData && appData.exterior_collectibles && mapZoom >= 2.0 && (showBobbleMarkers || showCollectibleMarkers)) {
+    ctx.save();
+    for (const ec of appData.exterior_collectibles) {
+      if (ec.collected) continue;
+      const isBob = (ec.type === 'bobblehead');
+      if (isBob && !showBobbleMarkers) continue;
+      if (!isBob && !showCollectibleMarkers) continue;
+      const uv = worldToUV(ec.x, ec.y);
+      const sx = originX + uv.u * side;
+      const sy = originY + uv.v * side;
+      if (sx < -30 || sx > W + 30 || sy < -30 || sy > H + 30) continue;
+
+      const r = mapZoom >= 2.8 ? 6.5 : 5.2;
+      const col = isBob ? '#ffd700' : (ec.type === 'unique' || ec.type === 'special' ? '#c77dff' : '#00f0ff');
+      const glyph = isBob ? '🎯' : (ec.type === 'unique' || ec.type === 'special' ? '⚔️' : '📖');
+
+      ctx.fillStyle = col;
+      ctx.strokeStyle = '#041418';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      if (isBob) {
+        ctx.arc(sx, sy, r, 0, Math.PI * 2);
+      } else {
+        ctx.moveTo(sx, sy - r);
+        ctx.lineTo(sx + r, sy);
+        ctx.lineTo(sx, sy + r);
+        ctx.lineTo(sx - r, sy);
+        ctx.closePath();
+      }
+      ctx.fill();
+      ctx.stroke();
+
+      labelCandidates.push({
+        id: ec.id,
+        name: `${ec.title} (${ec.loc_name})`,
+        displayTitle: `${glyph} ${ec.title}`,
+        sx: sx,
+        sy: sy,
+        color: col,
+        isSelected: false,
+        priority: isBob ? 92 : 76,
+        kind: 'exterior_collectible',
+        raw: ec
+      });
     }
     ctx.restore();
   }
@@ -7251,7 +7466,7 @@ function initMapInteractions() {
       if (startPinchDist > 5) {
         dragMoved = true;
         const scale = currentDist / startPinchDist;
-        const newZoom = Math.max(1.0, Math.min(45.0, startPinchZoom * scale));
+        const newZoom = Math.max(1.0, Math.min(180.0, startPinchZoom * scale));
 
         const rect = canvas.getBoundingClientRect();
         const midX = (t0.clientX + t1.clientX) / 2 - rect.left;
@@ -7290,7 +7505,7 @@ function initMapInteractions() {
   canvas.addEventListener('wheel', e => {
     e.preventDefault();
     const factor = e.deltaY < 0 ? 1.25 : 0.8;
-    const newZoom = Math.max(1.0, Math.min(45.0, mapZoom * factor));
+    const newZoom = Math.max(1.0, Math.min(180.0, mapZoom * factor));
     if (newZoom === mapZoom) return;
 
     const rect = canvas.getBoundingClientRect();
@@ -8062,6 +8277,7 @@ function renderActiveDungeon() {
   const catBadge = loc.category ? `<span class="badge" style="background:rgba(34,255,85,0.14); border:1px solid var(--pip-green-dim); color:var(--pip-green);">🏷️ ${loc.category}</span>` : '';
   const threatBadge = loc.threat ? `<span class="badge" style="background:rgba(255,170,0,0.14); border:1px solid rgba(255,170,0,0.4); color:var(--pip-amber);">⚠️ Threat: ${loc.threat}</span>` : '';
   const enemyBadge = loc.enemies ? `<span class="badge" style="background:rgba(255,80,80,0.14); border:1px solid rgba(255,80,80,0.35); color:#ff9999;">💀 Enemies: ${loc.enemies}</span>` : '';
+  const respawnBadge = loc.respawn ? `<span class="badge" title="In-game respawn timer (Normal: 7 in-game days if visited, 20 in-game days if Cleared; Survival: 35d / 80d). Re-entering resets the timer." style="background:rgba(0,0,0,0.38); border:1px solid ${loc.respawn.color}; color:${loc.respawn.color};">${loc.respawn.badge_text}</span>` : '';
 
   let matchedSettlement = null;
   if (appData?.settlements && appData.settlements.length > 0) {
@@ -8091,7 +8307,7 @@ function renderActiveDungeon() {
 
   regionEl.innerHTML = `
     <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
-      ${settlementBadge} ${catBadge} ${threatBadge} ${enemyBadge}
+      ${settlementBadge} ${catBadge} ${threatBadge} ${enemyBadge} ${respawnBadge}
       <button style="padding:4px 9px; font-size:0.75rem; margin-left:4px;" onclick="readPoiLore('${loc.id}')">🔊 Read Field Guide</button>
       ${enterInteriorBtn}
     </div>
@@ -10392,12 +10608,16 @@ async function fetchStatus() {
         }
       }
 
-      // CRITICAL: When live cell switches, reset automap tiles and re-fit camera!
+      // CRITICAL: When live cell switches, reset automap tiles, floor selection, and re-center on player!
       if (lastLiveAutomapCellId !== comp.active_cell_id) {
         lastLiveAutomapCellId = comp.active_cell_id;
         if (viewedAutomapCellId === 'auto') {
           automapTiles.clear();
+          automapSelectedFloor = 'auto';
           automapInitialFitted = false;
+          automapNeedsPlayerCenter = true;
+          automapCenterWx = 0;
+          automapCenterWy = 0;
           hoveredAutomapMarkerKey = null;
           updateAutomapTooltipDOM(null);
         }
@@ -10428,7 +10648,15 @@ async function fetchStatus() {
               const img = new Image();
               img.onload = () => {
                 if (currentMapMode === 'local' && (viewedAutomapCellId === 'auto' || viewedAutomapCellId === comp.active_cell_id)) {
-                  if (!automapInitialFitted || (automapCenterWx === 0 && automapCenterWy === 0)) {
+                  const p = (viewedAutomapCellId === 'auto') ? getLocalPlayerPosition() : null;
+                  if (automapNeedsPlayerCenter && p) {
+                    if (automapZoom < 0.08 || automapZoom > 1.8) automapZoom = 0.28;
+                    automapCenterWx = p.x;
+                    automapCenterWy = p.y;
+                    automapNeedsPlayerCenter = false;
+                    automapInitialFitted = true;
+                    drawAutomapCanvas();
+                  } else if (!automapInitialFitted || (automapCenterWx === 0 && automapCenterWy === 0)) {
                     fitAllAutomapTiles();
                   } else {
                     drawAutomapCanvas();
@@ -10534,6 +10762,18 @@ async function fetchStatus() {
         setMapMode('local');
       } else if (!isInterior && currentMapMode === 'local') {
         setMapMode('world');
+      }
+    }
+
+    if (currentMapMode === 'local' && viewedAutomapCellId === 'auto' && automapNeedsPlayerCenter) {
+      const p = getLocalPlayerPosition();
+      if (p) {
+        if (automapZoom < 0.08 || automapZoom > 1.8) automapZoom = 0.28;
+        automapCenterWx = p.x;
+        automapCenterWy = p.y;
+        automapNeedsPlayerCenter = false;
+        automapInitialFitted = true;
+        drawAutomapCanvas();
       }
     }
 
