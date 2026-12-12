@@ -13,6 +13,7 @@ import zlib
 from pathlib import Path
 
 TARGET_TEXTURE = "textures\\interface\\pip-boy\\worldmap_d.dds"
+TARGET_FARHARBOR_TEXTURE = "textures\\dlc03\\interface\\map\\mapfarharbor.dds"
 
 
 def find_fallout4_data_dir() -> Path | None:
@@ -57,10 +58,18 @@ def find_fallout4_data_dir() -> Path | None:
     return None
 
 
-def _read_worldmap_bc1_chunk(data_dir: Path) -> tuple[int, int, bytes] | None:
-    """Scan local Fallout4 - Textures*.ba2 headers for WorldMap_d.DDS (chunk 0)."""
-    # Check Textures6 first (standard Steam/GOG archive containing WorldMap_d.DDS)
-    ba2_files = sorted(data_dir.glob("Fallout4 - Textures*.ba2"), key=lambda p: (0 if "Textures6" in p.name else 1, p.name))
+def _read_ba2_bc1_chunk(
+    data_dir: Path,
+    glob_pattern: str,
+    target_texture: str,
+    priority_substr: str = "",
+) -> tuple[int, int, bytes] | None:
+    """Scan matching BA2 DX10 archives for `target_texture` (chunk 0 BC1)."""
+    ba2_files = sorted(
+        data_dir.glob(glob_pattern),
+        key=lambda p: (0 if priority_substr and priority_substr in p.name else 1, p.name),
+    )
+    target_lower = target_texture.lower()
     for ba2_path in ba2_files:
         try:
             with ba2_path.open("rb") as f:
@@ -78,7 +87,7 @@ def _read_worldmap_bc1_chunk(data_dir: Path) -> tuple[int, int, bytes] | None:
                         break
                     (ln,) = struct.unpack("<H", raw_ln)
                     name = f.read(ln).decode("utf-8", "replace").replace("/", "\\").lower()
-                    if name == TARGET_TEXTURE:
+                    if name == target_lower:
                         target_idx = i
                         break
                 if target_idx is None:
@@ -176,27 +185,46 @@ def _decode_bc1_luma_to_indexed_png(width: int, height: int, raw_bc1: bytes) -> 
     ])
 
 
-def extract_local_worldmap_png(dest_path: Path) -> bool:
-    """
-    Extract WorldMap_d.DDS from a locally installed PC copy of Fallout 4 and write
-    an 8-bit green phosphor PNG to `dest_path`. Returns True on success.
-    """
+def _extract_ba2_worldmap_png(
+    dest_path: Path,
+    glob_pattern: str,
+    target_texture: str,
+    priority_substr: str = "",
+) -> bool:
+    """Extract a BC1 world map DDS from local BA2 archives to an 8-bit green phosphor PNG."""
     if dest_path.exists() and dest_path.stat().st_size > 100_000:
         return True
     data_dir = find_fallout4_data_dir()
     if not data_dir:
         return False
-    res = _read_worldmap_bc1_chunk(data_dir)
+    res = _read_ba2_bc1_chunk(data_dir, glob_pattern, target_texture, priority_substr)
     if not res:
         return False
     w, h, raw_bc1 = res
     if len(raw_bc1) < (w // 4) * (h // 4) * 8:
         return False
     png_bytes = _decode_bc1_luma_to_indexed_png(w, h, raw_bc1)
+    dest_path.parent.mkdir(parents=True, exist_ok=True)
     tmp_path = dest_path.with_suffix(".tmp.png")
     tmp_path.write_bytes(png_bytes)
     tmp_path.replace(dest_path)
     return True
+
+
+def extract_local_worldmap_png(dest_path: Path) -> bool:
+    """
+    Extract WorldMap_d.DDS from a locally installed PC copy of Fallout 4 and write
+    an 8-bit green phosphor PNG to `dest_path`. Returns True on success.
+    """
+    return _extract_ba2_worldmap_png(dest_path, "Fallout4 - Textures*.ba2", TARGET_TEXTURE, "Textures6")
+
+
+def extract_farharbor_worldmap_png(dest_path: Path) -> bool:
+    """
+    Extract MapFarHarbor.DDS from a locally installed Far Harbor DLC (DLCCoast)
+    and write an 8-bit green phosphor PNG to `dest_path`. Returns True on success.
+    """
+    return _extract_ba2_worldmap_png(dest_path, "DLCCoast - Textures*.ba2", TARGET_FARHARBOR_TEXTURE)
 
 
 if __name__ == "__main__":

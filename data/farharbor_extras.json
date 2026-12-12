@@ -1,0 +1,664 @@
+{
+  "power_armors": [
+    {
+      "refr_fid": 17133328,
+      "low24": 356112,
+      "name": "Vim! Refresh T-51 Power Armor (Road Truck)",
+      "in_exterior": true,
+      "x": 24140.9,
+      "y": 54535.3
+    },
+    {
+      "refr_fid": 16936866,
+      "low24": 159650,
+      "name": "Vim! T-51 Power Armor (Inside Vim! Pop Factory)",
+      "in_exterior": false,
+      "x": 7203.5,
+      "y": -30984.3
+    }
+  ],
+  "almanacs": [
+    {
+      "refr_fid": 17121543,
+      "low24": 344327,
+      "book_fid": 17100683,
+      "book_low24": 323467,
+      "name": "Islander's Almanac (Northwood Ridge Quarry (Interior))",
+      "edid": "DLC03_PerkMagIslandersAlmanac01",
+      "in_exterior": false,
+      "cell": "Northwood Ridge Quarry",
+      "x": 1632.4,
+      "y": -45296.4
+    },
+    {
+      "refr_fid": 17121544,
+      "low24": 344328,
+      "book_fid": 17100687,
+      "book_low24": 323471,
+      "name": "Islander's Almanac (The Last Plank (Interior))",
+      "edid": "DLC03_PerkMagIslandersAlmanac03",
+      "in_exterior": false,
+      "cell": "The Last Plank",
+      "x": 55296.0,
+      "y": 34112.0
+    },
+    {
+      "refr_fid": 17121545,
+      "low24": 344329,
+      "book_fid": 17100690,
+      "book_low24": 323474,
+      "name": "Islander's Almanac (Acadia (Interior))",
+      "edid": "DLC03_PerkMagIslandersAlmanac04",
+      "in_exterior": false,
+      "cell": "Acadia",
+      "x": 38868.4,
+      "y": 5734.2
+    },
+    {
+      "refr_fid": 17121547,
+      "low24": 344331,
+      "book_fid": 17100692,
+      "book_low24": 323476,
+      "name": "Islander's Almanac (National Park Visitor's Center)",
+      "edid": "DLC03_PerkMagIslandersAlmanac05",
+      "in_exterior": true,
+      "cell": "DLC03FarHarbor",
+      "x": 24602.7,
+      "y": 44341.1
+    },
+    {
+      "refr_fid": 17121546,
+      "low24": 344330,
+      "book_fid": 17100685,
+      "book_low24": 323469,
+      "name": "Islander's Almanac (Brooke's Head Lighthouse)",
+      "edid": "DLC03_PerkMagIslandersAlmanac02",
+      "in_exterior": true,
+      "cell": "DLC03FarHarbor",
+      "x": -3665.8,
+      "y": -61750.5
+    }
+  ],
+  "locks": [
+    {
+      "refr_fid": 16940909,
+      "level": "Advanced",
+      "name": "Lock",
+      "kind": "lock",
+      "near": "Brooke's Head Lighthouse",
+      "x": -2962.2,
+      "y": -63674.6,
+      "low24": 163693
+    },
+    {
+      "refr_fid": 16902789,
+      "level": "Advanced",
+      "name": "Lock",
+      "kind": "lock",
+      "near": "Echo Lake Lumber",
+      "x": -22053.9,
+      "y": 5607.3,
+      "low24": 125573
+    },
+    {
+      "refr_fid": 16859349,
+      "level": "Master",
+      "name": "Lock",
+      "kind": "lock",
+      "near": "Eagle's Cove Tannery",
+      "x": -9346.5,
+      "y": 34622.7,
+      "low24": 82133
+    },
+    {
+      "refr_fid": 16998681,
+      "level": "Advanced",
+      "name": "Lock",
+      "kind": "lock",
+      "near": "National Park Campground",
+      "x": 24735.9,
+      "y": 30276.8,
+      "low24": 221465
+    },
+    {
+      "refr_fid": 16874780,
+      "level": "Advanced",
+      "name": "Terminal",
+      "kind": "term",
+      "near": "Horizon Flight 1207",
+      "x": 15994.5,
+      "y": 17073.5,
+      "low24": 97564
+    },
+    {
+      "refr_fid": 17053120,
+      "level": "Advanced",
+      "name": "Lock",
+      "kind": "lock",
+      "near": "National Park HQ",
+      "x": 5687.6,
+      "y": 31024.1,
+      "low24": 275904
+    },
+    {
+      "refr_fid": 17133502,
+      "level": "Advanced",
+      "name": "Lock",
+      "kind": "lock",
+      "near": "Eden Meadows Cinemas",
+      "x": 1859.8,
+      "y": 25819.5,
+      "low24": 356286
+    },
+    {
+      "refr_fid": 17036142,
+      "level": "Advanced",
+      "name": "Lock",
+      "kind": "lock",
+      "near": "National Park Visitor's Center",
+      "x": 30497.9,
+      "y": 55713.0,
+      "low24": 258926
+    },
+    {
+      "refr_fid": 17036098,
+      "level": "Novice",
+      "name": "Lock",
+      "kind": "lock",
+      "near": "National Park Visitor's Center",
+      "x": 29421.3,
+      "y": 56808.5,
+      "low24": 258882
+    },
+    {
+      "refr_fid": 17130323,
+      "level": "Advanced",
+      "name": "Lock",
+      "kind": "lock",
+      "near": "Cliff's Edge Hotel",
+      "x": 30212.5,
+      "y": 37217.7,
+      "low24": 353107
+    },
+    {
+      "refr_fid": 17121993,
+      "level": "Advanced",
+      "name": "Lock",
+      "kind": "lock",
+      "near": "Cliff's Edge Hotel",
+      "x": 31841.7,
+      "y": 33416.3,
+      "low24": 344777
+    },
+    {
+      "refr_fid": 16840499,
+      "level": "Advanced",
+      "name": "Lock",
+      "kind": "lock",
+      "near": "National Park Visitor's Center",
+      "x": 16800.2,
+      "y": 50774.3,
+      "low24": 63283
+    },
+    {
+      "refr_fid": 16902700,
+      "level": "Advanced",
+      "name": "Lock",
+      "kind": "lock",
+      "near": "National Park HQ",
+      "x": 14895.6,
+      "y": 33737.5,
+      "low24": 125484
+    },
+    {
+      "refr_fid": 16987514,
+      "level": "Expert",
+      "name": "Lock",
+      "kind": "lock",
+      "near": "Aldersea Day Spa",
+      "x": 6529.1,
+      "y": 36955.9,
+      "low24": 210298
+    },
+    {
+      "refr_fid": 16987470,
+      "level": "Advanced",
+      "name": "Lock",
+      "kind": "lock",
+      "near": "National Park HQ",
+      "x": 6963.3,
+      "y": 36029.3,
+      "low24": 210254
+    },
+    {
+      "refr_fid": 17131180,
+      "level": "Expert",
+      "name": "Lock",
+      "kind": "lock",
+      "near": "Beaver Creek Lanes",
+      "x": 50893.5,
+      "y": 24675.1,
+      "low24": 353964
+    },
+    {
+      "refr_fid": 17130141,
+      "level": "Advanced",
+      "name": "Lock",
+      "kind": "lock",
+      "near": "Beaver Creek Lanes",
+      "x": 49086.9,
+      "y": 30177.0,
+      "low24": 352925
+    },
+    {
+      "refr_fid": 16906748,
+      "level": "Advanced",
+      "name": "Lock",
+      "kind": "lock",
+      "near": "Far Harbor Ruins",
+      "x": 43219.9,
+      "y": 34602.9,
+      "low24": 129532
+    },
+    {
+      "refr_fid": 16985581,
+      "level": "Advanced",
+      "name": "Lock",
+      "kind": "lock",
+      "near": "Cliff's Edge Hotel",
+      "x": 37223.0,
+      "y": 44104.8,
+      "low24": 208365
+    },
+    {
+      "refr_fid": 17053212,
+      "level": "Novice",
+      "name": "Lock",
+      "kind": "lock",
+      "near": "Longfellow's Cabin",
+      "x": 46535.6,
+      "y": 54414.6,
+      "low24": 275996
+    },
+    {
+      "refr_fid": 17074112,
+      "level": "Expert",
+      "name": "Lock",
+      "kind": "lock",
+      "near": "MS Azalea",
+      "x": 66769.8,
+      "y": 3576.9,
+      "low24": 296896
+    },
+    {
+      "refr_fid": 17080348,
+      "level": "Expert",
+      "name": "Lock",
+      "kind": "lock",
+      "near": "Cranberry Island Docks",
+      "x": 25231.0,
+      "y": -33882.1,
+      "low24": 303132
+    },
+    {
+      "refr_fid": 17131449,
+      "level": "Novice",
+      "name": "Lock",
+      "kind": "lock",
+      "near": "Cranberry Island Docks",
+      "x": 22747.2,
+      "y": -41600.3,
+      "low24": 354233
+    },
+    {
+      "refr_fid": 17131448,
+      "level": "Expert",
+      "name": "Lock",
+      "kind": "lock",
+      "near": "Cranberry Island Docks",
+      "x": 23048.7,
+      "y": -41521.3,
+      "low24": 354232
+    },
+    {
+      "refr_fid": 17026635,
+      "level": "Advanced",
+      "name": "Lock",
+      "kind": "lock",
+      "near": "Northwood Ridge Quarry",
+      "x": 1823.8,
+      "y": -44880.9,
+      "low24": 249419
+    },
+    {
+      "refr_fid": 17079298,
+      "level": "Expert",
+      "name": "Lock",
+      "kind": "lock",
+      "near": "Vim! Pop Factory",
+      "x": 12590.3,
+      "y": -38904.6,
+      "low24": 302082
+    },
+    {
+      "refr_fid": 17079295,
+      "level": "Advanced",
+      "name": "Lock",
+      "kind": "lock",
+      "near": "Vim! Pop Factory",
+      "x": 10093.6,
+      "y": -39021.1,
+      "low24": 302079
+    },
+    {
+      "refr_fid": 16825375,
+      "level": "Novice",
+      "name": "Lock",
+      "kind": "lock",
+      "near": "Waves Crest Orphanage",
+      "x": 10408.9,
+      "y": -46731.4,
+      "low24": 48159
+    },
+    {
+      "refr_fid": 17038848,
+      "level": "Novice",
+      "name": "Lock",
+      "kind": "lock",
+      "near": "Old Pond House",
+      "x": 29476.5,
+      "y": -8938.2,
+      "low24": 261632
+    },
+    {
+      "refr_fid": 17131399,
+      "level": "Advanced",
+      "name": "Lock",
+      "kind": "lock",
+      "near": "Southwest Harbor",
+      "x": 27291.6,
+      "y": -21609.0,
+      "low24": 354183
+    },
+    {
+      "refr_fid": 17079292,
+      "level": "Novice",
+      "name": "Lock",
+      "kind": "lock",
+      "near": "Southwest Harbor",
+      "x": 21984.9,
+      "y": -17796.2,
+      "low24": 302076
+    },
+    {
+      "refr_fid": 17079249,
+      "level": "Advanced",
+      "name": "Lock",
+      "kind": "lock",
+      "near": "Pine Crest Cavern",
+      "x": 15225.4,
+      "y": -8413.2,
+      "low24": 302033
+    },
+    {
+      "refr_fid": 16904049,
+      "level": "Advanced",
+      "name": "Lock",
+      "kind": "lock",
+      "near": "Vim! Pop Factory",
+      "x": 8079.4,
+      "y": -31741.6,
+      "low24": 126833
+    },
+    {
+      "refr_fid": 16832499,
+      "level": "Expert",
+      "name": "Lock",
+      "kind": "lock",
+      "near": "Huntress Island",
+      "x": 38656.3,
+      "y": -40477.9,
+      "low24": 55283
+    },
+    {
+      "refr_fid": 16822705,
+      "level": "Advanced",
+      "name": "Lock",
+      "kind": "lock",
+      "near": "Huntress Island",
+      "x": 58989.8,
+      "y": -49528.2,
+      "low24": 45489
+    },
+    {
+      "refr_fid": 17074069,
+      "level": "Advanced",
+      "name": "Lock",
+      "kind": "lock",
+      "near": "Wind Farm Maintenance",
+      "x": 49503.9,
+      "y": -98.8,
+      "low24": 296853
+    },
+    {
+      "refr_fid": 17049075,
+      "level": "Expert",
+      "name": "Lock",
+      "kind": "lock",
+      "near": "Harbor Grand Hotel",
+      "x": 49112.5,
+      "y": -11715.6,
+      "low24": 271859
+    },
+    {
+      "refr_fid": 16913544,
+      "level": "Advanced",
+      "name": "Lock",
+      "kind": "lock",
+      "near": "Harbor Grand Hotel",
+      "x": 38662.3,
+      "y": -23737.9,
+      "low24": 136328
+    },
+    {
+      "refr_fid": 17065588,
+      "level": "Advanced",
+      "name": "Lock",
+      "kind": "lock",
+      "near": "MS Azalea",
+      "x": 66905.1,
+      "y": -14562.6,
+      "low24": 288372
+    },
+    {
+      "refr_fid": 17121214,
+      "level": "Advanced",
+      "name": "Lock",
+      "kind": "lock",
+      "near": "Rayburn Point",
+      "x": -42796.5,
+      "y": 20296.8,
+      "low24": 343998
+    },
+    {
+      "refr_fid": 17132568,
+      "level": "Expert",
+      "name": "Steamer Trunk",
+      "kind": "cont",
+      "near": "Rayburn Point",
+      "x": -44338.0,
+      "y": 9560.1,
+      "low24": 355352
+    },
+    {
+      "refr_fid": 16845942,
+      "level": "Master",
+      "name": "Lock",
+      "kind": "lock",
+      "near": "Rayburn Point",
+      "x": -41572.9,
+      "y": 10170.8,
+      "low24": 68726
+    },
+    {
+      "refr_fid": 16925778,
+      "level": "Advanced",
+      "name": "Lock",
+      "kind": "lock",
+      "near": "Rayburn Point",
+      "x": -47384.4,
+      "y": 5894.9,
+      "low24": 148562
+    },
+    {
+      "refr_fid": 16843129,
+      "level": "Expert",
+      "name": "Lock",
+      "kind": "lock",
+      "near": "DiMA's Cache",
+      "x": -46081.0,
+      "y": 26997.0,
+      "low24": 65913
+    },
+    {
+      "refr_fid": 16833481,
+      "level": "Advanced",
+      "name": "Lock",
+      "kind": "lock",
+      "near": "DiMA's Cache",
+      "x": -54102.7,
+      "y": 13361.0,
+      "low24": 56265
+    },
+    {
+      "refr_fid": 16817267,
+      "level": "Advanced",
+      "name": "Lock",
+      "kind": "lock",
+      "near": "Eden Meadows Cinemas",
+      "x": -872.8,
+      "y": 15380.3,
+      "low24": 40051
+    },
+    {
+      "refr_fid": 16911640,
+      "level": "Expert",
+      "name": "Lock",
+      "kind": "lock",
+      "near": "Eden Meadows Cinemas",
+      "x": -7279.1,
+      "y": 25278.8,
+      "low24": 134424
+    },
+    {
+      "refr_fid": 16911627,
+      "level": "Advanced",
+      "name": "Lock",
+      "kind": "lock",
+      "near": "Eden Meadows Cinemas",
+      "x": -5646.3,
+      "y": 17039.1,
+      "low24": 134411
+    },
+    {
+      "refr_fid": 16820605,
+      "level": "Advanced",
+      "name": "Lock",
+      "kind": "lock",
+      "near": "Echo Lake Lumber",
+      "x": -29048.8,
+      "y": 444.3,
+      "low24": 43389
+    },
+    {
+      "refr_fid": 16946572,
+      "level": "Advanced",
+      "name": "Lock",
+      "kind": "lock",
+      "near": "Oceanarium",
+      "x": -10608.4,
+      "y": 45376.2,
+      "low24": 169356
+    },
+    {
+      "refr_fid": 16915431,
+      "level": "Expert",
+      "name": "Lock",
+      "kind": "lock",
+      "near": "Eagle's Cove Tannery",
+      "x": -9171.1,
+      "y": 33691.6,
+      "low24": 138215
+    },
+    {
+      "refr_fid": 16963208,
+      "level": "Advanced",
+      "name": "Lock",
+      "kind": "lock",
+      "near": "Eagle's Cove Tannery",
+      "x": -20443.9,
+      "y": 41434.0,
+      "low24": 185992
+    },
+    {
+      "refr_fid": 16983585,
+      "level": "Advanced",
+      "name": "Lock",
+      "kind": "lock",
+      "near": "Haddock Cove",
+      "x": -33950.4,
+      "y": -27526.4,
+      "low24": 206369
+    },
+    {
+      "refr_fid": 17104144,
+      "level": "Expert",
+      "name": "Lock",
+      "kind": "lock",
+      "near": "Brooke's Head Lighthouse",
+      "x": -4060.8,
+      "y": -66656.1,
+      "low24": 326928
+    },
+    {
+      "refr_fid": 16861390,
+      "level": "Advanced",
+      "name": "Lock",
+      "kind": "lock",
+      "near": "Ruined Church",
+      "x": -14799.8,
+      "y": -34168.7,
+      "low24": 84174
+    },
+    {
+      "refr_fid": 16849072,
+      "level": "Master",
+      "name": "Lock",
+      "kind": "lock",
+      "near": "Fringe Cove Docks",
+      "x": -17959.1,
+      "y": -48989.7,
+      "low24": 71856
+    },
+    {
+      "refr_fid": 17131983,
+      "level": "Advanced",
+      "name": "Lock",
+      "kind": "lock",
+      "near": "Fringe Cove Docks",
+      "x": -24185.5,
+      "y": -42944.0,
+      "low24": 354767
+    },
+    {
+      "refr_fid": 17038388,
+      "level": "Advanced",
+      "name": "Lock",
+      "kind": "lock",
+      "near": "Ruined Radio Tower",
+      "x": -2531.6,
+      "y": -14262.1,
+      "low24": 261172
+    }
+  ]
+}

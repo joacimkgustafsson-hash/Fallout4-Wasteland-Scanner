@@ -2947,6 +2947,54 @@ COLLECTIBLES_LOCATIONS = [
                 "where": "On the roof of the central Dry Rock Gulch Employee Area building (easiest after restoring park power or using a Jetpack / southeast wall terminal)."
             }
         ]
+    },
+    {
+        "id": "enclave_camp_south",
+        "name": "Southern Enclave Encampment",
+        "aliases": ["Southern Enclave Encampment", "Enclave Southern Encampment"],
+        "region": "Southern Commonwealth (Echoes of the Past)",
+        "coords": {"x": -14538.1, "y": -101036.5},
+        "items": [
+            {
+                "id": "mag_enclave_1",
+                "type": "magazine",
+                "title": "Enclave Entrenchment Manual (EC 20-01)",
+                "effect": "Unlocks Enclave Barricades, Flags, Banners & Storage Crates at settlement workshops",
+                "where": "Southern Enclave Encampment (south of Gunners Plaza, in a woodland clearing) – inside the campsite."
+            }
+        ]
+    },
+    {
+        "id": "enclave_camp_east",
+        "name": "Eastern Enclave Encampment",
+        "aliases": ["Eastern Enclave Encampment", "Enclave Eastern Encampment"],
+        "region": "Northeastern Coast (Echoes of the Past)",
+        "coords": {"x": 64090.3, "y": 85244.8},
+        "items": [
+            {
+                "id": "mag_enclave_2",
+                "type": "magazine",
+                "title": "Enclave Entrenchment Manual (EC 20-02)",
+                "effect": "Unlocks the Enclave Laser Turret and Enclave Com Tower at settlement workshops",
+                "where": "Eastern Enclave Encampment (east/northeast of Parsons State Insane Asylum near the coast) – by the camp terminal/tents."
+            }
+        ]
+    },
+    {
+        "id": "enclave_camp_west",
+        "name": "Western Enclave Encampment",
+        "aliases": ["Western Enclave Encampment", "Enclave Western Encampment"],
+        "region": "North-Central Commonwealth (Echoes of the Past)",
+        "coords": {"x": 1588.8, "y": 68373.7},
+        "items": [
+            {
+                "id": "mag_enclave_3",
+                "type": "magazine",
+                "title": "Enclave Entrenchment Manual (EC 20-03)",
+                "effect": "Unlocks Enclave settlement fortifications & Enclave Power Armor paint/workshop schematics",
+                "where": "Western Enclave Encampment (west of Wildwood Cemetery) – on a table/desk inside the camp."
+            }
+        ]
     }
 ]
 
@@ -3135,6 +3183,9 @@ ITEM_FORMIDS = {
     "mag_scav_3":             {"book_fid": 0x02A9F5, "custom_name": b"SCAV! Issue #3"},
     "mag_scav_4":             {"book_fid": 0x02A9F6, "custom_name": b"SCAV! Issue #4"},
     "mag_scav_5":             {"book_fid": 0x02A9F7, "custom_name": b"SCAV! Issue #5"},
+    "mag_enclave_1":          {"esm": "ccOTMFO4001-Remnants.esl", "book_fid": 0x0001FE, "refr_fid": 0x000204},
+    "mag_enclave_2":          {"esm": "ccOTMFO4001-Remnants.esl", "book_fid": 0x000200, "refr_fid": 0x000208},
+    "mag_enclave_3":          {"esm": "ccOTMFO4001-Remnants.esl", "book_fid": 0x000202, "refr_fid": 0x000209},
     "uniq_bigjim":            {"custom_name": b"Big Jim\x00"},
     "uniq_reba2":             {"custom_name": b"Reba II\x00"},
     "uniq_fusil_terribles":   {"custom_name": b"Le Fusil Terribles\x00"},
@@ -3150,7 +3201,7 @@ ITEM_FORMIDS = {
     "uniq_overseers_guardian":{"custom_name": b"Overseer's Guardian\x00"},
     "uniq_last_minute":       {"custom_name": b"The Last Minute\x00"},
     "uniq_piezonucleic":      {"fid": 0x001C0382, "misc_fid": 0x001C0382, "custom_name": b"Piezonucleic"},
-    "uniq_silver_shroud_costume":  {"fid": 0x000E1A25, "misc_fid": 0x0003450A, "custom_name": b"Silver Shroud Costume"},
+    "uniq_silver_shroud_costume":  {"fid": 0x000E1A25, "misc_fid": 0x0003450A, "custom_name": (b"Silver Shroud Costume", b"Silver Shroud Armor")},
     "uniq_silver_shroud_prop_gun": {"fid": 0x0008BB31, "misc_fid": 0x0008BB31, "custom_name": b"Silver Submachine Gun"},
     "uniq_silver_shroud_photo":    {"book_fid": 0x0018AC1E, "refr_fid": 0x0018AC51, "custom_name": b"Silver Shroud Photo"},
 

@@ -1374,3 +1374,251 @@ FAR_HARBOR_LOCKOUT_GUIDE = {
         "8. Note on Mutually Exclusive Perks & Kasumi Finale: End with 'Close to Home' at Nakano Residence for Kenji's stash! (Optional alternate endings: nuking Nucleus grants 'Far Harbor Survivalist' +5 DR; shutting down Wind Turbines wipes out Far Harbor Town for 'Inquisitor of Atom' up to +100% rad-scaled dmg; destroying Acadia grants 'Destroyer of Acadia'.)"
     ]
 }
+
+AUTOMATRON_FACTION_QUESTS = {
+    "automatron_story": {
+        "id": "automatron_story",
+        "name": "Automatron Storyline (Ada & Mechanist)",
+        "icon": "🤖",
+        "color": "#ffa94d",
+        "summary": "Hunt down the Mechanist's rogue robots with Ada, unlock the Robot Workbench, and resolve the crisis beneath RobCo Sales & Service Center.",
+        "max_safe_quest": "Entire questline is safe! Wearing the Silver Shroud Costume + sparing Isabel Cruz gives the best peaceful/good-guy outcome.",
+        "key_rewards": [
+            "Ada companion & ALL Robot Workbench mods unlocked",
+            "The Mechanist's Armor & Helmet (Isabel Cruz)",
+            "Protectron's Gaze (Unique Laser Pistol)",
+            "The Mechanist's Lair (Indoor Settlement!)"
+        ],
+        "quests": [
+            {
+                "id": "DLC01MQ01",
+                "esm": "DLCRobot.esm",
+                "fid": 0x000806,
+                "alt_fids": [0x000805],
+                "name": "Mechanical Menace",
+                "giver": "Caravan Distress Frequency & Ada",
+                "location": "East of Wattz Consumer Electronics",
+                "x": -6048.0,
+                "y": 22912.0,
+                "prereqs": "Reach Level 15+ and tune in to Caravan Distress Frequency.",
+                "tier": "safe",
+                "desc": "Rescue Ada from the hostile robot ambush east of Wattz Consumer Electronics. Tip: Robotics Expert Rank 1+ lets you Shut Down or Self-Destruct heavy robots immediately.",
+                "cutoff_warning": None
+            },
+            {
+                "id": "DLC01MQ02",
+                "esm": "DLCRobot.esm",
+                "fid": 0x000801,
+                "name": "A New Threat",
+                "giver": "Ada",
+                "location": "General Atomics Factory",
+                "x": 37859.4,
+                "y": -35456.2,
+                "prereqs": "Complete 'Mechanical Menace'.",
+                "tier": "safe",
+                "desc": "Recover a Radar Beacon from a Mechanist Robobrain in General Atomics Factory, then build a Robot Workbench at a settlement and install it on Ada.",
+                "cutoff_warning": None
+            },
+            {
+                "id": "DLC01MQ04",
+                "esm": "DLCRobot.esm",
+                "fid": 0x002833,
+                "alt_fids": [0x000803],
+                "name": "Headhunting",
+                "giver": "Ada & Jezebel",
+                "location": "Fort Hagen Satellite Array (Hangar)",
+                "x": -100535.5,
+                "y": -2366.1,
+                "prereqs": "Complete 'A New Threat'.",
+                "tier": "safe",
+                "desc": "Infiltrate the Rust Devils' base at Fort Hagen Satellite Array, retrieve Jezebel's head, build her a robot body (any cheap frame works!), and craft the M-SAT mod on Ada.",
+                "cutoff_warning": "TIP: Robotics Expert + Science! let you shut down Rust Devil Tankbots/Assaultrons and craft top-tier robot mods."
+            },
+            {
+                "id": "DLC01MQ05",
+                "esm": "DLCRobot.esm",
+                "fid": 0x0010F5,
+                "name": "Restoring Order",
+                "giver": "Ada",
+                "location": "RobCo Sales & Service Center -> Mechanist's Lair",
+                "x": 42649.3,
+                "y": 16275.1,
+                "prereqs": "Complete 'Headhunting' and install M-SAT on a robot companion.",
+                "tier": "caution",
+                "desc": "Breach The Mechanist's Lair beneath RobCo Sales & Service Center. Either survive the final arena robot gauntlet OR collect the 3 Supervisor Holotapes to take the back elevator bypass!",
+                "cutoff_warning": "GOOD GUY & EASTER EGG TIP: Wear the Silver Shroud Costume when confronting The Mechanist for unique heroic dialogue, and spare Isabel Cruz to keep her alive as a radiant quest giver & unlock her gear!"
+            },
+            {
+                "id": "DLC01RogueRobot",
+                "esm": "DLCRobot.esm",
+                "fid": 0x003E8A,
+                "alt_fids": [0x003E8F, 0x003E90, 0x008508, 0x00AF4C, 0x00AF4D, 0x00AF50, 0x00AF51, 0x00D5FC],
+                "name": "Rogue Robot (Post-Game)",
+                "giver": "Isabel Cruz (The Mechanist) / Ada",
+                "location": "The Mechanist's Lair",
+                "x": 42649.3,
+                "y": 16275.1,
+                "prereqs": "Complete 'Restoring Order' (sparing Isabel lets her assign these directly).",
+                "tier": "endgame",
+                "desc": "Repeatable post-game missions to hunt down remaining rogue robot patrols across the Commonwealth.",
+                "cutoff_warning": None
+            }
+        ]
+    },
+    "mechanist_bypass": {
+        "id": "mechanist_bypass",
+        "name": "Mechanist's Lair: 3-Tape Elevator Bypass",
+        "icon": "🗝️",
+        "color": "#5ce1e6",
+        "summary": "Skip the brutal multi-wave final arena fight inside Mechanist's Lair! Collect all 3 Supervisor Holotapes along the dungeon path, then backtrack to the entrance elevator.",
+        "max_safe_quest": "Collect all 3 holotapes BEFORE stepping onto the final control-room catwalk.",
+        "key_rewards": [
+            "Skips the entire multi-wave final robot gauntlet",
+            "Goes straight to peaceful confrontation with Isabel Cruz",
+            "Curie / Good-Guy friendly resolution",
+            "Still unlocks ALL Robot Workbench mods & Mechanist's Lair"
+        ],
+        "quests": [
+            {
+                "id": "MechTape1",
+                "esm": "DLCRobot.esm",
+                "fid": 0,
+                "name": "1. Lead Engineer's Holotape",
+                "giver": "Quality Control Section",
+                "location": "Mechanist's Lair -> Quality Control Office",
+                "x": 42649.3,
+                "y": 16275.1,
+                "prereqs": "Progress into the Quality Control area inside Mechanist's Lair.",
+                "tier": "safe",
+                "desc": "Found inside the Quality Control office on the desk/cabinet right next to the Lead Engineer's Terminal.",
+                "cutoff_warning": None
+            },
+            {
+                "id": "MechTape2",
+                "esm": "DLCRobot.esm",
+                "fid": 0,
+                "name": "2. Facilities Director's Holotape",
+                "giver": "Facilities Management Section",
+                "location": "Mechanist's Lair -> Facilities Management",
+                "x": 42649.3,
+                "y": 16275.1,
+                "prereqs": "Continue past Quality Control into Facilities Management.",
+                "tier": "safe",
+                "desc": "Rests on the filing cabinet / shelf directly underneath the Facilities Management Terminal, right beside an ammo box.",
+                "cutoff_warning": None
+            },
+            {
+                "id": "MechTape3",
+                "esm": "DLCRobot.esm",
+                "fid": 0,
+                "name": "3. Chief Scientist's Holotape",
+                "giver": "Brain Extraction / Lab Section",
+                "location": "Mechanist's Lair -> Brain Extraction Lab",
+                "x": 42649.3,
+                "y": 16275.1,
+                "prereqs": "Reach the Brain Extraction / Robobrain lab near the end of the dungeon.",
+                "tier": "safe",
+                "desc": "Located on a shelf directly underneath the Cerebral Reconditioning Terminal.",
+                "cutoff_warning": None
+            },
+            {
+                "id": "MechBypassTerminal",
+                "esm": "DLCRobot.esm",
+                "fid": 0,
+                "name": "4. Elevator Access Terminal (Master)",
+                "giver": "Decontamination Corridor Security Room",
+                "location": "Backtrack to Dungeon Entrance Security Room",
+                "x": 42649.3,
+                "y": 16275.1,
+                "prereqs": "All 3 Supervisor Holotapes + Master Hacker (or security override).",
+                "tier": "caution",
+                "desc": "Backtrack to the decontamination corridor security room near the entrance. Hack/access the Master-locked Elevator Access Terminal, load all 3 holotapes for voice authorization, and ride the elevator straight to Isabel Cruz!",
+                "cutoff_warning": "Remember to bring Ada (with M-SAT) or equip the Silver Shroud Costume before riding up!"
+            }
+        ]
+    },
+    "mechanist_secrets": {
+        "id": "mechanist_secrets",
+        "name": "Secrets, Loot & Settlement Tips",
+        "icon": "🎁",
+        "color": "#a8ffbe",
+        "summary": "Missable schematics, Easter Eggs, bug-prevention tips, and post-quest settlement tricks inside The Mechanist's Lair.",
+        "max_safe_quest": "Grab the Eyebot Pod Schematic and spare Isabel Cruz before leaving the Lair!",
+        "key_rewards": [
+            "Eyebot Pod Workshop Schematic (Finds Fusion Cores & Mini Nukes!)",
+            "Silver Shroud Costume Unique Dialogue",
+            "Isabel Cruz Merchant & Rogue Robot Missions",
+            "Mechanist's Lair Indoor Robot Provisioner Hub"
+        ],
+        "quests": [
+            {
+                "id": "MechEyebotPod",
+                "esm": "DLCRobot.esm",
+                "fid": 0,
+                "name": "Eyebot Pod Schematic (Workshop Blueprint)",
+                "giver": "Mechanist's Control Room",
+                "location": "Mechanist's Lair -> Control Room Table/Shelf",
+                "x": 42649.3,
+                "y": 16275.1,
+                "prereqs": "Reach the Mechanist's Control Room during or after 'Restoring Order'.",
+                "tier": "safe",
+                "desc": "Pick up the Eyebot Pod Schematic in the Mechanist's control room! Unlocks the Eyebot Pod in your Workshop so you can dispatch Eyebots to locate Fusion Cores, Mini Nukes, and rare ammo.",
+                "cutoff_warning": None
+            },
+            {
+                "id": "MechSilverShroud",
+                "esm": "DLCRobot.esm",
+                "fid": 0,
+                "name": "Silver Shroud Costume Easter Egg",
+                "giver": "Isabel Cruz (The Mechanist)",
+                "location": "Mechanist's Lair -> Control Room",
+                "x": 42649.3,
+                "y": 16275.1,
+                "prereqs": "Wear the Silver Shroud Costume when confronting The Mechanist.",
+                "tier": "safe",
+                "desc": "Equipping the Silver Shroud Costume unlocks unique [Speak as Shroud] dialogue options to talk Isabel Cruz down peacefully (Curie loves peaceful endings!).",
+                "cutoff_warning": None
+            },
+            {
+                "id": "MechMSATTip",
+                "esm": "DLCRobot.esm",
+                "fid": 0,
+                "name": "M-SAT Companion & Isabel Merchant Tip",
+                "giver": "Ada & Isabel Cruz",
+                "location": "Robot Workbench -> Mechanist's Lair",
+                "x": 42649.3,
+                "y": 16275.1,
+                "prereqs": "Install M-SAT on Ada (avoid Codsworth/Curie) & spare Isabel.",
+                "tier": "caution",
+                "desc": "Always install the M-SAT on Ada rather than Codsworth or Curie to prevent security door/dialogue bugs. Sparing Isabel rewards The Mechanist's Armor & Helmet, Protectron's Gaze, and makes her a robot-parts vendor.",
+                "cutoff_warning": None
+            },
+            {
+                "id": "MechLairSettlement",
+                "esm": "DLCRobot.esm",
+                "fid": 0,
+                "name": "Mechanist's Lair (Robot Provisioner Hub)",
+                "giver": "Workshop Unlocked Post-Quest",
+                "location": "The Mechanist's Lair (Indoor Settlement)",
+                "x": 42649.3,
+                "y": 16275.1,
+                "prereqs": "Complete 'Restoring Order'.",
+                "tier": "endgame",
+                "desc": "Unlocks as an indoor settlement with no dirt/open water — making it ideal as a central Supply Line hub where you build robot Provisioners on the Robot Workbench and route them to every settlement.",
+                "cutoff_warning": None
+            }
+        ]
+    }
+}
+
+AUTOMATRON_GUIDE = {
+    "title": "Automatron & The Mechanist Tactical Guide (Robotics Expert + 3-Tape Peaceful Bypass)",
+    "rule": "Bring Robotics Expert to shut down Sentry Bots/Assaultrons, wear the Silver Shroud Costume for bonus dialogue, and collect all 3 Supervisor Holotapes to skip the final arena fight!",
+    "steps": [
+        "1. Robotics Expert Advantage: Rank 1 lets you Shut Down or Self-Destruct tough Assaultrons, Sentry Bots, and Rust Devil Tankbots mid-combat. Rank 2 lets you Incite them against each other, and Rank 1 also unlocks top-tier Robot Workbench upgrades.",
+        "2. Bring Ada + M-SAT: You must install the M-SAT mod on Ada (or another robot companion) at a Robot Workbench to open the Mechanist's Lair security doors inside RobCo Sales & Service Center.",
+        "3. Collect the 3 Bypass Holotapes Inside Mechanist's Lair: (1) Lead Engineer's Holotape next to the Lead Engineer's Terminal in Quality Control; (2) Facilities Director's Holotape on the shelf under the Facilities Management Terminal; (3) Chief Scientist's Holotape under the Cerebral Reconditioning Terminal in the Brain Extraction lab.",
+        "4. Use the Back Entrance Elevator (Skip Final Battle): Backtrack to the decontamination corridor security room near the entrance, unlock the Master-locked Elevator Access Terminal, and load all 3 holotapes for voice authorization to ride straight up behind the Mechanist.",
+        "5. Good Guy & Silver Shroud Ending: Wear the Silver Shroud Costume (or pass Speech checks) to talk Isabel Cruz down peacefully! She gives you The Mechanist's Armor & Helmet, Protectron's Gaze, unlocks all Robot Workbench mods, and grants The Mechanist's Lair settlement (Curie approves!)."
+    ]
+}

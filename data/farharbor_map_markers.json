@@ -1,0 +1,331 @@
+[
+  {
+    "name": "Acadia",
+    "x": 38868.4,
+    "y": 5734.2,
+    "tnam": 37,
+    "form_id": "0x1006128"
+  },
+  {
+    "name": "Aldersea Day Spa",
+    "x": 9188.9,
+    "y": 43631.7,
+    "tnam": 31,
+    "form_id": "0x101f97f"
+  },
+  {
+    "name": "Beaver Creek Lanes",
+    "x": 50352.7,
+    "y": 24250.4,
+    "tnam": 23,
+    "form_id": "0x1016e3a"
+  },
+  {
+    "name": "Briney's Bait and Tackle",
+    "x": -23759.6,
+    "y": 11415.8,
+    "tnam": 39,
+    "form_id": "0x105689a"
+  },
+  {
+    "name": "Brooke's Head Lighthouse",
+    "x": -3332.2,
+    "y": -61117.3,
+    "tnam": 37,
+    "form_id": "0x100ece5"
+  },
+  {
+    "name": "Children of Atom Shrine",
+    "x": -29780.0,
+    "y": -24450.6,
+    "tnam": 41,
+    "form_id": "0x104f8e2"
+  },
+  {
+    "name": "Cliff's Edge Hotel",
+    "x": 31357.1,
+    "y": 36893.0,
+    "tnam": 11,
+    "form_id": "0x1016e37"
+  },
+  {
+    "name": "Coastal Pier",
+    "x": 4253.8,
+    "y": 61320.0,
+    "tnam": 26,
+    "form_id": "0x1038eb0"
+  },
+  {
+    "name": "Cranberry Island Bog",
+    "x": 29348.5,
+    "y": -50017.0,
+    "tnam": 26,
+    "form_id": "0x104fe1b"
+  },
+  {
+    "name": "Cranberry Island Docks",
+    "x": 23764.3,
+    "y": -43162.5,
+    "tnam": 38,
+    "form_id": "0x104f140"
+  },
+  {
+    "name": "Cranberry Island Supply Shed",
+    "x": 34216.2,
+    "y": -54417.8,
+    "tnam": 38,
+    "form_id": "0x104fe1d"
+  },
+  {
+    "name": "DiMA's Cache",
+    "x": -59084.9,
+    "y": 13269.6,
+    "tnam": 8,
+    "form_id": "0x104855f"
+  },
+  {
+    "name": "Eagle's Cove Tannery",
+    "x": -9600.0,
+    "y": 34816.0,
+    "tnam": 4,
+    "form_id": "0x101536c"
+  },
+  {
+    "name": "Echo Lake Lumber",
+    "x": -21159.8,
+    "y": 4785.0,
+    "tnam": 4,
+    "form_id": "0x101fc9a"
+  },
+  {
+    "name": "Eden Meadows Cinemas",
+    "x": -6777.1,
+    "y": 21228.4,
+    "tnam": 23,
+    "form_id": "0x10049fb"
+  },
+  {
+    "name": "Far Harbor",
+    "x": -17545.6,
+    "y": -3687.6,
+    "tnam": 39,
+    "form_id": "0x100afe3"
+  },
+  {
+    "name": "Far Harbor",
+    "x": 55296.0,
+    "y": 34112.0,
+    "tnam": 13,
+    "form_id": "0x1005c7a"
+  },
+  {
+    "name": "Far Harbor Ruins",
+    "x": 54988.1,
+    "y": 33992.7,
+    "tnam": 10,
+    "form_id": "0x1040dd5"
+  },
+  {
+    "name": "Fringe Cove Docks",
+    "x": -18234.2,
+    "y": -50359.7,
+    "tnam": 38,
+    "form_id": "0x1011a81"
+  },
+  {
+    "name": "Glowing Grove",
+    "x": -22745.9,
+    "y": -9778.0,
+    "tnam": 28,
+    "form_id": "0x105691b"
+  },
+  {
+    "name": "Haddock Cove",
+    "x": -35478.0,
+    "y": -32167.9,
+    "tnam": 8,
+    "form_id": "0x101fd17"
+  },
+  {
+    "name": "Harbor Grand Hotel",
+    "x": 42101.1,
+    "y": -23908.8,
+    "tnam": 29,
+    "form_id": "0x102f40d"
+  },
+  {
+    "name": "Horizon Flight 1207",
+    "x": 17408.0,
+    "y": 16896.0,
+    "tnam": 16,
+    "form_id": "0x1016e34"
+  },
+  {
+    "name": "Huntress Island",
+    "x": 38713.8,
+    "y": -41460.6,
+    "tnam": 28,
+    "form_id": "0x10567c0"
+  },
+  {
+    "name": "Kitteredge Pass",
+    "x": 22219.7,
+    "y": 10281.4,
+    "tnam": 0,
+    "form_id": "0x10258e3"
+  },
+  {
+    "name": "Longfellow's Cabin",
+    "x": 54576.4,
+    "y": 42429.7,
+    "tnam": 3,
+    "form_id": "0x104fd24"
+  },
+  {
+    "name": "MS Azalea",
+    "x": 67973.7,
+    "y": -11121.4,
+    "tnam": 45,
+    "form_id": "0x10347d1"
+  },
+  {
+    "name": "National Park Campground",
+    "x": 30376.1,
+    "y": 28182.7,
+    "tnam": 39,
+    "form_id": "0x10247bf"
+  },
+  {
+    "name": "National Park HQ",
+    "x": 13768.5,
+    "y": 34791.0,
+    "tnam": 10,
+    "form_id": "0x101046e"
+  },
+  {
+    "name": "National Park Visitor's Center",
+    "x": 24294.8,
+    "y": 45805.0,
+    "tnam": 13,
+    "form_id": "0x1009351"
+  },
+  {
+    "name": "Northwood Ridge Quarry",
+    "x": 1632.4,
+    "y": -45296.4,
+    "tnam": 40,
+    "form_id": "0x1024f71"
+  },
+  {
+    "name": "Oceanarium",
+    "x": -10778.9,
+    "y": 50087.5,
+    "tnam": 3,
+    "form_id": "0x104ffa6"
+  },
+  {
+    "name": "Old Pond House",
+    "x": 29951.2,
+    "y": -8255.8,
+    "tnam": 39,
+    "form_id": "0x104ffa8"
+  },
+  {
+    "name": "Pine Crest Cavern",
+    "x": 20619.1,
+    "y": -5739.5,
+    "tnam": 0,
+    "form_id": "0x10258e7"
+  },
+  {
+    "name": "Radiant Crest Shrine",
+    "x": -16066.3,
+    "y": -18104.3,
+    "tnam": 8,
+    "form_id": "0x1056918"
+  },
+  {
+    "name": "Rayburn Point",
+    "x": -49875.0,
+    "y": 5559.9,
+    "tnam": 3,
+    "form_id": "0x104d6b8"
+  },
+  {
+    "name": "Rock Point Camp",
+    "x": -44018.7,
+    "y": -21603.5,
+    "tnam": 38,
+    "form_id": "0x105422b"
+  },
+  {
+    "name": "Ruined Church",
+    "x": -14161.1,
+    "y": -34061.6,
+    "tnam": 20,
+    "form_id": "0x105689f"
+  },
+  {
+    "name": "Ruined Radio Tower",
+    "x": -2311.6,
+    "y": -14572.3,
+    "tnam": 42,
+    "form_id": "0x105422a"
+  },
+  {
+    "name": "Southwest Harbor",
+    "x": 16160.7,
+    "y": -24411.7,
+    "tnam": 10,
+    "form_id": "0x10399ca"
+  },
+  {
+    "name": "The Commonwealth",
+    "x": 64825.6,
+    "y": 34026.2,
+    "tnam": 1,
+    "form_id": "0x103fee3"
+  },
+  {
+    "name": "The Nucleus",
+    "x": -1128.2,
+    "y": -8282.2,
+    "tnam": 41,
+    "form_id": "0x104678c"
+  },
+  {
+    "name": "The Nucleus",
+    "x": -1047.7,
+    "y": -8350.2,
+    "tnam": 41,
+    "form_id": "0x100448d"
+  },
+  {
+    "name": "Vim! Pop Factory",
+    "x": 7203.5,
+    "y": -30984.3,
+    "tnam": 4,
+    "form_id": "0x1016e3d"
+  },
+  {
+    "name": "Waves Crest Orphanage",
+    "x": 10361.0,
+    "y": -53779.9,
+    "tnam": 44,
+    "form_id": "0x10567be"
+  },
+  {
+    "name": "Wind Farm Maintenance",
+    "x": 45873.5,
+    "y": 5712.1,
+    "tnam": 52,
+    "form_id": "0x102f40b"
+  },
+  {
+    "name": "Zephyr Ridge Camp",
+    "x": -33256.6,
+    "y": -14917.0,
+    "tnam": 42,
+    "form_id": "0x1054254"
+  }
+]

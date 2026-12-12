@@ -39,6 +39,8 @@ from db.faction_quests_db import (
     NUKA_WORLD_LOCKOUT_GUIDE,
     FAR_HARBOR_FACTION_QUESTS,
     FAR_HARBOR_LOCKOUT_GUIDE,
+    AUTOMATRON_FACTION_QUESTS,
+    AUTOMATRON_GUIDE,
 )
 from db.quests_db import ALL_QUESTS, QUEST_CATEGORIES
 from db.dungeon_advisor_db import evaluate_dungeon_decision
@@ -54,7 +56,7 @@ from db.perks_db import PERK_GUIDE_DATA
 from pipboy_companion import companion_client
 from db.interior_markers_db import INTERIOR_MARKERS_BY_CELL, CELL_DISPLAY_TO_EDID
 from db.door_markers_db import DOOR_MARKERS_BY_CELL
-from ba2_map_extractor import extract_local_worldmap_png
+from ba2_map_extractor import extract_local_worldmap_png, extract_farharbor_worldmap_png
 
 INTERIOR_CELL_LOOKUP = {k.lower(): k for k in INTERIOR_MARKERS_BY_CELL}
 for _dk in DOOR_MARKERS_BY_CELL:
@@ -74,6 +76,9 @@ STATIC_DATA_DIR = BUNDLE_DIR / "data"
 STATE_FILE = DATA_DIR / "collected_state.json"
 META_FILE = STATIC_DATA_DIR / "locations_meta.json"
 MARKERS_FILE = STATIC_DATA_DIR / "all_map_markers.json"
+FARHARBOR_MARKERS_FILE = STATIC_DATA_DIR / "farharbor_map_markers.json"
+NUKAWORLD_MARKERS_FILE = STATIC_DATA_DIR / "nukaworld_map_markers.json"
+FARHARBOR_EXTRAS_FILE = STATIC_DATA_DIR / "farharbor_extras.json"
 PA_SETTLEMENTS_FILE = STATIC_DATA_DIR / "power_armors_and_settlements.json"
 POI_LORE_FILE = STATIC_DATA_DIR / "all_poi_lore.json"
 UNMARKED_SECRETS_FILE = STATIC_DATA_DIR / "unmarked_secrets.json"
@@ -83,7 +88,9 @@ EXTERIOR_LOCKS_FILE = STATIC_DATA_DIR / "exterior_locks.json"
 EXTERIOR_COLLECTIBLES_FILE = STATIC_DATA_DIR / "exterior_collectibles.json"
 RESPAWN_META_FILE = STATIC_DATA_DIR / "location_respawn_meta.json"
 WORLDMAP_PNG = BUNDLE_DIR / "worldmap.png"
+FARHARBOR_WORLDMAP_PNG = BUNDLE_DIR / "worldmap_farharbor.png"
 _BA2_MAP_CHECKED = False
+_BA2_FH_MAP_CHECKED = False
 
 
 def resolve_worldmap_path() -> Path:
@@ -113,6 +120,27 @@ def resolve_worldmap_path() -> Path:
             except Exception:
                 pass
     return WORLDMAP_PNG
+
+
+def resolve_farharbor_worldmap_path() -> Path:
+    """Resolve the Far Harbor (DLC03FarHarbor) world map PNG."""
+    global _BA2_FH_MAP_CHECKED
+    custom_map = DATA_DIR / "worldmap_farharbor.png"
+    if custom_map.exists() and custom_map != FARHARBOR_WORLDMAP_PNG:
+        return custom_map
+
+    extracted_map = DATA_DIR / "worldmap_farharbor_extracted.png"
+    if os.environ.get("WASTELAND_NO_BA2") != "1":
+        if extracted_map.exists() and extracted_map.stat().st_size > 100_000:
+            return extracted_map
+        if not _BA2_FH_MAP_CHECKED:
+            _BA2_FH_MAP_CHECKED = True
+            try:
+                if extract_farharbor_worldmap_png(extracted_map):
+                    return extracted_map
+            except Exception:
+                pass
+    return FARHARBOR_WORLDMAP_PNG
 SAVES_DIR = Path(os.path.expanduser("~")) / "Documents" / "My Games" / "Fallout4" / "Saves"
 SERVER_START_TIME = time.time()
 PORT = 8080
@@ -131,6 +159,41 @@ if MARKERS_FILE.exists():
         ALL_MAP_MARKERS = json.loads(MARKERS_FILE.read_text(encoding="utf-8"))
     except Exception:
         ALL_MAP_MARKERS = []
+
+FARHARBOR_MAP_MARKERS: list = []
+if FARHARBOR_MARKERS_FILE.exists():
+    try:
+        FARHARBOR_MAP_MARKERS = json.loads(FARHARBOR_MARKERS_FILE.read_text(encoding="utf-8"))
+        for _fm in FARHARBOR_MAP_MARKERS:
+            if "refr_fid" not in _fm and "form_id" in _fm:
+                try:
+                    _fm["refr_fid"] = int(str(_fm["form_id"]), 16)
+                except ValueError:
+                    pass
+    except Exception:
+        FARHARBOR_MAP_MARKERS = []
+
+NUKAWORLD_MAP_MARKERS: list = []
+if NUKAWORLD_MARKERS_FILE.exists():
+    try:
+        NUKAWORLD_MAP_MARKERS = json.loads(NUKAWORLD_MARKERS_FILE.read_text(encoding="utf-8"))
+    except Exception:
+        NUKAWORLD_MAP_MARKERS = []
+
+FARHARBOR_EXTRAS: dict = {"power_armors": [], "almanacs": [], "locks": []}
+if FARHARBOR_EXTRAS_FILE.exists():
+    try:
+        FARHARBOR_EXTRAS = json.loads(FARHARBOR_EXTRAS_FILE.read_text(encoding="utf-8"))
+    except Exception:
+        FARHARBOR_EXTRAS = {"power_armors": [], "almanacs": [], "locks": []}
+
+DLC_SETTLEMENTS: list[dict] = [
+    {"refr_fid": 0x0302064C, "low24": 0x02064C, "edid": "DLC03LongfellowsCabinWorkshopRef", "name": "Longfellow's Cabin", "x": 55640.2, "y": 42610.6, "worldspace": "farharbor"},
+    {"refr_fid": 0x03038EA8, "low24": 0x038EA8, "edid": "DLC03DaltonFarmWorkshopRef", "name": "Dalton Farm", "x": 4067.4, "y": 61930.9, "worldspace": "farharbor"},
+    {"refr_fid": 0x0300AB20, "low24": 0x00AB20, "edid": "DLC03NationalParkVisitorsCenterWorkshopRef", "name": "National Park Visitor's Center", "x": 24161.5, "y": 44910.0, "worldspace": "farharbor"},
+    {"refr_fid": 0x0301C6AA, "low24": 0x01C6AA, "edid": "DLC03EchoLakeLumberWorkshopRef", "name": "Echo Lake Lumber", "x": -21793.1, "y": 4657.2, "worldspace": "farharbor"},
+    {"refr_fid": 0x0600BCE7, "low24": 0x00BCE7, "edid": "DLC04RedRocketWorkshopREF", "name": "Nuka-World Red Rocket", "x": 21882.1, "y": 31540.0, "worldspace": "nukaworld"},
+]
 
 UNMARKED_SECRETS: list = []
 if UNMARKED_SECRETS_FILE.exists():
@@ -1166,8 +1229,11 @@ def scan_save_binary_state(fos_path: Path) -> tuple[set[str], set[int], set[int]
                     elif (qb0 & 0x21) == 0x21 and (cf_flags & 0x20000000) != 0:
                         quest_states_live[("Fallout4.esm", fid_low)] = "active"
                         active_quests.add(fid_low)
-                # Container/Workshop/Vendor chest (rec_type==0) or Player inventory (fid==0x14)
-                if (cf_flags & 0x08000000) != 0 and len(payload) > 32 and (rec_type == 0 or fid_low == 0x14):
+                # Container/Workshop/Vendor chest (rec_type==0) or Actor inventory (rec_type==1: Player, Companions, Mannequins)
+                if len(payload) > 32 and (
+                    (rec_type == 0 and (cf_flags & 0x08000000) != 0)
+                    or (rec_type == 1 and (cf_flags & 0x08000020) != 0)
+                ):
                     picked_dynamic_blobs.append(payload)
                 # CELL (rec_type==6) DetachTime in in-game hours (bit 0x80000000 = CHANGE_CELL_DETACHTIME)
                 if rec_type == 6 and fid_low in TRACKED_RESPAWN_CELL_FIDS and (cf_flags & 0x80000000) != 0 and len(payload) >= 4:
@@ -1229,6 +1295,9 @@ def scan_save_binary_state(fos_path: Path) -> tuple[set[str], set[int], set[int]
                         fdef = WORKSHOP_FACILITY_BY_BASE_FID.get((f_esm, f_low24))
                         if fdef:
                             built_facilities_raw.append((fx, fy, fdef))
+            elif rt == 2 and rec_type == 1 and (cf_flags & 0x08000020) != 0 and len(payload) > 32:
+                # Workshop-built Armor Mannequins (ACHR with rt==2)
+                picked_dynamic_blobs.append(payload)
 
         for owner_fid, payload in pending_dyn:
             if owner_fid == 0x14 or (owner_fid in cf_map and cf_map[owner_fid][0] == 0):
@@ -1238,10 +1307,22 @@ def scan_save_binary_state(fos_path: Path) -> tuple[set[str], set[int], set[int]
 
         # 1. Check collectibles
         for item_id, fids in ITEM_FORMIDS.items():
+            esm_name = fids.get("esm")
             book_fid = fids.get("book_fid")
             refr_fid = fids.get("refr_fid")
             misc_fid = fids.get("misc_fid")
             custom_name = fids.get("custom_name")
+
+            if esm_name:
+                if book_fid and (esm_name, book_fid) in dlc_cf_map:
+                    if (dlc_cf_map[(esm_name, book_fid)][1] & 0x40) != 0:
+                        detected_items.add(item_id)
+                        continue
+                if refr_fid and (esm_name, refr_fid) in dlc_cf_map:
+                    if (dlc_cf_map[(esm_name, refr_fid)][1] & 0x400) != 0:
+                        detected_items.add(item_id)
+                        continue
+                continue
 
             if book_fid and book_fid in cf_map:
                 if (cf_map[book_fid][1] & 0x40) != 0:
@@ -1266,7 +1347,8 @@ def scan_save_binary_state(fos_path: Path) -> tuple[set[str], set[int], set[int]
                     continue
 
             if custom_name:
-                if any(custom_name in blob for blob in picked_dynamic_blobs):
+                names_to_check = custom_name if isinstance(custom_name, (tuple, list)) else (custom_name,)
+                if any(cn in blob for cn in names_to_check for blob in picked_dynamic_blobs):
                     detected_items.add(item_id)
                     continue
 
@@ -1304,12 +1386,26 @@ def scan_save_binary_state(fos_path: Path) -> tuple[set[str], set[int], set[int]
                 if (flg & 0x502) != 0:
                     claimed_pa_refrs.add(rfid)
 
-        # 4. Check Settlement Workshops live status & ActorValues
-        for ws in PA_AND_SETTLEMENTS.get("settlements", []):
+        # 4. Check Settlement Workshops live status & ActorValues (Commonwealth + Far Harbor + Nuka-World)
+        cf_by_low24 = {k & 0xFFFFFF: v for k, v in cf_map.items() if (k >> 24) != 0}
+        for _flk in FARHARBOR_EXTRAS.get("locks", []):
+            _cf = cf_by_low24.get(_flk.get("low24"))
+            if _cf is not None:
+                _flg, _rpl = _cf[1], _cf[2]
+                if (_flg & 0x00001400) != 0 or ((_flg & 0x1) != 0 and len(_rpl) >= 4 and (_rpl[0] & 0x20) != 0):
+                    unlocked_refrs.add(_flk["refr_fid"])
+        for _fpa in FARHARBOR_EXTRAS.get("power_armors", []):
+            _cf = cf_by_low24.get(_fpa.get("low24"))
+            if _cf is not None and (_cf[1] & 0x502) != 0:
+                claimed_pa_refrs.add(_fpa["refr_fid"])
+        for ws in PA_AND_SETTLEMENTS.get("settlements", []) + DLC_SETTLEMENTS:
             rfid = ws.get("refr_fid")
-            if not rfid or rfid not in cf_map:
+            cf_entry = cf_map.get(rfid) if rfid else None
+            if cf_entry is None and ws.get("low24"):
+                cf_entry = cf_by_low24.get(ws["low24"])
+            if cf_entry is None:
                 continue
-            flg, pl = cf_map[rfid][1], cf_map[rfid][2]
+            flg, pl = cf_entry[1], cf_entry[2]
             owned = (flg & 0x200) != 0
             pop = int(_read_av_float(pl, 0x12723E, 0.0))
             unassigned = int(_read_av_float(pl, 0x127240, 0.0))
@@ -1352,7 +1448,7 @@ def scan_save_binary_state(fos_path: Path) -> tuple[set[str], set[int], set[int]
             }
 
         # Map player-built Workstations, Stores & Utilities to their nearest settlement (<= 12,000 units)
-        all_ws_list = PA_AND_SETTLEMENTS.get("settlements", [])
+        all_ws_list = PA_AND_SETTLEMENTS.get("settlements", []) + DLC_SETTLEMENTS
         for fx, fy, fdef in built_facilities_raw:
             best_ws = None
             best_d = 12000.0
@@ -1639,7 +1735,7 @@ class RadarState:
                 esm_q = qd.get("esm", "Fallout4.esm")
                 for fv in [qd["fid"], *qd.get("alt_fids", [])]:
                     known_quest_fids.setdefault(fv & 0x00FFFFFF, []).append((esm_q, qd["name"].strip().lower()))
-            for fac_dict in (FACTION_QUESTS, NUKA_WORLD_FACTION_QUESTS, FAR_HARBOR_FACTION_QUESTS):
+            for fac_dict in (FACTION_QUESTS, NUKA_WORLD_FACTION_QUESTS, FAR_HARBOR_FACTION_QUESTS, AUTOMATRON_FACTION_QUESTS):
                 for fac in fac_dict.values():
                     for qd in fac.get("quests", []):
                         esm_q = qd.get("esm", "Fallout4.esm")
@@ -1715,7 +1811,7 @@ class RadarState:
                 if isinstance(w, dict) and w.get("name")
             }
             live_setts: dict[int, dict] = {}
-            for st in PA_AND_SETTLEMENTS.get("settlements", []):
+            for st in PA_AND_SETTLEMENTS.get("settlements", []) + DLC_SETTLEMENTS:
                 w = ws_by_name.get(_norm_settlement_name(st["name"]))
                 if not w:
                     continue
@@ -1916,7 +2012,7 @@ class RadarState:
             matched = match_location(info["location_name"], info["cell_id"])
             if not matched and info.get("is_exterior") and info.get("player_x") is not None:
                 for loc in COLLECTIBLES_LOCATIONS:
-                    c = LOCATIONS_META.get(loc["id"], {}).get("coords")
+                    c = LOCATIONS_META.get(loc["id"], {}).get("coords") or loc.get("coords")
                     if c:
                         dist = math.hypot(c["x"] - info["player_x"], c["y"] - info["player_y"]) / 70.0
                         if dist <= 160.0:
@@ -2266,7 +2362,7 @@ class RadarState:
                 locks_out = self._get_location_locks(loc["id"], char_name)
                 locked_count = sum(1 for lk in locks_out if not lk["unlocked"])
 
-                coords = LOCATIONS_META.get(loc["id"], {}).get("coords")
+                coords = LOCATIONS_META.get(loc["id"], {}).get("coords") or loc.get("coords")
                 dist_m = None
                 direction = None
                 if px is not None and py is not None and coords:
@@ -2361,19 +2457,28 @@ class RadarState:
                     }
                 )
 
-            # Build all_pois list (all 314 map markers with lore, coordinates, and live distance)
+            # Build all_pois list (active worldspace map markers with lore, coordinates, and live distance)
+            comp_cid = companion_client.active_cell_id if companion_client else ""
+            save_cid = (self.latest_save or {}).get("cell_id", "")
+            in_farharbor = comp_cid in ("DLC03FarHarbor", "TheIsland") or (not comp_cid and save_cid == "DLC03FarHarbor")
+            if in_farharbor:
+                for el in enriched_locations:
+                    el["dist_m"] = None
+                    el["direction"] = None
+
             loc_by_name = {}
             for el in enriched_locations:
                 loc_by_name[el["name"].strip().lower()] = el
                 for a in el.get("aliases", []):
                     loc_by_name[a.strip().lower()] = el
 
+            active_poi_source = FARHARBOR_MAP_MARKERS if (in_farharbor and FARHARBOR_MAP_MARKERS) else ALL_MAP_MARKERS
             all_pois_out = []
-            for m in ALL_MAP_MARKERS:
-                refr_fid = m["refr_fid"]
+            for m in active_poi_source:
+                refr_fid = m.get("refr_fid", 0)
                 m_name = m["name"].strip()
-                lore_info = ALL_POI_LORE.get(str(refr_fid), {})
-                matched_el = loc_by_name.get(m_name.lower())
+                lore_info = {} if in_farharbor else ALL_POI_LORE.get(str(refr_fid), {})
+                matched_el = None if in_farharbor else loc_by_name.get(m_name.lower())
 
                 dist_m = None
                 direction = None
@@ -2389,7 +2494,7 @@ class RadarState:
                 rem_count = matched_el["remaining_count"] if matched_el else 0
                 lock_count = matched_el["locked_count"] if matched_el else 0
 
-                cat = lore_info.get("category", "Point of Interest")
+                cat = "The Island (Far Harbor)" if in_farharbor else lore_info.get("category", "Point of Interest")
                 thr = lore_info.get("threat", "Moderate")
                 ene = lore_info.get("enemies", "Unknown")
                 lor = lore_info.get("lore", "")
@@ -2433,16 +2538,25 @@ class RadarState:
             )
 
             active_loc = None
-            comp_cid = companion_client.active_cell_id if companion_client else ""
-            if self.latest_save is not None:
-                is_exterior = bool(self.latest_save.get("is_exterior"))
+            if companion_client and companion_client.is_connected and comp_cid:
+                is_exterior = comp_cid in ("Commonwealth", "DLC03FarHarbor", "TheIsland")
+            elif self.latest_save is not None:
+                is_exterior = bool(self.latest_save.get("is_exterior")) or save_cid == "DLC03FarHarbor"
             elif self.live_player_info is not None:
                 is_exterior = bool(self.live_player_info.get("is_exterior"))
             else:
-                is_exterior = (comp_cid == "Commonwealth")
+                is_exterior = (comp_cid in ("Commonwealth", "DLC03FarHarbor", "TheIsland"))
 
-            # 1. If outdoors in Commonwealth, check if player is within 160m of any known location/settlement
-            if is_exterior and enriched_locations and enriched_locations[0].get("dist_m") is not None:
+            # 1. If outdoors, check if player is within 160m of any known location/POI in the active worldspace
+            if in_farharbor and is_exterior and all_pois_out and all_pois_out[0].get("dist_m") is not None:
+                closest_fh = all_pois_out[0]
+                if closest_fh["dist_m"] <= 160:
+                    active_loc = {
+                        **closest_fh,
+                        "region": "The Island (Far Harbor)",
+                        "aliases": [],
+                    }
+            elif is_exterior and enriched_locations and enriched_locations[0].get("dist_m") is not None:
                 closest_el = enriched_locations[0]
                 if closest_el["dist_m"] <= 160:
                     active_loc = closest_el
@@ -2521,11 +2635,13 @@ class RadarState:
             live_setts = self.settlements_by_char.get(char_name, {})
             live_ch3_ws = self.live_ch3_workshops_by_char.get(char_name, {})
             manual_ws_map = self.manual_facilities_by_char.get(char_name, {})
+            active_ws_theater = "farharbor" if in_farharbor else ("nukaworld" if comp_cid == "NukaWorld" or save_cid == "NukaWorld" else "commonwealth")
             settlements_out = []
-            for st in PA_AND_SETTLEMENTS.get("settlements", []):
+            for st in PA_AND_SETTLEMENTS.get("settlements", []) + DLC_SETTLEMENTS:
+                st_ws = st.get("worldspace", "commonwealth")
                 dist_m = None
                 direction = None
-                if px is not None and py is not None:
+                if px is not None and py is not None and st_ws == active_ws_theater:
                     dx = st["x"] - px
                     dy = st["y"] - py
                     dist_m = int(round(math.hypot(dx, dy) / 70.0))
@@ -2603,6 +2719,7 @@ class RadarState:
                 settlements_out.append(
                     {
                         **st,
+                        "worldspace": st_ws,
                         "owned": owned,
                         "population": pop,
                         "unassigned": unassigned,
@@ -2636,6 +2753,12 @@ class RadarState:
                     st_cand = quest_states.get((esm_name, fval), "not_started")
                     if rank.get(st_cand, 0) > rank.get(best, 0):
                         best = st_cand
+                # MinRecruit00 ('The First Step') resets its quest flags on completion in FO4,
+                # so infer completion if downstream Minutemen quests (Taking Independence / Old Guns) are active or done.
+                if q_id == "MinRecruit00" and best == "not_started":
+                    for downstream_fid in (0x03A457, 0x0AA778):
+                        if quest_states.get(("Fallout4.esm", downstream_fid)) in ("active", "completed"):
+                            return "completed"
                 return best
 
             def _build_factions_payload(factions_def: dict) -> dict:
@@ -2683,6 +2806,7 @@ class RadarState:
             factions_out = _build_factions_payload(FACTION_QUESTS)
             nuka_factions_out = _build_factions_payload(NUKA_WORLD_FACTION_QUESTS)
             farharbor_factions_out = _build_factions_payload(FAR_HARBOR_FACTION_QUESTS)
+            automatron_factions_out = _build_factions_payload(AUTOMATRON_FACTION_QUESTS)
 
             settlements_out.sort(
                 key=lambda x: (
@@ -2721,6 +2845,10 @@ class RadarState:
                 bunker_dist = int(round(math.hypot(dx, dy) / 70.0))
                 bunker_dir = compass_direction(dx, dy)
 
+            eddie_q_state = (ob_live.get("quest_states") or {}).get(("Fallout4.esm", 0x0229FE))
+            nick_perk_unlocked = bool((self.companions_by_char.get(char_name) or {}).get("comp_nick", {}).get("unlocked"))
+            eddie_case_closed = (eddie_q_state == "completed") or nick_perk_unlocked or ("uniq_eddie_peace" in collected_tape_set)
+
             eddie_winter_out = {
                 "tapes": eddie_tapes_out,
                 "bunker": {
@@ -2728,10 +2856,12 @@ class RadarState:
                     "dist_m": bunker_dist,
                     "direction": bunker_dir,
                     "ready": (eddie_collected_count == len(EDDIE_WINTER_TAPES)),
+                    "case_closed": eddie_case_closed,
                 },
                 "collected_count": eddie_collected_count,
                 "total_count": len(EDDIE_WINTER_TAPES),
                 "is_complete": (eddie_collected_count == len(EDDIE_WINTER_TAPES)),
+                "case_closed": eddie_case_closed,
             }
 
             live_comps = self.companions_by_char.get(char_name, {})
@@ -3118,6 +3248,54 @@ class RadarState:
                 for ec in EXTERIOR_COLLECTIBLES
             ]
 
+            def _build_dlc_pois(marker_list, region_label, is_active_ws):
+                out = []
+                for m in marker_list:
+                    rfid = m.get("refr_fid", 0)
+                    m_name = m["name"].strip()
+                    d_m, d_dir = None, None
+                    if is_active_ws and px is not None and py is not None:
+                        dx = m["x"] - px
+                        dy = m["y"] - py
+                        d_m = int(round(math.hypot(dx, dy) / 70.0))
+                        d_dir = compass_direction(dx, dy)
+                    out.append({
+                        "id": f"poi_{rfid}",
+                        "quest_advisor": evaluate_dungeon_decision(f"poi_{rfid}", m_name, user_quests),
+                        "refr_fid": rfid,
+                        "name": m_name,
+                        "category": region_label,
+                        "threat": "Moderate",
+                        "enemies": "Unknown",
+                        "lore": "",
+                        "coords": {"x": m["x"], "y": m["y"]},
+                        "dist_m": d_m,
+                        "direction": d_dir,
+                        "type": m.get("type", 0),
+                        "has_collectibles": False,
+                        "items": [],
+                        "locks": [],
+                        "remaining_count": 0,
+                        "locked_count": 0,
+                    })
+                out.sort(key=lambda x: (x["dist_m"] is None, x["dist_m"] if x["dist_m"] is not None else 999999, x["name"]))
+                return out
+
+            farharbor_pois_out = all_pois_out if in_farharbor else _build_dlc_pois(FARHARBOR_MAP_MARKERS, "The Island (Far Harbor)", False)
+            nukaworld_pois_out = _build_dlc_pois(NUKAWORLD_MAP_MARKERS, "Nuka-World", comp_cid == "NukaWorld" or save_cid == "NukaWorld")
+            farharbor_extras_out = {
+                "power_armors": [
+                    {**p, "claimed": (p["refr_fid"] in claimed_pa_set)}
+                    for p in FARHARBOR_EXTRAS.get("power_armors", [])
+                    if p["refr_fid"] not in claimed_pa_set
+                ],
+                "almanacs": FARHARBOR_EXTRAS.get("almanacs", []),
+                "locks": [
+                    lk for lk in FARHARBOR_EXTRAS.get("locks", [])
+                    if lk["refr_fid"] not in ext_unlocked_set
+                ],
+            }
+
             comp_status = companion_client.get_status()
             active_cell_id = comp_status.get("active_cell_id") or ""
             return {
@@ -3140,6 +3318,9 @@ class RadarState:
                 },
                 "locations": enriched_locations,
                 "all_pois": all_pois_out,
+                "farharbor_pois": farharbor_pois_out,
+                "nukaworld_pois": nukaworld_pois_out,
+                "farharbor_extras": farharbor_extras_out,
                 "power_armors": power_armors_out,
                 "settlements": settlements_out,
                 "facility_catalog": list(WORKSHOP_FACILITY_BY_KIND.values()),
@@ -3154,6 +3335,8 @@ class RadarState:
                 "nuka_lockout_guide": NUKA_WORLD_LOCKOUT_GUIDE,
                 "farharbor_factions": farharbor_factions_out,
                 "farharbor_lockout_guide": FAR_HARBOR_LOCKOUT_GUIDE,
+                "automatron_factions": automatron_factions_out,
+                "automatron_guide": AUTOMATRON_GUIDE,
                 "eddie_winter": eddie_winter_out,
                 "companions": companions_out,
                 "perks_guide": perks_guide_out,
@@ -3889,6 +4072,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
       <button id="btnTheaterCommonwealth" class="armed" onclick="setFactionTheater('commonwealth')">🏛️ Commonwealth (4 Main Factions)</button>
       <button id="btnTheaterFarHarbor" onclick="setFactionTheater('farharbor')" style="border-color:#7ce0ff; color:#d8f6ff;">🌫️ Far Harbor DLC (Town, Acadia & Children of Atom)</button>
       <button id="btnTheaterNukaWorld" onclick="setFactionTheater('nukaworld')" style="border-color:#ff9e64; color:#ffe0cc;">🎡 Nuka-World DLC (3 Raider Gangs + Open Season)</button>
+      <button id="btnTheaterAutomatron" onclick="setFactionTheater('automatron')" style="border-color:#ffa94d; color:#ffe3c2;">🤖 Automatron DLC (Mechanist &amp; 3-Tape Bypass)</button>
     </div>
 
     <!-- Golden Rule Strategy Banner (Dynamic per Theater) -->
@@ -3940,7 +4124,8 @@ HTML_PAGE = r"""<!DOCTYPE html>
     <!-- Unified Seamless Map Mode Bar -->
     <div class="map-mode-bar">
       <div class="map-mode-btns">
-        <button id="btnModeWorld" class="map-mode-btn armed" onclick="setMapMode('world')">🗺️ Commonwealth (Exterior)</button>
+        <button id="btnModeWorld" class="map-mode-btn armed" onclick="setMapMode('world')">🗺️ World Map (Commonwealth)</button>
+        <button id="btnWorldTheater" class="map-mode-btn" style="border-color:#7ce0ff; color:#d8f6ff;" onclick="toggleWorldTheater()">🌫️ Switch to Far Harbor</button>
         <button id="btnModeLocal" class="map-mode-btn" onclick="setMapMode('local')">🏢 Local Map &amp; Blueprint (Interior)</button>
         <button id="btnAutoSwitch" class="map-mode-btn armed" style="border-color:#ffb82b; color:#ffb82b;" onclick="toggleAutoSwitch()">🔄 Auto-Door Switch: ON</button>
       </div>
@@ -4069,8 +4254,11 @@ HTML_PAGE = r"""<!DOCTYPE html>
   <div class="panel">
     <div class="panel-title">
       <span>🏠 SETTLEMENT STATUS (Live from save file)</span>
-      <div style="display:flex; gap:8px; align-items:center;">
-        <span id="settlementSummary" style="font-size:0.84rem; color:#9effb5;"></span>
+      <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+        <button id="btnSettTheaterBoston" class="armed" style="padding:3px 8px; font-size:0.74rem;" onclick="setUiTheaterFilter('commonwealth', true)">🗺️ Boston</button>
+        <button id="btnSettTheaterFH" style="padding:3px 8px; font-size:0.74rem; border-color:#7ce0ff; color:#d8f6ff;" onclick="setUiTheaterFilter('farharbor', true)">🌫️ Far Harbor</button>
+        <button id="btnSettTheaterNW" style="padding:3px 8px; font-size:0.74rem; border-color:#ff9e66; color:#ffd8bf;" onclick="setUiTheaterFilter('nukaworld', true)">🎡 Nuka-World</button>
+        <span id="settlementSummary" style="font-size:0.84rem; color:#9effb5; margin-left:4px;"></span>
         <button id="btnShowAllSettlements" style="padding:4px 9px; font-size:0.76rem;" onclick="toggleShowAllSettlements()">Show all 28: OFF</button>
       </div>
     </div>
@@ -4081,7 +4269,12 @@ HTML_PAGE = r"""<!DOCTYPE html>
   <div class="panel">
     <div class="panel-title">
       <span>🧭 NEAREST LOCATIONS (Sorted by distance from you!)</span>
-      <span id="totalProgress" style="font-size:0.85rem;"></span>
+      <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+        <button id="btnLocTheaterBoston" class="armed" style="padding:3px 8px; font-size:0.74rem;" onclick="setUiTheaterFilter('commonwealth', true)">🗺️ Boston</button>
+        <button id="btnLocTheaterFH" style="padding:3px 8px; font-size:0.74rem; border-color:#7ce0ff; color:#d8f6ff;" onclick="setUiTheaterFilter('farharbor', true)">🌫️ Far Harbor</button>
+        <button id="btnLocTheaterNW" style="padding:3px 8px; font-size:0.74rem; border-color:#ff9e66; color:#ffd8bf;" onclick="setUiTheaterFilter('nukaworld', true)">🎡 Nuka-World</button>
+        <span id="totalProgress" style="font-size:0.85rem; margin-left:4px;"></span>
+      </div>
     </div>
 
     <input type="text" id="searchInput" class="search-input" placeholder="Search location, Bobblehead, Power Armor, magazine, enemy, or lock level (e.g. Master, Expert, Corvega, Swan...)" oninput="renderLocationsList()">
@@ -4226,7 +4419,13 @@ mapImg.src = '/worldmap.png?v=' + Date.now();
 let mapLoaded = false;
 mapImg.onload = () => { mapLoaded = true; drawPipboyMap(); };
 
+const fhMapImg = new Image();
+fhMapImg.src = '/worldmap_farharbor.png?v=' + Date.now();
+let fhMapLoaded = false;
+fhMapImg.onload = () => { fhMapLoaded = true; drawPipboyMap(); };
+
 let allMarkersData = [];
+let farharborMarkersData = [];
 let showAll314Markers = true;
 let showPAMarkers = true;
 let showUnmarkedSecrets = true;
@@ -4383,24 +4582,30 @@ function toggleLocalMapOverlays() {
   drawPipboyMap();
 }
 
-function loadCommonwealthOutdoorTiles() {
-  fetch('/api/local_map/tiles/Commonwealth')
+function loadOutdoorTilesForWorld(cellId) {
+  fetch('/api/local_map/tiles/' + encodeURIComponent(cellId))
     .then(r => r.json())
     .then(d => {
       if (d && d.tiles) {
         for (const t of d.tiles) {
-          if (!outdoorMapTiles.has(t.id)) {
+          const tileKey = cellId + ':' + t.id;
+          if (!outdoorMapTiles.has(tileKey)) {
             const img = new Image();
             img.onload = () => { drawPipboyMap(); };
-            img.src = '/api/local_map/tile/Commonwealth/' + t.id + '?v=' + encodeURIComponent(t.timestamp || '1');
-            outdoorMapTiles.set(t.id, { ...t, img });
+            img.src = '/api/local_map/tile/' + encodeURIComponent(cellId) + '/' + t.id + '?v=' + encodeURIComponent(t.timestamp || '1');
+            outdoorMapTiles.set(tileKey, { ...t, cell_id: cellId, img });
           }
         }
       }
     }).catch(() => {});
 }
-loadCommonwealthOutdoorTiles();
-fetch('/api/markers').then(r => r.json()).then(d => { allMarkersData = d.markers || []; drawPipboyMap(); }).catch(() => {});
+loadOutdoorTilesForWorld('Commonwealth');
+loadOutdoorTilesForWorld('DLC03FarHarbor');
+fetch('/api/markers').then(r => r.json()).then(d => {
+  allMarkersData = d.markers || [];
+  farharborMarkersData = d.farharbor_markers || [];
+  drawPipboyMap();
+}).catch(() => {});
 
 // Calibrated Commonwealth World Map projection for worldmap.png / worldmap_extracted.png (2048x2048 px)
 // Grounded against WorldMap_d.DDS isotropic 62.5px square grid (2048 / 62.5 * 8192 = 268435.5) &
@@ -4410,6 +4615,98 @@ const WORLD_MAX_Y = 111707.0;
 const WORLD_SPAN_X = 268435.5;
 const WORLD_SPAN_Y = 268435.5;
 const WORLD_SPAN = 268435.5;
+
+// Calibrated Far Harbor (DLC03FarHarbor) World Map projection for MapFarHarbor.DDS (2048x2048 px)
+// Grounded against 56px per 4096-unit cell grid & aligned to live engine local-map coastlines (Far Harbor pier + Southwest Harbor)
+const FH_MIN_X = -66925.71;
+const FH_MAX_Y = 74313.14;
+const FH_SPAN_X = 149796.57;
+const FH_SPAN_Y = 149796.57;
+
+let activeWorldTheater = 'commonwealth'; // 'commonwealth' or 'farharbor'
+let userManuallySelectedTheater = false;
+let uiTheaterFilter = 'commonwealth'; // 'commonwealth' | 'farharbor' | 'nukaworld'
+let userManuallySelectedUiTheater = false;
+
+function syncUiTheaterButtons() {
+  const mapIds = {
+    commonwealth: ['btnSettTheaterBoston', 'btnLocTheaterBoston'],
+    farharbor: ['btnSettTheaterFH', 'btnLocTheaterFH'],
+    nukaworld: ['btnSettTheaterNW', 'btnLocTheaterNW'],
+  };
+  for (const [key, ids] of Object.entries(mapIds)) {
+    for (const id of ids) {
+      const el = document.getElementById(id);
+      if (el) el.className = (key === uiTheaterFilter) ? 'armed' : '';
+    }
+  }
+}
+
+function setUiTheaterFilter(theater, manual = false) {
+  if (theater !== 'commonwealth' && theater !== 'farharbor' && theater !== 'nukaworld') return;
+  if (manual) userManuallySelectedUiTheater = true;
+  uiTheaterFilter = theater;
+  syncUiTheaterButtons();
+  if (manual && (theater === 'commonwealth' || theater === 'farharbor') && activeWorldTheater !== theater) {
+    setWorldTheater(theater, true);
+  }
+  renderSettlementsList();
+  renderLocationsList();
+}
+
+function isFarHarborWorldspace(cellId) {
+  return cellId === 'DLC03FarHarbor' || cellId === 'TheIsland';
+}
+
+function isExteriorWorldspace(cellId) {
+  return cellId === 'Commonwealth' || isFarHarborWorldspace(cellId);
+}
+
+function getWorldBounds() {
+  if (activeWorldTheater === 'farharbor') {
+    return { minX: FH_MIN_X, maxY: FH_MAX_Y, spanX: FH_SPAN_X, spanY: FH_SPAN_Y };
+  }
+  return { minX: WORLD_MIN_X, maxY: WORLD_MAX_Y, spanX: WORLD_SPAN_X, spanY: WORLD_SPAN_Y };
+}
+
+function setWorldTheater(theater, manual = false) {
+  if (theater !== 'commonwealth' && theater !== 'farharbor') return;
+  if (manual) userManuallySelectedTheater = true;
+  const changed = (activeWorldTheater !== theater);
+  activeWorldTheater = theater;
+  const btnWorld = document.getElementById('btnModeWorld');
+  const btnTheater = document.getElementById('btnWorldTheater');
+  const isFH = (theater === 'farharbor');
+  if (btnWorld) btnWorld.innerText = isFH ? '🗺️ World Map (Far Harbor)' : '🗺️ World Map (Commonwealth)';
+  if (btnTheater) {
+    btnTheater.innerText = isFH ? '🗺️ Switch to Commonwealth' : '🌫️ Switch to Far Harbor';
+    btnTheater.className = isFH ? 'map-mode-btn armed' : 'map-mode-btn';
+  }
+  if (changed) {
+    if (currentMapMode !== 'world') setMapMode('world');
+    const compMarker = appData?.companion?.player_marker;
+    if (isFH && compMarker && isFarHarborWorldspace(compMarker.cell_id)) {
+      const uv = worldToUV(compMarker.x, compMarker.y);
+      mapCenterU = uv.u;
+      mapCenterV = uv.v;
+      mapZoom = 2.0;
+    } else if (!isFH && compMarker && compMarker.cell_id === 'Commonwealth') {
+      const uv = worldToUV(compMarker.x, compMarker.y);
+      mapCenterU = uv.u;
+      mapCenterV = uv.v;
+      mapZoom = 2.6;
+    } else {
+      mapCenterU = 0.5;
+      mapCenterV = 0.5;
+      mapZoom = isFH ? 1.2 : 1.4;
+    }
+    drawPipboyMap();
+  }
+}
+
+function toggleWorldTheater() {
+  setWorldTheater(activeWorldTheater === 'farharbor' ? 'commonwealth' : 'farharbor', true);
+}
 
 let currentMapMode = 'world'; // 'world' or 'local'
 let autoDoorSwitch = true;
@@ -5635,6 +5932,56 @@ function drawAutomapCanvas() {
     automapMarkerHitboxes.push({ marker: m, floorRel, dzM: item.dzM, sx, sy, r: radius + 6 });
   }
 
+  // Draw subtle cyan X=0 and Y=0 coordinate axes for local cell origin (0, 0)
+  {
+    const axX = W / 2 + (0 - automapCenterWx) * automapZoom;
+    const axY = H / 2 - (0 - automapCenterWy) * automapZoom;
+    ctx.save();
+    ctx.strokeStyle = 'rgba(0, 229, 255, 0.55)';
+    ctx.lineWidth = 1.4;
+    ctx.setLineDash([6, 5]);
+    if (axX >= -2 && axX <= W + 2) {
+      ctx.beginPath();
+      ctx.moveTo(axX, 0);
+      ctx.lineTo(axX, H);
+      ctx.stroke();
+    }
+    if (axY >= -2 && axY <= H + 2) {
+      ctx.beginPath();
+      ctx.moveTo(0, axY);
+      ctx.lineTo(W, axY);
+      ctx.stroke();
+    }
+    ctx.setLineDash([]);
+    ctx.font = 'bold 10px Consolas, monospace';
+    ctx.strokeStyle = 'rgba(2, 14, 6, 0.9)';
+    ctx.lineWidth = 3;
+    ctx.fillStyle = '#80f0ff';
+    if (axX >= 0 && axX <= W) {
+      ctx.strokeText('X=0', axX + 4, 14);
+      ctx.fillText('X=0', axX + 4, 14);
+    }
+    if (axY >= 0 && axY <= H) {
+      ctx.strokeText('Y=0', 6, axY - 4);
+      ctx.fillText('Y=0', 6, axY - 4);
+    }
+    if (axX >= -10 && axX <= W + 10 && axY >= -10 && axY <= H + 10) {
+      ctx.beginPath();
+      ctx.arc(axX, axY, 4, 0, Math.PI * 2);
+      ctx.fillStyle = '#00e5ff';
+      ctx.fill();
+      ctx.strokeStyle = '#021820';
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+      ctx.strokeStyle = 'rgba(2, 14, 6, 0.9)';
+      ctx.lineWidth = 3;
+      ctx.fillStyle = '#80f0ff';
+      ctx.strokeText('(0, 0)', axX + 6, axY + 12);
+      ctx.fillText('(0, 0)', axX + 6, axY + 12);
+    }
+    ctx.restore();
+  }
+
   // Draw off-floor markers first so active floor + player sit cleanly on top
   for (const item of preparedMarkers) {
     if (item.floorRel !== 0) drawSingleAutomapMarker(item);
@@ -5674,8 +6021,9 @@ function drawAutomapCanvas() {
     if (!isHovered && automapZoom < 0.06 && m.kind === 'overdue_book') continue;
 
     const shortTitle = m.title.length > 28 ? (m.title.slice(0, 26) + '..') : m.title;
+    const coordTag = (typeof m.x === 'number' && typeof m.y === 'number') ? ` (${Math.round(m.x)}, ${Math.round(m.y)})` : '';
     const prefix = floorRel > 0 ? '▲ ' : (floorRel < 0 ? '▼ ' : '');
-    const txt = prefix + shortTitle;
+    const txt = prefix + shortTitle + coordTag;
     ctx.save();
     ctx.font = 'bold 10px Consolas, monospace';
     const tw = ctx.measureText(txt).width;
@@ -5810,7 +6158,7 @@ function drawAutomapCanvas() {
     // Player Name HUD Badge
     const pName = appData?.latest_save?.player_name || appData?.live_player?.player_name || appData?.stats?.character || 'YOU';
     ctx.font = 'bold 11px Consolas, monospace';
-    const tagText = `🎯 ${pName} (You)`;
+    const tagText = `🎯 ${pName} (You) (${Math.round(pPos.x)}, ${Math.round(pPos.y)})`;
     const tw = ctx.measureText(tagText).width;
     const badgeW = tw + 18;
     const badgeH = 20;
@@ -6040,9 +6388,10 @@ function renderLocalInteriorMap() {
 }
 
 function worldToUV(wx, wy) {
+  const b = getWorldBounds();
   return {
-    u: (wx - WORLD_MIN_X) / WORLD_SPAN_X,
-    v: (WORLD_MAX_Y - wy) / WORLD_SPAN_Y
+    u: (wx - b.minX) / b.spanX,
+    v: (b.maxY - wy) / b.spanY
   };
 }
 
@@ -6050,7 +6399,12 @@ function centerOnPlayer(z) {
   if (z) mapZoom = z;
   let pWx = null, pWy = null;
   const compMarker = appData?.companion?.player_marker;
-  if (compMarker && (compMarker.is_exterior || compMarker.cell_id === 'Commonwealth')) {
+  if (compMarker && (compMarker.is_exterior || isExteriorWorldspace(compMarker.cell_id))) {
+    if (isFarHarborWorldspace(compMarker.cell_id) && activeWorldTheater !== 'farharbor') {
+      setWorldTheater('farharbor', false);
+    } else if (compMarker.cell_id === 'Commonwealth' && activeWorldTheater !== 'commonwealth') {
+      setWorldTheater('commonwealth', false);
+    }
     pWx = compMarker.x;
     pWy = compMarker.y;
   } else if (appData?.player_coords && appData.player_coords.x !== null) {
@@ -6162,13 +6516,17 @@ function drawPipboyMap() {
   const originX = W / 2 - mapCenterU * side;
   const originY = H / 2 - mapCenterV * side;
 
-  if (mapLoaded) {
-    ctx.drawImage(mapImg, originX, originY, side, side);
+  const activeImg = (activeWorldTheater === 'farharbor') ? fhMapImg : mapImg;
+  const isImgLoaded = (activeWorldTheater === 'farharbor') ? fhMapLoaded : mapLoaded;
+  if (isImgLoaded) {
+    ctx.drawImage(activeImg, originX, originY, side, side);
   }
 
-  // 0. Draw Stitched Commonwealth Local Map Overlays (Explored high-res phosphor engine chunks)
+  // 0. Draw Stitched Exterior Local Map Overlays (Explored high-res phosphor engine chunks)
   if (showLocalMapOverlays && outdoorMapTiles.size > 0) {
-    const orderedOutdoor = Array.from(outdoorMapTiles.values()).sort((a, b) => {
+    const orderedOutdoor = Array.from(outdoorMapTiles.values())
+      .filter(t => activeWorldTheater === 'farharbor' ? isFarHarborWorldspace(t.cell_id) : t.cell_id === 'Commonwealth')
+      .sort((a, b) => {
       const resA = (a.width || 960) / Math.max(1, a.span_x || 3870);
       const resB = (b.width || 960) / Math.max(1, b.span_x || 3870);
       if (Math.abs(resA - resB) > 0.01) return resA - resB;
@@ -6199,11 +6557,64 @@ function drawPipboyMap() {
   }
 
   const labelCandidates = [];
+  const deferredPoiLabels = [];
   hoveredSpiderItems = [];
 
-  // 1. Draw all 314 vanilla map markers
-  if (showAll314Markers && allMarkersData.length > 0) {
-    for (const m of allMarkersData) {
+  // 0b. Draw visible cyan X=0 and Y=0 coordinate axes (origin at (0,0))
+  {
+    const uv0 = worldToUV(0, 0);
+    const axX = originX + uv0.u * side;
+    const axY = originY + uv0.v * side;
+    ctx.save();
+    ctx.strokeStyle = 'rgba(0, 229, 255, 0.65)';
+    ctx.lineWidth = 1.6;
+    ctx.setLineDash([7, 5]);
+    if (axX >= -2 && axX <= W + 2) {
+      ctx.beginPath();
+      ctx.moveTo(axX, 0);
+      ctx.lineTo(axX, H);
+      ctx.stroke();
+    }
+    if (axY >= -2 && axY <= H + 2) {
+      ctx.beginPath();
+      ctx.moveTo(0, axY);
+      ctx.lineTo(W, axY);
+      ctx.stroke();
+    }
+    ctx.setLineDash([]);
+    ctx.font = 'bold 11px Consolas, monospace';
+    ctx.strokeStyle = 'rgba(2, 14, 6, 0.9)';
+    ctx.lineWidth = 3;
+    ctx.fillStyle = '#80f0ff';
+    if (axX >= 0 && axX <= W) {
+      ctx.strokeText('X=0', axX + 5, 16);
+      ctx.fillText('X=0', axX + 5, 16);
+    }
+    if (axY >= 0 && axY <= H) {
+      ctx.strokeText('Y=0', 8, axY - 5);
+      ctx.fillText('Y=0', 8, axY - 5);
+    }
+    if (axX >= -10 && axX <= W + 10 && axY >= -10 && axY <= H + 10) {
+      ctx.beginPath();
+      ctx.arc(axX, axY, 4.2, 0, Math.PI * 2);
+      ctx.fillStyle = '#00e5ff';
+      ctx.fill();
+      ctx.strokeStyle = '#021820';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+      ctx.strokeStyle = 'rgba(2, 14, 6, 0.9)';
+      ctx.lineWidth = 3;
+      ctx.fillStyle = '#80f0ff';
+      ctx.strokeText('(0, 0)', axX + 7, axY + 13);
+      ctx.fillText('(0, 0)', axX + 7, axY + 13);
+    }
+    ctx.restore();
+  }
+
+  // 1. Draw all vanilla map markers for the active worldspace
+  const activeMarkers = (activeWorldTheater === 'farharbor') ? farharborMarkersData : allMarkersData;
+  if (showAll314Markers && activeMarkers.length > 0) {
+    for (const m of activeMarkers) {
       const uv = worldToUV(m.x, m.y);
       const sx = originX + uv.u * side;
       const sy = originY + uv.v * side;
@@ -6226,7 +6637,7 @@ function drawPipboyMap() {
         labelCandidates.push({
           id: `poi_${m.refr_fid}`,
           name: m.name,
-          displayTitle: m.name,
+          displayTitle: `${m.name} (${Math.round(m.x)}, ${Math.round(m.y)})`,
           sx: sx,
           sy: sy,
           color: '#ffffff',
@@ -6242,30 +6653,27 @@ function drawPipboyMap() {
         ctx.fill();
 
         if (mapZoom >= 2.8) {
-          const isDupe = (appData?.settlements && appData.settlements.some(s => s.name.toLowerCase() === m.name.toLowerCase())) ||
-                         (appData?.locations && appData.locations.some(l => l.name.toLowerCase() === m.name.toLowerCase()));
-          if (!isDupe) {
-            labelCandidates.push({
-              id: `poi_${m.refr_fid}`,
-              name: m.name,
-              displayTitle: m.name,
-              sx: sx,
-              sy: sy,
-              color: 'rgba(180, 255, 200, 0.85)',
-              isSelected: false,
-              priority: 30,
-              kind: 'poi',
-              raw: m
-            });
-          }
+          deferredPoiLabels.push({
+            id: `poi_${m.refr_fid}`,
+            name: m.name,
+            displayTitle: `${m.name} (${Math.round(m.x)}, ${Math.round(m.y)})`,
+            sx: sx,
+            sy: sy,
+            color: 'rgba(180, 255, 200, 0.85)',
+            isSelected: false,
+            priority: 30,
+            kind: 'poi',
+            raw: m
+          });
         }
       }
     }
   }
 
-  // 2. Draw owned Settlements as distinct house squares
+  // 2. Draw owned Settlements as distinct house squares (filtered to active worldspace)
   if (showSettlementMarkers && appData && appData.settlements) {
     for (const st of appData.settlements) {
+      if ((st.worldspace || 'commonwealth') !== activeWorldTheater) continue;
       if (!st.owned && !showAllSettlements) continue;
       const uv = worldToUV(st.x, st.y);
       const sx = originX + uv.u * side;
@@ -6284,7 +6692,7 @@ function drawPipboyMap() {
         labelCandidates.push({
           id: st.id || st.name,
           name: st.name,
-          displayTitle: `🏠 ${st.name}${st.owned ? ` (${st.happiness}%)` : ''}`,
+          displayTitle: `🏠 ${st.name}${st.owned ? ` (${st.happiness}%)` : ''} (${Math.round(st.x)}, ${Math.round(st.y)})`,
           sx: sx,
           sy: sy,
           color: hasWarn ? '#ffaa44' : '#a8ffbe',
@@ -6343,6 +6751,94 @@ function drawPipboyMap() {
     }
   }
 
+  if (activeWorldTheater === 'farharbor' && appData?.farharbor_extras) {
+    const fhe = appData.farharbor_extras;
+    if (showPAMarkers && Array.isArray(fhe.power_armors)) {
+      for (const pa of fhe.power_armors) {
+        const uv = worldToUV(pa.x, pa.y);
+        const sx = originX + uv.u * side;
+        const sy = originY + uv.v * side;
+        if (sx < -30 || sx > W + 30 || sy < -30 || sy > H + 30) continue;
+        ctx.fillStyle = '#c466ff';
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(sx, sy - 7);
+        ctx.lineTo(sx + 6, sy);
+        ctx.lineTo(sx, sy + 7);
+        ctx.lineTo(sx - 6, sy);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        labelCandidates.push({
+          id: `fh_pa_${pa.refr_fid}`,
+          name: pa.name,
+          displayTitle: `🛡️ ${pa.name}`,
+          sx, sy,
+          color: '#e9c7ff',
+          isSelected: false,
+          priority: 82,
+          kind: 'power_armor',
+          raw: pa
+        });
+      }
+    }
+    if (showCollectibleMarkers && Array.isArray(fhe.almanacs)) {
+      for (const alm of fhe.almanacs) {
+        const uv = worldToUV(alm.x, alm.y);
+        const sx = originX + uv.u * side;
+        const sy = originY + uv.v * side;
+        if (sx < -30 || sx > W + 30 || sy < -30 || sy > H + 30) continue;
+        ctx.fillStyle = '#22ff55';
+        ctx.strokeStyle = '#041a08';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.arc(sx, sy, 5.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        labelCandidates.push({
+          id: `fh_alm_${alm.refr_fid}`,
+          name: alm.name,
+          displayTitle: `📚 ${alm.name}`,
+          sx, sy,
+          color: '#a8ffbe',
+          isSelected: false,
+          priority: 80,
+          kind: 'collectible',
+          raw: alm
+        });
+      }
+    }
+    if (showLockMarkers && Array.isArray(fhe.locks)) {
+      for (const lk of fhe.locks) {
+        const uv = worldToUV(lk.x, lk.y);
+        const sx = originX + uv.u * side;
+        const sy = originY + uv.v * side;
+        if (sx < -30 || sx > W + 30 || sy < -30 || sy > H + 30) continue;
+        const isMaster = lk.level === 'Master' || lk.level === 'Expert';
+        ctx.fillStyle = isMaster ? '#ff5c5c' : '#ffb82b';
+        ctx.strokeStyle = '#1a0606';
+        ctx.lineWidth = 1.2;
+        ctx.fillRect(sx - 3.5, sy - 3.5, 7, 7);
+        ctx.strokeRect(sx - 3.5, sy - 3.5, 7, 7);
+        if (mapZoom >= 2.2 || isMaster) {
+          labelCandidates.push({
+            id: `fh_lk_${lk.refr_fid}`,
+            name: `${lk.level}: ${lk.name}`,
+            displayTitle: `🔐 ${lk.level}: ${lk.name}`,
+            sx, sy,
+            color: isMaster ? '#ffb8b8' : '#ffe8b3',
+            isSelected: false,
+            priority: isMaster ? 58 : 42,
+            kind: 'lock',
+            raw: lk
+          });
+        }
+      }
+    }
+  }
+
+  if (activeWorldTheater === 'commonwealth') {
   // 3. Draw Power Armor spawns as purple diamonds
   if (showPAMarkers && appData && appData.power_armors) {
     for (const pa of appData.power_armors) {
@@ -6445,7 +6941,7 @@ function drawPipboyMap() {
         labelCandidates.push({
           id: sec.id,
           name: sec.name,
-          displayTitle: `👁️ ${sec.name}`,
+          displayTitle: `👁️ ${sec.name} (${Math.round(sec.x)}, ${Math.round(sec.y)})`,
           sx: sx,
           sy: sy,
           color: isSelected ? '#ffffff' : '#80f0ff',
@@ -6635,10 +7131,11 @@ function drawPipboyMap() {
 
       if (mapZoom >= 1.8 || hasUncolBobble || isSelected) {
         const prefix = hasUncolBobble ? '🎯 ' : (hasUncolOther ? '⭐ ' : '🔐 ');
+        const coordSuffix = loc.coords ? ` (${Math.round(loc.coords.x)}, ${Math.round(loc.coords.y)})` : '';
         labelCandidates.push({
           id: loc.id,
           name: loc.name,
-          displayTitle: `${prefix}${loc.name}`,
+          displayTitle: `${prefix}${loc.name}${coordSuffix}`,
           sx: sx,
           sy: sy,
           color: isSelected ? '#ffffff' : color,
@@ -6796,12 +7293,17 @@ function drawPipboyMap() {
     }
   }
 
+  } // end Commonwealth-only map layers
+
   // 5d. Highlight Quest Giver & Starting Locations (Active Quests + optional Unstarted Quests)
   if (appData?.quests_tracker && (showActiveQuestMarkers || showAllQuestMarkers || selectedMapQuestId)) {
     const qt = appData.quests_tracker;
     const unstartedGroupsByCoord = new Map();
     for (const qItem of (qt.items || [])) {
       if (qItem.x === null || qItem.x === undefined || qItem.y === null || qItem.y === undefined) continue;
+      const isFHQuest = (qItem.category === 'far_harbor');
+      if (activeWorldTheater === 'farharbor' && !isFHQuest) continue;
+      if (activeWorldTheater === 'commonwealth' && isFHQuest) continue;
       const isSelectedQuest = (selectedMapQuestId === qItem.id);
       const isAct = (qItem.status === 'active');
       const isDone = (qItem.status === 'completed' || qItem.status === 'failed');
@@ -6817,7 +7319,7 @@ function drawPipboyMap() {
             if (questStatusFilter === 'AVAILABLE' && qItem.status !== 'not_started') continue;
             if (questStatusFilter === 'COMPLETED' && !isDone) continue;
           }
-        } else if (!isAct) {
+        } else if (isDone) {
           continue;
         }
       }
@@ -6910,10 +7412,18 @@ function drawPipboyMap() {
   // 6. Draw Player position + Radar distance rings (100m, 300m)
   const compMarker = appData?.companion?.player_marker;
   let pWx = null, pWy = null;
-  if (compMarker && (compMarker.is_exterior || compMarker.cell_id === 'Commonwealth')) {
+  const playerInViewedTheater = (
+    (activeWorldTheater === 'farharbor' && compMarker && isFarHarborWorldspace(compMarker.cell_id)) ||
+    (activeWorldTheater === 'commonwealth' && (!compMarker || compMarker.cell_id === 'Commonwealth' || (compMarker.is_exterior && !isFarHarborWorldspace(compMarker.cell_id))))
+  );
+  if (playerInViewedTheater && compMarker && (compMarker.is_exterior || isExteriorWorldspace(compMarker.cell_id))) {
     pWx = compMarker.x;
     pWy = compMarker.y;
-  } else if (appData?.player_coords && appData.player_coords.x !== null) {
+  } else if (
+    appData?.player_coords && appData.player_coords.x !== null &&
+    ((activeWorldTheater === 'farharbor' && isFarHarborWorldspace(appData?.latest_save?.cell_id)) ||
+     (activeWorldTheater === 'commonwealth' && !isFarHarborWorldspace(appData?.latest_save?.cell_id)))
+  ) {
     pWx = appData.player_coords.x;
     pWy = appData.player_coords.y;
   }
@@ -6923,8 +7433,9 @@ function drawPipboyMap() {
     const px = originX + puv.u * side;
     const py = originY + puv.v * side;
 
-    const r100 = (7000.0 / WORLD_SPAN_X) * side;
-    const r300 = (21000.0 / WORLD_SPAN_X) * side;
+    const activeSpanX = getWorldBounds().spanX;
+    const r100 = (7000.0 / activeSpanX) * side;
+    const r300 = (21000.0 / activeSpanX) * side;
 
     ctx.strokeStyle = 'rgba(72, 209, 255, 0.35)';
     ctx.lineWidth = 1;
@@ -6993,7 +7504,7 @@ function drawPipboyMap() {
     labelCandidates.push({
       id: 'player',
       name: pname,
-      displayTitle: `🎯 ${pname} (You)`,
+      displayTitle: `🎯 ${pname} (You) (${Math.round(pWx)}, ${Math.round(pWy)})`,
       sx: px,
       sy: py,
       color: '#48d1ff',
@@ -7002,6 +7513,16 @@ function drawPipboyMap() {
       kind: 'player',
       raw: null
     });
+  }
+
+  // Add base POI labels for any marker not already labeled by another active layer
+  if (deferredPoiLabels.length > 0) {
+    const labeledNames = new Set(labelCandidates.map(c => (c.name || '').toLowerCase()));
+    for (const pLabel of deferredPoiLabels) {
+      if (!labeledNames.has((pLabel.name || '').toLowerCase())) {
+        labelCandidates.push(pLabel);
+      }
+    }
   }
 
   // 7. Spatial Clustering & Hover Explosion (Spiderifier)
@@ -7144,8 +7665,8 @@ function drawPipboyMap() {
       let isExploded = false;
       if (!isActivelyDragging) {
         if (activeSpiderClusterKey === clusterKey) {
-          // Already exploded: KEEP OPEN as long as mouse is in the cluster circle, near origins, OR over/near ANY pill!
-          if (mouseInsideClusterCircle || mouseNearOrigin || mouseOverAnyPill) {
+          // Already exploded: KEEP OPEN as long as mouse is in the cluster circle, near origins, over/near ANY pill, OR over collapsed box!
+          if (mouseInsideClusterCircle || mouseNearOrigin || mouseOverAnyPill || mouseOverCollapsed) {
             isExploded = true;
             newActiveKey = clusterKey;
           }
@@ -8143,17 +8664,24 @@ function renderSettlementsList() {
   if (!appData || !appData.settlements) return;
   const listEl = document.getElementById('settlementsList');
   const sumEl = document.getElementById('settlementSummary');
+  syncUiTheaterButtons();
 
-  const owned = appData.settlements.filter(s => s.owned);
+  const theaterSetts = appData.settlements.filter(s => (s.worldspace || 'commonwealth') === uiTheaterFilter);
+  const owned = theaterSetts.filter(s => s.owned);
   const totalPop = owned.reduce((acc, s) => acc + (s.population || 0), 0);
   const totalUnassigned = owned.reduce((acc, s) => acc + (s.unassigned || 0), 0);
   if (sumEl) {
-    sumEl.innerText = `Owned: ${owned.length} / ${appData.settlements.length} • Settlers: ${totalPop} (${totalUnassigned} unassigned)`;
+    sumEl.innerText = `Owned: ${owned.length} / ${theaterSetts.length} • Settlers: ${totalPop} (${totalUnassigned} unassigned)`;
+  }
+  const btnAll = document.getElementById('btnShowAllSettlements');
+  if (btnAll) {
+    btnAll.innerText = `Show all ${theaterSetts.length}: ${showAllSettlements ? 'ON' : 'OFF'}`;
   }
 
-  const visible = showAllSettlements ? appData.settlements : owned;
+  const visible = showAllSettlements ? theaterSetts : owned;
   if (visible.length === 0) {
-    listEl.innerHTML = '<div style="padding:10px; color:#9effb5;">No owned settlements found in save file yet.</div>';
+    const tLabel = uiTheaterFilter === 'farharbor' ? 'Far Harbor' : (uiTheaterFilter === 'nukaworld' ? 'Nuka-World' : 'Commonwealth');
+    listEl.innerHTML = `<div style="padding:10px; color:#9effb5;">No owned settlements in ${tLabel} yet. Click "Show all ${theaterSetts.length}" to view unclaimed workshops.</div>`;
     return;
   }
 
@@ -8457,16 +8985,26 @@ function renderEddieWinterSection() {
   }).join('');
 
   const bunker = ew.bunker;
+  const isCaseClosed = Boolean(ew.case_closed || bunker.case_closed);
   const bunkerDistBadge = (bunker && bunker.dist_m !== null && bunker.dist_m !== undefined)
     ? `<span class="dist-pill" style="border-color:${bunker.ready ? '#22ff55' : '#ff9500'}; color:#ffffff;">🧭 ${bunker.dist_m} m ${bunker.direction || ''}</span>`
     : '';
 
+  const bunkerTitle = isCaseClosed
+    ? `✅ CASE CLOSED: ${bunker.name}`
+    : (bunker.ready ? `🗝️ READY TO BREACH: ${bunker.name}` : `🔒 DESTINATION: ${bunker.name}`);
+  const bunkerStatusHtml = isCaseClosed
+    ? '<span style="color:#22ff55; font-weight:bold;">✅ Case Closed! All 10 holotapes acquired, Eddie Winter has been dealt with in Andrew Station, and Nick Valentine\'s <i>Close to Metal</i> perk is unlocked!</span>'
+    : (bunker.ready
+      ? '<span style="color:#22ff55; font-weight:bold;">All 10 holotapes acquired! The keypad cipher code is complete. You can now unlock the bunker blast door in Andrew Station and confront Eddie Winter!</span>'
+      : `<span style="color:#ffb82b;">Bunker keypad locked. Requires all 10 holotapes (${ew.collected_count}/10 gathered, ${10 - ew.collected_count} remaining).</span>`);
+
   const bunkerCard = `
-    <div style="border:2px solid ${bunker.ready ? '#22ff55' : '#ff9500'}; border-radius:8px; padding:14px; background:rgba(25,18,6,0.85); box-shadow:0 0 14px ${bunker.ready ? 'rgba(34,255,85,0.25)' : 'rgba(255,149,0,0.2)'}; margin-bottom:14px;">
+    <div style="border:2px solid ${bunker.ready || isCaseClosed ? '#22ff55' : '#ff9500'}; border-radius:8px; padding:14px; background:${isCaseClosed ? 'rgba(10,30,14,0.86)' : 'rgba(25,18,6,0.85)'}; box-shadow:0 0 14px ${bunker.ready || isCaseClosed ? 'rgba(34,255,85,0.25)' : 'rgba(255,149,0,0.2)'}; margin-bottom:14px;">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
         <div>
-          <div style="font-size:1.15rem; font-weight:bold; color:${bunker.ready ? '#22ff55' : '#ffb82b'};">
-            ${bunker.ready ? '🗝️ READY TO BREACH: ' : '🔒 DESTINATION: '} ${bunker.name}
+          <div style="font-size:1.15rem; font-weight:bold; color:${bunker.ready || isCaseClosed ? '#22ff55' : '#ffb82b'};">
+            ${bunkerTitle}
           </div>
           <div style="font-size:0.83rem; color:#ffe8b3; margin-top:3px;">
             📍 Andrew Station (Subway Tunnels Sub-Level) • Target: Mob Boss <b>Eddie Winter</b>
@@ -8477,8 +9015,8 @@ function renderEddieWinterSection() {
           <button style="padding:6px 12px; font-size:0.82rem; border-color:#ffb82b; color:#ffe8b3; background:rgba(255,184,43,0.18);" onclick="centerOnCoords(${bunker.x}, ${bunker.y}, 3.8)">🗺️ Center Andrew Station</button>
         </div>
       </div>
-      <div style="margin-top:10px; padding:9px 12px; background:rgba(0,0,0,0.35); border-left:3px solid ${bunker.ready ? '#22ff55' : '#ff9500'}; border-radius:4px; font-size:0.84rem; line-height:1.45; color:#f0f0f0;">
-        <b>Status:</b> ${bunker.ready ? '<span style="color:#22ff55; font-weight:bold;">All 10 holotapes acquired! The keypad cipher code is complete. You can now unlock the bunker blast door in Andrew Station and confront Eddie Winter!</span>' : `<span style="color:#ffb82b;">Bunker keypad locked. Requires all 10 holotapes (${ew.collected_count}/10 gathered, ${10 - ew.collected_count} remaining).</span>`}
+      <div style="margin-top:10px; padding:9px 12px; background:rgba(0,0,0,0.35); border-left:3px solid ${bunker.ready || isCaseClosed ? '#22ff55' : '#ff9500'}; border-radius:4px; font-size:0.84rem; line-height:1.45; color:#f0f0f0;">
+        <b>Status:</b> ${bunkerStatusHtml}
         <div style="margin-top:6px; color:#c6ffd0;">
           🎁 <b>Mission Rewards:</b> Unique Weapon <b>Eddie\'s Peace</b> (.44 Revolver with +50% limb damage) &amp; Nick Valentine Companion Perk <b>Close to Metal</b> (+1 terminal guess, 50% faster lockout cooldown).
         </div>
@@ -8532,11 +9070,11 @@ function renderEddieWinterSection() {
             📁 CASE FILE: OPERATION LONG TIME COMING (NICK VALENTINE)
           </div>
           <div style="font-size:0.83rem; color:#ffe8b3; margin-top:3px;">
-            Target: <b>Eddie Winter</b> • Pre-War Boston Mob Kingpin • Status: Hidden in Andrew Station Bunker
+            Target: <b>Eddie Winter</b> • Pre-War Boston Mob Kingpin • Status: ${isCaseClosed ? '<b style="color:#22ff55;">✅ CASE CLOSED — Justice Served!</b>' : 'Hidden in Andrew Station Bunker'}
           </div>
         </div>
-        <div style="font-size:1.0rem; font-weight:bold; color:#ffe8b3; padding:4px 10px; background:rgba(255,184,43,0.18); border:1px solid #ffb82b; border-radius:4px;">
-          Tapes: ${ew.collected_count} / ${ew.total_count} (${progressPct}%)
+        <div style="font-size:1.0rem; font-weight:bold; color:${isCaseClosed ? '#a8ffbe' : '#ffe8b3'}; padding:4px 10px; background:${isCaseClosed ? 'rgba(34,255,85,0.2)' : 'rgba(255,184,43,0.18)'}; border:1px solid ${isCaseClosed ? '#22ff55' : '#ffb82b'}; border-radius:4px;">
+          ${isCaseClosed ? `✅ CASE CLOSED • ${ew.collected_count}/${ew.total_count}` : `Tapes: ${ew.collected_count} / ${ew.total_count} (${progressPct}%)`}
         </div>
       </div>
       <div style="margin-top:10px; font-size:0.84rem; line-height:1.45; color:#f5f0e1;">
@@ -10112,6 +10650,45 @@ function renderLocationsList() {
     return;
   }
 
+  // DLC Theater Nearest Locations view (Far Harbor / Nuka-World) when on default Nearest tab
+  if ((uiTheaterFilter === 'farharbor' || uiTheaterFilter === 'nukaworld') && currentFilter === 'uncollected') {
+    const dlcList = (uiTheaterFilter === 'farharbor' ? (appData.farharbor_pois || []) : (appData.nukaworld_pois || [])).filter(p => {
+      if (!q) return true;
+      return (p.name + ' ' + (p.category || '')).toLowerCase().includes(q);
+    });
+    const tName = uiTheaterFilter === 'farharbor' ? 'Far Harbor' : 'Nuka-World';
+    if (dlcList.length === 0) {
+      listEl.innerHTML = `<div style="padding:12px; color:#9effb5;">No ${tName} locations matched your search.</div>`;
+      return;
+    }
+    listEl.innerHTML = dlcList.map(p => {
+      const distBadge = (p.dist_m !== null && p.dist_m !== undefined)
+        ? `<span class="dist-pill">🧭 ${p.dist_m} m ${p.direction || ''}</span>`
+        : '';
+      return `
+        <div style="border:1px solid var(--pip-green-dim); border-radius:6px; padding:10px; background:rgba(12,18,22,0.7);">
+          <div class="loc-header">
+            <div>
+              <div class="loc-name" style="color:var(--pip-green);">📍 ${p.name}</div>
+              <div style="font-size:0.78rem; color:var(--pip-amber); margin-top:2px;">🏷️ ${p.category || tName}</div>
+            </div>
+            <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+              ${distBadge}
+              ${uiTheaterFilter === 'farharbor' ? `<button style="padding:5px 9px; font-size:0.76rem;" onclick="if(activeWorldTheater!=='farharbor') setWorldTheater('farharbor', true); centerOnCoords(${p.coords.x}, ${p.coords.y}, 3.6); selectedMapLocId='${p.id}'; renderActiveDungeon();">🗺️ Show on Map</button>` : ''}
+            </div>
+          </div>
+          ${p.quest_advisor ? `
+            <div style="margin:6px 0 2px 0; padding:5px 9px; background:${p.quest_advisor.badge_color}18; border-left:3px solid ${p.quest_advisor.badge_color}; border-radius:3px; font-size:0.79rem; line-height:1.35; color:#ffffff;">
+              <span style="font-weight:bold; color:${p.quest_advisor.badge_color};">${p.quest_advisor.badge_text}</span>
+              <div style="color:#e0e0e0; margin-top:2px;">${p.quest_advisor.advice}</div>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }).join('');
+    return;
+  }
+
   const filtered = appData.locations.filter(loc => {
     if (q) {
       const lockText = (loc.locks || []).map(l => l.level + ' ' + l.name + ' ' + l.kind).join(' ');
@@ -10187,6 +10764,7 @@ function renderLocationsList() {
 let currentFactionTheater = 'commonwealth';
 let currentFactionView = 'all';
 let showPeaceSteps = false;
+let hideCompletedFactionQuests = localStorage.getItem('hideCompletedFactionQuests') === '1';
 
 const FACTION_THEATER_META = {
   commonwealth: {
@@ -10232,6 +10810,20 @@ const FACTION_THEATER_META = {
       ['pack', '🐺 The Pack'],
       ['disciples', '🩸 The Disciples'],
       ['traders', '⚖️ Traders & Open Season']
+    ]
+  },
+  automatron: {
+    title: '🤖 AUTOMATRON DLC & THE MECHANIST TACTICAL RADAR',
+    icon: '🤖',
+    btnId: 'btnTheaterAutomatron',
+    factionsField: 'automatron_factions',
+    guideField: 'automatron_guide',
+    keys: ['automatron_story', 'mechanist_bypass', 'mechanist_secrets'],
+    tabs: [
+      ['all', '🌐 All 3 Automatron Panels'],
+      ['automatron_story', '🤖 Automatron Storyline'],
+      ['mechanist_bypass', '🗝️ 3-Tape Elevator Bypass'],
+      ['mechanist_secrets', '🎁 Secrets, Loot & Settlement Tips']
     ]
   }
 };
@@ -10283,6 +10875,12 @@ function setFactionView(fKey) {
   renderFactionGuide();
 }
 
+function toggleHideCompletedFactionQuests() {
+  hideCompletedFactionQuests = !hideCompletedFactionQuests;
+  localStorage.setItem('hideCompletedFactionQuests', hideCompletedFactionQuests ? '1' : '0');
+  renderFactionGuide();
+}
+
 function renderFactionGuide() {
   if (!appData) return;
   const meta = FACTION_THEATER_META[currentFactionTheater] || FACTION_THEATER_META.commonwealth;
@@ -10306,9 +10904,10 @@ function renderFactionGuide() {
 
   const tabsEl = document.getElementById('factionFilterTabs');
   if (tabsEl) {
+    const hideBtn = `<button class="${hideCompletedFactionQuests ? 'armed' : ''}" style="margin-left:auto;" onclick="toggleHideCompletedFactionQuests()">${hideCompletedFactionQuests ? '🙈 Hide Completed: ON' : '👁️ Hide Completed'}</button>`;
     tabsEl.innerHTML = meta.tabs.map(([key, label]) =>
       `<button class="${currentFactionView === key ? 'armed' : ''}" onclick="setFactionView('${key}')">${label}</button>`
-    ).join('');
+    ).join('') + hideBtn;
   }
 
   const container = document.getElementById('factionColumnsContainer');
@@ -10316,11 +10915,20 @@ function renderFactionGuide() {
 
   const facKeys = (currentFactionView === 'all') ? meta.keys : [currentFactionView];
 
-  container.innerHTML = facKeys.map(k => {
+  const savedScrolls = {};
+  container.querySelectorAll('[data-fac-scroll]').forEach(el => {
+    savedScrolls[el.dataset.facScroll] = el.scrollTop;
+  });
+
+  const newHtml = facKeys.map(k => {
     const fac = facMap[k];
     if (!fac) return '';
 
-    const questItemsHtml = fac.quests.map(q => {
+    const visibleQuests = hideCompletedFactionQuests
+      ? fac.quests.filter(q => q.status !== 'completed')
+      : fac.quests;
+
+    const questItemsHtml = visibleQuests.length ? visibleQuests.map(q => {
       let statusBadge = '';
       if (q.status === 'completed') {
         statusBadge = '<span class="badge" style="background:rgba(34,255,85,0.18); border:1px solid #22ff55; color:#22ff55; font-size:0.72rem;">✓ COMPLETED</span>';
@@ -10385,7 +10993,7 @@ function renderFactionGuide() {
           ${warnHtml}
         </div>
       `;
-    }).join('');
+    }).join('') : `<div style="font-size:0.82rem; color:#88d69a; padding:12px; text-align:center; border:1px dashed rgba(34,255,85,0.28); border-radius:4px;">✅ All quests in this faction are completed!</div>`;
 
     const rewardsPills = (fac.key_rewards || []).map(r => `
       <span style="display:inline-block; font-size:0.73rem; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.18); border-radius:3px; padding:2px 6px; margin:2px 2px 0 0; color:#c6ffd0;">
@@ -10410,12 +11018,21 @@ function renderFactionGuide() {
             ${rewardsPills}
           </div>
         </div>
-        <div style="flex:1; overflow-y:auto; max-height:560px; padding-right:4px;">
+        <div data-fac-scroll="${k}" style="flex:1; overflow-y:auto; max-height:560px; padding-right:4px;">
           ${questItemsHtml}
         </div>
       </div>
     `;
   }).join('');
+
+  if (container.dataset.lastHtml !== newHtml) {
+    container.dataset.lastHtml = newHtml;
+    container.innerHTML = newHtml;
+    container.querySelectorAll('[data-fac-scroll]').forEach(el => {
+      const k = el.dataset.facScroll;
+      if (savedScrolls[k] !== undefined) el.scrollTop = savedScrolls[k];
+    });
+  }
 }
 
 let clientObservedServerStartTime = null;
@@ -10467,7 +11084,7 @@ async function fetchStatus() {
 
     if (data.eddie_winter) {
       const ewEl = document.getElementById('eddieTabCount');
-      if (ewEl) ewEl.innerText = `${data.eddie_winter.collected_count}/${data.eddie_winter.total_count}`;
+      if (ewEl) ewEl.innerText = `${data.eddie_winter.collected_count}/${data.eddie_winter.total_count}${data.eddie_winter.case_closed ? ' ✓' : ''}`;
     }
     if (data.companions) {
       const compEl = document.getElementById('compTabCount');
@@ -10613,13 +11230,8 @@ async function fetchStatus() {
         lastLiveAutomapCellId = comp.active_cell_id;
         if (viewedAutomapCellId === 'auto') {
           automapTiles.clear();
-          automapSelectedFloor = 'auto';
           automapInitialFitted = false;
           automapNeedsPlayerCenter = true;
-          automapCenterWx = 0;
-          automapCenterWy = 0;
-          hoveredAutomapMarkerKey = null;
-          updateAutomapTooltipDOM(null);
         }
         if (comp.active_cell_id && Array.isArray(data.active_interior_markers)) {
           automapMarkersCache.set(comp.active_cell_id, data.active_interior_markers);
@@ -10673,22 +11285,24 @@ async function fetchStatus() {
             updateFloorControlsUI();
           }
         }
-        if (comp.active_cell_id === 'Commonwealth') {
-          const validOutdoorIds = new Set(comp.tiles_manifest.map(m => m.id));
+        if (isExteriorWorldspace(comp.active_cell_id)) {
+          const validOutdoorIds = new Set(comp.tiles_manifest.map(m => comp.active_cell_id + ':' + m.id));
+          const prefix = comp.active_cell_id + ':';
           for (const existingKey of Array.from(outdoorMapTiles.keys())) {
-            if (!validOutdoorIds.has(existingKey)) {
+            if (existingKey.startsWith(prefix) && !validOutdoorIds.has(existingKey)) {
               outdoorMapTiles.delete(existingKey);
             }
           }
           for (const m of comp.tiles_manifest) {
-            const prev = outdoorMapTiles.get(m.id);
+            const tileKey = prefix + m.id;
+            const prev = outdoorMapTiles.get(tileKey);
             const ver = encodeURIComponent(m.timestamp || m.original_sections || '1');
-            if (!prev || prev.timestamp !== m.timestamp || prev.original_sections !== m.original_sections) {
+            if (!prev || prev.cell_id !== comp.active_cell_id || prev.timestamp !== m.timestamp || prev.original_sections !== m.original_sections) {
               const img = new Image();
               img.onload = () => { if (currentMapMode === 'world') drawPipboyMap(); };
-              img.src = '/api/local_map/tile/Commonwealth/' + m.id + '?v=' + ver;
+              img.src = '/api/local_map/tile/' + encodeURIComponent(comp.active_cell_id) + '/' + m.id + '?v=' + ver;
               const b = (m.nw && m.ne && m.sw) ? computeTileBounds(m.nw, m.ne, m.sw) : null;
-              outdoorMapTiles.set(m.id, { ...m, ...(b || {}), img });
+              outdoorMapTiles.set(tileKey, { ...m, cell_id: comp.active_cell_id, ...(b || {}), img });
             }
           }
         }
@@ -10751,12 +11365,28 @@ async function fetchStatus() {
       }
     }
 
+    if (!userManuallySelectedTheater && comp && comp.connected && comp.active_cell_id) {
+      if (isFarHarborWorldspace(comp.active_cell_id) && activeWorldTheater !== 'farharbor') {
+        setWorldTheater('farharbor', false);
+      } else if (comp.active_cell_id === 'Commonwealth' && activeWorldTheater !== 'commonwealth') {
+        setWorldTheater('commonwealth', false);
+      }
+    }
+    if (!userManuallySelectedUiTheater && comp && comp.connected && comp.active_cell_id) {
+      const targetUi = isFarHarborWorldspace(comp.active_cell_id)
+        ? 'farharbor'
+        : (comp.active_cell_id === 'NukaWorld' ? 'nukaworld' : (comp.active_cell_id === 'Commonwealth' ? 'commonwealth' : null));
+      if (targetUi && uiTheaterFilter !== targetUi) {
+        setUiTheaterFilter(targetUi, false);
+      }
+    }
+
     if (autoDoorSwitch && !userManuallySelectedLocal) {
       let isInterior = false;
-      if (comp && comp.connected && comp.active_cell_id && comp.active_cell_id !== 'Commonwealth') {
-        isInterior = true;
+      if (comp && comp.connected && comp.active_cell_id) {
+        isInterior = !isExteriorWorldspace(comp.active_cell_id);
       } else if (data.latest_save) {
-        isInterior = !data.latest_save.is_exterior;
+        isInterior = !data.latest_save.is_exterior && !isExteriorWorldspace(data.latest_save.cell_id);
       }
       if (isInterior && currentMapMode === 'world') {
         setMapMode('local');
@@ -11078,7 +11708,7 @@ class RadarHTTPHandler(BaseHTTPRequestHandler):
             return
 
         if parsed.path == "/api/markers":
-            self._send_json({"markers": ALL_MAP_MARKERS})
+            self._send_json({"markers": ALL_MAP_MARKERS, "farharbor_markers": FARHARBOR_MAP_MARKERS, "nukaworld_markers": NUKAWORLD_MAP_MARKERS})
             return
 
         if parsed.path == "/api/legal":
@@ -11102,6 +11732,18 @@ class RadarHTTPHandler(BaseHTTPRequestHandler):
 
         if parsed.path == "/worldmap.png":
             map_path = resolve_worldmap_path()
+            if map_path.exists():
+                raw = map_path.read_bytes()
+                self.send_response(200)
+                self.send_header("Content-Type", "image/png")
+                self.send_header("Content-Length", str(len(raw)))
+                self.send_header("Cache-Control", "no-cache")
+                self.end_headers()
+                self.wfile.write(raw)
+                return
+
+        if parsed.path == "/worldmap_farharbor.png":
+            map_path = resolve_farharbor_worldmap_path()
             if map_path.exists():
                 raw = map_path.read_bytes()
                 self.send_response(200)

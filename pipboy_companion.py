@@ -261,6 +261,7 @@ class PipBoyCompanionClient:
         self.base_z = None
         self.floor_z_centers = {}
         self.last_map_request_time = 0
+        self.last_map_request_pos = None
         self.last_heartbeat_time = 0
         self.last_cell_switch_time = 0
         self.lock = threading.Lock()
@@ -306,13 +307,17 @@ class PipBoyCompanionClient:
             meta["anchor_y"] = t["anchor_y"]
         return meta
 
+    @staticmethod
+    def _is_exterior_worldspace(cell_id: str | None) -> bool:
+        return (cell_id or "") in ("Commonwealth", "DLC03FarHarbor", "TheIsland")
+
     def _classify_z_floor(self, z: float | None, is_exterior: bool = False) -> int | None:
         """
         Map player Z elevation to an integer floor level using cell-local clusters.
-        Exteriors (Commonwealth) always stay on Floor 0 so terrain hills do not fragment the map.
+        Exteriors (Commonwealth / Far Harbor) always stay on Floor 0 so terrain hills do not fragment the map.
         Must be called with self.lock held.
         """
-        if is_exterior or self.active_cell_id == "Commonwealth":
+        if is_exterior or self._is_exterior_worldspace(self.active_cell_id):
             return 0
         if z is None:
             return None
@@ -343,7 +348,7 @@ class PipBoyCompanionClient:
             if cell_id and self._sanitize_cell_id(cell_id) != self.active_cell_id:
                 return
             self.current_player_z = z
-            is_ext = (self.active_cell_id == "Commonwealth")
+            is_ext = self._is_exterior_worldspace(self.active_cell_id)
             fl = self._classify_z_floor(z, is_exterior=is_ext)
             if fl is None:
                 fl = 0
@@ -444,6 +449,9 @@ class PipBoyCompanionClient:
             header = struct.pack('<IB', len(payload), CH_COMMAND_REQUEST)
             self.sock.sendall(header + payload)
             self.last_map_request_time = time.time()
+            pm = self.player_marker
+            if pm is not None:
+                self.last_map_request_pos = (pm["x"], pm["y"], pm.get("cell_id"))
             return True
         except Exception as e:
             logger.warning(f"Failed to send RequestLocalMapSnapshot: {e}")
@@ -597,7 +605,7 @@ class PipBoyCompanionClient:
                 png_path = cell_dir / f"{tid}.png"
                 if not png_path.exists():
                     continue
-                if safe_id == "Commonwealth":
+                if self._is_exterior_worldspace(safe_id):
                     t["floor"] = 0
                 if tid.startswith("tile_"):
                     parts = tid.split("_")
@@ -629,7 +637,7 @@ class PipBoyCompanionClient:
                 b64_str = f"data:image/png;base64,{base64.b64encode(png_bytes).decode('ascii')}"
                 fl = int(t.get("floor", 0))
                 tz = float(t.get("z", 0.0) or 0.0)
-                if tz != 0.0 and safe_id != "Commonwealth":
+                if tz != 0.0 and not self._is_exterior_worldspace(safe_id):
                     floor_z_accum.setdefault(fl, []).append(tz)
                 loaded_tiles.append({
                     **t,
@@ -660,7 +668,7 @@ class PipBoyCompanionClient:
                         "heading": 0.0,
                         "updated_at": last_t.get("timestamp", time.time()),
                         "cell_id": safe_id,
-                        "is_exterior": (safe_id == "Commonwealth")
+                        "is_exterior": self._is_exterior_worldspace(safe_id)
                     }
             logger.info(f"💾 Loaded {len(loaded_tiles)} persistent map tiles for '{safe_id}' from disk.")
         except Exception as e:
@@ -1108,13 +1116,13 @@ class PipBoyCompanionClient:
             # Normalize outdoor tiles cleanly onto Floor 0
             floor_groups: dict[int, list[dict]] = {}
             for t in tiles:
-                fl = 0 if safe_id == "Commonwealth" else int(t.get("floor", 0))
+                fl = 0 if self._is_exterior_worldspace(safe_id) else int(t.get("floor", 0))
                 t["floor"] = fl
                 floor_groups.setdefault(fl, []).append(t)
 
             target_set = set(target_floors) if target_floors is not None else set(floor_groups.keys())
             EXTERIOR_SECTOR_SIZE = 10000.0
-            is_spatial_exterior = (safe_id == "Commonwealth")
+            is_spatial_exterior = self._is_exterior_worldspace(safe_id)
             loose_files = list(cell_dir.glob("tile_*.png"))
             needs_work = force
             if is_spatial_exterior:
@@ -1395,9 +1403,9 @@ class PipBoyCompanionClient:
         min_y = bounds["min_y"]
         max_y = bounds["max_y"]
 
-        # Auto-switch between exterior Commonwealth and interior dungeons based on worldspace coordinates
+        # Auto-switch between exterior worldspaces and interior dungeons based on worldspace coordinates
         is_exterior_coords = (abs(min_x) > 15000 or abs(min_y) > 15000 or abs(max_x) > 15000 or abs(max_y) > 15000)
-        if is_exterior_coords and self.active_cell_id != "Commonwealth":
+        if is_exterior_coords and not self._is_exterior_worldspace(self.active_cell_id):
             logger.info(f"🌍 Detected exterior coordinates (X:{int(min_x)}, Y:{int(min_y)}) - auto-switching active cell to 'Commonwealth'.")
             self.set_active_cell("Commonwealth", "Commonwealth Exterior")
 
@@ -1423,7 +1431,7 @@ class PipBoyCompanionClient:
                     heading = self.player_marker.get("heading", 0.0)
 
             cur_z = self.current_player_z
-            if is_exterior_coords or target_cell_id == "Commonwealth":
+            if is_exterior_coords or self._is_exterior_worldspace(target_cell_id):
                 floor_level = 0
             elif cur_z is not None:
                 floor_level = self._classify_z_floor(cur_z, is_exterior=False) or 0
@@ -1438,7 +1446,7 @@ class PipBoyCompanionClient:
                 "heading": round(heading, 1),
                 "updated_at": time.time(),
                 "cell_id": target_cell_id,
-                "is_exterior": (is_exterior_coords or target_cell_id == "Commonwealth"),
+                "is_exterior": (is_exterior_coords or self._is_exterior_worldspace(target_cell_id)),
             }
 
             # NON-CRAWLING PER-FLOOR KEYFRAME ENGINE
@@ -1608,9 +1616,20 @@ class PipBoyCompanionClient:
                 if self.latest_handshake and (now - self.last_heartbeat_time >= 3.0):
                     self._send_heartbeat()
 
-                # Safe gentle auto-poll every 8 seconds, pausing 6s after loading screens/cell transitions
-                if self.latest_handshake and (now - self.last_map_request_time >= 8.0) and (now - self.last_cell_switch_time >= 6.0):
-                    self.request_local_map()
+                # Adaptive motion-aware auto-poll:
+                # - Idle / slow sneak: gentle 8.0s refresh
+                # - Running / sprinting: trigger as soon as player moves >= ~480u X / ~320u Y (min 1.5s cooldown)
+                if self.latest_handshake and (now - self.last_cell_switch_time >= 4.0):
+                    need_map_poll = (now - self.last_map_request_time >= 8.0) and (now - self.last_cell_switch_time >= 6.0)
+                    if not need_map_poll and (now - self.last_map_request_time >= 1.5):
+                        pm = self.player_marker
+                        lpos = self.last_map_request_pos
+                        if pm is not None and lpos is not None and pm.get("cell_id") == lpos[2]:
+                            moved_norm = math.hypot((pm["x"] - lpos[0]) / 480.0, (pm["y"] - lpos[1]) / 320.0)
+                            if moved_norm >= 1.0:
+                                need_map_poll = True
+                    if need_map_poll:
+                        self.request_local_map()
 
                 # Read 5-byte message header: <I length, <B channel
                 hdr = self._recv_exact(5)
@@ -1840,6 +1859,8 @@ class PipBoyCompanionClient:
                 cw_clean = self._sanitize_cell_id(curr_world) if curr_world else "Commonwealth"
                 if not cw_clean or cw_clean.lower() == "commonwealth":
                     tgt_id, tgt_name = "Commonwealth", (curr_world or "Commonwealth Exterior")
+                elif cw_clean.lower() in ("theisland", "dlc03farharbor"):
+                    tgt_id, tgt_name = "DLC03FarHarbor", "The Island"
                 else:
                     tgt_id, tgt_name = cw_clean, curr_world
 

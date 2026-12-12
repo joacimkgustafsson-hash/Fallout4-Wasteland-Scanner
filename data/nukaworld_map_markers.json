@@ -1,0 +1,346 @@
+[
+  {
+    "name": "Bradberton",
+    "x": 29042.5,
+    "y": 46955.3,
+    "tnam": 10,
+    "form_id": "0x104cd96",
+    "refr_fid": 17091990
+  },
+  {
+    "name": "Bradberton Overpass",
+    "x": 28955.8,
+    "y": 14969.5,
+    "tnam": 24,
+    "form_id": "0x104cd95",
+    "refr_fid": 17091989
+  },
+  {
+    "name": "Cappy's Treehouse",
+    "x": -2282.7,
+    "y": 35821.6,
+    "tnam": 75,
+    "form_id": "0x104cbc7",
+    "refr_fid": 17091527
+  },
+  {
+    "name": "Cola-Cars Arena",
+    "x": 5120.0,
+    "y": -18560.0,
+    "tnam": 74,
+    "form_id": "0x100b94b",
+    "refr_fid": 16824651
+  },
+  {
+    "name": "Commonwealth",
+    "x": 3984.0,
+    "y": -38312.0,
+    "tnam": 1,
+    "form_id": "0x1025517",
+    "refr_fid": 16930071
+  },
+  {
+    "name": "Doc Phosphate's Saloon",
+    "x": -15867.8,
+    "y": 18916.2,
+    "tnam": 9,
+    "form_id": "0x104c5ed",
+    "refr_fid": 17090029
+  },
+  {
+    "name": "Dry Rock Gulch",
+    "x": -14666.2,
+    "y": 18836.5,
+    "tnam": 0,
+    "form_id": "0x104190a",
+    "refr_fid": 17045770
+  },
+  {
+    "name": "Dry Rock Gulch Employee Area",
+    "x": -6914.7,
+    "y": 15565.9,
+    "tnam": 10,
+    "form_id": "0x104c5ea",
+    "refr_fid": 17090026
+  },
+  {
+    "name": "Dry Rock Gulch Theater",
+    "x": -12773.5,
+    "y": 14591.9,
+    "tnam": 9,
+    "form_id": "0x104c5eb",
+    "refr_fid": 17090027
+  },
+  {
+    "name": "Dunmore Homestead",
+    "x": -39280.2,
+    "y": -31495.4,
+    "tnam": 3,
+    "form_id": "0x104c7a5",
+    "refr_fid": 17090469
+  },
+  {
+    "name": "ERROR: <<NO REF LOCATION>>",
+    "x": -35232.0,
+    "y": -19872.0,
+    "tnam": 36,
+    "form_id": "0x1017647",
+    "refr_fid": 16873031
+  },
+  {
+    "name": "Evan's Home",
+    "x": -964.7,
+    "y": -47190.7,
+    "tnam": 3,
+    "form_id": "0x104b06e",
+    "refr_fid": 17084526
+  },
+  {
+    "name": "Ferris Wheel",
+    "x": 5604.5,
+    "y": 5969.3,
+    "tnam": 74,
+    "form_id": "0x104e0ee",
+    "refr_fid": 17096942
+  },
+  {
+    "name": "Fizztop Grille",
+    "x": 610.2,
+    "y": -4877.2,
+    "tnam": 66,
+    "form_id": "0x104df85",
+    "refr_fid": 17096581
+  },
+  {
+    "name": "Fizztop Mountain",
+    "x": 3424.1,
+    "y": -5101.1,
+    "tnam": 78,
+    "form_id": "0x104df87",
+    "refr_fid": 17096583
+  },
+  {
+    "name": "Fun House",
+    "x": 11199.5,
+    "y": 13870.3,
+    "tnam": 74,
+    "form_id": "0x104cd93",
+    "refr_fid": 17091987
+  },
+  {
+    "name": "Galactic Zone",
+    "x": -15265.0,
+    "y": -2598.1,
+    "tnam": 70,
+    "form_id": "0x100e767",
+    "refr_fid": 16836455
+  },
+  {
+    "name": "Grandchester Mystery Mansion",
+    "x": -32752.9,
+    "y": -38532.4,
+    "tnam": 74,
+    "form_id": "0x104c76a",
+    "refr_fid": 17090410
+  },
+  {
+    "name": "Hubologist's Camp",
+    "x": -17040.6,
+    "y": -34615.8,
+    "tnam": 3,
+    "form_id": "0x101cd2a",
+    "refr_fid": 16895274
+  },
+  {
+    "name": "Kiddie Kingdom",
+    "x": 11600.0,
+    "y": 10585.3,
+    "tnam": 49,
+    "form_id": "0x104190c",
+    "refr_fid": 17045772
+  },
+  {
+    "name": "King Cola's Castle",
+    "x": 15674.7,
+    "y": 13487.6,
+    "tnam": 74,
+    "form_id": "0x104cd94",
+    "refr_fid": 17091988
+  },
+  {
+    "name": "Mad Mulligan's Minecart Coaster",
+    "x": -11889.1,
+    "y": 21329.1,
+    "tnam": 74,
+    "form_id": "0x104c5e7",
+    "refr_fid": 17090023
+  },
+  {
+    "name": "Moonshiner's Camp",
+    "x": 38604.9,
+    "y": 30379.7,
+    "tnam": 3,
+    "form_id": "0x104e132",
+    "refr_fid": 17097010
+  },
+  {
+    "name": "Morton Residence",
+    "x": 37755.0,
+    "y": 41233.9,
+    "tnam": 10,
+    "form_id": "0x104cd9b",
+    "refr_fid": 17091995
+  },
+  {
+    "name": "Northpoint Reservoir",
+    "x": 19078.3,
+    "y": 58841.4,
+    "tnam": 39,
+    "form_id": "0x104cd99",
+    "refr_fid": 17091993
+  },
+  {
+    "name": "Nuka-Cola Bottling Plant",
+    "x": 12094.8,
+    "y": 28517.7,
+    "tnam": 4,
+    "form_id": "0x101efce",
+    "refr_fid": 16904142
+  },
+  {
+    "name": "Nuka-Galaxy",
+    "x": -20260.0,
+    "y": 2119.4,
+    "tnam": 74,
+    "form_id": "0x100e76b",
+    "refr_fid": 16836459
+  },
+  {
+    "name": "Nuka-Station",
+    "x": 3968.0,
+    "y": -33504.0,
+    "tnam": 73,
+    "form_id": "0x100b8e3",
+    "refr_fid": 16824547
+  },
+  {
+    "name": "Nuka-Town USA",
+    "x": 596.2,
+    "y": -21443.8,
+    "tnam": 10,
+    "form_id": "0x102446d",
+    "refr_fid": 16925805
+  },
+  {
+    "name": "Nuka-World Airfield",
+    "x": 11829.3,
+    "y": 38762.3,
+    "tnam": 16,
+    "form_id": "0x104cd98",
+    "refr_fid": 17091992
+  },
+  {
+    "name": "Nuka-World Power Plant",
+    "x": -57250.2,
+    "y": 6310.8,
+    "tnam": 32,
+    "form_id": "0x104c76c",
+    "refr_fid": 17090412
+  },
+  {
+    "name": "Nuka-World Red Rocket",
+    "x": 22262.2,
+    "y": 32637.0,
+    "tnam": 27,
+    "form_id": "0x104c76e",
+    "refr_fid": 17090414
+  },
+  {
+    "name": "RobCo Battlezone",
+    "x": -13343.1,
+    "y": 2051.9,
+    "tnam": 74,
+    "form_id": "0x100e76a",
+    "refr_fid": 16836458
+  },
+  {
+    "name": "Safari Adventure",
+    "x": -1899.5,
+    "y": 37960.1,
+    "tnam": 75,
+    "form_id": "0x10260e3",
+    "refr_fid": 16933091
+  },
+  {
+    "name": "Safari Adventure Primate House",
+    "x": 2469.2,
+    "y": 34626.5,
+    "tnam": 75,
+    "form_id": "0x104cbc1",
+    "refr_fid": 17091521
+  },
+  {
+    "name": "Safari Adventure Reptile House",
+    "x": -5616.0,
+    "y": 38944.0,
+    "tnam": 0,
+    "form_id": "0x104cbc2",
+    "refr_fid": 17091522
+  },
+  {
+    "name": "Starlight Interstellar Theater",
+    "x": -13547.4,
+    "y": -6762.0,
+    "tnam": 74,
+    "form_id": "0x100e768",
+    "refr_fid": 16836456
+  },
+  {
+    "name": "Starport Nuka",
+    "x": -17393.5,
+    "y": -2965.3,
+    "tnam": 74,
+    "form_id": "0x100e775",
+    "refr_fid": 16836469
+  },
+  {
+    "name": "The Angry Anaconda",
+    "x": -5584.0,
+    "y": 45600.0,
+    "tnam": 75,
+    "form_id": "0x104cbc3",
+    "refr_fid": 17091523
+  },
+  {
+    "name": "The Parlor",
+    "x": 1340.5,
+    "y": -12933.2,
+    "tnam": 79,
+    "form_id": "0x104df88",
+    "refr_fid": 17096584
+  },
+  {
+    "name": "Vault-Tec: Among the Stars",
+    "x": -17048.2,
+    "y": -7663.3,
+    "tnam": 74,
+    "form_id": "0x100e769",
+    "refr_fid": 16836457
+  },
+  {
+    "name": "Wixon's Shovel Museum",
+    "x": 23946.3,
+    "y": -15325.6,
+    "tnam": 5,
+    "form_id": "0x104c2a0",
+    "refr_fid": 17089184
+  },
+  {
+    "name": "World of Refreshment",
+    "x": 10493.8,
+    "y": 23506.7,
+    "tnam": 5,
+    "form_id": "0x101efcd",
+    "refr_fid": 16904141
+  }
+]
