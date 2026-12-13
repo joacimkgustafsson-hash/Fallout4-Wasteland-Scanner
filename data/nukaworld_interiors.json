@@ -1,0 +1,1774 @@
+{
+  "interior_markers_by_cell": {
+    "DLC04BottlingPlant01": [
+      {
+        "kind": "power_armor",
+        "id": "pa_nw_1044edd",
+        "title": "Power Armor (The World of Refreshment)",
+        "subtitle": "Power Armor inside Nuka-World facility",
+        "where": "Inside The World of Refreshment.",
+        "x": 4703.6,
+        "y": 3728.6,
+        "z": 283.2,
+        "refr_fid": 17059549
+      },
+      {
+        "kind": "lock",
+        "id": "lock_105390e",
+        "title": "Advanced: Container",
+        "subtitle": "Container (Advanced)",
+        "where": "Unlocked automatically when opened in save or toggle manually",
+        "x": 6789.7,
+        "y": 3142.5,
+        "z": 787.4,
+        "refr_fid": 17119502,
+        "loc_id": "dlc04bottlingplant01",
+        "lock_level": "Advanced",
+        "lock_kind": "Container"
+      },
+      {
+        "kind": "lock",
+        "id": "lock_104863e",
+        "title": "Expert: Systems Control Terminal",
+        "subtitle": "Terminal (Expert)",
+        "where": "Unlocked automatically when opened in save or toggle manually",
+        "x": 7871.2,
+        "y": 3692.0,
+        "z": 730.7,
+        "refr_fid": 17073726,
+        "loc_id": "dlc04bottlingplant01",
+        "lock_level": "Expert",
+        "lock_kind": "Terminal"
+      },
+      {
+        "kind": "power_armor",
+        "id": "pa_nw_1044ecd",
+        "title": "Power Armor (The World of Refreshment)",
+        "subtitle": "Power Armor inside Nuka-World facility",
+        "where": "Inside The World of Refreshment.",
+        "x": 4885.6,
+        "y": 3616.7,
+        "z": 315.2,
+        "refr_fid": 17059533
+      },
+      {
+        "kind": "lock",
+        "id": "lock_10360d0",
+        "title": "Advanced: Container",
+        "subtitle": "Container (Advanced)",
+        "where": "Unlocked automatically when opened in save or toggle manually",
+        "x": 3584.0,
+        "y": 3344.1,
+        "z": 283.2,
+        "refr_fid": 16998608,
+        "loc_id": "dlc04bottlingplant01",
+        "lock_level": "Advanced",
+        "lock_kind": "Container"
+      },
+      {
+        "kind": "lock",
+        "id": "lock_10360cf",
+        "title": "Expert: Container",
+        "subtitle": "Container (Expert)",
+        "where": "Unlocked automatically when opened in save or toggle manually",
+        "x": 3456.0,
+        "y": 2944.1,
+        "z": 283.2,
+        "refr_fid": 16998607,
+        "loc_id": "dlc04bottlingplant01",
+        "lock_level": "Expert",
+        "lock_kind": "Container"
+      },
+      {
+        "kind": "lock",
+        "id": "lock_1027075",
+        "title": "Advanced: Container",
+        "subtitle": "Container (Advanced)",
+        "where": "Unlocked automatically when opened in save or toggle manually",
+        "x": 1712.0,
+        "y": 4752.1,
+        "z": 387.2,
+        "refr_fid": 16937077,
+        "loc_id": "dlc04bottlingplant01",
+        "lock_level": "Advanced",
+        "lock_kind": "Container"
+      }
+    ],
+    "DLC04KiddieKingdomZ01": [
+      {
+        "kind": "lock",
+        "id": "lock_104f548",
+        "title": "Expert: Container",
+        "subtitle": "Container (Expert)",
+        "where": "Unlocked automatically when opened in save or toggle manually",
+        "x": 911.0,
+        "y": 2796.4,
+        "z": 332.2,
+        "refr_fid": 17102152,
+        "loc_id": "dlc04kiddiekingdomz01",
+        "lock_level": "Expert",
+        "lock_kind": "Container"
+      }
+    ],
+    "DLC04NukaWorldPowerPlant01": [
+      {
+        "kind": "lock",
+        "id": "lock_1056c50",
+        "title": "Expert: Container",
+        "subtitle": "Container (Expert)",
+        "where": "Unlocked automatically when opened in save or toggle manually",
+        "x": 3877.2,
+        "y": 1567.9,
+        "z": -300.6,
+        "refr_fid": 17132624,
+        "loc_id": "dlc04nukaworldpowerplant01",
+        "lock_level": "Expert",
+        "lock_kind": "Container"
+      },
+      {
+        "kind": "lock",
+        "id": "lock_1050089",
+        "title": "Expert: Container",
+        "subtitle": "Container (Expert)",
+        "where": "Unlocked automatically when opened in save or toggle manually",
+        "x": 1718.5,
+        "y": 1139.7,
+        "z": -794.8,
+        "refr_fid": 17105033,
+        "loc_id": "dlc04nukaworldpowerplant01",
+        "lock_level": "Expert",
+        "lock_kind": "Container"
+      },
+      {
+        "kind": "lock",
+        "id": "lock_101946d",
+        "title": "Novice: Container",
+        "subtitle": "Container (Novice)",
+        "where": "Unlocked automatically when opened in save or toggle manually",
+        "x": 2079.9,
+        "y": 3026.5,
+        "z": -1056.0,
+        "refr_fid": 16880749,
+        "loc_id": "dlc04nukaworldpowerplant01",
+        "lock_level": "Novice",
+        "lock_kind": "Container"
+      },
+      {
+        "kind": "lock",
+        "id": "lock_1014b2f",
+        "title": "Advanced: Container",
+        "subtitle": "Container (Advanced)",
+        "where": "Unlocked automatically when opened in save or toggle manually",
+        "x": 4097.5,
+        "y": 3420.4,
+        "z": -1824.0,
+        "refr_fid": 16861999,
+        "loc_id": "dlc04nukaworldpowerplant01",
+        "lock_level": "Advanced",
+        "lock_kind": "Container"
+      },
+      {
+        "kind": "lock",
+        "id": "lock_1014ad6",
+        "title": "Advanced: Container",
+        "subtitle": "Container (Advanced)",
+        "where": "Unlocked automatically when opened in save or toggle manually",
+        "x": 4518.8,
+        "y": 3570.9,
+        "z": -1552.0,
+        "refr_fid": 16861910,
+        "loc_id": "dlc04nukaworldpowerplant01",
+        "lock_level": "Advanced",
+        "lock_kind": "Container"
+      }
+    ],
+    "DLC04WWMineCart01": [
+      {
+        "kind": "lock",
+        "id": "lock_104cc11",
+        "title": "Expert: Container",
+        "subtitle": "Container (Expert)",
+        "where": "Unlocked automatically when opened in save or toggle manually",
+        "x": 775.2,
+        "y": 100.8,
+        "z": -351.2,
+        "refr_fid": 17091601,
+        "loc_id": "dlc04wwminecart01",
+        "lock_level": "Expert",
+        "lock_kind": "Container"
+      },
+      {
+        "kind": "lock",
+        "id": "lock_104baf6",
+        "title": "Advanced: Container",
+        "subtitle": "Container (Advanced)",
+        "where": "Unlocked automatically when opened in save or toggle manually",
+        "x": 1645.1,
+        "y": 3111.3,
+        "z": -80.0,
+        "refr_fid": 17087222,
+        "loc_id": "dlc04wwminecart01",
+        "lock_level": "Advanced",
+        "lock_kind": "Container"
+      },
+      {
+        "kind": "lock",
+        "id": "lock_104bae5",
+        "title": "Advanced: Container",
+        "subtitle": "Container (Advanced)",
+        "where": "Unlocked automatically when opened in save or toggle manually",
+        "x": 1248.0,
+        "y": 2864.0,
+        "z": -80.0,
+        "refr_fid": 17087205,
+        "loc_id": "dlc04wwminecart01",
+        "lock_level": "Advanced",
+        "lock_kind": "Container"
+      },
+      {
+        "kind": "lock",
+        "id": "lock_104bab8",
+        "title": "Master: Container",
+        "subtitle": "Container (Master)",
+        "where": "Unlocked automatically when opened in save or toggle manually",
+        "x": 2496.0,
+        "y": 848.0,
+        "z": -464.0,
+        "refr_fid": 17087160,
+        "loc_id": "dlc04wwminecart01",
+        "lock_level": "Master",
+        "lock_kind": "Container"
+      },
+      {
+        "kind": "lock",
+        "id": "lock_104cc4b",
+        "title": "Advanced: Container",
+        "subtitle": "Container (Advanced)",
+        "where": "Unlocked automatically when opened in save or toggle manually",
+        "x": 2292.2,
+        "y": 753.4,
+        "z": -470.5,
+        "refr_fid": 17091659,
+        "loc_id": "dlc04wwminecart01",
+        "lock_level": "Advanced",
+        "lock_kind": "Container"
+      }
+    ],
+    "DLC04BradbertonsOffice01": [
+      {
+        "kind": "lock",
+        "id": "lock_100cfc3",
+        "title": "Expert: Bradberton's Safe",
+        "subtitle": "Container (Expert)",
+        "where": "Unlocked automatically when opened in save or toggle manually",
+        "x": 911.9,
+        "y": 2060.6,
+        "z": 594.1,
+        "refr_fid": 16830403,
+        "loc_id": "dlc04bradbertonsoffice01",
+        "lock_level": "Expert",
+        "lock_kind": "Container"
+      }
+    ],
+    "DLC04HubPackLair": [
+      {
+        "kind": "lock",
+        "id": "lock_10503ba",
+        "title": "Expert: Mason's Terminal",
+        "subtitle": "Terminal (Expert)",
+        "where": "Unlocked automatically when opened in save or toggle manually",
+        "x": -635.8,
+        "y": 885.0,
+        "z": 1042.2,
+        "refr_fid": 17105850,
+        "loc_id": "dlc04hubpacklair",
+        "lock_level": "Expert",
+        "lock_kind": "Terminal"
+      },
+      {
+        "kind": "lock",
+        "id": "lock_102f138",
+        "title": "Advanced: Container",
+        "subtitle": "Container (Advanced)",
+        "where": "Unlocked automatically when opened in save or toggle manually",
+        "x": -438.0,
+        "y": 3135.8,
+        "z": 1045.1,
+        "refr_fid": 16970040,
+        "loc_id": "dlc04hubpacklair",
+        "lock_level": "Advanced",
+        "lock_kind": "Container"
+      },
+      {
+        "kind": "lock",
+        "id": "lock_102c42b",
+        "title": "Advanced: Container",
+        "subtitle": "Container (Advanced)",
+        "where": "Unlocked automatically when opened in save or toggle manually",
+        "x": -710.0,
+        "y": 3135.8,
+        "z": 1045.1,
+        "refr_fid": 16958507,
+        "loc_id": "dlc04hubpacklair",
+        "lock_level": "Advanced",
+        "lock_kind": "Container"
+      }
+    ],
+    "DLC04GZVaultTec01": [
+      {
+        "kind": "lock",
+        "id": "lock_104afc5",
+        "title": "Expert: Container",
+        "subtitle": "Container (Expert)",
+        "where": "Unlocked automatically when opened in save or toggle manually",
+        "x": -2110.7,
+        "y": 1632.0,
+        "z": -398.0,
+        "refr_fid": 17084357,
+        "loc_id": "dlc04gzvaulttec01",
+        "lock_level": "Expert",
+        "lock_kind": "Container"
+      },
+      {
+        "kind": "lock",
+        "id": "lock_10137d5",
+        "title": "Advanced: Container",
+        "subtitle": "Container (Advanced)",
+        "where": "Unlocked automatically when opened in save or toggle manually",
+        "x": -544.0,
+        "y": 2592.0,
+        "z": -576.0,
+        "refr_fid": 16857045,
+        "loc_id": "dlc04gzvaulttec01",
+        "lock_level": "Advanced",
+        "lock_kind": "Container"
+      },
+      {
+        "kind": "lock",
+        "id": "lock_101372e",
+        "title": "Expert: Container",
+        "subtitle": "Container (Expert)",
+        "where": "Unlocked automatically when opened in save or toggle manually",
+        "x": -2496.0,
+        "y": 3712.0,
+        "z": -576.0,
+        "refr_fid": 16856878,
+        "loc_id": "dlc04gzvaulttec01",
+        "lock_level": "Expert",
+        "lock_kind": "Container"
+      },
+      {
+        "kind": "lock",
+        "id": "lock_101372d",
+        "title": "Master: Container",
+        "subtitle": "Container (Master)",
+        "where": "Unlocked automatically when opened in save or toggle manually",
+        "x": -2872.0,
+        "y": 2015.9,
+        "z": -576.0,
+        "refr_fid": 16856877,
+        "loc_id": "dlc04gzvaulttec01",
+        "lock_level": "Master",
+        "lock_kind": "Container"
+      },
+      {
+        "kind": "lock",
+        "id": "lock_1013714",
+        "title": "Expert: Container",
+        "subtitle": "Container (Expert)",
+        "where": "Unlocked automatically when opened in save or toggle manually",
+        "x": -2368.0,
+        "y": 2560.0,
+        "z": -576.0,
+        "refr_fid": 16856852,
+        "loc_id": "dlc04gzvaulttec01",
+        "lock_level": "Expert",
+        "lock_kind": "Container"
+      },
+      {
+        "kind": "lock",
+        "id": "lock_1013440",
+        "title": "Expert: Container",
+        "subtitle": "Container (Expert)",
+        "where": "Unlocked automatically when opened in save or toggle manually",
+        "x": -2368.0,
+        "y": 1664.0,
+        "z": -512.0,
+        "refr_fid": 16856128,
+        "loc_id": "dlc04gzvaulttec01",
+        "lock_level": "Expert",
+        "lock_kind": "Container"
+      },
+      {
+        "kind": "lock",
+        "id": "lock_1012db7",
+        "title": "Expert: Container",
+        "subtitle": "Container (Expert)",
+        "where": "Unlocked automatically when opened in save or toggle manually",
+        "x": -1779.6,
+        "y": 3039.5,
+        "z": 144.0,
+        "refr_fid": 16854455,
+        "loc_id": "dlc04gzvaulttec01",
+        "lock_level": "Expert",
+        "lock_kind": "Container"
+      }
+    ],
+    "DLC04TransitCenter01": [
+      {
+        "kind": "lock",
+        "id": "lock_1022c4a",
+        "title": "Advanced: Container",
+        "subtitle": "Container (Advanced)",
+        "where": "Unlocked automatically when opened in save or toggle manually",
+        "x": 313.5,
+        "y": 3122.7,
+        "z": -2.2,
+        "refr_fid": 16919626,
+        "loc_id": "dlc04transitcenter01",
+        "lock_level": "Advanced",
+        "lock_kind": "Container"
+      }
+    ],
+    "DLC04GZNukaGalaxy01": [
+      {
+        "kind": "lock",
+        "id": "lock_103811c",
+        "title": "Advanced: Container",
+        "subtitle": "Container (Advanced)",
+        "where": "Unlocked automatically when opened in save or toggle manually",
+        "x": 6505.7,
+        "y": 23708.9,
+        "z": 1354.6,
+        "refr_fid": 17006876,
+        "loc_id": "dlc04gznukagalaxy01",
+        "lock_level": "Advanced",
+        "lock_kind": "Container"
+      },
+      {
+        "kind": "lock",
+        "id": "lock_1035736",
+        "title": "Expert: Container",
+        "subtitle": "Container (Expert)",
+        "where": "Unlocked automatically when opened in save or toggle manually",
+        "x": 10356.0,
+        "y": 18779.5,
+        "z": 1911.6,
+        "refr_fid": 16996150,
+        "loc_id": "dlc04gznukagalaxy01",
+        "lock_level": "Expert",
+        "lock_kind": "Container"
+      },
+      {
+        "kind": "lock",
+        "id": "lock_1034c6b",
+        "title": "Advanced: Container",
+        "subtitle": "Container (Advanced)",
+        "where": "Unlocked automatically when opened in save or toggle manually",
+        "x": 11101.4,
+        "y": 21094.7,
+        "z": 2048.1,
+        "refr_fid": 16993387,
+        "loc_id": "dlc04gznukagalaxy01",
+        "lock_level": "Advanced",
+        "lock_kind": "Container"
+      },
+      {
+        "kind": "lock",
+        "id": "lock_1034b1f",
+        "title": "Master: Container",
+        "subtitle": "Container (Master)",
+        "where": "Unlocked automatically when opened in save or toggle manually",
+        "x": 8698.3,
+        "y": 19576.1,
+        "z": -1492.5,
+        "refr_fid": 16993055,
+        "loc_id": "dlc04gznukagalaxy01",
+        "lock_level": "Master",
+        "lock_kind": "Container"
+      },
+      {
+        "kind": "lock",
+        "id": "lock_10348b2",
+        "title": "Advanced: Container",
+        "subtitle": "Container (Advanced)",
+        "where": "Unlocked automatically when opened in save or toggle manually",
+        "x": 10177.1,
+        "y": 14801.9,
+        "z": -1152.0,
+        "refr_fid": 16992434,
+        "loc_id": "dlc04gznukagalaxy01",
+        "lock_level": "Advanced",
+        "lock_kind": "Container"
+      },
+      {
+        "kind": "lock",
+        "id": "lock_101a737",
+        "title": "Master: Container",
+        "subtitle": "Container (Master)",
+        "where": "Unlocked automatically when opened in save or toggle manually",
+        "x": 12288.0,
+        "y": 18816.0,
+        "z": 2048.0,
+        "refr_fid": 16885559,
+        "loc_id": "dlc04gznukagalaxy01",
+        "lock_level": "Master",
+        "lock_kind": "Container"
+      },
+      {
+        "kind": "lock",
+        "id": "lock_1019d52",
+        "title": "Master: Container",
+        "subtitle": "Container (Master)",
+        "where": "Unlocked automatically when opened in save or toggle manually",
+        "x": 12158.8,
+        "y": 18687.3,
+        "z": 1792.0,
+        "refr_fid": 16883026,
+        "loc_id": "dlc04gznukagalaxy01",
+        "lock_level": "Master",
+        "lock_kind": "Container"
+      },
+      {
+        "kind": "lock",
+        "id": "lock_1019d51",
+        "title": "Master: Container",
+        "subtitle": "Container (Master)",
+        "where": "Unlocked automatically when opened in save or toggle manually",
+        "x": 12800.0,
+        "y": 18048.0,
+        "z": 1792.0,
+        "refr_fid": 16883025,
+        "loc_id": "dlc04gznukagalaxy01",
+        "lock_level": "Master",
+        "lock_kind": "Container"
+      }
+    ],
+    "DLC04HubFizztopMountainInterior01": [
+      {
+        "kind": "lock",
+        "id": "lock_104e41a",
+        "title": "Expert: Nisha's Terminal",
+        "subtitle": "Terminal (Expert)",
+        "where": "Unlocked automatically when opened in save or toggle manually",
+        "x": 639.4,
+        "y": 1804.9,
+        "z": 1643.4,
+        "refr_fid": 17097754,
+        "loc_id": "dlc04hubfizztopmountaininterior01",
+        "lock_level": "Expert",
+        "lock_kind": "Terminal"
+      }
+    ],
+    "DLC04HubOperatorLair01": [
+      {
+        "kind": "lock",
+        "id": "lock_10516d0",
+        "title": "Advanced: Container",
+        "subtitle": "Container (Advanced)",
+        "where": "Unlocked automatically when opened in save or toggle manually",
+        "x": 1822.2,
+        "y": -144.6,
+        "z": 340.5,
+        "refr_fid": 17110736,
+        "loc_id": "dlc04huboperatorlair01",
+        "lock_level": "Advanced",
+        "lock_kind": "Container"
+      },
+      {
+        "kind": "lock",
+        "id": "lock_104f142",
+        "title": "Novice: Lizzie Wyath's Terminal",
+        "subtitle": "Terminal (Novice)",
+        "where": "Unlocked automatically when opened in save or toggle manually",
+        "x": 1781.4,
+        "y": 1656.2,
+        "z": 257.2,
+        "refr_fid": 17101122,
+        "loc_id": "dlc04huboperatorlair01",
+        "lock_level": "Novice",
+        "lock_kind": "Terminal"
+      },
+      {
+        "kind": "lock",
+        "id": "lock_104d550",
+        "title": "Expert: Mags Black's Terminal",
+        "subtitle": "Terminal (Expert)",
+        "where": "Unlocked automatically when opened in save or toggle manually",
+        "x": 1706.6,
+        "y": -80.1,
+        "z": 289.0,
+        "refr_fid": 17093968,
+        "loc_id": "dlc04huboperatorlair01",
+        "lock_level": "Expert",
+        "lock_kind": "Terminal"
+      },
+      {
+        "kind": "lock",
+        "id": "lock_1048950",
+        "title": "Master: Container",
+        "subtitle": "Container (Master)",
+        "where": "Unlocked automatically when opened in save or toggle manually",
+        "x": 1836.0,
+        "y": 389.8,
+        "z": 288.0,
+        "refr_fid": 17074512,
+        "loc_id": "dlc04huboperatorlair01",
+        "lock_level": "Master",
+        "lock_kind": "Container"
+      }
+    ],
+    "DLC04GZTheater01": [
+      {
+        "kind": "lock",
+        "id": "lock_104ab16",
+        "title": "Expert: Container",
+        "subtitle": "Container (Expert)",
+        "where": "Unlocked automatically when opened in save or toggle manually",
+        "x": 11435.8,
+        "y": -4080.3,
+        "z": 109.6,
+        "refr_fid": 17083158,
+        "loc_id": "dlc04gztheater01",
+        "lock_level": "Expert",
+        "lock_kind": "Container"
+      },
+      {
+        "kind": "lock",
+        "id": "lock_1012f44",
+        "title": "Advanced: Container",
+        "subtitle": "Container (Advanced)",
+        "where": "Unlocked automatically when opened in save or toggle manually",
+        "x": 12032.0,
+        "y": -3712.0,
+        "z": 0.0,
+        "refr_fid": 16854852,
+        "loc_id": "dlc04gztheater01",
+        "lock_level": "Advanced",
+        "lock_kind": "Container"
+      }
+    ],
+    "DLC04Gauntlet01": [
+      {
+        "kind": "lock",
+        "id": "lock_102e546",
+        "title": "Advanced: Container",
+        "subtitle": "Container (Advanced)",
+        "where": "Unlocked automatically when opened in save or toggle manually",
+        "x": -4970.9,
+        "y": -2853.0,
+        "z": 768.0,
+        "refr_fid": 16966982,
+        "loc_id": "dlc04gauntlet01",
+        "lock_level": "Advanced",
+        "lock_kind": "Container"
+      },
+      {
+        "kind": "lock",
+        "id": "lock_103db4d",
+        "title": "Expert: Container",
+        "subtitle": "Container (Expert)",
+        "where": "Unlocked automatically when opened in save or toggle manually",
+        "x": -4032.0,
+        "y": -3456.0,
+        "z": 768.0,
+        "refr_fid": 17029965,
+        "loc_id": "dlc04gauntlet01",
+        "lock_level": "Expert",
+        "lock_kind": "Container"
+      },
+      {
+        "kind": "lock",
+        "id": "lock_102f8ff",
+        "title": "Advanced: Container",
+        "subtitle": "Container (Advanced)",
+        "where": "Unlocked automatically when opened in save or toggle manually",
+        "x": -6721.4,
+        "y": 3912.0,
+        "z": 632.0,
+        "refr_fid": 16972031,
+        "loc_id": "dlc04gauntlet01",
+        "lock_level": "Advanced",
+        "lock_kind": "Container"
+      },
+      {
+        "kind": "lock",
+        "id": "lock_102e515",
+        "title": "Advanced: Container",
+        "subtitle": "Container (Advanced)",
+        "where": "Unlocked automatically when opened in save or toggle manually",
+        "x": -6005.8,
+        "y": -1608.0,
+        "z": 768.0,
+        "refr_fid": 16966933,
+        "loc_id": "dlc04gauntlet01",
+        "lock_level": "Advanced",
+        "lock_kind": "Container"
+      },
+      {
+        "kind": "lock",
+        "id": "lock_102dee6",
+        "title": "Expert: Container",
+        "subtitle": "Container (Expert)",
+        "where": "Unlocked automatically when opened in save or toggle manually",
+        "x": -8768.3,
+        "y": 7743.9,
+        "z": 1128.0,
+        "refr_fid": 16965350,
+        "loc_id": "dlc04gauntlet01",
+        "lock_level": "Expert",
+        "lock_kind": "Container"
+      },
+      {
+        "kind": "lock",
+        "id": "lock_102d83c",
+        "title": "Expert: Utility Substation Terminal",
+        "subtitle": "Terminal (Expert)",
+        "where": "Unlocked automatically when opened in save or toggle manually",
+        "x": -9141.4,
+        "y": 7966.8,
+        "z": 1128.0,
+        "refr_fid": 16963644,
+        "loc_id": "dlc04gauntlet01",
+        "lock_level": "Expert",
+        "lock_kind": "Terminal"
+      },
+      {
+        "kind": "lock",
+        "id": "lock_100c94e",
+        "title": "Expert: Container",
+        "subtitle": "Container (Expert)",
+        "where": "Unlocked automatically when opened in save or toggle manually",
+        "x": -6544.0,
+        "y": 5120.0,
+        "z": 752.0,
+        "refr_fid": 16828750,
+        "loc_id": "dlc04gauntlet01",
+        "lock_level": "Expert",
+        "lock_kind": "Container"
+      }
+    ],
+    "QASmoke": [
+      {
+        "kind": "power_armor",
+        "id": "pa_nw_103c0fc",
+        "title": "Power Armor (Tunnels)",
+        "subtitle": "Power Armor inside Nuka-World facility",
+        "where": "Inside Tunnels.",
+        "x": -3127.2,
+        "y": -694.8,
+        "z": 0.0,
+        "refr_fid": 17023228
+      },
+      {
+        "kind": "power_armor",
+        "id": "pa_nw_103c0fb",
+        "title": "Power Armor (Tunnels)",
+        "subtitle": "Power Armor inside Nuka-World facility",
+        "where": "Inside Tunnels.",
+        "x": -3274.0,
+        "y": -673.3,
+        "z": 0.0,
+        "refr_fid": 17023227
+      }
+    ],
+    "DLC04KiddieKingdomTunnels01": [
+      {
+        "kind": "lock",
+        "id": "lock_10557dc",
+        "title": "Expert: Container",
+        "subtitle": "Container (Expert)",
+        "where": "Unlocked automatically when opened in save or toggle manually",
+        "x": 2596.6,
+        "y": 11388.3,
+        "z": 144.3,
+        "refr_fid": 17127388,
+        "loc_id": "dlc04kiddiekingdomtunnels01",
+        "lock_level": "Expert",
+        "lock_kind": "Container"
+      }
+    ],
+    "DLC04GrandchesterMansion01": [
+      {
+        "kind": "lock",
+        "id": "lock_10565ae",
+        "title": "Expert: Container",
+        "subtitle": "Container (Expert)",
+        "where": "Unlocked automatically when opened in save or toggle manually",
+        "x": 1040.0,
+        "y": 3280.0,
+        "z": 765.3,
+        "refr_fid": 17130926,
+        "loc_id": "dlc04grandchestermansion01",
+        "lock_level": "Expert",
+        "lock_kind": "Container"
+      },
+      {
+        "kind": "lock",
+        "id": "lock_10561e8",
+        "title": "Advanced: Container",
+        "subtitle": "Container (Advanced)",
+        "where": "Unlocked automatically when opened in save or toggle manually",
+        "x": 2341.9,
+        "y": 2522.7,
+        "z": 824.3,
+        "refr_fid": 17129960,
+        "loc_id": "dlc04grandchestermansion01",
+        "lock_level": "Advanced",
+        "lock_kind": "Container"
+      },
+      {
+        "kind": "magazine",
+        "id": "mag_nw_dlc04_perkmagscav04",
+        "title": "SCAV! (Grandchester Mystery Mansion)",
+        "subtitle": "Nuka-World SCAV! perk magazine",
+        "where": "Inside Grandchester Mystery Mansion.",
+        "x": 2609.3,
+        "y": 2979.7,
+        "z": 819.8,
+        "refr_fid": 17119362,
+        "loc_id": "dlc04grandchestermansion01",
+        "loc_name": "Grandchester Mystery Mansion"
+      },
+      {
+        "kind": "lock",
+        "id": "lock_1042d56",
+        "title": "Novice: Container",
+        "subtitle": "Container (Novice)",
+        "where": "Unlocked automatically when opened in save or toggle manually",
+        "x": 3072.0,
+        "y": 2592.0,
+        "z": 0.0,
+        "refr_fid": 17050966,
+        "loc_id": "dlc04grandchestermansion01",
+        "lock_level": "Novice",
+        "lock_kind": "Container"
+      },
+      {
+        "kind": "lock",
+        "id": "lock_1042cac",
+        "title": "Expert: Gas Override Terminal",
+        "subtitle": "Terminal (Expert)",
+        "where": "Unlocked automatically when opened in save or toggle manually",
+        "x": 658.3,
+        "y": 2373.4,
+        "z": 512.0,
+        "refr_fid": 17050796,
+        "loc_id": "dlc04grandchestermansion01",
+        "lock_level": "Expert",
+        "lock_kind": "Terminal"
+      },
+      {
+        "kind": "lock",
+        "id": "lock_102fa22",
+        "title": "Master: Container",
+        "subtitle": "Container (Master)",
+        "where": "Unlocked automatically when opened in save or toggle manually",
+        "x": 2688.0,
+        "y": 4000.0,
+        "z": 640.0,
+        "refr_fid": 16972322,
+        "loc_id": "dlc04grandchestermansion01",
+        "lock_level": "Master",
+        "lock_kind": "Container"
+      },
+      {
+        "kind": "lock",
+        "id": "lock_102fa16",
+        "title": "Master: Container",
+        "subtitle": "Container (Master)",
+        "where": "Unlocked automatically when opened in save or toggle manually",
+        "x": 3712.0,
+        "y": 2336.0,
+        "z": 256.0,
+        "refr_fid": 16972310,
+        "loc_id": "dlc04grandchestermansion01",
+        "lock_level": "Master",
+        "lock_kind": "Container"
+      }
+    ],
+    "DLC04GZBattlezone01": [
+      {
+        "kind": "lock",
+        "id": "lock_1010cce",
+        "title": "Advanced: Container",
+        "subtitle": "Container (Advanced)",
+        "where": "Unlocked automatically when opened in save or toggle manually",
+        "x": -1278.1,
+        "y": -2792.0,
+        "z": 1280.0,
+        "refr_fid": 16846030,
+        "loc_id": "dlc04gzbattlezone01",
+        "lock_level": "Advanced",
+        "lock_kind": "Container"
+      },
+      {
+        "kind": "lock",
+        "id": "lock_1027d70",
+        "title": "Advanced: Container",
+        "subtitle": "Container (Advanced)",
+        "where": "Unlocked automatically when opened in save or toggle manually",
+        "x": -152.0,
+        "y": -1650.9,
+        "z": 1024.0,
+        "refr_fid": 16940400,
+        "loc_id": "dlc04gzbattlezone01",
+        "lock_level": "Advanced",
+        "lock_kind": "Container"
+      },
+      {
+        "kind": "lock",
+        "id": "lock_1026ed4",
+        "title": "Advanced: Container",
+        "subtitle": "Container (Advanced)",
+        "where": "Unlocked automatically when opened in save or toggle manually",
+        "x": 920.0,
+        "y": -4256.0,
+        "z": 1640.0,
+        "refr_fid": 16936660,
+        "loc_id": "dlc04gzbattlezone01",
+        "lock_level": "Advanced",
+        "lock_kind": "Container"
+      },
+      {
+        "kind": "lock",
+        "id": "lock_1013686",
+        "title": "Expert: Container",
+        "subtitle": "Container (Expert)",
+        "where": "Unlocked automatically when opened in save or toggle manually",
+        "x": 768.0,
+        "y": -3968.0,
+        "z": 1536.0,
+        "refr_fid": 16856710,
+        "loc_id": "dlc04gzbattlezone01",
+        "lock_level": "Expert",
+        "lock_kind": "Container"
+      }
+    ],
+    "DLC04KiddieKingdomFunHouse01": [
+      {
+        "kind": "magazine",
+        "id": "mag_nw_dlc04_perkmagscav03",
+        "title": "SCAV! (Fun House)",
+        "subtitle": "Nuka-World SCAV! perk magazine",
+        "where": "Inside Fun House.",
+        "x": 1384.7,
+        "y": 3888.0,
+        "z": 384.2,
+        "refr_fid": 17119347,
+        "loc_id": "dlc04kiddiekingdomfunhouse01",
+        "loc_name": "Fun House"
+      },
+      {
+        "kind": "lock",
+        "id": "lock_104087b",
+        "title": "Advanced: Container",
+        "subtitle": "Container (Advanced)",
+        "where": "Unlocked automatically when opened in save or toggle manually",
+        "x": 948.8,
+        "y": -2193.3,
+        "z": 256.0,
+        "refr_fid": 17041531,
+        "loc_id": "dlc04kiddiekingdomfunhouse01",
+        "lock_level": "Advanced",
+        "lock_kind": "Container"
+      }
+    ],
+    "DLC04ColaCars01": [
+      {
+        "kind": "lock",
+        "id": "lock_1049990",
+        "title": "Advanced: Container",
+        "subtitle": "Container (Advanced)",
+        "where": "Unlocked automatically when opened in save or toggle manually",
+        "x": -1451.8,
+        "y": -1539.4,
+        "z": 56.2,
+        "refr_fid": 17078672,
+        "loc_id": "dlc04colacars01",
+        "lock_level": "Advanced",
+        "lock_kind": "Container"
+      }
+    ]
+  },
+  "door_markers_by_cell": {
+    "DLC04BottlingPlant01": [
+      {
+        "kind": "door",
+        "id": "door_104e9e7",
+        "title": "Nuka-World",
+        "subtitle": "Door -> Nuka-World",
+        "target_cell_id": "NukaWorld",
+        "x": 7712.1,
+        "y": 6940.8,
+        "z": -153.9,
+        "refr_fid": 17099239
+      },
+      {
+        "kind": "door",
+        "id": "door_103a8ed",
+        "title": "Secure Beverageer Lab",
+        "subtitle": "Door -> Secure Beverageer Lab",
+        "target_cell_id": "DLC04BottlingPlant02",
+        "x": 9216.0,
+        "y": 1808.1,
+        "z": -36.8,
+        "refr_fid": 17017069
+      },
+      {
+        "kind": "door",
+        "id": "door_1027078",
+        "title": "Nuka-World",
+        "subtitle": "Door -> Nuka-World",
+        "target_cell_id": "NukaWorld",
+        "x": 7936.0,
+        "y": 6160.1,
+        "z": 475.2,
+        "refr_fid": 16937080
+      },
+      {
+        "kind": "door",
+        "id": "door_101f121",
+        "title": "Nuka-World",
+        "subtitle": "Door -> Nuka-World",
+        "target_cell_id": "NukaWorld",
+        "x": 2411.5,
+        "y": 7497.7,
+        "z": -48.2,
+        "refr_fid": 16904481
+      },
+      {
+        "kind": "door",
+        "id": "door_101efcb",
+        "title": "Nuka-World",
+        "subtitle": "Door -> Nuka-World",
+        "target_cell_id": "NukaWorld",
+        "x": 6137.0,
+        "y": 1332.2,
+        "z": 281.4,
+        "refr_fid": 16904139
+      }
+    ],
+    "DLC04KiddieKingdomZ01": [
+      {
+        "kind": "door",
+        "id": "door_102bbae",
+        "title": "Nuka-World",
+        "subtitle": "Door -> Nuka-World",
+        "target_cell_id": "NukaWorld",
+        "x": 713.1,
+        "y": 2965.3,
+        "z": 256.1,
+        "refr_fid": 16956334
+      },
+      {
+        "kind": "door",
+        "id": "door_102bbac",
+        "title": "Nuka-World",
+        "subtitle": "Door -> Nuka-World",
+        "target_cell_id": "NukaWorld",
+        "x": 1605.3,
+        "y": 2078.9,
+        "z": 256.1,
+        "refr_fid": 16956332
+      }
+    ],
+    "DLC04NWJunkyardUFO01": [
+      {
+        "kind": "door",
+        "id": "door_1031fac",
+        "title": "Nuka-World",
+        "subtitle": "Door -> Nuka-World",
+        "target_cell_id": "NukaWorld",
+        "x": 0.0,
+        "y": 392.0,
+        "z": -40.0,
+        "refr_fid": 16981932
+      }
+    ],
+    "DLC04Nukacade01": [
+      {
+        "kind": "door",
+        "id": "door_103925a",
+        "title": "Nuka-World",
+        "subtitle": "Door -> Nuka-World",
+        "target_cell_id": "NukaWorld",
+        "x": 128.0,
+        "y": 1952.0,
+        "z": 256.0,
+        "refr_fid": 17011290
+      },
+      {
+        "kind": "door",
+        "id": "door_1039259",
+        "title": "Nuka-World",
+        "subtitle": "Door -> Nuka-World",
+        "target_cell_id": "NukaWorld",
+        "x": 128.0,
+        "y": 2208.0,
+        "z": 256.0,
+        "refr_fid": 17011289
+      }
+    ],
+    "DLC04NukaWorldPowerPlant01": [
+      {
+        "kind": "door",
+        "id": "door_100a217",
+        "title": "Nuka-World",
+        "subtitle": "Door -> Nuka-World",
+        "target_cell_id": "NukaWorld",
+        "x": 1742.4,
+        "y": 1945.0,
+        "z": 192.0,
+        "refr_fid": 16818711
+      },
+      {
+        "kind": "door",
+        "id": "door_1008bed",
+        "title": "Nuka-World",
+        "subtitle": "Door -> Nuka-World",
+        "target_cell_id": "NukaWorld",
+        "x": 2604.1,
+        "y": 362.3,
+        "z": -800.0,
+        "refr_fid": 16813037
+      }
+    ],
+    "DLC04WWMineCart01": [
+      {
+        "kind": "door",
+        "id": "door_1033bcb",
+        "title": "Nuka-World",
+        "subtitle": "Door -> Nuka-World",
+        "target_cell_id": "NukaWorld",
+        "x": 1543.2,
+        "y": -1147.2,
+        "z": -415.2,
+        "refr_fid": 16989131
+      }
+    ],
+    "DLC04BradbertonsOffice01": [
+      {
+        "kind": "door",
+        "id": "door_100cf65",
+        "title": "Nuka-World",
+        "subtitle": "Door -> Nuka-World",
+        "target_cell_id": "NukaWorld",
+        "x": 221.1,
+        "y": 1402.5,
+        "z": 256.0,
+        "refr_fid": 16830309
+      }
+    ],
+    "DLC04HubPackLair": [
+      {
+        "kind": "door",
+        "id": "door_1018c3a",
+        "title": "NukaWorld",
+        "subtitle": "Door -> NukaWorld",
+        "target_cell_id": "NukaWorld",
+        "x": 511.2,
+        "y": -32.9,
+        "z": 1173.1,
+        "refr_fid": 16878650
+      }
+    ],
+    "DLC04GZVaultTec01": [
+      {
+        "kind": "door",
+        "id": "door_1010cd0",
+        "title": "Nuka-World",
+        "subtitle": "Door -> Nuka-World",
+        "target_cell_id": "NukaWorld",
+        "x": -2048.0,
+        "y": -256.0,
+        "z": -512.0,
+        "refr_fid": 16846032
+      },
+      {
+        "kind": "door",
+        "id": "door_1010ccf",
+        "title": "Nuka-World",
+        "subtitle": "Door -> Nuka-World",
+        "target_cell_id": "NukaWorld",
+        "x": -2176.0,
+        "y": 384.0,
+        "z": 0.0,
+        "refr_fid": 16846031
+      }
+    ],
+    "DLC04SafariBearCave": [
+      {
+        "kind": "door",
+        "id": "door_10216cf",
+        "title": "Nuka-World",
+        "subtitle": "Door -> Nuka-World",
+        "target_cell_id": "NukaWorld",
+        "x": -830.8,
+        "y": 2298.8,
+        "z": 252.4,
+        "refr_fid": 16914127
+      },
+      {
+        "kind": "door",
+        "id": "door_101e6ee",
+        "title": "Nuka-World",
+        "subtitle": "Door -> Nuka-World",
+        "target_cell_id": "NukaWorld",
+        "x": -133.4,
+        "y": 271.7,
+        "z": 257.2,
+        "refr_fid": 16901870
+      }
+    ],
+    "DLC04TransitCenter01": [
+      {
+        "kind": "door",
+        "id": "door_1035788",
+        "title": "Nuka-World",
+        "subtitle": "Door -> Nuka-World",
+        "target_cell_id": "NukaWorld",
+        "x": 192.0,
+        "y": -5248.0,
+        "z": 0.0,
+        "refr_fid": 16996232
+      },
+      {
+        "kind": "door",
+        "id": "door_1025512",
+        "title": "Nuka-World",
+        "subtitle": "Door -> Nuka-World",
+        "target_cell_id": "NukaWorld",
+        "x": 208.0,
+        "y": -912.0,
+        "z": -256.0,
+        "refr_fid": 16930066
+      },
+      {
+        "kind": "door",
+        "id": "door_1023b5e",
+        "title": "Nuka-World",
+        "subtitle": "Door -> Nuka-World",
+        "target_cell_id": "NukaWorld",
+        "x": 112.0,
+        "y": -912.0,
+        "z": 0.0,
+        "refr_fid": 16923486
+      },
+      {
+        "kind": "door",
+        "id": "door_100adb3",
+        "title": "NukaWorld",
+        "subtitle": "Door -> NukaWorld",
+        "target_cell_id": "NukaWorld",
+        "x": -1736.0,
+        "y": 1152.0,
+        "z": 256.0,
+        "refr_fid": 16821683
+      }
+    ],
+    "DLC04HubCappysCafe01": [
+      {
+        "kind": "door",
+        "id": "door_1018a06",
+        "title": "Nuka-World",
+        "subtitle": "Door -> Nuka-World",
+        "target_cell_id": "NukaWorld",
+        "x": 410.5,
+        "y": 1136.5,
+        "z": 256.0,
+        "refr_fid": 16878086
+      }
+    ],
+    "DLC04GZNukaGalaxy01": [
+      {
+        "kind": "door",
+        "id": "door_1010ce9",
+        "title": "Nuka-World",
+        "subtitle": "Door -> Nuka-World",
+        "target_cell_id": "NukaWorld",
+        "x": 12160.0,
+        "y": 16064.0,
+        "z": 2304.0,
+        "refr_fid": 16846057
+      },
+      {
+        "kind": "door",
+        "id": "door_1010ce8",
+        "title": "Nuka-World",
+        "subtitle": "Door -> Nuka-World",
+        "target_cell_id": "NukaWorld",
+        "x": 14080.0,
+        "y": 18432.0,
+        "z": 1792.0,
+        "refr_fid": 16846056
+      }
+    ],
+    "DLC04SafariWelcomeCenter": [
+      {
+        "kind": "door",
+        "id": "door_1031f0c",
+        "title": "Nuka-World",
+        "subtitle": "Door -> Nuka-World",
+        "target_cell_id": "NukaWorld",
+        "x": 6424.9,
+        "y": 5984.2,
+        "z": -221.0,
+        "refr_fid": 16981772
+      },
+      {
+        "kind": "door",
+        "id": "door_101e5fd",
+        "title": "Nuka-World",
+        "subtitle": "Door -> Nuka-World",
+        "target_cell_id": "NukaWorld",
+        "x": 423.2,
+        "y": 1165.5,
+        "z": 255.6,
+        "refr_fid": 16901629
+      }
+    ],
+    "DLC04HubFizztopMountainInterior01": [
+      {
+        "kind": "door",
+        "id": "door_10187d6",
+        "title": "Nuka-World",
+        "subtitle": "Door -> Nuka-World",
+        "target_cell_id": "NukaWorld",
+        "x": 2575.0,
+        "y": 273.7,
+        "z": 197.6,
+        "refr_fid": 16877526
+      }
+    ],
+    "DLC04SafariReptileHouse": [
+      {
+        "kind": "door",
+        "id": "door_101e50c",
+        "title": "Nuka-World",
+        "subtitle": "Door -> Nuka-World",
+        "target_cell_id": "NukaWorld",
+        "x": 222.3,
+        "y": 944.6,
+        "z": 267.1,
+        "refr_fid": 16901388
+      }
+    ],
+    "DLC04HubOperatorLair01": [
+      {
+        "kind": "door",
+        "id": "door_10185a6",
+        "title": "Nuka-World",
+        "subtitle": "Door -> Nuka-World",
+        "target_cell_id": "NukaWorld",
+        "x": 247.7,
+        "y": 1249.1,
+        "z": 256.0,
+        "refr_fid": 16876966
+      }
+    ],
+    "DLC04BottlingPlant02": [
+      {
+        "kind": "door",
+        "id": "door_103a8e6",
+        "title": "The World of Refreshment",
+        "subtitle": "Door -> The World of Refreshment",
+        "target_cell_id": "DLC04BottlingPlant01",
+        "x": 1152.0,
+        "y": 3360.0,
+        "z": 256.0,
+        "refr_fid": 17017062
+      },
+      {
+        "kind": "door",
+        "id": "door_103982a",
+        "title": "Employee Tunnels",
+        "subtitle": "Door -> Employee Tunnels",
+        "target_cell_id": "DLC04KiddieKingdomTunnels01",
+        "x": 768.0,
+        "y": -1216.0,
+        "z": 32.0,
+        "refr_fid": 17012778
+      }
+    ],
+    "DLC04GZTheater01": [
+      {
+        "kind": "door",
+        "id": "door_1010cef",
+        "title": "Nuka-World",
+        "subtitle": "Door -> Nuka-World",
+        "target_cell_id": "NukaWorld",
+        "x": 8768.0,
+        "y": -1920.0,
+        "z": 0.0,
+        "refr_fid": 16846063
+      }
+    ],
+    "DLC04HubFizztopGrille01": [
+      {
+        "kind": "door",
+        "id": "door_1055a26",
+        "title": "Fizztop Grille",
+        "subtitle": "Door -> Fizztop Grille",
+        "target_cell_id": "DLC04HubFizztopGrille01",
+        "x": 337.6,
+        "y": 1481.2,
+        "z": 1219.0,
+        "refr_fid": 17127974
+      },
+      {
+        "kind": "door",
+        "id": "door_1055a23",
+        "title": "Fizztop Grille",
+        "subtitle": "Door -> Fizztop Grille",
+        "target_cell_id": "DLC04HubFizztopGrille01",
+        "x": 337.6,
+        "y": 1481.2,
+        "z": 195.0,
+        "refr_fid": 17127971
+      },
+      {
+        "kind": "door",
+        "id": "door_101cfec",
+        "title": "Nuka-World",
+        "subtitle": "Door -> Nuka-World",
+        "target_cell_id": "NukaWorld",
+        "x": 509.0,
+        "y": 864.6,
+        "z": 1219.0,
+        "refr_fid": 16895980
+      },
+      {
+        "kind": "door",
+        "id": "door_101cf09",
+        "title": "Nuka-World",
+        "subtitle": "Door -> Nuka-World",
+        "target_cell_id": "NukaWorld",
+        "x": 196.6,
+        "y": 458.9,
+        "z": 195.0,
+        "refr_fid": 16895753
+      }
+    ],
+    "DLC04SafariPrimateHouse": [
+      {
+        "kind": "door",
+        "id": "door_101fbf1",
+        "title": "Nuka-World",
+        "subtitle": "Door -> Nuka-World",
+        "target_cell_id": "NukaWorld",
+        "x": 304.2,
+        "y": 1169.3,
+        "z": 375.6,
+        "refr_fid": 16907249
+      }
+    ],
+    "DLC04Gauntlet01": [
+      {
+        "kind": "door",
+        "id": "door_100c7f8",
+        "title": "Nuka-World",
+        "subtitle": "Door -> Nuka-World",
+        "target_cell_id": "NukaWorld",
+        "x": -2752.0,
+        "y": -5248.0,
+        "z": 896.0,
+        "refr_fid": 16828408
+      },
+      {
+        "kind": "door",
+        "id": "door_100c7f7",
+        "title": "Nuka-World",
+        "subtitle": "Door -> Nuka-World",
+        "target_cell_id": "NukaWorld",
+        "x": -9152.5,
+        "y": 9408.0,
+        "z": 1256.0,
+        "refr_fid": 16828407
+      }
+    ],
+    "DLC04KiddieKingdomTunnels01": [
+      {
+        "kind": "door",
+        "id": "door_1039829",
+        "title": "Secure Beverageer Lab",
+        "subtitle": "Door -> Secure Beverageer Lab",
+        "target_cell_id": "DLC04BottlingPlant02",
+        "x": 3206.6,
+        "y": 18254.8,
+        "z": -340.9,
+        "refr_fid": 17012777
+      },
+      {
+        "kind": "door",
+        "id": "door_1036bc0",
+        "title": "Nuka-World",
+        "subtitle": "Door -> Nuka-World",
+        "target_cell_id": "NukaWorld",
+        "x": 6272.0,
+        "y": 12704.0,
+        "z": 768.0,
+        "refr_fid": 17001408
+      },
+      {
+        "kind": "door",
+        "id": "door_1036bbf",
+        "title": "Nuka-World",
+        "subtitle": "Door -> Nuka-World",
+        "target_cell_id": "NukaWorld",
+        "x": -2432.0,
+        "y": 11680.0,
+        "z": 1024.0,
+        "refr_fid": 17001407
+      },
+      {
+        "kind": "door",
+        "id": "door_1036bbe",
+        "title": "Nuka-World",
+        "subtitle": "Door -> Nuka-World",
+        "target_cell_id": "NukaWorld",
+        "x": 3904.0,
+        "y": 7488.0,
+        "z": 640.0,
+        "refr_fid": 17001406
+      },
+      {
+        "kind": "door",
+        "id": "door_102864b",
+        "title": "Nuka-World",
+        "subtitle": "Door -> Nuka-World",
+        "target_cell_id": "NukaWorld",
+        "x": 3392.0,
+        "y": 2368.0,
+        "z": 640.0,
+        "refr_fid": 16942667
+      }
+    ],
+    "DLC04GrandchesterMansion01": [
+      {
+        "kind": "door",
+        "id": "door_1042d5d",
+        "title": "Nuka-World",
+        "subtitle": "Door -> Nuka-World",
+        "target_cell_id": "NukaWorld",
+        "x": 2432.0,
+        "y": 4256.0,
+        "z": 640.0,
+        "refr_fid": 17050973
+      },
+      {
+        "kind": "door",
+        "id": "door_101ea4d",
+        "title": "Nuka-World",
+        "subtitle": "Door -> Nuka-World",
+        "target_cell_id": "NukaWorld",
+        "x": 2176.0,
+        "y": 1952.0,
+        "z": 256.0,
+        "refr_fid": 16902733
+      }
+    ],
+    "DLC04GZBattlezone01": [
+      {
+        "kind": "door",
+        "id": "door_1010cce",
+        "title": "Nuka-World",
+        "subtitle": "Door -> Nuka-World",
+        "target_cell_id": "NukaWorld",
+        "x": -1278.1,
+        "y": -2792.0,
+        "z": 1280.0,
+        "refr_fid": 16846030
+      },
+      {
+        "kind": "door",
+        "id": "door_1010ccd",
+        "title": "Nuka-World",
+        "subtitle": "Door -> Nuka-World",
+        "target_cell_id": "NukaWorld",
+        "x": 384.0,
+        "y": -5120.0,
+        "z": 1536.0,
+        "refr_fid": 16846029
+      },
+      {
+        "kind": "door",
+        "id": "door_1010ccc",
+        "title": "Nuka-World",
+        "subtitle": "Door -> Nuka-World",
+        "target_cell_id": "NukaWorld",
+        "x": 128.0,
+        "y": -5120.0,
+        "z": 1536.0,
+        "refr_fid": 16846028
+      }
+    ],
+    "DLC04KiddieKingdomFunHouse01": [
+      {
+        "kind": "door",
+        "id": "door_102ec32",
+        "title": "Nuka-World",
+        "subtitle": "Door -> Nuka-World",
+        "target_cell_id": "NukaWorld",
+        "x": 3767.9,
+        "y": 31.9,
+        "z": 264.0,
+        "refr_fid": 16968754
+      }
+    ],
+    "DLC04ColaCars01": [
+      {
+        "kind": "door",
+        "id": "door_1009ce1",
+        "title": "Nuka-World",
+        "subtitle": "Door -> Nuka-World",
+        "target_cell_id": "NukaWorld",
+        "x": -1600.0,
+        "y": 2352.0,
+        "z": 96.0,
+        "refr_fid": 16817377
+      },
+      {
+        "kind": "door",
+        "id": "door_1009cde",
+        "title": "Nuka-World",
+        "subtitle": "Door -> Nuka-World",
+        "target_cell_id": "NukaWorld",
+        "x": -1984.0,
+        "y": 2352.0,
+        "z": 96.0,
+        "refr_fid": 16817374
+      },
+      {
+        "kind": "door",
+        "id": "door_1009cd8",
+        "title": "Nuka-World",
+        "subtitle": "Door -> Nuka-World",
+        "target_cell_id": "NukaWorld",
+        "x": -3200.0,
+        "y": 2064.0,
+        "z": 96.0,
+        "refr_fid": 16817368
+      },
+      {
+        "kind": "door",
+        "id": "door_1009cd7",
+        "title": "Nuka-World",
+        "subtitle": "Door -> Nuka-World",
+        "target_cell_id": "NukaWorld",
+        "x": -384.0,
+        "y": 2064.0,
+        "z": 96.0,
+        "refr_fid": 16817367
+      },
+      {
+        "kind": "door",
+        "id": "door_1009214",
+        "title": "Nuka-World",
+        "subtitle": "Door -> Nuka-World",
+        "target_cell_id": "NukaWorld",
+        "x": -3328.0,
+        "y": -512.0,
+        "z": 0.0,
+        "refr_fid": 16814612
+      }
+    ],
+    "DLC04KiddieKingdomTheater01": [
+      {
+        "kind": "door",
+        "id": "door_1036ad4",
+        "title": "Nuka-World",
+        "subtitle": "Door -> Nuka-World",
+        "target_cell_id": "NukaWorld",
+        "x": -144.0,
+        "y": 1552.0,
+        "z": 256.0,
+        "refr_fid": 17001172
+      },
+      {
+        "kind": "door",
+        "id": "door_1036998",
+        "title": "Nuka-World",
+        "subtitle": "Door -> Nuka-World",
+        "target_cell_id": "NukaWorld",
+        "x": 1152.0,
+        "y": 3360.0,
+        "z": 256.0,
+        "refr_fid": 17000856
+      },
+      {
+        "kind": "door",
+        "id": "door_10313be",
+        "title": "Nuka-World",
+        "subtitle": "Door -> Nuka-World",
+        "target_cell_id": "NukaWorld",
+        "x": 2176.1,
+        "y": 619.4,
+        "z": 264.0,
+        "refr_fid": 16978878
+      }
+    ]
+  },
+  "cell_display_to_edid": {
+    "The World of Refreshment": "DLC04BottlingPlant01",
+    "TheWorldofRefreshment": "DLC04BottlingPlant01",
+    "King Cola's Castle Tower": "DLC04KiddieKingdomZ01",
+    "KingColasCastleTower": "DLC04KiddieKingdomZ01",
+    "Ultimate UFO": "DLC04NWJunkyardUFO01",
+    "UltimateUFO": "DLC04NWJunkyardUFO01",
+    "Nuka-Cade": "DLC04Nukacade01",
+    "Holding Cell": "DLC04KiddieKingdomHoldingCell",
+    "HoldingCell": "DLC04KiddieKingdomHoldingCell",
+    "Nuka-World Power Plant": "DLC04NukaWorldPowerPlant01",
+    "Nuka-WorldPowerPlant": "DLC04NukaWorldPowerPlant01",
+    "Mad Mulligan's Mine": "DLC04WWMineCart01",
+    "MadMulligansMine": "DLC04WWMineCart01",
+    "Bradberton's Office": "DLC04BradbertonsOffice01",
+    "BradbertonsOffice": "DLC04BradbertonsOffice01",
+    "Ambush Warehouse Cell": "DLC04WarehouseAmbush",
+    "AmbushWarehouseCell": "DLC04WarehouseAmbush",
+    "Nuka-Town Backstage": "DLC04HubPackLair",
+    "Nuka-TownBackstage": "DLC04HubPackLair",
+    "Vault-Tec: Among the Stars": "DLC04GZVaultTec01",
+    "Vault-Tec:AmongtheStars": "DLC04GZVaultTec01",
+    "Bear Cave": "DLC04SafariBearCave",
+    "BearCave": "DLC04SafariBearCave",
+    "Nuka-World Transit Center": "DLC04TransitCenter01",
+    "Nuka-WorldTransitCenter": "DLC04TransitCenter01",
+    "Cappy's Cafe": "DLC04HubCappysCafe01",
+    "CappysCafe": "DLC04HubCappysCafe01",
+    "Nuka-Galaxy": "DLC04GZNukaGalaxy01",
+    "Safari Adventure Welcome Center": "DLC04SafariWelcomeCenter",
+    "SafariAdventureWelcomeCenter": "DLC04SafariWelcomeCenter",
+    "Fizztop Mountain": "DLC04HubFizztopMountainInterior01",
+    "FizztopMountain": "DLC04HubFizztopMountainInterior01",
+    "Reptile House": "DLC04SafariReptileHouse",
+    "ReptileHouse": "DLC04SafariReptileHouse",
+    "The Parlor": "DLC04HubOperatorLair01",
+    "TheParlor": "DLC04HubOperatorLair01",
+    "Secure Beverageer Lab": "DLC04BottlingPlant02",
+    "SecureBeverageerLab": "DLC04BottlingPlant02",
+    "Starlight Interstellar Theater": "DLC04GZTheater01",
+    "StarlightInterstellarTheater": "DLC04GZTheater01",
+    "Fizztop Grille": "DLC04HubFizztopGrille01",
+    "FizztopGrille": "DLC04HubFizztopGrille01",
+    "DLC04 Alias Cell": "DLC04AliasCell",
+    "Primate House": "DLC04SafariPrimateHouse",
+    "PrimateHouse": "DLC04SafariPrimateHouse",
+    "Nuka-World Access Tunnels": "DLC04Gauntlet01",
+    "Nuka-WorldAccessTunnels": "DLC04Gauntlet01",
+    "Tunnels": "QASmoke",
+    "Employee Tunnels": "DLC04KiddieKingdomTunnels01",
+    "EmployeeTunnels": "DLC04KiddieKingdomTunnels01",
+    "Grandchester Mystery Mansion": "DLC04GrandchesterMansion01",
+    "GrandchesterMysteryMansion": "DLC04GrandchesterMansion01",
+    "RobCo Battlezone": "DLC04GZBattlezone01",
+    "RobCoBattlezone": "DLC04GZBattlezone01",
+    "Fun House": "DLC04KiddieKingdomFunHouse01",
+    "FunHouse": "DLC04KiddieKingdomFunHouse01",
+    "Cola-Cars Arena": "DLC04ColaCars01",
+    "Cola-CarsArena": "DLC04ColaCars01",
+    "King Cola's Court": "DLC04KiddieKingdomTheater01",
+    "KingColasCourt": "DLC04KiddieKingdomTheater01"
+  }
+}

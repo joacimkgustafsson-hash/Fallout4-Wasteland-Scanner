@@ -1,0 +1,1217 @@
+{
+  "interior_markers_by_cell": {
+    "DLC03NorthwoodRidgeQuarry01": [
+      {
+        "kind": "magazine",
+        "id": "mag_fh_dlc03_perkmagislandersalmanac01",
+        "title": "Islander's Almanac (Northwood Ridge Quarry)",
+        "subtitle": "Far Harbor Islander's Almanac perk magazine",
+        "where": "Inside Northwood Ridge Quarry.",
+        "x": 34.3,
+        "y": -164.6,
+        "z": -250.2,
+        "refr_fid": 17121543,
+        "loc_id": "dlc03northwoodridgequarry01",
+        "loc_name": "Northwood Ridge Quarry"
+      }
+    ],
+    "DLC03VimPopFactory01": [
+      {
+        "kind": "lock",
+        "id": "lock_1027bba",
+        "title": "Expert: Container",
+        "subtitle": "Container (Expert)",
+        "where": "Unlocked automatically when opened in save or toggle manually",
+        "x": -1984.6,
+        "y": -309.7,
+        "z": 288.0,
+        "refr_fid": 16939962,
+        "loc_id": "dlc03vimpopfactory01",
+        "lock_level": "Expert",
+        "lock_kind": "Container"
+      },
+      {
+        "kind": "lock",
+        "id": "lock_1056fe6",
+        "title": "Advanced: Container",
+        "subtitle": "Container (Advanced)",
+        "where": "Unlocked automatically when opened in save or toggle manually",
+        "x": -1920.0,
+        "y": 768.0,
+        "z": 288.0,
+        "refr_fid": 17133542,
+        "loc_id": "dlc03vimpopfactory01",
+        "lock_level": "Advanced",
+        "lock_kind": "Container"
+      },
+      {
+        "kind": "lock",
+        "id": "lock_1027bb5",
+        "title": "Advanced: Container",
+        "subtitle": "Container (Advanced)",
+        "where": "Unlocked automatically when opened in save or toggle manually",
+        "x": -1462.5,
+        "y": -1008.0,
+        "z": 350.8,
+        "refr_fid": 16939957,
+        "loc_id": "dlc03vimpopfactory01",
+        "lock_level": "Advanced",
+        "lock_kind": "Container"
+      },
+      {
+        "kind": "lock",
+        "id": "lock_1027051",
+        "title": "Advanced: CEO's Terminal",
+        "subtitle": "Terminal (Advanced)",
+        "where": "Unlocked automatically when opened in save or toggle manually",
+        "x": -2041.6,
+        "y": 1069.1,
+        "z": 288.0,
+        "refr_fid": 16937041,
+        "loc_id": "dlc03vimpopfactory01",
+        "lock_level": "Advanced",
+        "lock_kind": "Terminal"
+      },
+      {
+        "kind": "lock",
+        "id": "lock_101fb77",
+        "title": "Advanced: Container",
+        "subtitle": "Container (Advanced)",
+        "where": "Unlocked automatically when opened in save or toggle manually",
+        "x": -1168.0,
+        "y": -1280.0,
+        "z": -96.0,
+        "refr_fid": 16907127,
+        "loc_id": "dlc03vimpopfactory01",
+        "lock_level": "Advanced",
+        "lock_kind": "Container"
+      }
+    ],
+    "DLC03NucleusCommandCenter01": [
+      {
+        "kind": "lock",
+        "id": "lock_1027af4",
+        "title": "Advanced: Captain Wabash's Terminal",
+        "subtitle": "Terminal (Advanced)",
+        "where": "Unlocked automatically when opened in save or toggle manually",
+        "x": -201.7,
+        "y": -1848.0,
+        "z": 768.0,
+        "refr_fid": 16939764,
+        "loc_id": "dlc03nucleuscommandcenter01",
+        "lock_level": "Advanced",
+        "lock_kind": "Terminal"
+      }
+    ],
+    "DLC03Vault118": [
+      {
+        "kind": "lock",
+        "id": "lock_104e711",
+        "title": "Master: Container",
+        "subtitle": "Container (Master)",
+        "where": "Unlocked automatically when opened in save or toggle manually",
+        "x": 1136.0,
+        "y": 4544.0,
+        "z": 288.0,
+        "refr_fid": 17098513,
+        "loc_id": "dlc03vault118",
+        "lock_level": "Master",
+        "lock_kind": "Container"
+      },
+      {
+        "kind": "lock",
+        "id": "lock_1049073",
+        "title": "Advanced: Container",
+        "subtitle": "Container (Advanced)",
+        "where": "Unlocked automatically when opened in save or toggle manually",
+        "x": 2350.4,
+        "y": 1557.4,
+        "z": 32.0,
+        "refr_fid": 17076339,
+        "loc_id": "dlc03vault118",
+        "lock_level": "Advanced",
+        "lock_kind": "Container"
+      },
+      {
+        "kind": "lock",
+        "id": "lock_1049071",
+        "title": "Expert: Container",
+        "subtitle": "Container (Expert)",
+        "where": "Unlocked automatically when opened in save or toggle manually",
+        "x": 2350.4,
+        "y": 1641.9,
+        "z": 32.0,
+        "refr_fid": 17076337,
+        "loc_id": "dlc03vault118",
+        "lock_level": "Expert",
+        "lock_kind": "Container"
+      },
+      {
+        "kind": "lock",
+        "id": "lock_1046201",
+        "title": "Expert: Container",
+        "subtitle": "Container (Expert)",
+        "where": "Unlocked automatically when opened in save or toggle manually",
+        "x": 872.8,
+        "y": 1463.4,
+        "z": 32.0,
+        "refr_fid": 17064449,
+        "loc_id": "dlc03vault118",
+        "lock_level": "Expert",
+        "lock_kind": "Container"
+      },
+      {
+        "kind": "lock",
+        "id": "lock_1045dd0",
+        "title": "Expert: Container",
+        "subtitle": "Container (Expert)",
+        "where": "Unlocked automatically when opened in save or toggle manually",
+        "x": 3098.3,
+        "y": 1472.3,
+        "z": 32.0,
+        "refr_fid": 17063376,
+        "loc_id": "dlc03vault118",
+        "lock_level": "Expert",
+        "lock_kind": "Container"
+      },
+      {
+        "kind": "lock",
+        "id": "lock_1045cf6",
+        "title": "Advanced: Container",
+        "subtitle": "Container (Advanced)",
+        "where": "Unlocked automatically when opened in save or toggle manually",
+        "x": 3094.7,
+        "y": 1732.3,
+        "z": 32.0,
+        "refr_fid": 17063158,
+        "loc_id": "dlc03vault118",
+        "lock_level": "Advanced",
+        "lock_kind": "Container"
+      }
+    ],
+    "DLC03FarHarborLastPlank": [
+      {
+        "kind": "magazine",
+        "id": "mag_fh_dlc03_perkmagislandersalmanac03",
+        "title": "Islander's Almanac (The Last Plank)",
+        "subtitle": "Far Harbor Islander's Almanac perk magazine",
+        "where": "Inside The Last Plank.",
+        "x": 1098.7,
+        "y": 5205.8,
+        "z": 1818.9,
+        "refr_fid": 17121544,
+        "loc_id": "dlc03farharborlastplank",
+        "loc_name": "The Last Plank"
+      }
+    ],
+    "DLC03EagleCoveTannery01": [
+      {
+        "kind": "lock",
+        "id": "lock_10140cc",
+        "title": "Expert: Container",
+        "subtitle": "Container (Expert)",
+        "where": "Unlocked automatically when opened in save or toggle manually",
+        "x": 35.8,
+        "y": 713.6,
+        "z": 0.0,
+        "refr_fid": 16859340,
+        "loc_id": "dlc03eaglecovetannery01",
+        "lock_level": "Expert",
+        "lock_kind": "Container"
+      },
+      {
+        "kind": "lock",
+        "id": "lock_10140cb",
+        "title": "Advanced: Container",
+        "subtitle": "Container (Advanced)",
+        "where": "Unlocked automatically when opened in save or toggle manually",
+        "x": 256.0,
+        "y": 384.0,
+        "z": 0.0,
+        "refr_fid": 16859339,
+        "loc_id": "dlc03eaglecovetannery01",
+        "lock_level": "Advanced",
+        "lock_kind": "Container"
+      }
+    ],
+    "DLC03BeaverCreekLanes01": [
+      {
+        "kind": "lock",
+        "id": "lock_1043a20",
+        "title": "Master: Container",
+        "subtitle": "Container (Master)",
+        "where": "Unlocked automatically when opened in save or toggle manually",
+        "x": 1422.9,
+        "y": 4794.0,
+        "z": 512.0,
+        "refr_fid": 17054240,
+        "loc_id": "dlc03beavercreeklanes01",
+        "lock_level": "Master",
+        "lock_kind": "Container"
+      },
+      {
+        "kind": "lock",
+        "id": "lock_102c194",
+        "title": "Novice: Container",
+        "subtitle": "Container (Novice)",
+        "where": "Unlocked automatically when opened in save or toggle manually",
+        "x": 3200.0,
+        "y": 5088.0,
+        "z": 256.0,
+        "refr_fid": 16957844,
+        "loc_id": "dlc03beavercreeklanes01",
+        "lock_level": "Novice",
+        "lock_kind": "Container"
+      },
+      {
+        "kind": "lock",
+        "id": "lock_1043a1f",
+        "title": "Advanced: Container",
+        "subtitle": "Container (Advanced)",
+        "where": "Unlocked automatically when opened in save or toggle manually",
+        "x": 3007.8,
+        "y": 4544.3,
+        "z": 256.0,
+        "refr_fid": 17054239,
+        "loc_id": "dlc03beavercreeklanes01",
+        "lock_level": "Advanced",
+        "lock_kind": "Container"
+      },
+      {
+        "kind": "lock",
+        "id": "lock_102c1c8",
+        "title": "Expert: Container",
+        "subtitle": "Container (Expert)",
+        "where": "Unlocked automatically when opened in save or toggle manually",
+        "x": 2949.8,
+        "y": 4816.9,
+        "z": 334.0,
+        "refr_fid": 16957896,
+        "loc_id": "dlc03beavercreeklanes01",
+        "lock_level": "Expert",
+        "lock_kind": "Container"
+      }
+    ],
+    "DLC03EchoLakeLumber01": [
+      {
+        "kind": "lock",
+        "id": "lock_102c378",
+        "title": "Master: Container",
+        "subtitle": "Container (Master)",
+        "where": "Unlocked automatically when opened in save or toggle manually",
+        "x": 3094.5,
+        "y": 3108.0,
+        "z": 230.8,
+        "refr_fid": 16958328,
+        "loc_id": "dlc03echolakelumber01",
+        "lock_level": "Master",
+        "lock_kind": "Container"
+      }
+    ],
+    "DLC03HarborGrandHotel01": [
+      {
+        "kind": "lock",
+        "id": "lock_104fd23",
+        "title": "Advanced: Container",
+        "subtitle": "Container (Advanced)",
+        "where": "Unlocked automatically when opened in save or toggle manually",
+        "x": 1083.0,
+        "y": 1494.6,
+        "z": 261.4,
+        "refr_fid": 17104163,
+        "loc_id": "dlc03harborgrandhotel01",
+        "lock_level": "Advanced",
+        "lock_kind": "Container"
+      },
+      {
+        "kind": "lock",
+        "id": "lock_103698a",
+        "title": "Expert: Container",
+        "subtitle": "Container (Expert)",
+        "where": "Unlocked automatically when opened in save or toggle manually",
+        "x": -144.0,
+        "y": -32.0,
+        "z": 320.0,
+        "refr_fid": 17000842,
+        "loc_id": "dlc03harborgrandhotel01",
+        "lock_level": "Expert",
+        "lock_kind": "Container"
+      }
+    ],
+    "TestTony": [
+      {
+        "kind": "magazine",
+        "id": "mag_fh_dlc03_perkmagislandersalmanac05",
+        "title": "Islander's Almanac (Quick Test Cell)",
+        "subtitle": "Far Harbor Islander's Almanac perk magazine",
+        "where": "Inside Quick Test Cell.",
+        "x": 2329.1,
+        "y": 1933.5,
+        "z": 312.6,
+        "refr_fid": 17100698,
+        "loc_id": "testtony",
+        "loc_name": "Quick Test Cell"
+      },
+      {
+        "kind": "magazine",
+        "id": "mag_fh_dlc03_perkmagislandersalmanac04",
+        "title": "Islander's Almanac (Quick Test Cell)",
+        "subtitle": "Far Harbor Islander's Almanac perk magazine",
+        "where": "Inside Quick Test Cell.",
+        "x": 2357.5,
+        "y": 1921.6,
+        "z": 312.6,
+        "refr_fid": 17100697,
+        "loc_id": "testtony",
+        "loc_name": "Quick Test Cell"
+      },
+      {
+        "kind": "magazine",
+        "id": "mag_fh_dlc03_perkmagislandersalmanac03",
+        "title": "Islander's Almanac (Quick Test Cell)",
+        "subtitle": "Far Harbor Islander's Almanac perk magazine",
+        "where": "Inside Quick Test Cell.",
+        "x": 2329.1,
+        "y": 1901.6,
+        "z": 312.6,
+        "refr_fid": 17100696,
+        "loc_id": "testtony",
+        "loc_name": "Quick Test Cell"
+      },
+      {
+        "kind": "magazine",
+        "id": "mag_fh_dlc03_perkmagislandersalmanac02",
+        "title": "Islander's Almanac (Quick Test Cell)",
+        "subtitle": "Far Harbor Islander's Almanac perk magazine",
+        "where": "Inside Quick Test Cell.",
+        "x": 2352.4,
+        "y": 1896.4,
+        "z": 312.6,
+        "refr_fid": 17100695,
+        "loc_id": "testtony",
+        "loc_name": "Quick Test Cell"
+      },
+      {
+        "kind": "magazine",
+        "id": "mag_fh_dlc03_perkmagislandersalmanac01",
+        "title": "Islander's Almanac (Quick Test Cell)",
+        "subtitle": "Far Harbor Islander's Almanac perk magazine",
+        "where": "Inside Quick Test Cell.",
+        "x": 2378.9,
+        "y": 1897.7,
+        "z": 312.6,
+        "refr_fid": 17100694,
+        "loc_id": "testtony",
+        "loc_name": "Quick Test Cell"
+      }
+    ],
+    "DLC03VimPopFactory02": [
+      {
+        "kind": "lock",
+        "id": "lock_101fc80",
+        "title": "Advanced: Dock Terminal",
+        "subtitle": "Terminal (Advanced)",
+        "where": "Unlocked automatically when opened in save or toggle manually",
+        "x": -5808.3,
+        "y": 1008.0,
+        "z": -762.3,
+        "refr_fid": 16907392,
+        "loc_id": "dlc03vimpopfactory02",
+        "lock_level": "Advanced",
+        "lock_kind": "Terminal"
+      },
+      {
+        "kind": "lock",
+        "id": "lock_1027c3b",
+        "title": "Novice: Container",
+        "subtitle": "Container (Novice)",
+        "where": "Unlocked automatically when opened in save or toggle manually",
+        "x": -5408.1,
+        "y": 4744.0,
+        "z": -736.0,
+        "refr_fid": 16940091,
+        "loc_id": "dlc03vimpopfactory02",
+        "lock_level": "Novice",
+        "lock_kind": "Container"
+      },
+      {
+        "kind": "lock",
+        "id": "lock_10249b9",
+        "title": "Novice: Vim Mixing Terminal",
+        "subtitle": "Terminal (Novice)",
+        "where": "Unlocked automatically when opened in save or toggle manually",
+        "x": -3944.1,
+        "y": 4152.0,
+        "z": -224.0,
+        "refr_fid": 16927161,
+        "loc_id": "dlc03vimpopfactory02",
+        "lock_level": "Novice",
+        "lock_kind": "Terminal"
+      },
+      {
+        "kind": "power_armor",
+        "id": "pa_fh_1026fa1",
+        "title": "Vim! Power Armor (Vim! Factory)",
+        "subtitle": "Unique T-51 Power Armor inside facility",
+        "where": "Inside Vim! Factory.",
+        "x": -3482.2,
+        "y": 1543.0,
+        "z": 160.0,
+        "refr_fid": 16936865
+      }
+    ],
+    "DLC03Acadia": [
+      {
+        "kind": "lock",
+        "id": "lock_103e2df",
+        "title": "Master: Container",
+        "subtitle": "Container (Master)",
+        "where": "Unlocked automatically when opened in save or toggle manually",
+        "x": 768.0,
+        "y": -3328.0,
+        "z": -768.0,
+        "refr_fid": 17031903,
+        "loc_id": "dlc03acadia",
+        "lock_level": "Master",
+        "lock_kind": "Container"
+      },
+      {
+        "kind": "magazine",
+        "id": "mag_fh_dlc03_perkmagislandersalmanac04",
+        "title": "Islander's Almanac (Acadia)",
+        "subtitle": "Far Harbor Islander's Almanac perk magazine",
+        "where": "Inside Acadia.",
+        "x": -190.4,
+        "y": -569.7,
+        "z": -306.0,
+        "refr_fid": 17121545,
+        "loc_id": "dlc03acadia",
+        "loc_name": "Acadia"
+      },
+      {
+        "kind": "lock",
+        "id": "lock_1045011",
+        "title": "Master: Container",
+        "subtitle": "Container (Master)",
+        "where": "Unlocked automatically when opened in save or toggle manually",
+        "x": 761.8,
+        "y": -3241.7,
+        "z": -766.2,
+        "refr_fid": 17059857,
+        "loc_id": "dlc03acadia",
+        "lock_level": "Master",
+        "lock_kind": "Container"
+      },
+      {
+        "kind": "lock",
+        "id": "lock_1038ed6",
+        "title": "Expert: Container",
+        "subtitle": "Container (Expert)",
+        "where": "Unlocked automatically when opened in save or toggle manually",
+        "x": -0.3,
+        "y": -3583.5,
+        "z": -767.6,
+        "refr_fid": 17010390,
+        "loc_id": "dlc03acadia",
+        "lock_level": "Expert",
+        "lock_kind": "Container"
+      },
+      {
+        "kind": "lock",
+        "id": "lock_1029590",
+        "title": "Master: Faraday's Terminal",
+        "subtitle": "Terminal (Master)",
+        "where": "Unlocked automatically when opened in save or toggle manually",
+        "x": 630.4,
+        "y": -528.7,
+        "z": 0.0,
+        "refr_fid": 16946576,
+        "loc_id": "dlc03acadia",
+        "lock_level": "Master",
+        "lock_kind": "Terminal"
+      }
+    ],
+    "DLC03AlderseaDaySpa01": [
+      {
+        "kind": "lock",
+        "id": "lock_101f961",
+        "title": "Expert: Container",
+        "subtitle": "Container (Expert)",
+        "where": "Unlocked automatically when opened in save or toggle manually",
+        "x": 128.0,
+        "y": 1408.0,
+        "z": 0.0,
+        "refr_fid": 16906593,
+        "loc_id": "dlc03alderseadayspa01",
+        "lock_level": "Expert",
+        "lock_kind": "Container"
+      },
+      {
+        "kind": "lock",
+        "id": "lock_101f854",
+        "title": "Advanced: Container",
+        "subtitle": "Container (Advanced)",
+        "where": "Unlocked automatically when opened in save or toggle manually",
+        "x": -778.4,
+        "y": -66.6,
+        "z": -0.0,
+        "refr_fid": 16906324,
+        "loc_id": "dlc03alderseadayspa01",
+        "lock_level": "Advanced",
+        "lock_kind": "Container"
+      },
+      {
+        "kind": "lock",
+        "id": "lock_101f851",
+        "title": "Advanced: Container",
+        "subtitle": "Container (Advanced)",
+        "where": "Unlocked automatically when opened in save or toggle manually",
+        "x": -896.0,
+        "y": 256.0,
+        "z": 0.0,
+        "refr_fid": 16906321,
+        "loc_id": "dlc03alderseadayspa01",
+        "lock_level": "Advanced",
+        "lock_kind": "Container"
+      }
+    ]
+  },
+  "door_markers_by_cell": {
+    "DLC03NorthwoodRidgeQuarry01": [
+      {
+        "kind": "door",
+        "id": "door_1037016",
+        "title": "The Island",
+        "subtitle": "Door -> The Island",
+        "target_cell_id": "DLC03FarHarbor",
+        "x": -2950.6,
+        "y": 2242.4,
+        "z": -21.6,
+        "refr_fid": 17002518
+      }
+    ],
+    "DLC03VimPopFactory01": [
+      {
+        "kind": "door",
+        "id": "door_101ed35",
+        "title": "The Island",
+        "subtitle": "Door -> The Island",
+        "target_cell_id": "DLC03FarHarbor",
+        "x": -1888.0,
+        "y": 1588.3,
+        "z": 296.0,
+        "refr_fid": 16903477
+      },
+      {
+        "kind": "door",
+        "id": "door_10176a0",
+        "title": "Vim! Factory",
+        "subtitle": "Door -> Vim! Factory",
+        "target_cell_id": "DLC03VimPopFactory02",
+        "x": -2032.0,
+        "y": -1151.8,
+        "z": 32.0,
+        "refr_fid": 16873120
+      },
+      {
+        "kind": "door",
+        "id": "door_10055cc",
+        "title": "The Island",
+        "subtitle": "Door -> The Island",
+        "target_cell_id": "DLC03FarHarbor",
+        "x": 560.0,
+        "y": -184.0,
+        "z": 8.0,
+        "refr_fid": 16799180
+      },
+      {
+        "kind": "door",
+        "id": "door_10179b0",
+        "title": "The Island",
+        "subtitle": "Door -> The Island",
+        "target_cell_id": "DLC03FarHarbor",
+        "x": -1040.0,
+        "y": -512.0,
+        "z": -224.0,
+        "refr_fid": 16873904
+      },
+      {
+        "kind": "door",
+        "id": "door_1017691",
+        "title": "Vim! Factory",
+        "subtitle": "Door -> Vim! Factory",
+        "target_cell_id": "DLC03VimPopFactory02",
+        "x": -1296.0,
+        "y": -1152.0,
+        "z": -352.0,
+        "refr_fid": 16873105
+      },
+      {
+        "kind": "door",
+        "id": "door_1017630",
+        "title": "The Island",
+        "subtitle": "Door -> The Island",
+        "target_cell_id": "DLC03FarHarbor",
+        "x": -2020.3,
+        "y": -672.0,
+        "z": 288.0,
+        "refr_fid": 16873008
+      }
+    ],
+    "DLC03NucleusCommandCenter01": [
+      {
+        "kind": "door",
+        "id": "door_10400fe",
+        "title": "The Nucleus",
+        "subtitle": "Door -> The Nucleus",
+        "target_cell_id": "DLC03Nucleus",
+        "x": 1304.0,
+        "y": -1772.6,
+        "z": 896.0,
+        "refr_fid": 17039614
+      },
+      {
+        "kind": "door",
+        "id": "door_10316eb",
+        "title": "The Island",
+        "subtitle": "Door -> The Island",
+        "target_cell_id": "DLC03FarHarbor",
+        "x": -352.0,
+        "y": -1392.0,
+        "z": 448.0,
+        "refr_fid": 16979691
+      },
+      {
+        "kind": "door",
+        "id": "door_10316ea",
+        "title": "The Island",
+        "subtitle": "Door -> The Island",
+        "target_cell_id": "DLC03FarHarbor",
+        "x": -352.0,
+        "y": -1520.0,
+        "z": 448.0,
+        "refr_fid": 16979690
+      },
+      {
+        "kind": "door",
+        "id": "door_10316e9",
+        "title": "The Island",
+        "subtitle": "Door -> The Island",
+        "target_cell_id": "DLC03FarHarbor",
+        "x": -352.0,
+        "y": -1632.0,
+        "z": 448.0,
+        "refr_fid": 16979689
+      },
+      {
+        "kind": "door",
+        "id": "door_10316e8",
+        "title": "The Island",
+        "subtitle": "Door -> The Island",
+        "target_cell_id": "DLC03FarHarbor",
+        "x": -352.0,
+        "y": -1744.0,
+        "z": 448.0,
+        "refr_fid": 16979688
+      },
+      {
+        "kind": "door",
+        "id": "door_10316e7",
+        "title": "The Island",
+        "subtitle": "Door -> The Island",
+        "target_cell_id": "DLC03FarHarbor",
+        "x": -352.0,
+        "y": -1856.0,
+        "z": 448.0,
+        "refr_fid": 16979687
+      },
+      {
+        "kind": "door",
+        "id": "door_1003ad2",
+        "title": "The Nucleus",
+        "subtitle": "Door -> The Nucleus",
+        "target_cell_id": "DLC03Nucleus",
+        "x": 3200.0,
+        "y": -512.0,
+        "z": 640.0,
+        "refr_fid": 16792274
+      }
+    ],
+    "DLC03Vault118": [
+      {
+        "kind": "door",
+        "id": "door_101ef70",
+        "title": "The Island",
+        "subtitle": "Door -> The Island",
+        "target_cell_id": "DLC03FarHarbor",
+        "x": -2304.0,
+        "y": -2560.0,
+        "z": 256.0,
+        "refr_fid": 16904048
+      }
+    ],
+    "DLC03PineCrestCavern01": [
+      {
+        "kind": "door",
+        "id": "door_1030928",
+        "title": "Kitteredge Pass",
+        "subtitle": "Door -> Kitteredge Pass",
+        "target_cell_id": "DLC03KitteredgePass01",
+        "x": 1341.5,
+        "y": 4439.6,
+        "z": -83.7,
+        "refr_fid": 16976168
+      },
+      {
+        "kind": "door",
+        "id": "door_10258ed",
+        "title": "The Island",
+        "subtitle": "Door -> The Island",
+        "target_cell_id": "DLC03FarHarbor",
+        "x": -1940.7,
+        "y": -4656.7,
+        "z": 145.9,
+        "refr_fid": 16931053
+      }
+    ],
+    "DLC03FarHarborLastPlank": [
+      {
+        "kind": "door",
+        "id": "door_1003449",
+        "title": "The Island",
+        "subtitle": "Door -> The Island",
+        "target_cell_id": "DLC03FarHarbor",
+        "x": 557.2,
+        "y": 4717.2,
+        "z": 1761.8,
+        "refr_fid": 16790601
+      },
+      {
+        "kind": "door",
+        "id": "door_10033e8",
+        "title": "The Island",
+        "subtitle": "Door -> The Island",
+        "target_cell_id": "DLC03FarHarbor",
+        "x": 1105.9,
+        "y": 5627.9,
+        "z": 1761.8,
+        "refr_fid": 16790504
+      }
+    ],
+    "DLC03EagleCoveTannery01": [
+      {
+        "kind": "door",
+        "id": "door_1013f8d",
+        "title": "The Island",
+        "subtitle": "Door -> The Island",
+        "target_cell_id": "DLC03FarHarbor",
+        "x": 256.0,
+        "y": -128.0,
+        "z": 0.0,
+        "refr_fid": 16859021
+      },
+      {
+        "kind": "door",
+        "id": "door_1013f7d",
+        "title": "The Island",
+        "subtitle": "Door -> The Island",
+        "target_cell_id": "DLC03FarHarbor",
+        "x": 512.0,
+        "y": 512.0,
+        "z": -256.0,
+        "refr_fid": 16859005
+      }
+    ],
+    "DLC03KitteredgePass01": [
+      {
+        "kind": "door",
+        "id": "door_1030927",
+        "title": "Pine Crest Cavern",
+        "subtitle": "Door -> Pine Crest Cavern",
+        "target_cell_id": "DLC03PineCrestCavern01",
+        "x": 1273.4,
+        "y": -1967.5,
+        "z": 793.8,
+        "refr_fid": 16976167
+      },
+      {
+        "kind": "door",
+        "id": "door_10213b9",
+        "title": "The Island",
+        "subtitle": "Door -> The Island",
+        "target_cell_id": "DLC03FarHarbor",
+        "x": 4547.9,
+        "y": 1124.4,
+        "z": -41.5,
+        "refr_fid": 16913337
+      },
+      {
+        "kind": "door",
+        "id": "door_10213b7",
+        "title": "The Island",
+        "subtitle": "Door -> The Island",
+        "target_cell_id": "DLC03FarHarbor",
+        "x": -1428.4,
+        "y": 386.8,
+        "z": -345.6,
+        "refr_fid": 16913335
+      }
+    ],
+    "DLC03BeaverCreekLanes01": [
+      {
+        "kind": "door",
+        "id": "door_101c1ec",
+        "title": "The Island",
+        "subtitle": "Door -> The Island",
+        "target_cell_id": "DLC03FarHarbor",
+        "x": 3832.0,
+        "y": 2912.0,
+        "z": 384.0,
+        "refr_fid": 16892396
+      }
+    ],
+    "DLC03KyeBunker01": [
+      {
+        "kind": "door",
+        "id": "door_1027c2b",
+        "title": "Vim! Factory",
+        "subtitle": "Door -> Vim! Factory",
+        "target_cell_id": "DLC03VimPopFactory02",
+        "x": -768.0,
+        "y": 128.0,
+        "z": 256.0,
+        "refr_fid": 16940075
+      }
+    ],
+    "DLC03EchoLakeLumber01": [
+      {
+        "kind": "door",
+        "id": "door_102bfe7",
+        "title": "The Island",
+        "subtitle": "Door -> The Island",
+        "target_cell_id": "DLC03FarHarbor",
+        "x": 3577.5,
+        "y": 2019.4,
+        "z": 355.9,
+        "refr_fid": 16957415
+      }
+    ],
+    "DLC03HarborGrandHotel01": [
+      {
+        "kind": "door",
+        "id": "door_101b887",
+        "title": "The Island",
+        "subtitle": "Door -> The Island",
+        "target_cell_id": "DLC03FarHarbor",
+        "x": 2176.0,
+        "y": 512.0,
+        "z": 0.0,
+        "refr_fid": 16889991
+      },
+      {
+        "kind": "door",
+        "id": "door_101bc2f",
+        "title": "The Island",
+        "subtitle": "Door -> The Island",
+        "target_cell_id": "DLC03FarHarbor",
+        "x": 1536.0,
+        "y": -256.0,
+        "z": 63.7,
+        "refr_fid": 16890927
+      },
+      {
+        "kind": "door",
+        "id": "door_101bb36",
+        "title": "The Island",
+        "subtitle": "Door -> The Island",
+        "target_cell_id": "DLC03FarHarbor",
+        "x": 3712.0,
+        "y": 640.0,
+        "z": 512.0,
+        "refr_fid": 16890678
+      },
+      {
+        "kind": "door",
+        "id": "door_101bafe",
+        "title": "The Island",
+        "subtitle": "Door -> The Island",
+        "target_cell_id": "DLC03FarHarbor",
+        "x": 4992.0,
+        "y": 704.0,
+        "z": 768.0,
+        "refr_fid": 16890622
+      },
+      {
+        "kind": "door",
+        "id": "door_101b969",
+        "title": "The Island",
+        "subtitle": "Door -> The Island",
+        "target_cell_id": "DLC03FarHarbor",
+        "x": 2176.5,
+        "y": 1504.4,
+        "z": 256.2,
+        "refr_fid": 16890217
+      }
+    ],
+    "DLC03NucleusSubInterior01": [
+      {
+        "kind": "door",
+        "id": "door_1040f21",
+        "title": "The Nucleus",
+        "subtitle": "Door -> The Nucleus",
+        "target_cell_id": "DLC03Nucleus",
+        "x": -0.0,
+        "y": -4096.0,
+        "z": 176.0,
+        "refr_fid": 17043233
+      }
+    ],
+    "DLC03WindFarmBuilding01": [
+      {
+        "kind": "door",
+        "id": "door_102e1c8",
+        "title": "The Island",
+        "subtitle": "Door -> The Island",
+        "target_cell_id": "DLC03FarHarbor",
+        "x": 640.0,
+        "y": 896.0,
+        "z": 0.0,
+        "refr_fid": 16966088
+      }
+    ],
+    "DLC03VimPopFactory02": [
+      {
+        "kind": "door",
+        "id": "door_1027c21",
+        "title": "Vim! Basement",
+        "subtitle": "Door -> Vim! Basement",
+        "target_cell_id": "DLC03KyeBunker01",
+        "x": -5264.1,
+        "y": 5256.0,
+        "z": -736.0,
+        "refr_fid": 16940065
+      },
+      {
+        "kind": "door",
+        "id": "door_101f4d6",
+        "title": "The Island",
+        "subtitle": "Door -> The Island",
+        "target_cell_id": "DLC03FarHarbor",
+        "x": -3728.0,
+        "y": -0.0,
+        "z": 288.0,
+        "refr_fid": 16905430
+      },
+      {
+        "kind": "door",
+        "id": "door_101f4d5",
+        "title": "The Island",
+        "subtitle": "Door -> The Island",
+        "target_cell_id": "DLC03FarHarbor",
+        "x": -5008.1,
+        "y": 3584.0,
+        "z": 288.0,
+        "refr_fid": 16905429
+      },
+      {
+        "kind": "door",
+        "id": "door_1017986",
+        "title": "Vim! Corporate Headquarters",
+        "subtitle": "Door -> Vim! Corporate Headquarters",
+        "target_cell_id": "DLC03VimPopFactory01",
+        "x": -1969.3,
+        "y": -1146.4,
+        "z": 48.0,
+        "refr_fid": 16873862
+      },
+      {
+        "kind": "door",
+        "id": "door_1017d0d",
+        "title": "The Island",
+        "subtitle": "Door -> The Island",
+        "target_cell_id": "DLC03FarHarbor",
+        "x": -3344.0,
+        "y": 1408.0,
+        "z": -352.0,
+        "refr_fid": 16874765
+      },
+      {
+        "kind": "door",
+        "id": "door_1017984",
+        "title": "Vim! Corporate Headquarters",
+        "subtitle": "Door -> Vim! Corporate Headquarters",
+        "target_cell_id": "DLC03VimPopFactory01",
+        "x": -1296.0,
+        "y": -896.0,
+        "z": -352.0,
+        "refr_fid": 16873860
+      }
+    ],
+    "DLC03Acadia": [
+      {
+        "kind": "door",
+        "id": "door_100464f",
+        "title": "The Island",
+        "subtitle": "Door -> The Island",
+        "target_cell_id": "DLC03FarHarbor",
+        "x": 0.0,
+        "y": -2048.0,
+        "z": 0.0,
+        "refr_fid": 16795215
+      }
+    ],
+    "DLC03POI40Int": [
+      {
+        "kind": "door",
+        "id": "door_1036595",
+        "title": "The Island",
+        "subtitle": "Door -> The Island",
+        "target_cell_id": "DLC03FarHarbor",
+        "x": 128.0,
+        "y": -128.0,
+        "z": 0.0,
+        "refr_fid": 16999829
+      }
+    ],
+    "DLC03AlderseaDaySpa01": [
+      {
+        "kind": "door",
+        "id": "door_101f961",
+        "title": "The Island",
+        "subtitle": "Door -> The Island",
+        "target_cell_id": "DLC03FarHarbor",
+        "x": 128.0,
+        "y": 1408.0,
+        "z": 0.0,
+        "refr_fid": 16906593
+      },
+      {
+        "kind": "door",
+        "id": "door_10166a7",
+        "title": "The Island",
+        "subtitle": "Door -> The Island",
+        "target_cell_id": "DLC03FarHarbor",
+        "x": -1024.1,
+        "y": 974.4,
+        "z": 0.8,
+        "refr_fid": 16869031
+      }
+    ],
+    "DLC03Nucleus": [
+      {
+        "kind": "door",
+        "id": "door_1044c53",
+        "title": "The Island",
+        "subtitle": "Door -> The Island",
+        "target_cell_id": "DLC03FarHarbor",
+        "x": 10380.4,
+        "y": 2009.5,
+        "z": 142.3,
+        "refr_fid": 17058899
+      },
+      {
+        "kind": "door",
+        "id": "door_103e035",
+        "title": "Nucleus Command Center",
+        "subtitle": "Door -> Nucleus Command Center",
+        "target_cell_id": "DLC03NucleusCommandCenter01",
+        "x": 9280.0,
+        "y": -1888.0,
+        "z": 1168.0,
+        "refr_fid": 17031221
+      },
+      {
+        "kind": "door",
+        "id": "door_1040de1",
+        "title": "The Island",
+        "subtitle": "Door -> The Island",
+        "target_cell_id": "DLC03FarHarbor",
+        "x": 10048.0,
+        "y": 4000.0,
+        "z": 146.4,
+        "refr_fid": 17042913
+      },
+      {
+        "kind": "door",
+        "id": "door_104011d",
+        "title": "Nucleus Command Center",
+        "subtitle": "Door -> Nucleus Command Center",
+        "target_cell_id": "DLC03NucleusCommandCenter01",
+        "x": 10560.0,
+        "y": 32.0,
+        "z": 1168.0,
+        "refr_fid": 17039645
+      },
+      {
+        "kind": "door",
+        "id": "door_103fa4a",
+        "title": "The Vessel",
+        "subtitle": "Door -> The Vessel",
+        "target_cell_id": "DLC03NucleusSubInterior01",
+        "x": 9135.8,
+        "y": 1759.6,
+        "z": 597.5,
+        "refr_fid": 17037898
+      }
+    ],
+    "DLC03POIBasementArmory": [
+      {
+        "kind": "door",
+        "id": "door_1056dd1",
+        "title": "The Island",
+        "subtitle": "Door -> The Island",
+        "target_cell_id": "DLC03FarHarbor",
+        "x": 2792.0,
+        "y": 2080.0,
+        "z": 384.0,
+        "refr_fid": 17133009
+      }
+    ]
+  },
+  "cell_display_to_edid": {
+    "Northwood Ridge Quarry": "DLC03NorthwoodRidgeQuarry01",
+    "NorthwoodRidgeQuarry": "DLC03NorthwoodRidgeQuarry01",
+    "Vim! Corporate Headquarters": "DLC03VimPopFactory01",
+    "Vim!CorporateHeadquarters": "DLC03VimPopFactory01",
+    "Nucleus Command Center": "DLC03NucleusCommandCenter01",
+    "NucleusCommandCenter": "DLC03NucleusCommandCenter01",
+    "Vault 118": "DLC03Vault118",
+    "Vault118": "DLC03Vault118",
+    "Pine Crest Cavern": "DLC03PineCrestCavern01",
+    "PineCrestCavern": "DLC03PineCrestCavern01",
+    "Valentine Detective Agency": "DmndValentines01",
+    "ValentineDetectiveAgency": "DmndValentines01",
+    "The Last Plank": "DLC03FarHarborLastPlank",
+    "TheLastPlank": "DLC03FarHarborLastPlank",
+    "Eagle's Cove Tannery": "DLC03EagleCoveTannery01",
+    "EaglesCoveTannery": "DLC03EagleCoveTannery01",
+    "Kitteredge Pass": "DLC03KitteredgePass01",
+    "KitteredgePass": "DLC03KitteredgePass01",
+    "Beaver Creek Lanes": "DLC03BeaverCreekLanes01",
+    "BeaverCreekLanes": "DLC03BeaverCreekLanes01",
+    "Vim! Basement": "DLC03KyeBunker01",
+    "Vim!Basement": "DLC03KyeBunker01",
+    "V118 Holding Cell": "DLC03Vault118HoldingCell",
+    "V118HoldingCell": "DLC03Vault118HoldingCell",
+    "Bunker": "DLC03EchoLakeLumber01",
+    "Harbor Grand Hotel": "DLC03HarborGrandHotel01",
+    "HarborGrandHotel": "DLC03HarborGrandHotel01",
+    "Railroad HQ": "RailroadHQ01",
+    "RailroadHQ": "RailroadHQ01",
+    "The Vessel": "DLC03NucleusSubInterior01",
+    "TheVessel": "DLC03NucleusSubInterior01",
+    "Wind Farm Maintenance": "DLC03WindFarmBuilding01",
+    "WindFarmMaintenance": "DLC03WindFarmBuilding01",
+    "Vim! Factory": "DLC03VimPopFactory02",
+    "Vim!Factory": "DLC03VimPopFactory02",
+    "Acadia": "DLC03Acadia",
+    "Pump Control": "DLC03POI40Int",
+    "PumpControl": "DLC03POI40Int",
+    "Aldersea Day Spa": "DLC03AlderseaDaySpa01",
+    "AlderseaDaySpa": "DLC03AlderseaDaySpa01",
+    "The Nucleus": "DLC03Nucleus",
+    "TheNucleus": "DLC03Nucleus",
+    "Basement Armory": "DLC03POIBasementArmory",
+    "BasementArmory": "DLC03POIBasementArmory"
+  }
+}

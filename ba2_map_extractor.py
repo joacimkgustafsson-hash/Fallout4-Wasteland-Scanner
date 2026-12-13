@@ -14,6 +14,7 @@ from pathlib import Path
 
 TARGET_TEXTURE = "textures\\interface\\pip-boy\\worldmap_d.dds"
 TARGET_FARHARBOR_TEXTURE = "textures\\dlc03\\interface\\map\\mapfarharbor.dds"
+TARGET_NUKAWORLD_TEXTURE = "textures\\dlc04\\interface\\map\\nukaworldmap.dds"
 
 
 def find_fallout4_data_dir() -> Path | None:
@@ -101,13 +102,19 @@ def _read_ba2_bc1_chunk(
                     _h, _ext, _dh, _u, nchunks, _csz, h, w, _mips, dxgi_fmt, _cube = struct.unpack("<I4sIBBHHHBBH", entry_hdr)
                     chunks = [struct.unpack("<QIIHHI", f.read(24)) for _ in range(nchunks)]
                     if i == target_idx:
-                        if dxgi_fmt != 71 or not chunks or w == 0 or h == 0:
+                        if dxgi_fmt not in (71, 77) or not chunks or w == 0 or h == 0:
                             return None
                         off, packed_sz, unpacked_sz, _s_mip, _e_mip, _align = chunks[0]
                         f.seek(off)
                         raw_blob = f.read(packed_sz if packed_sz else unpacked_sz)
-                        raw_bc1 = zlib.decompress(raw_blob) if packed_sz else raw_blob
-                        return w, h, raw_bc1
+                        raw_tex = zlib.decompress(raw_blob) if packed_sz else raw_blob
+                        if dxgi_fmt == 77:
+                            # BC3/DXT5: 16 bytes per 4x4 block (8B alpha + 8B BC1 color)
+                            nblocks = (w // 4) * (h // 4)
+                            if len(raw_tex) < nblocks * 16:
+                                return None
+                            raw_tex = b"".join(raw_tex[b * 16 + 8 : b * 16 + 16] for b in range(nblocks))
+                        return w, h, raw_tex
         except OSError:
             continue
     return None
@@ -225,6 +232,14 @@ def extract_farharbor_worldmap_png(dest_path: Path) -> bool:
     and write an 8-bit green phosphor PNG to `dest_path`. Returns True on success.
     """
     return _extract_ba2_worldmap_png(dest_path, "DLCCoast - Textures*.ba2", TARGET_FARHARBOR_TEXTURE)
+
+
+def extract_nukaworld_worldmap_png(dest_path: Path) -> bool:
+    """
+    Extract NukaWorldMap.DDS from a locally installed Nuka-World DLC (DLCNukaWorld)
+    and write an 8-bit green phosphor PNG to `dest_path`. Returns True on success.
+    """
+    return _extract_ba2_worldmap_png(dest_path, "DLCNukaWorld - Textures*.ba2", TARGET_NUKAWORLD_TEXTURE)
 
 
 if __name__ == "__main__":

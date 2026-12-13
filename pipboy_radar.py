@@ -56,7 +56,21 @@ from db.perks_db import PERK_GUIDE_DATA
 from pipboy_companion import companion_client
 from db.interior_markers_db import INTERIOR_MARKERS_BY_CELL, CELL_DISPLAY_TO_EDID
 from db.door_markers_db import DOOR_MARKERS_BY_CELL
-from ba2_map_extractor import extract_local_worldmap_png, extract_farharbor_worldmap_png
+from ba2_map_extractor import extract_local_worldmap_png, extract_farharbor_worldmap_png, extract_nukaworld_worldmap_png
+
+for _dlc_int_name in ("farharbor_interiors.json", "nukaworld_interiors.json"):
+    _dlc_int_file = Path(__file__).resolve().parent / "data" / _dlc_int_name
+    if _dlc_int_file.exists():
+        try:
+            _dlc_int = json.loads(_dlc_int_file.read_text(encoding="utf-8"))
+            for _cid, _items in _dlc_int.get("interior_markers_by_cell", {}).items():
+                INTERIOR_MARKERS_BY_CELL.setdefault(_cid, []).extend(_items)
+            for _cid, _doors in _dlc_int.get("door_markers_by_cell", {}).items():
+                DOOR_MARKERS_BY_CELL.setdefault(_cid, []).extend(_doors)
+            for _dk, _ed in _dlc_int.get("cell_display_to_edid", {}).items():
+                CELL_DISPLAY_TO_EDID.setdefault(_dk, _ed)
+        except Exception:
+            pass
 
 INTERIOR_CELL_LOOKUP = {k.lower(): k for k in INTERIOR_MARKERS_BY_CELL}
 for _dk in DOOR_MARKERS_BY_CELL:
@@ -79,6 +93,7 @@ MARKERS_FILE = STATIC_DATA_DIR / "all_map_markers.json"
 FARHARBOR_MARKERS_FILE = STATIC_DATA_DIR / "farharbor_map_markers.json"
 NUKAWORLD_MARKERS_FILE = STATIC_DATA_DIR / "nukaworld_map_markers.json"
 FARHARBOR_EXTRAS_FILE = STATIC_DATA_DIR / "farharbor_extras.json"
+NUKAWORLD_EXTRAS_FILE = STATIC_DATA_DIR / "nukaworld_extras.json"
 PA_SETTLEMENTS_FILE = STATIC_DATA_DIR / "power_armors_and_settlements.json"
 POI_LORE_FILE = STATIC_DATA_DIR / "all_poi_lore.json"
 UNMARKED_SECRETS_FILE = STATIC_DATA_DIR / "unmarked_secrets.json"
@@ -89,8 +104,10 @@ EXTERIOR_COLLECTIBLES_FILE = STATIC_DATA_DIR / "exterior_collectibles.json"
 RESPAWN_META_FILE = STATIC_DATA_DIR / "location_respawn_meta.json"
 WORLDMAP_PNG = BUNDLE_DIR / "worldmap.png"
 FARHARBOR_WORLDMAP_PNG = BUNDLE_DIR / "worldmap_farharbor.png"
+NUKAWORLD_WORLDMAP_PNG = BUNDLE_DIR / "worldmap_nukaworld.png"
 _BA2_MAP_CHECKED = False
 _BA2_FH_MAP_CHECKED = False
+_BA2_NW_MAP_CHECKED = False
 
 
 def resolve_worldmap_path() -> Path:
@@ -141,6 +158,27 @@ def resolve_farharbor_worldmap_path() -> Path:
             except Exception:
                 pass
     return FARHARBOR_WORLDMAP_PNG
+
+
+def resolve_nukaworld_worldmap_path() -> Path:
+    """Resolve the Nuka-World (NukaWorld) world map PNG."""
+    global _BA2_NW_MAP_CHECKED
+    custom_map = DATA_DIR / "worldmap_nukaworld.png"
+    if custom_map.exists() and custom_map != NUKAWORLD_WORLDMAP_PNG:
+        return custom_map
+
+    extracted_map = DATA_DIR / "worldmap_nukaworld_extracted.png"
+    if os.environ.get("WASTELAND_NO_BA2") != "1":
+        if extracted_map.exists() and extracted_map.stat().st_size > 100_000:
+            return extracted_map
+        if not _BA2_NW_MAP_CHECKED:
+            _BA2_NW_MAP_CHECKED = True
+            try:
+                if extract_nukaworld_worldmap_png(extracted_map):
+                    return extracted_map
+            except Exception:
+                pass
+    return NUKAWORLD_WORLDMAP_PNG
 SAVES_DIR = Path(os.path.expanduser("~")) / "Documents" / "My Games" / "Fallout4" / "Saves"
 SERVER_START_TIME = time.time()
 PORT = 8080
@@ -186,6 +224,13 @@ if FARHARBOR_EXTRAS_FILE.exists():
         FARHARBOR_EXTRAS = json.loads(FARHARBOR_EXTRAS_FILE.read_text(encoding="utf-8"))
     except Exception:
         FARHARBOR_EXTRAS = {"power_armors": [], "almanacs": [], "locks": []}
+
+NUKAWORLD_EXTRAS: dict = {"power_armors": [], "scav_magazines": [], "locks": [], "caps_stashes": []}
+if NUKAWORLD_EXTRAS_FILE.exists():
+    try:
+        NUKAWORLD_EXTRAS = json.loads(NUKAWORLD_EXTRAS_FILE.read_text(encoding="utf-8"))
+    except Exception:
+        NUKAWORLD_EXTRAS = {"power_armors": [], "scav_magazines": [], "locks": [], "caps_stashes": []}
 
 DLC_SETTLEMENTS: list[dict] = [
     {"refr_fid": 0x0302064C, "low24": 0x02064C, "edid": "DLC03LongfellowsCabinWorkshopRef", "name": "Longfellow's Cabin", "x": 55640.2, "y": 42610.6, "worldspace": "farharbor"},
@@ -1366,9 +1411,13 @@ def scan_save_binary_state(fos_path: Path) -> tuple[set[str], set[int], set[int]
         for _elk in EXTERIOR_LOCKS:
             if _elk.get("refr_fid"):
                 checked_lock_fids.add(_elk["refr_fid"])
+        cf_by_low24 = {k & 0xFFFFFF: v for k, v in cf_map.items() if (k >> 24) != 0}
         for rfid in checked_lock_fids:
-            if rfid in cf_map:
-                flg, r_pl = cf_map[rfid][1], cf_map[rfid][2]
+            cf_entry = cf_map.get(rfid)
+            if cf_entry is None and rfid >= 0x01000000:
+                cf_entry = cf_by_low24.get(rfid & 0xFFFFFF)
+            if cf_entry is not None:
+                flg, r_pl = cf_entry[1], cf_entry[2]
                 # 0x10000000 (CHANGE_REFR_ANIMATION) is set automatically on cell load when
                 # doors/terminals initialize their "Close" / BShkbAnimationGraph state — NOT
                 # when picked/hacked. Require CHANGE_REFR_EXTRA_LOCK (0x00001000), OR if the
@@ -1387,14 +1436,13 @@ def scan_save_binary_state(fos_path: Path) -> tuple[set[str], set[int], set[int]
                     claimed_pa_refrs.add(rfid)
 
         # 4. Check Settlement Workshops live status & ActorValues (Commonwealth + Far Harbor + Nuka-World)
-        cf_by_low24 = {k & 0xFFFFFF: v for k, v in cf_map.items() if (k >> 24) != 0}
-        for _flk in FARHARBOR_EXTRAS.get("locks", []):
+        for _flk in FARHARBOR_EXTRAS.get("locks", []) + NUKAWORLD_EXTRAS.get("locks", []):
             _cf = cf_by_low24.get(_flk.get("low24"))
             if _cf is not None:
                 _flg, _rpl = _cf[1], _cf[2]
                 if (_flg & 0x00001400) != 0 or ((_flg & 0x1) != 0 and len(_rpl) >= 4 and (_rpl[0] & 0x20) != 0):
                     unlocked_refrs.add(_flk["refr_fid"])
-        for _fpa in FARHARBOR_EXTRAS.get("power_armors", []):
+        for _fpa in FARHARBOR_EXTRAS.get("power_armors", []) + NUKAWORLD_EXTRAS.get("power_armors", []):
             _cf = cf_by_low24.get(_fpa.get("low24"))
             if _cf is not None and (_cf[1] & 0x502) != 0:
                 claimed_pa_refrs.add(_fpa["refr_fid"])
@@ -2461,7 +2509,8 @@ class RadarState:
             comp_cid = companion_client.active_cell_id if companion_client else ""
             save_cid = (self.latest_save or {}).get("cell_id", "")
             in_farharbor = comp_cid in ("DLC03FarHarbor", "TheIsland") or (not comp_cid and save_cid == "DLC03FarHarbor")
-            if in_farharbor:
+            in_nukaworld = comp_cid == "NukaWorld" or (not comp_cid and save_cid == "NukaWorld")
+            if in_farharbor or in_nukaworld:
                 for el in enriched_locations:
                     el["dist_m"] = None
                     el["direction"] = None
@@ -2472,13 +2521,19 @@ class RadarState:
                 for a in el.get("aliases", []):
                     loc_by_name[a.strip().lower()] = el
 
-            active_poi_source = FARHARBOR_MAP_MARKERS if (in_farharbor and FARHARBOR_MAP_MARKERS) else ALL_MAP_MARKERS
+            if in_farharbor and FARHARBOR_MAP_MARKERS:
+                active_poi_source = FARHARBOR_MAP_MARKERS
+            elif in_nukaworld and NUKAWORLD_MAP_MARKERS:
+                active_poi_source = NUKAWORLD_MAP_MARKERS
+            else:
+                active_poi_source = ALL_MAP_MARKERS
+            in_dlc_ext = in_farharbor or in_nukaworld
             all_pois_out = []
             for m in active_poi_source:
                 refr_fid = m.get("refr_fid", 0)
                 m_name = m["name"].strip()
-                lore_info = {} if in_farharbor else ALL_POI_LORE.get(str(refr_fid), {})
-                matched_el = None if in_farharbor else loc_by_name.get(m_name.lower())
+                lore_info = {} if in_dlc_ext else ALL_POI_LORE.get(str(refr_fid), {})
+                matched_el = None if in_dlc_ext else loc_by_name.get(m_name.lower())
 
                 dist_m = None
                 direction = None
@@ -2494,7 +2549,7 @@ class RadarState:
                 rem_count = matched_el["remaining_count"] if matched_el else 0
                 lock_count = matched_el["locked_count"] if matched_el else 0
 
-                cat = "The Island (Far Harbor)" if in_farharbor else lore_info.get("category", "Point of Interest")
+                cat = "The Island (Far Harbor)" if in_farharbor else ("Nuka-World" if in_nukaworld else lore_info.get("category", "Point of Interest"))
                 thr = lore_info.get("threat", "Moderate")
                 ene = lore_info.get("enemies", "Unknown")
                 lor = lore_info.get("lore", "")
@@ -2539,21 +2594,21 @@ class RadarState:
 
             active_loc = None
             if companion_client and companion_client.is_connected and comp_cid:
-                is_exterior = comp_cid in ("Commonwealth", "DLC03FarHarbor", "TheIsland")
+                is_exterior = comp_cid in ("Commonwealth", "DLC03FarHarbor", "TheIsland", "NukaWorld")
             elif self.latest_save is not None:
-                is_exterior = bool(self.latest_save.get("is_exterior")) or save_cid == "DLC03FarHarbor"
+                is_exterior = bool(self.latest_save.get("is_exterior")) or save_cid in ("DLC03FarHarbor", "NukaWorld")
             elif self.live_player_info is not None:
                 is_exterior = bool(self.live_player_info.get("is_exterior"))
             else:
-                is_exterior = (comp_cid in ("Commonwealth", "DLC03FarHarbor", "TheIsland"))
+                is_exterior = (comp_cid in ("Commonwealth", "DLC03FarHarbor", "TheIsland", "NukaWorld"))
 
             # 1. If outdoors, check if player is within 160m of any known location/POI in the active worldspace
-            if in_farharbor and is_exterior and all_pois_out and all_pois_out[0].get("dist_m") is not None:
-                closest_fh = all_pois_out[0]
-                if closest_fh["dist_m"] <= 160:
+            if (in_farharbor or in_nukaworld) and is_exterior and all_pois_out and all_pois_out[0].get("dist_m") is not None:
+                closest_dlc = all_pois_out[0]
+                if closest_dlc["dist_m"] <= 160:
                     active_loc = {
-                        **closest_fh,
-                        "region": "The Island (Far Harbor)",
+                        **closest_dlc,
+                        "region": "The Island (Far Harbor)" if in_farharbor else "Nuka-World",
                         "aliases": [],
                     }
             elif is_exterior and enriched_locations and enriched_locations[0].get("dist_m") is not None:
@@ -3282,7 +3337,7 @@ class RadarState:
                 return out
 
             farharbor_pois_out = all_pois_out if in_farharbor else _build_dlc_pois(FARHARBOR_MAP_MARKERS, "The Island (Far Harbor)", False)
-            nukaworld_pois_out = _build_dlc_pois(NUKAWORLD_MAP_MARKERS, "Nuka-World", comp_cid == "NukaWorld" or save_cid == "NukaWorld")
+            nukaworld_pois_out = all_pois_out if in_nukaworld else _build_dlc_pois(NUKAWORLD_MAP_MARKERS, "Nuka-World", False)
             farharbor_extras_out = {
                 "power_armors": [
                     {**p, "claimed": (p["refr_fid"] in claimed_pa_set)}
@@ -3292,6 +3347,18 @@ class RadarState:
                 "almanacs": FARHARBOR_EXTRAS.get("almanacs", []),
                 "locks": [
                     lk for lk in FARHARBOR_EXTRAS.get("locks", [])
+                    if lk["refr_fid"] not in ext_unlocked_set
+                ],
+            }
+            nukaworld_extras_out = {
+                "power_armors": [
+                    {**p, "claimed": (p["refr_fid"] in claimed_pa_set)}
+                    for p in NUKAWORLD_EXTRAS.get("power_armors", [])
+                    if p["refr_fid"] not in claimed_pa_set
+                ],
+                "scav_magazines": NUKAWORLD_EXTRAS.get("scav_magazines", []),
+                "locks": [
+                    lk for lk in NUKAWORLD_EXTRAS.get("locks", [])
                     if lk["refr_fid"] not in ext_unlocked_set
                 ],
             }
@@ -3321,6 +3388,7 @@ class RadarState:
                 "farharbor_pois": farharbor_pois_out,
                 "nukaworld_pois": nukaworld_pois_out,
                 "farharbor_extras": farharbor_extras_out,
+                "nukaworld_extras": nukaworld_extras_out,
                 "power_armors": power_armors_out,
                 "settlements": settlements_out,
                 "facility_catalog": list(WORKSHOP_FACILITY_BY_KIND.values()),
@@ -4124,8 +4192,9 @@ HTML_PAGE = r"""<!DOCTYPE html>
     <!-- Unified Seamless Map Mode Bar -->
     <div class="map-mode-bar">
       <div class="map-mode-btns">
-        <button id="btnModeWorld" class="map-mode-btn armed" onclick="setMapMode('world')">🗺️ World Map (Commonwealth)</button>
-        <button id="btnWorldTheater" class="map-mode-btn" style="border-color:#7ce0ff; color:#d8f6ff;" onclick="toggleWorldTheater()">🌫️ Switch to Far Harbor</button>
+        <button id="btnModeWorld" class="map-mode-btn armed" onclick="if(activeWorldTheater!=='commonwealth'){setWorldTheater('commonwealth',true);}else{setMapMode('world');}">🗺️ World Map (Boston)</button>
+        <button id="btnWorldTheater" class="map-mode-btn" style="border-color:#7ce0ff; color:#d8f6ff;" onclick="setWorldTheater(activeWorldTheater==='farharbor'?'commonwealth':'farharbor', true)">🌫️ Far Harbor</button>
+        <button id="btnWorldNuka" class="map-mode-btn" style="border-color:#ff9e66; color:#ffd8bf;" onclick="setWorldTheater(activeWorldTheater==='nukaworld'?'commonwealth':'nukaworld', true)">🎡 Nuka-World</button>
         <button id="btnModeLocal" class="map-mode-btn" onclick="setMapMode('local')">🏢 Local Map &amp; Blueprint (Interior)</button>
         <button id="btnAutoSwitch" class="map-mode-btn armed" style="border-color:#ffb82b; color:#ffb82b;" onclick="toggleAutoSwitch()">🔄 Auto-Door Switch: ON</button>
       </div>
@@ -4424,8 +4493,14 @@ fhMapImg.src = '/worldmap_farharbor.png?v=' + Date.now();
 let fhMapLoaded = false;
 fhMapImg.onload = () => { fhMapLoaded = true; drawPipboyMap(); };
 
+const nwMapImg = new Image();
+nwMapImg.src = '/worldmap_nukaworld.png?v=' + Date.now();
+let nwMapLoaded = false;
+nwMapImg.onload = () => { nwMapLoaded = true; drawPipboyMap(); };
+
 let allMarkersData = [];
 let farharborMarkersData = [];
+let nukaworldMarkersData = [];
 let showAll314Markers = true;
 let showPAMarkers = true;
 let showUnmarkedSecrets = true;
@@ -4601,9 +4676,11 @@ function loadOutdoorTilesForWorld(cellId) {
 }
 loadOutdoorTilesForWorld('Commonwealth');
 loadOutdoorTilesForWorld('DLC03FarHarbor');
+loadOutdoorTilesForWorld('NukaWorld');
 fetch('/api/markers').then(r => r.json()).then(d => {
   allMarkersData = d.markers || [];
   farharborMarkersData = d.farharbor_markers || [];
+  nukaworldMarkersData = d.nukaworld_markers || [];
   drawPipboyMap();
 }).catch(() => {});
 
@@ -4623,7 +4700,14 @@ const FH_MAX_Y = 74313.14;
 const FH_SPAN_X = 149796.57;
 const FH_SPAN_Y = 149796.57;
 
-let activeWorldTheater = 'commonwealth'; // 'commonwealth' or 'farharbor'
+// Calibrated Nuka-World (NukaWorld) World Map projection for NukaWorldMap.DDS (2048x2048 px)
+// Grounded against 68.2667px per 4096-unit cell grid (60 units/px, 122880 span) across 43 DLCNukaWorld.esm MapMarkers
+const NW_MIN_X = -73472.0;
+const NW_MAX_Y = 73472.0;
+const NW_SPAN_X = 122880.0;
+const NW_SPAN_Y = 122880.0;
+
+let activeWorldTheater = 'commonwealth'; // 'commonwealth' | 'farharbor' | 'nukaworld'
 let userManuallySelectedTheater = false;
 let uiTheaterFilter = 'commonwealth'; // 'commonwealth' | 'farharbor' | 'nukaworld'
 let userManuallySelectedUiTheater = false;
@@ -4647,7 +4731,7 @@ function setUiTheaterFilter(theater, manual = false) {
   if (manual) userManuallySelectedUiTheater = true;
   uiTheaterFilter = theater;
   syncUiTheaterButtons();
-  if (manual && (theater === 'commonwealth' || theater === 'farharbor') && activeWorldTheater !== theater) {
+  if (manual && activeWorldTheater !== theater) {
     setWorldTheater(theater, true);
   }
   renderSettlementsList();
@@ -4658,30 +4742,39 @@ function isFarHarborWorldspace(cellId) {
   return cellId === 'DLC03FarHarbor' || cellId === 'TheIsland';
 }
 
+function isNukaWorldWorldspace(cellId) {
+  return cellId === 'NukaWorld';
+}
+
 function isExteriorWorldspace(cellId) {
-  return cellId === 'Commonwealth' || isFarHarborWorldspace(cellId);
+  return cellId === 'Commonwealth' || isFarHarborWorldspace(cellId) || isNukaWorldWorldspace(cellId);
 }
 
 function getWorldBounds() {
   if (activeWorldTheater === 'farharbor') {
     return { minX: FH_MIN_X, maxY: FH_MAX_Y, spanX: FH_SPAN_X, spanY: FH_SPAN_Y };
   }
+  if (activeWorldTheater === 'nukaworld') {
+    return { minX: NW_MIN_X, maxY: NW_MAX_Y, spanX: NW_SPAN_X, spanY: NW_SPAN_Y };
+  }
   return { minX: WORLD_MIN_X, maxY: WORLD_MAX_Y, spanX: WORLD_SPAN_X, spanY: WORLD_SPAN_Y };
 }
 
 function setWorldTheater(theater, manual = false) {
-  if (theater !== 'commonwealth' && theater !== 'farharbor') return;
+  if (theater !== 'commonwealth' && theater !== 'farharbor' && theater !== 'nukaworld') return;
   if (manual) userManuallySelectedTheater = true;
   const changed = (activeWorldTheater !== theater);
   activeWorldTheater = theater;
   const btnWorld = document.getElementById('btnModeWorld');
-  const btnTheater = document.getElementById('btnWorldTheater');
+  const btnFH = document.getElementById('btnWorldTheater');
+  const btnNW = document.getElementById('btnWorldNuka');
   const isFH = (theater === 'farharbor');
-  if (btnWorld) btnWorld.innerText = isFH ? '🗺️ World Map (Far Harbor)' : '🗺️ World Map (Commonwealth)';
-  if (btnTheater) {
-    btnTheater.innerText = isFH ? '🗺️ Switch to Commonwealth' : '🌫️ Switch to Far Harbor';
-    btnTheater.className = isFH ? 'map-mode-btn armed' : 'map-mode-btn';
+  const isNW = (theater === 'nukaworld');
+  if (btnWorld) {
+    btnWorld.innerText = isFH ? '🗺️ World Map (Far Harbor)' : (isNW ? '🗺️ World Map (Nuka-World)' : '🗺️ World Map (Boston)');
   }
+  if (btnFH) btnFH.className = isFH ? 'map-mode-btn armed' : 'map-mode-btn';
+  if (btnNW) btnNW.className = isNW ? 'map-mode-btn armed' : 'map-mode-btn';
   if (changed) {
     if (currentMapMode !== 'world') setMapMode('world');
     const compMarker = appData?.companion?.player_marker;
@@ -4690,7 +4783,12 @@ function setWorldTheater(theater, manual = false) {
       mapCenterU = uv.u;
       mapCenterV = uv.v;
       mapZoom = 2.0;
-    } else if (!isFH && compMarker && compMarker.cell_id === 'Commonwealth') {
+    } else if (isNW && compMarker && isNukaWorldWorldspace(compMarker.cell_id)) {
+      const uv = worldToUV(compMarker.x, compMarker.y);
+      mapCenterU = uv.u;
+      mapCenterV = uv.v;
+      mapZoom = 2.0;
+    } else if (!isFH && !isNW && compMarker && compMarker.cell_id === 'Commonwealth') {
       const uv = worldToUV(compMarker.x, compMarker.y);
       mapCenterU = uv.u;
       mapCenterV = uv.v;
@@ -4698,7 +4796,7 @@ function setWorldTheater(theater, manual = false) {
     } else {
       mapCenterU = 0.5;
       mapCenterV = 0.5;
-      mapZoom = isFH ? 1.2 : 1.4;
+      mapZoom = (isFH || isNW) ? 1.2 : 1.4;
     }
     drawPipboyMap();
   }
@@ -6402,6 +6500,8 @@ function centerOnPlayer(z) {
   if (compMarker && (compMarker.is_exterior || isExteriorWorldspace(compMarker.cell_id))) {
     if (isFarHarborWorldspace(compMarker.cell_id) && activeWorldTheater !== 'farharbor') {
       setWorldTheater('farharbor', false);
+    } else if (isNukaWorldWorldspace(compMarker.cell_id) && activeWorldTheater !== 'nukaworld') {
+      setWorldTheater('nukaworld', false);
     } else if (compMarker.cell_id === 'Commonwealth' && activeWorldTheater !== 'commonwealth') {
       setWorldTheater('commonwealth', false);
     }
@@ -6516,8 +6616,8 @@ function drawPipboyMap() {
   const originX = W / 2 - mapCenterU * side;
   const originY = H / 2 - mapCenterV * side;
 
-  const activeImg = (activeWorldTheater === 'farharbor') ? fhMapImg : mapImg;
-  const isImgLoaded = (activeWorldTheater === 'farharbor') ? fhMapLoaded : mapLoaded;
+  const activeImg = (activeWorldTheater === 'farharbor') ? fhMapImg : (activeWorldTheater === 'nukaworld' ? nwMapImg : mapImg);
+  const isImgLoaded = (activeWorldTheater === 'farharbor') ? fhMapLoaded : (activeWorldTheater === 'nukaworld' ? nwMapLoaded : mapLoaded);
   if (isImgLoaded) {
     ctx.drawImage(activeImg, originX, originY, side, side);
   }
@@ -6525,7 +6625,9 @@ function drawPipboyMap() {
   // 0. Draw Stitched Exterior Local Map Overlays (Explored high-res phosphor engine chunks)
   if (showLocalMapOverlays && outdoorMapTiles.size > 0) {
     const orderedOutdoor = Array.from(outdoorMapTiles.values())
-      .filter(t => activeWorldTheater === 'farharbor' ? isFarHarborWorldspace(t.cell_id) : t.cell_id === 'Commonwealth')
+      .filter(t => activeWorldTheater === 'farharbor'
+        ? isFarHarborWorldspace(t.cell_id)
+        : (activeWorldTheater === 'nukaworld' ? isNukaWorldWorldspace(t.cell_id) : t.cell_id === 'Commonwealth'))
       .sort((a, b) => {
       const resA = (a.width || 960) / Math.max(1, a.span_x || 3870);
       const resB = (b.width || 960) / Math.max(1, b.span_x || 3870);
@@ -6612,7 +6714,9 @@ function drawPipboyMap() {
   }
 
   // 1. Draw all vanilla map markers for the active worldspace
-  const activeMarkers = (activeWorldTheater === 'farharbor') ? farharborMarkersData : allMarkersData;
+  const activeMarkers = (activeWorldTheater === 'farharbor')
+    ? farharborMarkersData
+    : (activeWorldTheater === 'nukaworld' ? nukaworldMarkersData : allMarkersData);
   if (showAll314Markers && activeMarkers.length > 0) {
     for (const m of activeMarkers) {
       const uv = worldToUV(m.x, m.y);
@@ -6751,10 +6855,11 @@ function drawPipboyMap() {
     }
   }
 
-  if (activeWorldTheater === 'farharbor' && appData?.farharbor_extras) {
-    const fhe = appData.farharbor_extras;
-    if (showPAMarkers && Array.isArray(fhe.power_armors)) {
-      for (const pa of fhe.power_armors) {
+  if ((activeWorldTheater === 'farharbor' && appData?.farharbor_extras) || (activeWorldTheater === 'nukaworld' && appData?.nukaworld_extras)) {
+    const dlcExtras = (activeWorldTheater === 'farharbor') ? appData.farharbor_extras : appData.nukaworld_extras;
+    const dlcMags = (activeWorldTheater === 'farharbor') ? dlcExtras.almanacs : dlcExtras.scav_magazines;
+    if (showPAMarkers && Array.isArray(dlcExtras.power_armors)) {
+      for (const pa of dlcExtras.power_armors) {
         const uv = worldToUV(pa.x, pa.y);
         const sx = originX + uv.u * side;
         const sy = originY + uv.v * side;
@@ -6771,7 +6876,7 @@ function drawPipboyMap() {
         ctx.fill();
         ctx.stroke();
         labelCandidates.push({
-          id: `fh_pa_${pa.refr_fid}`,
+          id: `dlc_pa_${pa.refr_fid}`,
           name: pa.name,
           displayTitle: `🛡️ ${pa.name}`,
           sx, sy,
@@ -6783,8 +6888,8 @@ function drawPipboyMap() {
         });
       }
     }
-    if (showCollectibleMarkers && Array.isArray(fhe.almanacs)) {
-      for (const alm of fhe.almanacs) {
+    if (showCollectibleMarkers && Array.isArray(dlcMags)) {
+      for (const alm of dlcMags) {
         const uv = worldToUV(alm.x, alm.y);
         const sx = originX + uv.u * side;
         const sy = originY + uv.v * side;
@@ -6797,7 +6902,7 @@ function drawPipboyMap() {
         ctx.fill();
         ctx.stroke();
         labelCandidates.push({
-          id: `fh_alm_${alm.refr_fid}`,
+          id: `dlc_mag_${alm.refr_fid}`,
           name: alm.name,
           displayTitle: `📚 ${alm.name}`,
           sx, sy,
@@ -6809,8 +6914,8 @@ function drawPipboyMap() {
         });
       }
     }
-    if (showLockMarkers && Array.isArray(fhe.locks)) {
-      for (const lk of fhe.locks) {
+    if (showLockMarkers && Array.isArray(dlcExtras.locks)) {
+      for (const lk of dlcExtras.locks) {
         const uv = worldToUV(lk.x, lk.y);
         const sx = originX + uv.u * side;
         const sy = originY + uv.v * side;
@@ -6823,7 +6928,7 @@ function drawPipboyMap() {
         ctx.strokeRect(sx - 3.5, sy - 3.5, 7, 7);
         if (mapZoom >= 2.2 || isMaster) {
           labelCandidates.push({
-            id: `fh_lk_${lk.refr_fid}`,
+            id: `dlc_lk_${lk.refr_fid}`,
             name: `${lk.level}: ${lk.name}`,
             displayTitle: `🔐 ${lk.level}: ${lk.name}`,
             sx, sy,
@@ -7302,8 +7407,10 @@ function drawPipboyMap() {
     for (const qItem of (qt.items || [])) {
       if (qItem.x === null || qItem.x === undefined || qItem.y === null || qItem.y === undefined) continue;
       const isFHQuest = (qItem.category === 'far_harbor');
+      const isNWQuest = (qItem.category === 'nuka_world');
       if (activeWorldTheater === 'farharbor' && !isFHQuest) continue;
-      if (activeWorldTheater === 'commonwealth' && isFHQuest) continue;
+      if (activeWorldTheater === 'nukaworld' && !isNWQuest) continue;
+      if (activeWorldTheater === 'commonwealth' && (isFHQuest || isNWQuest)) continue;
       const isSelectedQuest = (selectedMapQuestId === qItem.id);
       const isAct = (qItem.status === 'active');
       const isDone = (qItem.status === 'completed' || qItem.status === 'failed');
@@ -7414,7 +7521,8 @@ function drawPipboyMap() {
   let pWx = null, pWy = null;
   const playerInViewedTheater = (
     (activeWorldTheater === 'farharbor' && compMarker && isFarHarborWorldspace(compMarker.cell_id)) ||
-    (activeWorldTheater === 'commonwealth' && (!compMarker || compMarker.cell_id === 'Commonwealth' || (compMarker.is_exterior && !isFarHarborWorldspace(compMarker.cell_id))))
+    (activeWorldTheater === 'nukaworld' && compMarker && isNukaWorldWorldspace(compMarker.cell_id)) ||
+    (activeWorldTheater === 'commonwealth' && (!compMarker || compMarker.cell_id === 'Commonwealth' || (compMarker.is_exterior && !isFarHarborWorldspace(compMarker.cell_id) && !isNukaWorldWorldspace(compMarker.cell_id))))
   );
   if (playerInViewedTheater && compMarker && (compMarker.is_exterior || isExteriorWorldspace(compMarker.cell_id))) {
     pWx = compMarker.x;
@@ -7422,7 +7530,8 @@ function drawPipboyMap() {
   } else if (
     appData?.player_coords && appData.player_coords.x !== null &&
     ((activeWorldTheater === 'farharbor' && isFarHarborWorldspace(appData?.latest_save?.cell_id)) ||
-     (activeWorldTheater === 'commonwealth' && !isFarHarborWorldspace(appData?.latest_save?.cell_id)))
+     (activeWorldTheater === 'nukaworld' && isNukaWorldWorldspace(appData?.latest_save?.cell_id)) ||
+     (activeWorldTheater === 'commonwealth' && !isFarHarborWorldspace(appData?.latest_save?.cell_id) && !isNukaWorldWorldspace(appData?.latest_save?.cell_id)))
   ) {
     pWx = appData.player_coords.x;
     pWy = appData.player_coords.y;
@@ -10674,7 +10783,7 @@ function renderLocationsList() {
             </div>
             <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
               ${distBadge}
-              ${uiTheaterFilter === 'farharbor' ? `<button style="padding:5px 9px; font-size:0.76rem;" onclick="if(activeWorldTheater!=='farharbor') setWorldTheater('farharbor', true); centerOnCoords(${p.coords.x}, ${p.coords.y}, 3.6); selectedMapLocId='${p.id}'; renderActiveDungeon();">🗺️ Show on Map</button>` : ''}
+              ${(uiTheaterFilter === 'farharbor' || uiTheaterFilter === 'nukaworld') ? `<button style="padding:5px 9px; font-size:0.76rem;" onclick="if(activeWorldTheater!=='${uiTheaterFilter}') setWorldTheater('${uiTheaterFilter}', true); centerOnCoords(${p.coords.x}, ${p.coords.y}, 3.6); selectedMapLocId='${p.id}'; renderActiveDungeon();">🗺️ Show on Map</button>` : ''}
             </div>
           </div>
           ${p.quest_advisor ? `
@@ -11368,6 +11477,8 @@ async function fetchStatus() {
     if (!userManuallySelectedTheater && comp && comp.connected && comp.active_cell_id) {
       if (isFarHarborWorldspace(comp.active_cell_id) && activeWorldTheater !== 'farharbor') {
         setWorldTheater('farharbor', false);
+      } else if (isNukaWorldWorldspace(comp.active_cell_id) && activeWorldTheater !== 'nukaworld') {
+        setWorldTheater('nukaworld', false);
       } else if (comp.active_cell_id === 'Commonwealth' && activeWorldTheater !== 'commonwealth') {
         setWorldTheater('commonwealth', false);
       }
@@ -11744,6 +11855,18 @@ class RadarHTTPHandler(BaseHTTPRequestHandler):
 
         if parsed.path == "/worldmap_farharbor.png":
             map_path = resolve_farharbor_worldmap_path()
+            if map_path.exists():
+                raw = map_path.read_bytes()
+                self.send_response(200)
+                self.send_header("Content-Type", "image/png")
+                self.send_header("Content-Length", str(len(raw)))
+                self.send_header("Cache-Control", "no-cache")
+                self.end_headers()
+                self.wfile.write(raw)
+                return
+
+        if parsed.path == "/worldmap_nukaworld.png":
+            map_path = resolve_nukaworld_worldmap_path()
             if map_path.exists():
                 raw = map_path.read_bytes()
                 self.send_response(200)

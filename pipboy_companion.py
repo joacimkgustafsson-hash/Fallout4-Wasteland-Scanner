@@ -309,7 +309,7 @@ class PipBoyCompanionClient:
 
     @staticmethod
     def _is_exterior_worldspace(cell_id: str | None) -> bool:
-        return (cell_id or "") in ("Commonwealth", "DLC03FarHarbor", "TheIsland")
+        return (cell_id or "") in ("Commonwealth", "DLC03FarHarbor", "TheIsland", "NukaWorld")
 
     def _classify_z_floor(self, z: float | None, is_exterior: bool = False) -> int | None:
         """
@@ -1861,6 +1861,8 @@ class PipBoyCompanionClient:
                     tgt_id, tgt_name = "Commonwealth", (curr_world or "Commonwealth Exterior")
                 elif cw_clean.lower() in ("theisland", "dlc03farharbor"):
                     tgt_id, tgt_name = "DLC03FarHarbor", "The Island"
+                elif cw_clean.lower() in ("nukaworld", "dlc04nukaworld", "nuka-world"):
+                    tgt_id, tgt_name = "NukaWorld", "Nuka-World"
                 else:
                     tgt_id, tgt_name = cw_clean, curr_world
 

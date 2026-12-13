@@ -1,0 +1,684 @@
+{
+  "power_armors": [
+    {
+      "refr_fid": 16979748,
+      "low24": 202532,
+      "name": "Power Armor (Starport Nuka)",
+      "in_exterior": true,
+      "x": -17325.0,
+      "y": -2900.1
+    },
+    {
+      "refr_fid": 17059549,
+      "low24": 282333,
+      "name": "Power Armor (The World of Refreshment) (Interior)",
+      "in_exterior": false,
+      "x": 12094.8,
+      "y": 28517.7
+    },
+    {
+      "refr_fid": 17059533,
+      "low24": 282317,
+      "name": "Power Armor (The World of Refreshment) (Interior)",
+      "in_exterior": false,
+      "x": 12094.8,
+      "y": 28517.7
+    }
+  ],
+  "scav_magazines": [
+    {
+      "refr_fid": 17089210,
+      "low24": 311994,
+      "book_fid": 16951799,
+      "name": "SCAV! (Dry Rock Gulch Employee Area)",
+      "edid": "DLC04_PerkMagScav05",
+      "in_exterior": true,
+      "cell": "NukaWorld",
+      "x": -6121.1,
+      "y": 15165.3
+    },
+    {
+      "refr_fid": 17087951,
+      "low24": 310735,
+      "book_fid": 16951795,
+      "name": "SCAV! (Starport Nuka)",
+      "edid": "DLC04_PerkMagScav01",
+      "in_exterior": true,
+      "cell": "NukaWorld",
+      "x": -18794.8,
+      "y": -3950.0
+    },
+    {
+      "refr_fid": 17119348,
+      "low24": 342132,
+      "book_fid": 16951796,
+      "name": "SCAV! (ERROR: <<NO REF LOCATION>>)",
+      "edid": "DLC04_PerkMagScav02",
+      "in_exterior": true,
+      "cell": "NukaWorld",
+      "x": -32155.5,
+      "y": -17333.1
+    },
+    {
+      "refr_fid": 17119362,
+      "low24": 342146,
+      "name": "SCAV! (Grandchester Mystery Mansion) (Interior)",
+      "in_exterior": false,
+      "cell": "DLC04GrandchesterMansion01",
+      "x": -32752.9,
+      "y": -38532.4
+    },
+    {
+      "refr_fid": 17119347,
+      "low24": 342131,
+      "name": "SCAV! (Fun House) (Interior)",
+      "in_exterior": false,
+      "cell": "DLC04KiddieKingdomFunHouse01",
+      "x": 11199.5,
+      "y": 13870.3
+    }
+  ],
+  "locks": [
+    {
+      "refr_fid": 16983865,
+      "low24": 206649,
+      "level": "Expert",
+      "name": "Lock",
+      "kind": "lock",
+      "near": "Starport Nuka",
+      "x": -17970.3,
+      "y": -3863.0
+    },
+    {
+      "refr_fid": 16979385,
+      "low24": 202169,
+      "level": "Advanced",
+      "name": "Lock",
+      "kind": "lock",
+      "near": "Fun House",
+      "x": 4864.0,
+      "y": 14024.0
+    },
+    {
+      "refr_fid": 16942675,
+      "low24": 165459,
+      "level": "Expert",
+      "name": "Lock",
+      "kind": "lock",
+      "near": "Kiddie Kingdom",
+      "x": 11761.0,
+      "y": 9795.1
+    },
+    {
+      "refr_fid": 16945595,
+      "low24": 168379,
+      "level": "Master",
+      "name": "Lock",
+      "kind": "lock",
+      "near": "Nuka-World Red Rocket",
+      "x": 22279.2,
+      "y": 31988.0
+    },
+    {
+      "refr_fid": 17129236,
+      "low24": 352020,
+      "level": "Advanced",
+      "name": "Lock",
+      "kind": "lock",
+      "near": "King Cola's Castle",
+      "x": 15952.4,
+      "y": 12715.7
+    },
+    {
+      "refr_fid": 16972793,
+      "low24": 195577,
+      "level": "Advanced",
+      "name": "Lock",
+      "kind": "lock",
+      "near": "Bradberton",
+      "x": 29492.5,
+      "y": 45838.8
+    },
+    {
+      "refr_fid": 17132537,
+      "low24": 355321,
+      "level": "Expert",
+      "name": "Lock",
+      "kind": "lock",
+      "near": "Bradberton",
+      "x": 29250.0,
+      "y": 44483.0
+    },
+    {
+      "refr_fid": 16923259,
+      "low24": 146043,
+      "level": "Master",
+      "name": "Lock",
+      "kind": "lock",
+      "near": "Nuka-World Red Rocket",
+      "x": 28703.9,
+      "y": 32844.4
+    },
+    {
+      "refr_fid": 16946099,
+      "low24": 168883,
+      "level": "Advanced",
+      "name": "Lock",
+      "kind": "lock",
+      "near": "Nuka-World Red Rocket",
+      "x": 25868.7,
+      "y": 36065.7
+    },
+    {
+      "refr_fid": 16972653,
+      "low24": 195437,
+      "level": "Advanced",
+      "name": "Lock",
+      "kind": "lock",
+      "near": "Bradberton",
+      "x": 24149.2,
+      "y": 42493.9
+    },
+    {
+      "refr_fid": 16944052,
+      "low24": 166836,
+      "level": "Advanced",
+      "name": "Lock",
+      "kind": "lock",
+      "near": "Nuka-World Airfield",
+      "x": 12540.2,
+      "y": 39000.2
+    },
+    {
+      "refr_fid": 16988083,
+      "low24": 210867,
+      "level": "Expert",
+      "name": "Lock",
+      "kind": "lock",
+      "near": "Safari Adventure",
+      "x": 1770.7,
+      "y": 39823.8
+    },
+    {
+      "refr_fid": 17088292,
+      "low24": 311076,
+      "level": "Advanced",
+      "name": "Lock",
+      "kind": "lock",
+      "near": "Safari Adventure Primate House",
+      "x": 3777.9,
+      "y": 34074.7
+    },
+    {
+      "refr_fid": 17131151,
+      "low24": 353935,
+      "level": "Expert",
+      "name": "Lock",
+      "kind": "lock",
+      "near": "Moonshiner's Camp",
+      "x": 38373.2,
+      "y": 31154.9
+    },
+    {
+      "refr_fid": 17131150,
+      "low24": 353934,
+      "level": "Novice",
+      "name": "Lock",
+      "kind": "lock",
+      "near": "Moonshiner's Camp",
+      "x": 38239.5,
+      "y": 30932.5
+    },
+    {
+      "refr_fid": 17002096,
+      "low24": 224880,
+      "level": "Master",
+      "name": "Lock",
+      "kind": "lock",
+      "near": "Moonshiner's Camp",
+      "x": 38898.9,
+      "y": 30121.9
+    },
+    {
+      "refr_fid": 16923059,
+      "low24": 145843,
+      "level": "Expert",
+      "name": "Lock",
+      "kind": "lock",
+      "near": "Morton Residence",
+      "x": 37641.5,
+      "y": 41134.1
+    },
+    {
+      "refr_fid": 16923058,
+      "low24": 145842,
+      "level": "Advanced",
+      "name": "Lock",
+      "kind": "lock",
+      "near": "Morton Residence",
+      "x": 37904.5,
+      "y": 40693.2
+    },
+    {
+      "refr_fid": 17119269,
+      "low24": 342053,
+      "level": "Advanced",
+      "name": "Lock",
+      "kind": "lock",
+      "near": "Commonwealth",
+      "x": 9573.9,
+      "y": -40366.7
+    },
+    {
+      "refr_fid": 16918675,
+      "low24": 141459,
+      "level": "Advanced",
+      "name": "Lock",
+      "kind": "lock",
+      "near": "Commonwealth",
+      "x": 8739.7,
+      "y": -41436.0
+    },
+    {
+      "refr_fid": 16971963,
+      "low24": 194747,
+      "level": "Advanced",
+      "name": "Lock",
+      "kind": "lock",
+      "near": "Nuka-Station",
+      "x": 2497.8,
+      "y": -32929.7
+    },
+    {
+      "refr_fid": 16971962,
+      "low24": 194746,
+      "level": "Advanced",
+      "name": "Lock",
+      "kind": "lock",
+      "near": "Nuka-Station",
+      "x": 102.9,
+      "y": -33699.4
+    },
+    {
+      "refr_fid": 16964683,
+      "low24": 187467,
+      "level": "Master",
+      "name": "Lock",
+      "kind": "lock",
+      "near": "Nuka-Station",
+      "x": 2040.0,
+      "y": -33488.0
+    },
+    {
+      "refr_fid": 16972630,
+      "low24": 195414,
+      "level": "Advanced",
+      "name": "Lock",
+      "kind": "lock",
+      "near": "Commonwealth",
+      "x": 3323.6,
+      "y": -39509.9
+    },
+    {
+      "refr_fid": 17089167,
+      "low24": 311951,
+      "level": "Advanced",
+      "name": "Lock",
+      "kind": "lock",
+      "near": "Wixon's Shovel Museum",
+      "x": 24546.9,
+      "y": -15489.5
+    },
+    {
+      "refr_fid": 16967440,
+      "low24": 190224,
+      "level": "Advanced",
+      "name": "Lock",
+      "kind": "lock",
+      "near": "Cola-Cars Arena",
+      "x": 9808.6,
+      "y": -20403.0
+    },
+    {
+      "refr_fid": 17039887,
+      "low24": 262671,
+      "level": "Expert",
+      "name": "Lock",
+      "kind": "lock",
+      "near": "Fizztop Grille",
+      "x": 1519.5,
+      "y": -4451.3
+    },
+    {
+      "refr_fid": 16963809,
+      "low24": 186593,
+      "level": "Expert",
+      "name": "Lock",
+      "kind": "lock",
+      "near": "Nuka-Station",
+      "x": 480.0,
+      "y": -32624.0
+    },
+    {
+      "refr_fid": 16900605,
+      "low24": 123389,
+      "level": "Advanced",
+      "name": "Lock",
+      "kind": "lock",
+      "near": "Nuka-World Power Plant",
+      "x": -48381.1,
+      "y": 1731.9
+    },
+    {
+      "refr_fid": 17041137,
+      "low24": 263921,
+      "level": "Advanced",
+      "name": "Monitoring Station Terminal",
+      "kind": "term",
+      "near": "Nuka-World Power Plant",
+      "x": -51841.0,
+      "y": 18.3
+    },
+    {
+      "refr_fid": 17105010,
+      "low24": 327794,
+      "level": "Advanced",
+      "name": "Lock",
+      "kind": "lock",
+      "near": "Nuka-World Power Plant",
+      "x": -54414.7,
+      "y": 6688.2
+    },
+    {
+      "refr_fid": 17074629,
+      "low24": 297413,
+      "level": "Advanced",
+      "name": "Lock",
+      "kind": "lock",
+      "near": "Dry Rock Gulch Employee Area",
+      "x": -4023.1,
+      "y": 15120.0
+    },
+    {
+      "refr_fid": 17071826,
+      "low24": 294610,
+      "level": "Advanced",
+      "name": "Lock",
+      "kind": "lock",
+      "near": "Dry Rock Gulch Employee Area",
+      "x": -3957.7,
+      "y": 15594.3
+    },
+    {
+      "refr_fid": 17073605,
+      "low24": 296389,
+      "level": "Expert",
+      "name": "Lock",
+      "kind": "lock",
+      "near": "Cappy's Treehouse",
+      "x": -7713.6,
+      "y": 31169.8
+    },
+    {
+      "refr_fid": 17073578,
+      "low24": 296362,
+      "level": "Advanced",
+      "name": "Lock",
+      "kind": "lock",
+      "near": "Cappy's Treehouse",
+      "x": -7202.4,
+      "y": 31680.0
+    },
+    {
+      "refr_fid": 17057624,
+      "low24": 280408,
+      "level": "Expert",
+      "name": "Lock",
+      "kind": "lock",
+      "near": "Dry Rock Gulch Theater",
+      "x": -13104.6,
+      "y": 13635.5
+    },
+    {
+      "refr_fid": 17057623,
+      "low24": 280407,
+      "level": "Expert",
+      "name": "Lock",
+      "kind": "lock",
+      "near": "Dry Rock Gulch Theater",
+      "x": -13616.6,
+      "y": 13891.5
+    },
+    {
+      "refr_fid": 17044060,
+      "low24": 266844,
+      "level": "Advanced",
+      "name": "Lock",
+      "kind": "lock",
+      "near": "Nuka-Galaxy",
+      "x": -22940.2,
+      "y": 6287.8
+    },
+    {
+      "refr_fid": 17043872,
+      "low24": 266656,
+      "level": "Advanced",
+      "name": "Lock",
+      "kind": "lock",
+      "near": "Nuka-Galaxy",
+      "x": -23958.6,
+      "y": 4020.8
+    },
+    {
+      "refr_fid": 17021395,
+      "low24": 244179,
+      "level": "Expert",
+      "name": "Lock",
+      "kind": "lock",
+      "near": "The Angry Anaconda",
+      "x": -5494.0,
+      "y": 46376.0
+    },
+    {
+      "refr_fid": 17021394,
+      "low24": 244178,
+      "level": "Expert",
+      "name": "Lock",
+      "kind": "lock",
+      "near": "The Angry Anaconda",
+      "x": -5150.0,
+      "y": 46864.0
+    },
+    {
+      "refr_fid": 17056718,
+      "low24": 279502,
+      "level": "Expert",
+      "name": "Lock",
+      "kind": "lock",
+      "near": "Safari Adventure Reptile House",
+      "x": -17256.0,
+      "y": 39955.4
+    },
+    {
+      "refr_fid": 17058055,
+      "low24": 280839,
+      "level": "Expert",
+      "name": "Lock",
+      "kind": "lock",
+      "near": "Doc Phosphate's Saloon",
+      "x": -23348.3,
+      "y": 35131.4
+    },
+    {
+      "refr_fid": 17050404,
+      "low24": 273188,
+      "level": "Advanced",
+      "name": "Lock",
+      "kind": "lock",
+      "near": "Dunmore Homestead",
+      "x": -39159.6,
+      "y": -30787.7
+    },
+    {
+      "refr_fid": 17050463,
+      "low24": 273247,
+      "level": "Master",
+      "name": "Lock",
+      "kind": "lock",
+      "near": "Dunmore Homestead",
+      "x": -45527.0,
+      "y": -31426.7
+    },
+    {
+      "refr_fid": 17041069,
+      "low24": 263853,
+      "level": "Novice",
+      "name": "Lock",
+      "kind": "lock",
+      "near": "Nuka-World Power Plant",
+      "x": -51201.6,
+      "y": -6.3
+    },
+    {
+      "refr_fid": 17113607,
+      "low24": 336391,
+      "level": "Expert",
+      "name": "Lock",
+      "kind": "lock",
+      "near": "Evan's Home",
+      "x": -773.4,
+      "y": -47630.9
+    },
+    {
+      "refr_fid": 16988388,
+      "low24": 211172,
+      "level": "Advanced",
+      "name": "Lock",
+      "kind": "lock",
+      "near": "Hubologist's Camp",
+      "x": -15756.9,
+      "y": -33188.2
+    },
+    {
+      "refr_fid": 17037369,
+      "low24": 260153,
+      "level": "Advanced",
+      "name": "Clark's Toolbox",
+      "kind": "cont",
+      "near": "Fizztop Grille",
+      "x": -2653.8,
+      "y": -7394.7
+    },
+    {
+      "refr_fid": 17037783,
+      "low24": 260567,
+      "level": "Advanced",
+      "name": "Lock",
+      "kind": "lock",
+      "near": "The Parlor",
+      "x": -2299.9,
+      "y": -14089.2
+    },
+    {
+      "refr_fid": 17021567,
+      "low24": 244351,
+      "level": "Expert",
+      "name": "Lock",
+      "kind": "lock",
+      "near": "Starport Nuka",
+      "x": -18340.4,
+      "y": -1968.4
+    },
+    {
+      "refr_fid": 17018549,
+      "low24": 241333,
+      "level": "Advanced",
+      "name": "Lock",
+      "kind": "lock",
+      "near": "Starport Nuka",
+      "x": -17839.8,
+      "y": -3898.7
+    },
+    {
+      "refr_fid": 16983970,
+      "low24": 206754,
+      "level": "Advanced",
+      "name": "Lock",
+      "kind": "lock",
+      "near": "Starport Nuka",
+      "x": -18049.6,
+      "y": -3011.3
+    },
+    {
+      "refr_fid": 16983861,
+      "low24": 206645,
+      "level": "Advanced",
+      "name": "Lock",
+      "kind": "lock",
+      "near": "Starport Nuka",
+      "x": -17765.1,
+      "y": -2281.8
+    },
+    {
+      "refr_fid": 17022712,
+      "low24": 245496,
+      "level": "Expert",
+      "name": "Lock",
+      "kind": "lock",
+      "near": "Vault-Tec: Among the Stars",
+      "x": -17611.7,
+      "y": -5826.9
+    },
+    {
+      "refr_fid": 16963573,
+      "low24": 186357,
+      "level": "Master",
+      "name": "Lock",
+      "kind": "lock",
+      "near": "Vault-Tec: Among the Stars",
+      "x": -27198.4,
+      "y": -8008.6
+    },
+    {
+      "refr_fid": 16947021,
+      "low24": 169805,
+      "level": "Advanced",
+      "name": "Lock",
+      "kind": "lock",
+      "near": "ERROR: <<NO REF LOCATION>>",
+      "x": -29637.6,
+      "y": -9551.4
+    },
+    {
+      "refr_fid": 16991477,
+      "low24": 214261,
+      "level": "Expert",
+      "name": "Lock",
+      "kind": "lock",
+      "near": "ERROR: <<NO REF LOCATION>>",
+      "x": -32112.1,
+      "y": -19876.5
+    },
+    {
+      "refr_fid": 16983081,
+      "low24": 205865,
+      "level": "Advanced",
+      "name": "Lock",
+      "kind": "lock",
+      "near": "ERROR: <<NO REF LOCATION>>",
+      "x": -32190.6,
+      "y": -17386.4
+    },
+    {
+      "refr_fid": 16982984,
+      "low24": 205768,
+      "level": "Advanced",
+      "name": "Lock",
+      "kind": "lock",
+      "near": "ERROR: <<NO REF LOCATION>>",
+      "x": -32678.9,
+      "y": -17445.6
+    }
+  ],
+  "caps_stashes": []
+}
