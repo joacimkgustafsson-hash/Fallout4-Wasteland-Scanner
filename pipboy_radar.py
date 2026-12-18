@@ -839,10 +839,13 @@ COMPANION_PERKS = [
         "likes": "Drinking alcohol, hunting/killing creatures, helping Far Harbor, practical dialogue.",
         "dislikes": "Chems, stealing, murder, helping Children of Atom.",
         "location": "The Last Plank (Far Harbor)",
-        "quest_note": "Far Harbor DLC – Tracked manually via unlock button.",
+        "quest_note": "Far Harbor DLC – Auto-tracked from save file (complete 'Walk in the Park' to unlock affinity).",
         "dlc": "Far Harbor",
+        "dlc_esm": "DLCCoast.esm",
         "achr_fids": [],
+        "dlc_achr_low24": [0x005C9A, 0x014602],
         "perk_fid": None,
+        "dlc_perk_low24": 0x018621,
     },
     {
         "id": "comp_gage",
@@ -852,10 +855,13 @@ COMPANION_PERKS = [
         "likes": "Lockpicking, modifying weapons, stealing, demanding more caps, raider decisions.",
         "dislikes": "Chems & alcohol (dislikes addiction!), selfless/altruistic choices.",
         "location": "Fizztop Grille (Nuka-World)",
-        "quest_note": "Nuka-World DLC – Tracked manually via unlock button.",
+        "quest_note": "Nuka-World DLC – Auto-tracked from save file.",
         "dlc": "Nuka-World",
+        "dlc_esm": "DLCNukaWorld.esm",
         "achr_fids": [],
+        "dlc_achr_low24": [0x00A5B1],
         "perk_fid": None,
+        "dlc_perk_low24": 0x0479EF,
     },
 ]
 
@@ -1274,6 +1280,8 @@ def scan_save_binary_state(fos_path: Path) -> tuple[set[str], set[int], set[int]
                     elif (qb0 & 0x21) == 0x21 and (cf_flags & 0x20000000) != 0:
                         quest_states_live[("Fallout4.esm", fid_low)] = "active"
                         active_quests.add(fid_low)
+                    elif (qb0 & 0x11) == 0x11 and (qb0 & 0x20) == 0:
+                        quest_states_live[("Fallout4.esm", fid_low)] = "completed"
                 # Container/Workshop/Vendor chest (rec_type==0) or Actor inventory (rec_type==1: Player, Companions, Mannequins)
                 if len(payload) > 32 and (
                     (rec_type == 0 and (cf_flags & 0x08000000) != 0)
@@ -1311,6 +1319,13 @@ def scan_save_binary_state(fos_path: Path) -> tuple[set[str], set[int], set[int]
                                 quest_states_live[(esm_name, dlc_fid)] = "failed" if (qb0 & 0x40) != 0 else "completed"
                             elif (qb0 & 0x21) == 0x21 and (cf_flags & 0x20000000) != 0:
                                 quest_states_live[(esm_name, dlc_fid)] = "active"
+                            elif (qb0 & 0x11) == 0x11 and (qb0 & 0x20) == 0 and not (esm_name == "DLCCoast.esm" and dlc_fid == 0x4F2C):
+                                quest_states_live[(esm_name, dlc_fid)] = "completed"
+                if len(payload) > 32 and (
+                    (rec_type == 0 and (cf_flags & 0x08000000) != 0)
+                    or (rec_type == 1 and (cf_flags & 0x08000020) != 0)
+                ):
+                    picked_dynamic_blobs.append(payload)
             elif rt == 2 and rec_type == 0:
                 marker = b"\x1c" + bytes([b0, b1, b2])
                 m_idx = payload.find(marker)
@@ -1349,6 +1364,13 @@ def scan_save_binary_state(fos_path: Path) -> tuple[set[str], set[int], set[int]
                 picked_dynamic_blobs.append(payload)
 
         player_pl = cf_map.get(0x14, (0, 0, b""))[2]
+        dlc_fid_to_ref_be: dict[tuple[str, int], bytes] = {}
+        for f_idx, full_fid in enumerate(fids):
+            midx = full_fid >> 24
+            if midx < len(plugins) and plugins[midx] in dlc_plugins:
+                dlc_fid_to_ref_be[(plugins[midx], full_fid & 0xFFFFFF)] = bytes(
+                    [(f_idx >> 16) & 0x3F, (f_idx >> 8) & 0xFF, f_idx & 0xFF]
+                )
 
         # 1. Check collectibles
         for item_id, fids in ITEM_FORMIDS.items():
@@ -1364,7 +1386,18 @@ def scan_save_binary_state(fos_path: Path) -> tuple[set[str], set[int], set[int]
                         detected_items.add(item_id)
                         continue
                 if refr_fid and (esm_name, refr_fid) in dlc_cf_map:
-                    if (dlc_cf_map[(esm_name, refr_fid)][1] & 0x400) != 0:
+                    r_fl = dlc_cf_map[(esm_name, refr_fid)][1]
+                    if (r_fl & 0x400) != 0 or (r_fl & 0x08000020) == 0x08000020:
+                        detected_items.add(item_id)
+                        continue
+                if book_fid:
+                    d_be = dlc_fid_to_ref_be.get((esm_name, book_fid))
+                    if d_be and ((player_pl and d_be in player_pl) or any(d_be in blob for blob in picked_dynamic_blobs)):
+                        detected_items.add(item_id)
+                        continue
+                if custom_name:
+                    names_to_check = custom_name if isinstance(custom_name, (tuple, list)) else (custom_name,)
+                    if any(cn in blob for cn in names_to_check for blob in picked_dynamic_blobs):
                         detected_items.add(item_id)
                         continue
                 continue
@@ -1515,7 +1548,9 @@ def scan_save_binary_state(fos_path: Path) -> tuple[set[str], set[int], set[int]
                     }
                 )
 
-        # 5. Check Companion Affinity (CA_Affinity 0x000A1B80) & Perk unlocks in player_pl
+        # 5. Check Companion Affinity (CA_Affinity 0x000A1B80) & Perk unlocks in player_pl (Base + DLC)
+        plugin_idx_map = {name: i for i, name in enumerate(plugins)}
+        fid_to_idx = {fid: i for i, fid in enumerate(fids)} if fids else {}
         for comp in COMPANION_PERKS:
             cid = comp["id"]
             unlocked = False
@@ -1524,6 +1559,15 @@ def scan_save_binary_state(fos_path: Path) -> tuple[set[str], set[int], set[int]
                 b3 = bytes([0x40 | ((pfid >> 16) & 0x3F), (pfid >> 8) & 0xFF, pfid & 0xFF])
                 if b3 in player_pl:
                     unlocked = True
+            dlc_esm = comp.get("dlc_esm")
+            dlc_p_low = comp.get("dlc_perk_low24")
+            if not unlocked and dlc_esm and dlc_p_low and player_pl and dlc_esm in plugin_idx_map:
+                full_dp = (plugin_idx_map[dlc_esm] << 24) | dlc_p_low
+                if full_dp in fid_to_idx:
+                    didx = fid_to_idx[full_dp]
+                    db3 = bytes([(didx >> 16) & 0x3F, (didx >> 8) & 0xFF, didx & 0xFF])
+                    if db3 in player_pl:
+                        unlocked = True
             aff = None
             comp_pos = None
             for afid in comp.get("achr_fids", []):
@@ -1539,6 +1583,20 @@ def scan_save_binary_state(fos_path: Path) -> tuple[set[str], set[int], set[int]
                             cfid = ((cb0 & 0x3F) << 16) | (cb1 << 8) | cb2
                             cx, cy, cz = struct.unpack_from("<fff", c_pl, 3)
                             comp_pos = {"cell_fid": cfid, "x": round(cx, 1), "y": round(cy, 1), "z": round(cz, 1)}
+            if dlc_esm:
+                for alow in comp.get("dlc_achr_low24", []):
+                    ent = dlc_cf_map.get((dlc_esm, alow))
+                    if ent is not None:
+                        c_flg, c_pl = ent[1], ent[2]
+                        val = _read_av_float(c_pl, 0x000A1B80, None)
+                        if val is not None:
+                            aff = val if aff is None else max(aff, val)
+                        if (c_flg & 0x02) != 0 and len(c_pl) >= 15:
+                            cb0, cb1, cb2 = c_pl[0], c_pl[1], c_pl[2]
+                            if (cb0 >> 6) == 1:
+                                cfid = ((cb0 & 0x3F) << 16) | (cb1 << 8) | cb2
+                                cx, cy, cz = struct.unpack_from("<fff", c_pl, 3)
+                                comp_pos = {"cell_fid": cfid, "x": round(cx, 1), "y": round(cy, 1), "z": round(cz, 1)}
             if aff is None:
                 aff = 1000.0 if unlocked else 0.0
             companions_live[cid] = {
@@ -1694,23 +1752,23 @@ class RadarState:
             if ws_norm_map:
                 self.live_ch3_workshops_by_char[cname_ws] = ws_norm_map
 
-        # When local PC .fos saves exist, they already provide full binary ChangeForm scans.
-        if self.latest_save is not None:
-            return
+        char_name = (db_state.get("player_name") or "").strip() or self._active_char_name_locked()
 
-        char_name = (db_state.get("player_name") or "").strip() or "Vault Dweller"
-        level = int(db_state.get("player_level") or 1)
-        loc_name = (db_state.get("curr_cell") or "").strip() or (db_state.get("curr_worldspace") or "").strip() or "Commonwealth"
-        active_cid = companion_client.active_cell_id or ("Commonwealth" if not is_int else "Interior")
+        # When local PC .fos saves exist, they already provide full binary ChangeForm scans for player/settlements.
+        # Live Quests and Inventory Collectibles (below) still run on PC to catch DLC items/quests immediately.
+        if self.latest_save is None:
+            level = int(db_state.get("player_level") or 1)
+            loc_name = (db_state.get("curr_cell") or "").strip() or (db_state.get("curr_worldspace") or "").strip() or "Commonwealth"
+            active_cid = companion_client.active_cell_id or ("Commonwealth" if not is_int else "Interior")
 
-        self.live_player_info = {
-            "player_name": char_name,
-            "level": level,
-            "location_name": loc_name,
-            "cell_id": active_cid,
-            "is_exterior": not is_int,
-            "source": "companion_wifi",
-        }
+            self.live_player_info = {
+                "player_name": char_name,
+                "level": level,
+                "location_name": loc_name,
+                "cell_id": active_cid,
+                "is_exterior": not is_int,
+                "source": "companion_wifi",
+            }
 
         # 1. Sync inventory collectibles (Bobbleheads, Magazines, Eddie Winter Tapes, Unique items, Overdue Books)
         inv_items = db_state.get("inventory_items") or []
@@ -1724,9 +1782,11 @@ class RadarState:
                         fid_to_item_ids.setdefault(fv & 0x00FFFFFF, []).append(iid)
                 cn = meta.get("custom_name")
                 if cn:
-                    cn_str = cn.rstrip(b"\x00").decode("utf-8", errors="ignore").strip().lower()
-                    if len(cn_str) >= 5:
-                        custom_name_to_item_ids.append((cn_str, iid))
+                    cn_items = cn if isinstance(cn, (tuple, list)) else (cn,)
+                    for cn_part in cn_items:
+                        cn_str = (cn_part.rstrip(b"\x00").decode("utf-8", errors="ignore") if isinstance(cn_part, (bytes, bytearray)) else str(cn_part)).strip().lower()
+                        if len(cn_str) >= 5:
+                            custom_name_to_item_ids.append((cn_str, iid))
 
             title_to_item_id: dict[str, str] = {}
             for loc in COLLECTIBLES_LOCATIONS:
@@ -1768,27 +1828,66 @@ class RadarState:
             if changed:
                 self.save_state()
 
-            ob_entry = self.overdue_by_char.setdefault(char_name, {})
-            ob_entry["held_books"] = held_books
-            ob_entry["held_tokens"] = held_tokens
+            if self.latest_save is None:
+                ob_entry = self.overdue_by_char.setdefault(char_name, {})
+                ob_entry["held_books"] = held_books
+                ob_entry["held_tokens"] = held_tokens
+
+        # 1b. Sync Perk-granted magazines from live Channel 3 Perks list (e.g. Islander's Almanac 01..05)
+        ch3_perks = db_state.get("perks") or []
+        if ch3_perks:
+            perk_fid_to_item: dict[int, str] = {}
+            for iid, meta in ITEM_FORMIDS.items():
+                pf = meta.get("perk_fid")
+                if pf:
+                    perk_fid_to_item[pf & 0x00FFFFFF] = iid
+            almanac_perk_names = {
+                "islander's almanac 01": "mag_islander_5",
+                "islander's almanac 02": "mag_islander_4",
+                "islander's almanac 03": "mag_islander_1",
+                "islander's almanac 04": "mag_islander_acadia",
+                "islander's almanac 05": "mag_islander_3",
+            }
+            lst_pk = self.collected_by_char.setdefault(char_name, [])
+            pk_changed = False
+            for pk in ch3_perks:
+                pfid_low = int(pk.get("fid") or 0) & 0x00FFFFFF
+                ptxt = (pk.get("text") or "").strip().lower()
+                matched_iid = perk_fid_to_item.get(pfid_low) or almanac_perk_names.get(ptxt)
+                if matched_iid and matched_iid not in lst_pk:
+                    lst_pk.append(matched_iid)
+                    pk_changed = True
+            if pk_changed:
+                self.save_state()
 
         # 2. Sync live Quests for Quest Tracker, Faction Guide, and Dungeon Advisor
         ch3_quests = db_state.get("quests") or []
         if ch3_quests:
             active_fids = set()
             quest_states_live: dict[tuple[str, int], str] = {}
-            # Build (fid_low24, quest_name_lower) index for ALL_QUESTS + FACTION_QUESTS
+            # Build (fid_low24, quest_name_lower) and exact name index for ALL_QUESTS + FACTION_QUESTS
             known_quest_fids: dict[int, list[tuple[str, str]]] = {}
+            known_quest_by_name: dict[str, list[tuple[str, int]]] = {}
             for qd in ALL_QUESTS:
                 esm_q = qd.get("esm", "Fallout4.esm")
+                qn_low = qd["name"].strip().lower()
+                qn_base = qn_low.split("(")[0].strip()
+                known_quest_by_name.setdefault(qn_low, []).append((esm_q, qd["fid"] & 0x00FFFFFF))
+                if qn_base:
+                    known_quest_by_name.setdefault(qn_base, []).append((esm_q, qd["fid"] & 0x00FFFFFF))
                 for fv in [qd["fid"], *qd.get("alt_fids", [])]:
-                    known_quest_fids.setdefault(fv & 0x00FFFFFF, []).append((esm_q, qd["name"].strip().lower()))
+                    known_quest_fids.setdefault(fv & 0x00FFFFFF, []).append((esm_q, qn_low))
             for fac_dict in (FACTION_QUESTS, NUKA_WORLD_FACTION_QUESTS, FAR_HARBOR_FACTION_QUESTS, AUTOMATRON_FACTION_QUESTS):
                 for fac in fac_dict.values():
                     for qd in fac.get("quests", []):
                         esm_q = qd.get("esm", "Fallout4.esm")
+                        qn_low = qd["name"].strip().lower()
+                        qn_base = qn_low.split("(")[0].strip()
+                        known_quest_by_name.setdefault(qn_low, []).append((esm_q, qd["fid"] & 0x00FFFFFF))
+                        if qn_base:
+                            known_quest_by_name.setdefault(qn_base, []).append((esm_q, qd["fid"] & 0x00FFFFFF))
                         for fv in [qd["fid"], *qd.get("alt_fids", [])]:
-                            known_quest_fids.setdefault(fv & 0x00FFFFFF, []).append((esm_q, qd["name"].strip().lower()))
+                            known_quest_fids.setdefault(fv & 0x00FFFFFF, []).append((esm_q, qn_low))
 
             live_misc_list: list[dict] = []
             live_radiant_list: list[dict] = []
@@ -1836,19 +1935,31 @@ class RadarState:
                             "objective": active_objs[0] if active_objs else "",
                         })
 
-                # Direct Fallout4.esm mapping when in base range, plus DLC-safe name verification
-                if fid <= 0x00FFFFFF:
+                # Direct Fallout4.esm mapping when in base range, plus DLC-safe matching
+                if fid > 0 and fid <= 0x00FFFFFF:
                     quest_states_live[("Fallout4.esm", fid)] = st_val
-                for esm_cand, qname_cand in known_quest_fids.get(low24, []):
-                    if fid <= 0x00FFFFFF and esm_cand == "Fallout4.esm":
-                        quest_states_live[(esm_cand, low24)] = st_val
-                    elif cname and (cname == qname_cand or cname in qname_cand or qname_cand in cname):
-                        quest_states_live[(esm_cand, low24)] = st_val
+                if low24:
+                    for esm_cand, qname_cand in known_quest_fids.get(low24, []):
+                        if fid <= 0x00FFFFFF and esm_cand == "Fallout4.esm":
+                            quest_states_live[(esm_cand, low24)] = st_val
+                        elif fid > 0x00FFFFFF and esm_cand != "Fallout4.esm":
+                            quest_states_live[(esm_cand, low24)] = st_val
+                        elif cname and (cname == qname_cand or cname in qname_cand or qname_cand in cname):
+                            quest_states_live[(esm_cand, low24)] = st_val
+                if cname:
+                    for esm_cand, fid_low_cand in known_quest_by_name.get(cname, []):
+                        quest_states_live[(esm_cand, fid_low_cand)] = st_val
 
             self.quests_by_char[char_name] = active_fids
             ob_char = self.overdue_by_char.setdefault(char_name, {})
-            ob_char["quest_states"] = quest_states_live
+            existing_qs = ob_char.get("quest_states") or {}
+            merged_qs = dict(existing_qs)
+            merged_qs.update(quest_states_live)
+            ob_char["quest_states"] = merged_qs
             ob_char["live_misc_quests"] = {"misc": live_misc_list, "radiant": live_radiant_list}
+
+        if self.latest_save is not None:
+            return
 
         # 3. Sync live Settlements from Workshop list
         ch3_workshops = db_state.get("workshops") or []
@@ -1999,6 +2110,16 @@ class RadarState:
         auto_items, auto_locks, auto_pa, live_settlements, live_quests, live_companions, live_overdue = scan_save_binary_state(fos_path)
         self.quests_by_char[char_key] = live_quests
         self.companions_by_char[char_key] = live_companions
+        prev_ob = self.overdue_by_char.get(char_key) or {}
+        prev_qs = prev_ob.get("quest_states") or {}
+        merged_qs = dict(live_overdue.get("quest_states") or {})
+        _qrank = {"not_started": 0, "failed": 1, "active": 2, "completed": 3}
+        for _qk, _qst in prev_qs.items():
+            if _qrank.get(_qst, 0) > _qrank.get(merged_qs.get(_qk, "not_started"), 0):
+                merged_qs[_qk] = _qst
+        live_overdue["quest_states"] = merged_qs
+        if prev_ob.get("live_misc_quests") and not live_overdue.get("live_misc_quests"):
+            live_overdue["live_misc_quests"] = prev_ob["live_misc_quests"]
         self.overdue_by_char[char_key] = live_overdue
 
         lst = self.collected_by_char.setdefault(char_key, [])
@@ -3338,13 +3459,27 @@ class RadarState:
 
             farharbor_pois_out = all_pois_out if in_farharbor else _build_dlc_pois(FARHARBOR_MAP_MARKERS, "The Island (Far Harbor)", False)
             nukaworld_pois_out = all_pois_out if in_nukaworld else _build_dlc_pois(NUKAWORLD_MAP_MARKERS, "Nuka-World", False)
+            collected_dlc_book_lows = {
+                ITEM_FORMIDS[iid]["book_fid"] & 0xFFFFFF
+                for iid in collected_ids
+                if iid in ITEM_FORMIDS and ITEM_FORMIDS[iid].get("book_fid")
+            }
+            collected_dlc_refr_lows = {
+                ITEM_FORMIDS[iid]["refr_fid"] & 0xFFFFFF
+                for iid in collected_ids
+                if iid in ITEM_FORMIDS and ITEM_FORMIDS[iid].get("refr_fid")
+            }
             farharbor_extras_out = {
                 "power_armors": [
                     {**p, "claimed": (p["refr_fid"] in claimed_pa_set)}
                     for p in FARHARBOR_EXTRAS.get("power_armors", [])
                     if p["refr_fid"] not in claimed_pa_set
                 ],
-                "almanacs": FARHARBOR_EXTRAS.get("almanacs", []),
+                "almanacs": [
+                    a for a in FARHARBOR_EXTRAS.get("almanacs", [])
+                    if (a.get("book_low24") not in collected_dlc_book_lows)
+                    and (a.get("low24") not in collected_dlc_refr_lows)
+                ],
                 "locks": [
                     lk for lk in FARHARBOR_EXTRAS.get("locks", [])
                     if lk["refr_fid"] not in ext_unlocked_set
@@ -3356,7 +3491,11 @@ class RadarState:
                     for p in NUKAWORLD_EXTRAS.get("power_armors", [])
                     if p["refr_fid"] not in claimed_pa_set
                 ],
-                "scav_magazines": NUKAWORLD_EXTRAS.get("scav_magazines", []),
+                "scav_magazines": [
+                    m for m in NUKAWORLD_EXTRAS.get("scav_magazines", [])
+                    if (m.get("book_low24") not in collected_dlc_book_lows)
+                    and (m.get("low24") not in collected_dlc_refr_lows)
+                ],
                 "locks": [
                     lk for lk in NUKAWORLD_EXTRAS.get("locks", [])
                     if lk["refr_fid"] not in ext_unlocked_set
@@ -8553,6 +8692,10 @@ async function toggleCollectible(itemId) {
     body: JSON.stringify({character: charName, item_id: itemId})
   });
   await fetchStatus();
+}
+
+function toggleItem(itemId) {
+  return toggleCollectible(itemId);
 }
 
 async function toggleOverdueGroup(itemIds, markCollected) {

@@ -1785,12 +1785,12 @@ class PipBoyCompanionClient:
                     break
                 self.db_nodes[nid] = val
         except Exception as e:
-            logger.debug(f"Channel 3 decode truncated/skipped at byte {pos}/{n}: {e}")
+            logger.warning(f"Channel 3 decode truncated/skipped at byte {pos}/{n}: {e}")
             return
 
         # Extract lightweight live telemetry immediately; throttle heavy lists (Inventory/Quests/Workshop)
         now = time.time()
-        full_extract = (not self.db_state) or (len(payload) >= 2048) or (now - self.last_db_extract_time >= 1.5)
+        full_extract = (not self.db_state) or (not self.db_state.get("quests")) or (len(payload) >= 2048) or (now - self.last_db_extract_time >= 1.5)
         if full_extract:
             self.last_db_extract_time = now
 
@@ -1897,15 +1897,17 @@ class PipBoyCompanionClient:
         quests_out = self.db_state.get("quests", [])
         inv_out = self.db_state.get("inventory_items", [])
         workshop_out = self.db_state.get("workshops", [])
+        perks_out = self.db_state.get("perks", [])
 
         if full_extract:
             q_id = self._get_db_child_id(0, "Quests")
             if q_id is not None:
-                q_raw = self._resolve_db_node(q_id, max_depth=4)
+                q_raw = self._resolve_db_node(q_id, max_depth=6)
                 if isinstance(q_raw, list):
+                    prev_q_cnt = len(self.db_state.get("quests") or [])
                     quests_out = []
                     for q in q_raw:
-                        if not isinstance(q, dict) or not q.get("formID"):
+                        if not isinstance(q, dict) or (not q.get("formID") and not q.get("text")):
                             continue
                         objs = q.get("objectives") or []
                         obj_list = []
@@ -1920,7 +1922,7 @@ class PipBoyCompanionClient:
                         all_done = bool(objs) and all(bool(o.get("completed")) for o in objs if isinstance(o, dict))
                         any_failed = any(bool(o.get("failed")) for o in objs if isinstance(o, dict))
                         quests_out.append({
-                            "fid": int(q["formID"]),
+                            "fid": int(q.get("formID") or 0),
                             "text": str(q.get("text") or ""),
                             "enabled": bool(q.get("enabled", False)),
                             "active": bool(q.get("active", False)),
@@ -1928,6 +1930,8 @@ class PipBoyCompanionClient:
                             "any_obj_failed": any_failed,
                             "objectives": obj_list,
                         })
+                    if quests_out and prev_q_cnt == 0:
+                        logger.info(f"📜 Extracted {len(quests_out)} live Pip-Boy quests from Channel 3.")
 
             inv_id = self._get_db_child_id(0, "Inventory")
             if inv_id is not None:
@@ -1951,7 +1955,7 @@ class PipBoyCompanionClient:
 
             ws_id = self._get_db_child_id(0, "Workshop")
             if ws_id is not None:
-                ws_raw = self._resolve_db_node(ws_id, max_depth=4)
+                ws_raw = self._resolve_db_node(ws_id, max_depth=6)
                 if isinstance(ws_raw, list):
                     workshop_out = []
                     for w in ws_raw:
@@ -1974,6 +1978,23 @@ class PipBoyCompanionClient:
                             "happiness": int(round(float(stats_map.get("Happiness", 50)))),
                         })
 
+            perks_id = self._get_db_child_id(0, "Perks")
+            if perks_id is None:
+                stats_id = self._get_db_child_id(0, "Stats")
+                if stats_id is not None:
+                    perks_id = self._get_db_child_id(stats_id, "Perks")
+            if perks_id is not None:
+                pk_raw = self._resolve_db_node(perks_id, max_depth=4)
+                if isinstance(pk_raw, list):
+                    perks_out = []
+                    for pk in pk_raw:
+                        if isinstance(pk, dict) and pk.get("text"):
+                            perks_out.append({
+                                "fid": int(pk.get("formID") or 0),
+                                "text": str(pk.get("text") or ""),
+                                "rank": int(pk.get("rank") or 1),
+                            })
+
         with self.lock:
             self.db_state = {
                 "player_name": p_name,
@@ -1986,6 +2007,7 @@ class PipBoyCompanionClient:
                 "quests": quests_out,
                 "inventory_items": inv_out,
                 "workshops": workshop_out,
+                "perks": perks_out,
                 "updated_at": now,
             }
 

@@ -3173,16 +3173,16 @@ ITEM_FORMIDS = {
     "uniq_zetagun":           {"custom_name": b"Zeta Gun"},
 
     # Far Harbor & Nuka-World Magazines
-    "mag_islander_1":         {"book_fid": 0x04EF8B},  # Islander's Almanac #1
-    "mag_islander_acadia":    {"book_fid": 0x04EF8D},  # Islander's Almanac #2
-    "mag_islander_3":         {"book_fid": 0x04EF8F},  # Islander's Almanac #3
-    "mag_islander_4":         {"book_fid": 0x04EF92},  # Islander's Almanac #4
-    "mag_islander_5":         {"book_fid": 0x04EF94},  # Islander's Almanac #5
-    "mag_scav_1":             {"book_fid": 0x02A9F3, "custom_name": b"SCAV! Issue #1"},
-    "mag_scav_2":             {"book_fid": 0x02A9F4, "custom_name": b"SCAV! Issue #2"},
-    "mag_scav_3":             {"book_fid": 0x02A9F5, "custom_name": b"SCAV! Issue #3"},
-    "mag_scav_4":             {"book_fid": 0x02A9F6, "custom_name": b"SCAV! Issue #4"},
-    "mag_scav_5":             {"book_fid": 0x02A9F7, "custom_name": b"SCAV! Issue #5"},
+    "mag_islander_1":         {"esm": "DLCCoast.esm", "book_fid": 0x04EF8F, "refr_fid": 0x054108, "perk_fid": 0x050B34},  # Islander's Almanac 03 (The Last Plank)
+    "mag_islander_acadia":    {"esm": "DLCCoast.esm", "book_fid": 0x04EF92, "refr_fid": 0x054109, "perk_fid": 0x050B35},  # Islander's Almanac 04 (Acadia)
+    "mag_islander_3":         {"esm": "DLCCoast.esm", "book_fid": 0x04EF94, "refr_fid": 0x05410B, "perk_fid": 0x050B36},  # Islander's Almanac 05 (National Park Visitor's Center)
+    "mag_islander_4":         {"esm": "DLCCoast.esm", "book_fid": 0x04EF8D, "refr_fid": 0x05410A, "perk_fid": 0x050B33},  # Islander's Almanac 02 (Brooke's Head Lighthouse)
+    "mag_islander_5":         {"esm": "DLCCoast.esm", "book_fid": 0x04EF8B, "refr_fid": 0x054107, "perk_fid": 0x050B32},  # Islander's Almanac 01 (Northwood Ridge Quarry)
+    "mag_scav_1":             {"esm": "DLCNukaWorld.esm", "book_fid": 0x02A9F3, "custom_name": b"SCAV! Issue #1"},
+    "mag_scav_2":             {"esm": "DLCNukaWorld.esm", "book_fid": 0x02A9F4, "custom_name": b"SCAV! Issue #2"},
+    "mag_scav_3":             {"esm": "DLCNukaWorld.esm", "book_fid": 0x02A9F5, "custom_name": b"SCAV! Issue #3"},
+    "mag_scav_4":             {"esm": "DLCNukaWorld.esm", "book_fid": 0x02A9F6, "custom_name": b"SCAV! Issue #4"},
+    "mag_scav_5":             {"esm": "DLCNukaWorld.esm", "book_fid": 0x02A9F7, "custom_name": b"SCAV! Issue #5"},
     "mag_enclave_1":          {"esm": "ccOTMFO4001-Remnants.esl", "book_fid": 0x0001FE, "refr_fid": 0x000204},
     "mag_enclave_2":          {"esm": "ccOTMFO4001-Remnants.esl", "book_fid": 0x000200, "refr_fid": 0x000208},
     "mag_enclave_3":          {"esm": "ccOTMFO4001-Remnants.esl", "book_fid": 0x000202, "refr_fid": 0x000209},
