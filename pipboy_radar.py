@@ -1479,6 +1479,39 @@ def scan_save_binary_state(fos_path: Path) -> tuple[set[str], set[int], set[int]
             _cf = cf_by_low24.get(_fpa.get("low24"))
             if _cf is not None and (_cf[1] & 0x502) != 0:
                 claimed_pa_refrs.add(_fpa["refr_fid"])
+        for _nw_sc in NUKAWORLD_EXTRAS.get("star_cores", []):
+            _l24 = _nw_sc.get("low24")
+            _cf = dlc_cf_map.get(("DLCNukaWorld.esm", _l24)) if _l24 else None
+            if _cf is not None:
+                _flg, _rpl = _cf[1], _cf[2]
+                if (_flg & 0x00800400) != 0 or (_flg & 0x08000020) == 0x08000020 or ((_flg & 0x10000001) == 0x00000001 and b"\x40\x00\x10\x00" in _rpl):
+                    unlocked_refrs.add(_l24)
+                    if _nw_sc.get("item_id"):
+                        detected_items.add(_nw_sc["item_id"])
+        for _nw_cp in NUKAWORLD_EXTRAS.get("hidden_cappys", []):
+            _l24 = _nw_cp.get("low24")
+            _cf = dlc_cf_map.get(("DLCNukaWorld.esm", _l24)) if _l24 else None
+            if _cf is not None:
+                _flg, _rpl = _cf[1], _cf[2]
+                if (_flg & 0x00800400) != 0 or (_flg & 0x08000020) == 0x08000020 or ((_flg & 0x1) != 0 and len(_rpl) >= 4 and (_rpl[0] & 0x20) != 0):
+                    unlocked_refrs.add(_l24)
+                    if _nw_cp.get("item_id"):
+                        detected_items.add(_nw_cp["item_id"])
+        for _nw_rc in NUKAWORLD_EXTRAS.get("recipes", []):
+            _l24 = _nw_rc.get("low24")
+            _ml24 = _nw_rc.get("misc_low24")
+            _cf = dlc_cf_map.get(("DLCNukaWorld.esm", _l24)) if _l24 else None
+            _taken = False
+            if _cf is not None:
+                _flg, _rpl = _cf[1], _cf[2]
+                if (_flg & 0x00800400) != 0 or (_flg & 0x08000020) == 0x08000020 or ((_flg & 0x1) != 0 and len(_rpl) >= 4 and (_rpl[0] & 0x20) != 0):
+                    _taken = True
+            if not _taken and _ml24:
+                _mbe = dlc_fid_to_ref_be.get(("DLCNukaWorld.esm", _ml24))
+                if _mbe and ((player_pl and _mbe in player_pl) or any(_mbe in blob for blob in picked_dynamic_blobs)):
+                    _taken = True
+            if _taken and _l24:
+                unlocked_refrs.add(_l24)
         for ws in PA_AND_SETTLEMENTS.get("settlements", []) + DLC_SETTLEMENTS:
             rfid = ws.get("refr_fid")
             cf_entry = cf_map.get(rfid) if rfid else None
@@ -2654,7 +2687,18 @@ class RadarState:
                 refr_fid = m.get("refr_fid", 0)
                 m_name = m["name"].strip()
                 lore_info = {} if in_dlc_ext else ALL_POI_LORE.get(str(refr_fid), {})
-                matched_el = None if in_dlc_ext else loc_by_name.get(m_name.lower())
+                matched_el = loc_by_name.get(m_name.lower())
+                if in_dlc_ext:
+                    if matched_el:
+                        reg_l = (matched_el.get("region") or "").lower()
+                        if (in_farharbor and "far harbor" not in reg_l) or (in_nukaworld and "nuka-world" not in reg_l):
+                            matched_el = None
+                    if matched_el is None:
+                        _ml = match_location(m_name, "")
+                        if _ml:
+                            reg_l = (_ml.get("region") or "").lower()
+                            if (in_farharbor and "far harbor" in reg_l) or (in_nukaworld and "nuka-world" in reg_l):
+                                matched_el = loc_by_name.get(_ml["name"].lower())
 
                 dist_m = None
                 direction = None
@@ -3435,23 +3479,33 @@ class RadarState:
                         dy = m["y"] - py
                         d_m = int(round(math.hypot(dx, dy) / 70.0))
                         d_dir = compass_direction(dx, dy)
+                    matched_loc = match_location(m_name, "")
+                    if matched_loc:
+                        _rl = (matched_loc.get("region") or "").lower()
+                        if ("far harbor" in region_label.lower() and "far harbor" not in _rl) or ("nuka-world" in region_label.lower() and "nuka-world" not in _rl):
+                            matched_loc = None
+                    loc_items = []
+                    if matched_loc:
+                        for it in matched_loc.get("items", []):
+                            loc_items.append({**it, "collected": (it["id"] in collected_ids)})
+                    loc_meta = LOCATIONS_META.get(matched_loc["id"], {}) if matched_loc else {}
                     out.append({
-                        "id": f"poi_{rfid}",
-                        "quest_advisor": evaluate_dungeon_decision(f"poi_{rfid}", m_name, user_quests),
+                        "id": matched_loc["id"] if matched_loc else f"poi_{rfid}",
+                        "quest_advisor": evaluate_dungeon_decision(matched_loc["id"] if matched_loc else f"poi_{rfid}", m_name, user_quests),
                         "refr_fid": rfid,
                         "name": m_name,
                         "category": region_label,
-                        "threat": "Moderate",
-                        "enemies": "Unknown",
-                        "lore": "",
+                        "threat": loc_meta.get("threat", "Moderate"),
+                        "enemies": loc_meta.get("enemies", "Unknown"),
+                        "lore": loc_meta.get("lore", ""),
                         "coords": {"x": m["x"], "y": m["y"]},
                         "dist_m": d_m,
                         "direction": d_dir,
                         "type": m.get("type", 0),
-                        "has_collectibles": False,
-                        "items": [],
+                        "has_collectibles": bool(loc_items),
+                        "items": loc_items,
                         "locks": [],
-                        "remaining_count": 0,
+                        "remaining_count": sum(1 for it in loc_items if not it["collected"]),
                         "locked_count": 0,
                     })
                 out.sort(key=lambda x: (x["dist_m"] is None, x["dist_m"] if x["dist_m"] is not None else 999999, x["name"]))
@@ -3499,6 +3553,18 @@ class RadarState:
                 "locks": [
                     lk for lk in NUKAWORLD_EXTRAS.get("locks", [])
                     if lk["refr_fid"] not in ext_unlocked_set
+                ],
+                "star_cores": [
+                    sc for sc in NUKAWORLD_EXTRAS.get("star_cores", [])
+                    if sc.get("low24") not in ext_unlocked_set and sc.get("item_id") not in collected_ids
+                ],
+                "hidden_cappys": [
+                    cp for cp in NUKAWORLD_EXTRAS.get("hidden_cappys", [])
+                    if cp.get("low24") not in ext_unlocked_set and cp.get("item_id") not in collected_ids
+                ],
+                "recipes": [
+                    rc for rc in NUKAWORLD_EXTRAS.get("recipes", [])
+                    if rc.get("low24") not in ext_unlocked_set
                 ],
             }
 
@@ -4840,9 +4906,9 @@ const FH_SPAN_X = 149796.57;
 const FH_SPAN_Y = 149796.57;
 
 // Calibrated Nuka-World (NukaWorld) World Map projection for NukaWorldMap.DDS (2048x2048 px)
-// Grounded against 68.2667px per 4096-unit cell grid (60 units/px, 122880 span) across 43 DLCNukaWorld.esm MapMarkers
-const NW_MIN_X = -73472.0;
-const NW_MAX_Y = 73472.0;
+// Aligned to Nuka-Town Market circle pixel center (u=0.559, v=0.710) & 122880-unit span
+const NW_MIN_X = -67584.0;
+const NW_MAX_Y = 68864.0;
 const NW_SPAN_X = 122880.0;
 const NW_SPAN_Y = 122880.0;
 
@@ -5382,8 +5448,10 @@ function initAutomapEvents() {
       automapDragStartX = e.clientX;
       automapDragStartY = e.clientY;
 
-      automapCenterWx -= dx / automapZoom;
-      automapCenterWy += dy / automapZoom;
+      const panRot = getAutomapRotationRad();
+      const pc = Math.cos(panRot), ps = Math.sin(panRot);
+      automapCenterWx -= (dx * pc + dy * ps) / automapZoom;
+      automapCenterWy += (dy * pc - dx * ps) / automapZoom;
       updateAutomapTooltipDOM(null);
       drawAutomapCanvas();
       return;
@@ -5486,8 +5554,10 @@ function initAutomapEvents() {
       automapDragStartX = e.touches[0].clientX;
       automapDragStartY = e.touches[0].clientY;
 
-      automapCenterWx -= dx / automapZoom;
-      automapCenterWy += dy / automapZoom;
+      const panRot = getAutomapRotationRad();
+      const pc = Math.cos(panRot), ps = Math.sin(panRot);
+      automapCenterWx -= (dx * pc + dy * ps) / automapZoom;
+      automapCenterWy += (dy * pc - dx * ps) / automapZoom;
       drawAutomapCanvas();
     } else if (e.touches.length === 2) {
       e.preventDefault();
@@ -5891,6 +5961,27 @@ function toggleAutomapFullscreen() {
   }
 }
 
+function getAutomapRotationRad() {
+  for (const tile of automapTiles.values()) {
+    if (tile && !tile.is_composite && !(tile.id && tile.id.startsWith('composite')) && tile.nw && tile.ne) {
+      const dx = tile.ne.x - tile.nw.x;
+      const dy = tile.ne.y - tile.nw.y;
+      if (Math.hypot(dx, dy) > 10) {
+        return Math.atan2(dy, dx);
+      }
+    }
+  }
+  return 0;
+}
+
+function worldToAutomapScreen(wx, wy, W, H, rot) {
+  const rx = (wx - automapCenterWx) * automapZoom;
+  const ry = -(wy - automapCenterWy) * automapZoom;
+  if (!rot) return { sx: W / 2 + rx, sy: H / 2 + ry };
+  const c = Math.cos(rot), s = Math.sin(rot);
+  return { sx: W / 2 + rx * c - ry * s, sy: H / 2 + rx * s + ry * c };
+}
+
 function drawAutomapCanvas() {
   const canvas = document.getElementById('localAutomapCanvas');
   if (!canvas) return;
@@ -5944,6 +6035,7 @@ function drawAutomapCanvas() {
   let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
   const effectiveFloor = getEffectiveAutomapFloor();
   const isAllFloorsMode = (automapSelectedFloor === 'all');
+  const automapRot = getAutomapRotationRad();
 
   const orderedAutomapTiles = Array.from(automapTiles.values()).sort((a, b) => {
     const resA = (a.width || 960) / Math.max(1, a.span_x || 3870);
@@ -5969,19 +6061,25 @@ function drawAutomapCanvas() {
 
         let nw_sx, nw_sy, u_sx, u_sy, v_sx, v_sy;
         if (tile.nw && tile.ne && tile.sw) {
-          nw_sx = W / 2 + (tile.nw.x - automapCenterWx) * automapZoom;
-          nw_sy = H / 2 - (tile.nw.y - automapCenterWy) * automapZoom;
-          u_sx = (tile.ne.x - tile.nw.x) * automapZoom;
-          u_sy = -(tile.ne.y - tile.nw.y) * automapZoom;
-          v_sx = (tile.sw.x - tile.nw.x) * automapZoom;
-          v_sy = -(tile.sw.y - tile.nw.y) * automapZoom;
+          const p_nw = worldToAutomapScreen(tile.nw.x, tile.nw.y, W, H, automapRot);
+          const p_ne = worldToAutomapScreen(tile.ne.x, tile.ne.y, W, H, automapRot);
+          const p_sw = worldToAutomapScreen(tile.sw.x, tile.sw.y, W, H, automapRot);
+          nw_sx = p_nw.sx;
+          nw_sy = p_nw.sy;
+          u_sx = p_ne.sx - p_nw.sx;
+          u_sy = p_ne.sy - p_nw.sy;
+          v_sx = p_sw.sx - p_nw.sx;
+          v_sy = p_sw.sy - p_nw.sy;
         } else {
-          nw_sx = W / 2 + (tile.min_x - automapCenterWx) * automapZoom;
-          nw_sy = H / 2 - (tile.max_y - automapCenterWy) * automapZoom;
-          u_sx = tile.span_x * automapZoom;
-          u_sy = 0;
-          v_sx = 0;
-          v_sy = tile.span_y * automapZoom;
+          const p_nw = worldToAutomapScreen(tile.min_x, tile.max_y, W, H, automapRot);
+          const p_ne = worldToAutomapScreen(tile.min_x + tile.span_x, tile.max_y, W, H, automapRot);
+          const p_sw = worldToAutomapScreen(tile.min_x, tile.max_y - tile.span_y, W, H, automapRot);
+          nw_sx = p_nw.sx;
+          nw_sy = p_nw.sy;
+          u_sx = p_ne.sx - p_nw.sx;
+          u_sy = p_ne.sy - p_nw.sy;
+          v_sx = p_sw.sx - p_nw.sx;
+          v_sy = p_sw.sy - p_nw.sy;
         }
 
         const min_sx = Math.min(nw_sx, nw_sx + u_sx, nw_sx + v_sx, nw_sx + u_sx + v_sx);
@@ -6068,8 +6166,7 @@ function drawAutomapCanvas() {
       if (dz > Z_FLOOR_TOL) floorRel = 1;
       else if (dz < -Z_FLOOR_TOL) floorRel = -1;
     }
-    const sx = W / 2 + (m.x - automapCenterWx) * automapZoom;
-    const sy = H / 2 - (m.y - automapCenterWy) * automapZoom;
+    const { sx, sy } = worldToAutomapScreen(m.x, m.y, W, H, automapRot);
     return { marker: m, floorRel, dzM, sx, sy, style: getAutomapMarkerStyle(m) };
   }).sort((a, b) => {
     // Draw dimmed/done/off-floor first, active uncollected collectibles last on top
@@ -6312,8 +6409,7 @@ function drawAutomapCanvas() {
   // 3b. Draw Pip-Boy Local Map Player Arrow / Chevron Cursor
   const pPos = getLocalPlayerPosition();
   if (pPos) {
-    const psx = W / 2 + (pPos.x - automapCenterWx) * automapZoom;
-    const psy = H / 2 - (pPos.y - automapCenterWy) * automapZoom;
+    const { sx: psx, sy: psy } = worldToAutomapScreen(pPos.x, pPos.y, W, H, automapRot);
 
     // Draw pulsating sonar wave rings centered on player
     const nowTime = Date.now();
@@ -6353,7 +6449,7 @@ function drawAutomapCanvas() {
     // Directional chevron orientation
     ctx.translate(psx, psy);
     const rotRad = ((pPos.heading || 0) * Math.PI) / 180;
-    ctx.rotate(rotRad);
+    ctx.rotate(rotRad + automapRot);
 
     // Forward vision cone / flashlight glow
     const coneGrad = ctx.createRadialGradient(0, 0, 4, 0, -45, 65);
@@ -7050,6 +7146,84 @@ function drawPipboyMap() {
           priority: 80,
           kind: 'collectible',
           raw: alm
+        });
+      }
+    }
+    if (showCollectibleMarkers && Array.isArray(dlcExtras.star_cores)) {
+      for (const sc of dlcExtras.star_cores) {
+        const uv = worldToUV(sc.x, sc.y);
+        const sx = originX + uv.u * side;
+        const sy = originY + uv.v * side;
+        if (sx < -30 || sx > W + 30 || sy < -30 || sy > H + 30) continue;
+        ctx.fillStyle = '#66d9ff';
+        ctx.strokeStyle = '#002636';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.arc(sx, sy, 5.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        labelCandidates.push({
+          id: `nw_sc_${sc.low24}`,
+          name: sc.name,
+          displayTitle: `⭐ ${sc.name}`,
+          sx, sy,
+          color: '#ccf2ff',
+          isSelected: false,
+          priority: 79,
+          kind: 'star_core',
+          raw: sc
+        });
+      }
+    }
+    if (showCollectibleMarkers && Array.isArray(dlcExtras.hidden_cappys)) {
+      for (const cp of dlcExtras.hidden_cappys) {
+        const uv = worldToUV(cp.x, cp.y);
+        const sx = originX + uv.u * side;
+        const sy = originY + uv.v * side;
+        if (sx < -30 || sx > W + 30 || sy < -30 || sy > H + 30) continue;
+        ctx.fillStyle = '#ff6b6b';
+        ctx.strokeStyle = '#2b0505';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.arc(sx, sy, 5.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        labelCandidates.push({
+          id: `nw_cp_${cp.low24}`,
+          name: cp.name,
+          displayTitle: `🤠 ${cp.name}`,
+          sx, sy,
+          color: '#ffd6d6',
+          isSelected: false,
+          priority: 79,
+          kind: 'cappy',
+          raw: cp
+        });
+      }
+    }
+    if (showCollectibleMarkers && Array.isArray(dlcExtras.recipes)) {
+      for (const rc of dlcExtras.recipes) {
+        const uv = worldToUV(rc.x, rc.y);
+        const sx = originX + uv.u * side;
+        const sy = originY + uv.v * side;
+        if (sx < -30 || sx > W + 30 || sy < -30 || sy > H + 30) continue;
+        ctx.fillStyle = '#ff77dd';
+        ctx.strokeStyle = '#2b0522';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.arc(sx, sy, 5.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        labelCandidates.push({
+          id: `nw_rc_${rc.low24}`,
+          name: rc.name,
+          displayTitle: `🥤 ${rc.name}`,
+          sx, sy,
+          color: '#ffc7f0',
+          isSelected: false,
+          priority: 79,
+          kind: 'collectible',
+          raw: rc
         });
       }
     }
@@ -10570,7 +10744,7 @@ function renderQuestsTrackerSection() {
           <summary style="cursor:pointer; font-size:0.88rem; font-weight:bold; color:#d8ffbe;">
             📌 LIVE PIP-BOY MISCELLANEOUS &amp; RADIANT QUESTS (${activeMisc.length + activeRad.length} active • ${doneMisc.length} completed)
           </summary>
-          <div style="margin-top:8px; max-height:320px; overflow-y:auto;">
+          <div id="liveMiscScrollBox" style="margin-top:8px; max-height:320px; overflow-y:auto;">
             ${activeRad.map(x => renderRow(x, 'Radiant')).join('')}
             ${activeMisc.map(x => renderRow(x, 'Misc Objective')).join('')}
             ${doneMisc.map(x => renderRow(x, 'Done')).join('')}
@@ -10714,7 +10888,11 @@ function renderQuestsTrackerSection() {
         `;
       }).join('');
 
+  const prevMiscScrollEl = document.getElementById('liveMiscScrollBox');
+  const prevMiscScrollTop = prevMiscScrollEl ? prevMiscScrollEl.scrollTop : 0;
   listEl.innerHTML = headerHtml + liveMiscHtml + cardsHtml;
+  const newMiscScrollEl = document.getElementById('liveMiscScrollBox');
+  if (newMiscScrollEl && prevMiscScrollTop > 0) newMiscScrollEl.scrollTop = prevMiscScrollTop;
 }
 
 function renderLocationsList() {

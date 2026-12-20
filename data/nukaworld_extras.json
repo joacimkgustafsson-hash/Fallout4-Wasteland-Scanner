@@ -52,7 +52,7 @@
       "refr_fid": 17119348,
       "low24": 342132,
       "book_fid": 16951796,
-      "name": "SCAV! (ERROR: <<NO REF LOCATION>>)",
+      "name": "SCAV! (Nuka-World Junkyard)",
       "edid": "DLC04_PerkMagScav02",
       "in_exterior": true,
       "cell": "NukaWorld",
@@ -680,5 +680,501 @@
       "y": -17445.6
     }
   ],
-  "caps_stashes": []
+  "caps_stashes": [],
+  "star_cores": [
+    {
+      "low24": 129745,
+      "name": "Star Core: Star Control Mainframe",
+      "in_exterior": true,
+      "x": -17795.8,
+      "y": -3326.5,
+      "item_id": "star_core_01"
+    },
+    {
+      "low24": 203234,
+      "name": "Star Core: Starport Nuka (Ground Floor)",
+      "in_exterior": true,
+      "x": -18008.1,
+      "y": -3000.1,
+      "item_id": "star_core_02"
+    },
+    {
+      "low24": 206778,
+      "name": "Star Core: Starport Nuka (Upper Level)",
+      "in_exterior": true,
+      "x": -17762.9,
+      "y": -2925.3,
+      "item_id": "star_core_03"
+    },
+    {
+      "low24": 203233,
+      "name": "Star Core: Behind Star Control",
+      "in_exterior": true,
+      "x": -18160.7,
+      "y": -5469.6,
+      "item_id": "star_core_04"
+    },
+    {
+      "low24": 206818,
+      "name": "Star Core: Star Walk (Outer Area)",
+      "in_exterior": true,
+      "x": -11156.2,
+      "y": 478.6,
+      "item_id": "star_core_05"
+    },
+    {
+      "low24": 206800,
+      "name": "Star Core: Arcjet G-Force (Outer Area)",
+      "in_exterior": true,
+      "x": -18635.7,
+      "y": 148.9,
+      "item_id": "star_core_06"
+    },
+    {
+      "low24": 206788,
+      "name": "Star Core: Splashdown (Outer Area)",
+      "in_exterior": true,
+      "x": -19681.6,
+      "y": 2736.5,
+      "item_id": "star_core_07"
+    },
+    {
+      "low24": 347304,
+      "name": "Star Core: Nuka-Town Market",
+      "in_exterior": true,
+      "x": 156.6,
+      "y": -17589.9,
+      "item_id": "star_core_31"
+    },
+    {
+      "low24": 203222,
+      "name": "Star Core: Nuka-World Junkyard",
+      "in_exterior": true,
+      "x": -32009.5,
+      "y": -17186.5,
+      "item_id": "star_core_33"
+    },
+    {
+      "low24": 203157,
+      "name": "Star Core: Dry Rock Gulch",
+      "in_exterior": true,
+      "x": -15788.7,
+      "y": 14584.5,
+      "item_id": "star_core_34"
+    },
+    {
+      "low24": 203215,
+      "name": "Star Core: Nuka-Cade (Interior)",
+      "in_exterior": false,
+      "x": 596.2,
+      "y": -21443.8,
+      "item_id": "star_core_32"
+    },
+    {
+      "low24": 203214,
+      "name": "Star Core: World of Refreshment (Interior)",
+      "in_exterior": false,
+      "x": 10493.8,
+      "y": 23506.7,
+      "item_id": "star_core_35"
+    },
+    {
+      "low24": 158843,
+      "name": "Star Core: RobCo Battlezone #1 (Interior)",
+      "in_exterior": false,
+      "x": -13343.1,
+      "y": 2051.9,
+      "item_id": "star_core_08"
+    },
+    {
+      "low24": 163404,
+      "name": "Star Core: RobCo Battlezone #2 (Interior)",
+      "in_exterior": false,
+      "x": -13343.1,
+      "y": 2051.9,
+      "item_id": "star_core_09"
+    },
+    {
+      "low24": 163395,
+      "name": "Star Core: RobCo Battlezone #3 (Interior)",
+      "in_exterior": false,
+      "x": -13343.1,
+      "y": 2051.9,
+      "item_id": "star_core_10"
+    },
+    {
+      "low24": 163166,
+      "name": "Star Core: RobCo Battlezone #4 (Interior)",
+      "in_exterior": false,
+      "x": -13343.1,
+      "y": 2051.9,
+      "item_id": "star_core_11"
+    },
+    {
+      "low24": 159088,
+      "name": "Star Core: RobCo Battlezone #5 (Interior)",
+      "in_exterior": false,
+      "x": -13343.1,
+      "y": 2051.9,
+      "item_id": "star_core_12"
+    },
+    {
+      "low24": 159011,
+      "name": "Star Core: RobCo Battlezone #6 (Interior)",
+      "in_exterior": false,
+      "x": -13343.1,
+      "y": 2051.9,
+      "item_id": "star_core_13"
+    },
+    {
+      "low24": 229743,
+      "name": "Star Core: Nuka-Galaxy #1 (Interior)",
+      "in_exterior": false,
+      "x": -20260.0,
+      "y": 2119.4,
+      "item_id": "star_core_14"
+    },
+    {
+      "low24": 229579,
+      "name": "Star Core: Nuka-Galaxy #2 (Interior)",
+      "in_exterior": false,
+      "x": -20260.0,
+      "y": 2119.4,
+      "item_id": "star_core_15"
+    },
+    {
+      "low24": 228519,
+      "name": "Star Core: Nuka-Galaxy #3 (Interior)",
+      "in_exterior": false,
+      "x": -20260.0,
+      "y": 2119.4,
+      "item_id": "star_core_16"
+    },
+    {
+      "low24": 217646,
+      "name": "Star Core: Nuka-Galaxy #4 (Interior)",
+      "in_exterior": false,
+      "x": -20260.0,
+      "y": 2119.4,
+      "item_id": "star_core_17"
+    },
+    {
+      "low24": 217044,
+      "name": "Star Core: Nuka-Galaxy #5 (Interior)",
+      "in_exterior": false,
+      "x": -20260.0,
+      "y": 2119.4,
+      "item_id": "star_core_18"
+    },
+    {
+      "low24": 216983,
+      "name": "Star Core: Nuka-Galaxy #6 (Interior)",
+      "in_exterior": false,
+      "x": -20260.0,
+      "y": 2119.4,
+      "item_id": "star_core_19"
+    },
+    {
+      "low24": 216774,
+      "name": "Star Core: Nuka-Galaxy #7 (Interior)",
+      "in_exterior": false,
+      "x": -20260.0,
+      "y": 2119.4,
+      "item_id": "star_core_20"
+    },
+    {
+      "low24": 162829,
+      "name": "Star Core: Vault-Tec Among the Stars #1 (Interior)",
+      "in_exterior": false,
+      "x": -17048.2,
+      "y": -7663.3,
+      "item_id": "star_core_21"
+    },
+    {
+      "low24": 162508,
+      "name": "Star Core: Vault-Tec Among the Stars #2 (Interior)",
+      "in_exterior": false,
+      "x": -17048.2,
+      "y": -7663.3,
+      "item_id": "star_core_22"
+    },
+    {
+      "low24": 162364,
+      "name": "Star Core: Vault-Tec Among the Stars #3 (Interior)",
+      "in_exterior": false,
+      "x": -17048.2,
+      "y": -7663.3,
+      "item_id": "star_core_23"
+    },
+    {
+      "low24": 162074,
+      "name": "Star Core: Vault-Tec Among the Stars #4 (Interior)",
+      "in_exterior": false,
+      "x": -17048.2,
+      "y": -7663.3,
+      "item_id": "star_core_24"
+    },
+    {
+      "low24": 162071,
+      "name": "Star Core: Vault-Tec Among the Stars #5 (Interior)",
+      "in_exterior": false,
+      "x": -17048.2,
+      "y": -7663.3,
+      "item_id": "star_core_25"
+    },
+    {
+      "low24": 162039,
+      "name": "Star Core: Vault-Tec Among the Stars #6 (Interior)",
+      "in_exterior": false,
+      "x": -17048.2,
+      "y": -7663.3,
+      "item_id": "star_core_26"
+    },
+    {
+      "low24": 153042,
+      "name": "Star Core: Starlight Theater #1 (Interior)",
+      "in_exterior": false,
+      "x": -13547.4,
+      "y": -6762.0,
+      "item_id": "star_core_27"
+    },
+    {
+      "low24": 153585,
+      "name": "Star Core: Starlight Theater #2 (Interior)",
+      "in_exterior": false,
+      "x": -13547.4,
+      "y": -6762.0,
+      "item_id": "star_core_28"
+    },
+    {
+      "low24": 153460,
+      "name": "Star Core: Starlight Theater #3 (Interior)",
+      "in_exterior": false,
+      "x": -13547.4,
+      "y": -6762.0,
+      "item_id": "star_core_29"
+    },
+    {
+      "low24": 152999,
+      "name": "Star Core: Starlight Theater #4 (Interior)",
+      "in_exterior": false,
+      "x": -13547.4,
+      "y": -6762.0,
+      "item_id": "star_core_30"
+    }
+  ],
+  "hidden_cappys": [
+    {
+      "low24": 87401,
+      "letter": "G",
+      "name": "Cappy [G]: Behind Nuka-Cade",
+      "in_exterior": true,
+      "x": -2774.2,
+      "y": -8110.5,
+      "item_id": "cappy_01"
+    },
+    {
+      "low24": 88722,
+      "letter": "S",
+      "name": "Cappy [S]: Nuka-Galaxy Exterior",
+      "in_exterior": true,
+      "x": -17855.2,
+      "y": -3880.9,
+      "item_id": "cappy_02"
+    },
+    {
+      "low24": 88719,
+      "letter": "R",
+      "name": "Cappy [R]: Behind Star Control",
+      "in_exterior": true,
+      "x": -13811.0,
+      "y": -701.7,
+      "item_id": "cappy_03"
+    },
+    {
+      "low24": 88716,
+      "letter": "E",
+      "name": "Cappy [E]: Mad Mulligan Mine (Interior)",
+      "in_exterior": false,
+      "x": -11889.1,
+      "y": 21329.1,
+      "item_id": "cappy_04"
+    },
+    {
+      "low24": 88713,
+      "letter": "H",
+      "name": "Cappy [H]: Dry Rock Employee Hedges",
+      "in_exterior": true,
+      "x": -16833.3,
+      "y": 16170.2,
+      "item_id": "cappy_05"
+    },
+    {
+      "low24": 88731,
+      "letter": "N",
+      "name": "Cappy [N]: Safari Primate House",
+      "in_exterior": true,
+      "x": 2288.6,
+      "y": 34239.3,
+      "item_id": "cappy_06"
+    },
+    {
+      "low24": 88734,
+      "letter": "E",
+      "name": "Cappy [E]: Safari Treehouse",
+      "in_exterior": true,
+      "x": 483.6,
+      "y": 36883.1,
+      "item_id": "cappy_07"
+    },
+    {
+      "low24": 88706,
+      "letter": "R",
+      "name": "Cappy [R]: World of Refreshment (Interior)",
+      "in_exterior": false,
+      "x": 10493.8,
+      "y": 23506.7,
+      "item_id": "cappy_08"
+    },
+    {
+      "low24": 88725,
+      "letter": "I",
+      "name": "Cappy [I]: Funhouse (Interior)",
+      "in_exterior": false,
+      "x": 11199.5,
+      "y": 13870.3,
+      "item_id": "cappy_09"
+    },
+    {
+      "low24": 88728,
+      "letter": "F",
+      "name": "Cappy [F]: King Cola Castle",
+      "in_exterior": true,
+      "x": 13143.2,
+      "y": 8279.7,
+      "item_id": "cappy_10"
+    }
+  ],
+  "recipes": [
+    {
+      "low24": 279321,
+      "misc_low24": 279320,
+      "name": "Recipe: Nuka-Cooler (Galactic Zone)",
+      "in_exterior": true,
+      "x": -16300.8,
+      "y": -5197.7
+    },
+    {
+      "low24": 279329,
+      "misc_low24": 279331,
+      "name": "Recipe: Nuka-Frutti (Hubologist Camp)",
+      "in_exterior": true,
+      "x": -17180.7,
+      "y": -32985.2
+    },
+    {
+      "low24": 279333,
+      "misc_low24": 279332,
+      "name": "Recipe: Nuka-Sunrise (Dry Rock Gulch)",
+      "in_exterior": true,
+      "x": -13549.7,
+      "y": 13729.5
+    },
+    {
+      "low24": 279315,
+      "misc_low24": 279314,
+      "name": "Recipe: Nuka-Xtreme (Dry Rock Gulch)",
+      "in_exterior": true,
+      "x": -13592.0,
+      "y": 13551.1
+    },
+    {
+      "low24": 279330,
+      "misc_low24": 279328,
+      "name": "Recipe: Nuka-Bombdrop (Mad Mulligan Mine Ext)",
+      "in_exterior": true,
+      "x": -13142.1,
+      "y": 21525.7
+    },
+    {
+      "low24": 279337,
+      "misc_low24": 279336,
+      "name": "Recipe: Nuka-Hearty (Safari North)",
+      "in_exterior": true,
+      "x": -7962.2,
+      "y": 35186.4
+    },
+    {
+      "low24": 279327,
+      "misc_low24": 279326,
+      "name": "Recipe: Nuka-Power (Power Plant Interior)",
+      "in_exterior": false,
+      "x": -57250.2,
+      "y": 6310.8
+    },
+    {
+      "low24": 279309,
+      "misc_low24": 279308,
+      "name": "Recipe: Nuka-Cide (Cappy Cafe Interior)",
+      "in_exterior": false,
+      "x": 596.2,
+      "y": -21443.8
+    },
+    {
+      "low24": 279313,
+      "misc_low24": 279312,
+      "name": "Recipe: Nuka-Rush (Safari Welcome Center)",
+      "in_exterior": false,
+      "x": -1899.5,
+      "y": 37960.1
+    },
+    {
+      "low24": 279319,
+      "misc_low24": 279318,
+      "name": "Recipe: Nuka-Void (Starlight Theater Interior)",
+      "in_exterior": false,
+      "x": -13547.4,
+      "y": -6762.0
+    },
+    {
+      "low24": 279317,
+      "misc_low24": 279316,
+      "name": "Recipe: Nuka-Love (Evan Home)",
+      "in_exterior": false,
+      "x": -964.7,
+      "y": -47190.7
+    },
+    {
+      "low24": 279311,
+      "misc_low24": 279310,
+      "name": "Recipe: Nuka-Punch (Grandchester Mansion Interior)",
+      "in_exterior": false,
+      "x": -32752.9,
+      "y": -38532.4
+    },
+    {
+      "low24": 279323,
+      "misc_low24": 279322,
+      "name": "Recipe: Nuka-Ray (RobCo Battlezone Interior)",
+      "in_exterior": false,
+      "x": -13343.1,
+      "y": 2051.9
+    },
+    {
+      "low24": 279335,
+      "misc_low24": 279334,
+      "name": "Recipe: Nuka-Lixir (Fun House Interior)",
+      "in_exterior": false,
+      "x": 11199.5,
+      "y": 13870.3
+    },
+    {
+      "low24": 279325,
+      "misc_low24": 279324,
+      "name": "Recipe: Nuka-Berry (King Cola Castle Interior)",
+      "in_exterior": false,
+      "x": 15674.7,
+      "y": 13487.6
+    }
+  ]
 }

@@ -2906,7 +2906,7 @@ COLLECTIBLES_LOCATIONS = [
     {
         "id": "nw_kiddie_kingdom_funhouse",
         "name": "Kiddie Kingdom (The Funhouse)",
-        "aliases": ["Kiddie Kingdom", "The Funhouse", "DLC04KiddieKingdom"],
+        "aliases": ["Kiddie Kingdom", "The Funhouse", "Fun House", "DLC04KiddieKingdom"],
         "region": "Nuka-World",
         "items": [
             {
