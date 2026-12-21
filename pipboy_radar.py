@@ -1493,7 +1493,7 @@ def scan_save_binary_state(fos_path: Path) -> tuple[set[str], set[int], set[int]
             _cf = dlc_cf_map.get(("DLCNukaWorld.esm", _l24)) if _l24 else None
             if _cf is not None:
                 _flg, _rpl = _cf[1], _cf[2]
-                if (_flg & 0x00800400) != 0 or (_flg & 0x08000020) == 0x08000020 or ((_flg & 0x1) != 0 and len(_rpl) >= 4 and (_rpl[0] & 0x20) != 0):
+                if (_flg & 0x400) != 0 or ((_flg & 0x1) != 0 and len(_rpl) >= 4 and (_rpl[0] & 0x20) != 0):
                     unlocked_refrs.add(_l24)
                     if _nw_cp.get("item_id"):
                         detected_items.add(_nw_cp["item_id"])
@@ -1504,7 +1504,11 @@ def scan_save_binary_state(fos_path: Path) -> tuple[set[str], set[int], set[int]
             _taken = False
             if _cf is not None:
                 _flg, _rpl = _cf[1], _cf[2]
-                if (_flg & 0x00800400) != 0 or (_flg & 0x08000020) == 0x08000020 or ((_flg & 0x1) != 0 and len(_rpl) >= 4 and (_rpl[0] & 0x20) != 0):
+                if (_flg & 0x00800400) != 0 or (_flg & 0x08000020) == 0x08000020 or ((_flg & 0x1) != 0 and len(_rpl) >= 4 and (_rpl[0] & 0x20) != 0) or b"\x00\x00\xff\xff" in _rpl:
+                    _taken = True
+            if not _taken and _ml24:
+                _mcf = dlc_cf_map.get(("DLCNukaWorld.esm", _ml24))
+                if _mcf is not None and (_mcf[1] & 0x1) != 0 and b"\x40\x00\x40\x00" in _mcf[2]:
                     _taken = True
             if not _taken and _ml24:
                 _mbe = dlc_fid_to_ref_be.get(("DLCNukaWorld.esm", _ml24))
@@ -2387,7 +2391,7 @@ class RadarState:
             elif kind in ("book_machine", "door"):
                 done = False
             else:
-                done = bool(iid in collected_set) if iid else False
+                done = (bool(iid in collected_set) if iid else False) or (bool(rfid in unlocked_set) if rfid is not None else False)
             out.append({**m, "cell_id": out_cell, "done": done})
         return out
 
@@ -2414,7 +2418,7 @@ class RadarState:
                 elif kind == "book_machine":
                     done = False
                 else:
-                    done = bool(m.get("id") in collected_set)
+                    done = bool(m.get("id") in collected_set) or (m.get("refr_fid") in unlocked_set)
                 if not done and kind in ("bobblehead", "magazine", "unique", "special", "eddie_tape", "star_core", "overdue_book", "power_armor"):
                     rem_col += 1
             counts[cid] = {"total": tot_all, "remaining": rem_col}
@@ -5353,6 +5357,7 @@ function getAutomapMarkerStyle(m) {
     case 'special':    return { color: '#9eff3b', fill: '#183300', icon: '✦', shape: 'circle', label: 'Special Gear', priority: 2 };
     case 'eddie_tape': return { color: '#ffb82b', fill: '#332000', icon: '📼', shape: 'circle', label: 'Eddie Holotape', priority: 2 };
     case 'star_core':  return { color: '#66d9ff', fill: '#002636', icon: '⭐', shape: 'circle', label: 'Star Core', priority: 2 };
+    case 'cappy':      return { color: '#ff6b6b', fill: '#2b0505', icon: '🤠', shape: 'circle', label: 'Hidden Cappy', priority: 2 };
     case 'overdue_book': return { color: '#ffa94d', fill: '#331c00', icon: 'B', shape: 'square', label: 'Overdue Book', priority: 3 };
     case 'book_machine': return { color: '#38d6e8', fill: '#002a33', icon: '▤', shape: 'square', label: 'Book Return Terminal', priority: 2 };
     case 'caps_stash':   return { color: '#ffd700', fill: '#3a2b00', icon: '🪙', shape: 'circle', label: 'Caps Stash', priority: 3 };
@@ -6268,36 +6273,33 @@ function drawAutomapCanvas() {
 
   // Draw subtle cyan X=0 and Y=0 coordinate axes for local cell origin (0, 0)
   {
-    const axX = W / 2 + (0 - automapCenterWx) * automapZoom;
-    const axY = H / 2 - (0 - automapCenterWy) * automapZoom;
+    const { sx: axX, sy: axY } = worldToAutomapScreen(0, 0, W, H, automapRot);
+    const L = Math.max(W, H) * 2;
+    const cx = Math.cos(automapRot), sx_r = Math.sin(automapRot);
     ctx.save();
     ctx.strokeStyle = 'rgba(0, 229, 255, 0.55)';
     ctx.lineWidth = 1.4;
     ctx.setLineDash([6, 5]);
-    if (axX >= -2 && axX <= W + 2) {
-      ctx.beginPath();
-      ctx.moveTo(axX, 0);
-      ctx.lineTo(axX, H);
-      ctx.stroke();
-    }
-    if (axY >= -2 && axY <= H + 2) {
-      ctx.beginPath();
-      ctx.moveTo(0, axY);
-      ctx.lineTo(W, axY);
-      ctx.stroke();
-    }
+    // X=0 axis (world Y-axis direction: screen (-sin, cos) rotated)
+    ctx.beginPath();
+    ctx.moveTo(axX + sx_r * L, axY - cx * L);
+    ctx.lineTo(axX - sx_r * L, axY + cx * L);
+    ctx.stroke();
+    // Y=0 axis (world X-axis direction: screen (cos, sin) rotated)
+    ctx.beginPath();
+    ctx.moveTo(axX - cx * L, axY - sx_r * L);
+    ctx.lineTo(axX + cx * L, axY + sx_r * L);
+    ctx.stroke();
     ctx.setLineDash([]);
     ctx.font = 'bold 10px Consolas, monospace';
     ctx.strokeStyle = 'rgba(2, 14, 6, 0.9)';
     ctx.lineWidth = 3;
     ctx.fillStyle = '#80f0ff';
-    if (axX >= 0 && axX <= W) {
-      ctx.strokeText('X=0', axX + 4, 14);
-      ctx.fillText('X=0', axX + 4, 14);
-    }
-    if (axY >= 0 && axY <= H) {
-      ctx.strokeText('Y=0', 6, axY - 4);
-      ctx.fillText('Y=0', 6, axY - 4);
+    if (axX >= -40 && axX <= W + 40 && axY >= -40 && axY <= H + 40) {
+      ctx.strokeText('X=0', axX + 5, axY - 14);
+      ctx.fillText('X=0', axX + 5, axY - 14);
+      ctx.strokeText('Y=0', axX - 24, axY - 4);
+      ctx.fillText('Y=0', axX - 24, axY - 4);
     }
     if (axX >= -10 && axX <= W + 10 && axY >= -10 && axY <= H + 10) {
       ctx.beginPath();
@@ -8279,6 +8281,9 @@ function initMapInteractions() {
         if (targetItem.id === 'player') {
           centerOnPlayer(3.2);
           return;
+        } else if (targetItem.kind === 'cappy' && targetItem.raw && targetItem.raw.item_id) {
+          jumpToHiddenCappy(targetItem.raw.item_id);
+          return;
         } else if (targetItem.kind === 'settlement_facility' && targetItem.raw && targetItem.raw.settlement_id) {
           selectedMapLocId = targetItem.raw.settlement_id;
           renderActiveDungeon();
@@ -8299,6 +8304,26 @@ function initMapInteractions() {
 
       let bestLoc = null;
       let bestDist = 26;
+
+      // 0. Check Hidden Cappys on Nuka-World map so clicking jumps straight to the checklist row
+      if (activeWorldTheater === 'nukaworld' && showCollectibleMarkers && Array.isArray(appData?.nukaworld_extras?.hidden_cappys)) {
+        let bestCappy = null;
+        let cappyDist = 22;
+        for (const cp of appData.nukaworld_extras.hidden_cappys) {
+          const uv = worldToUV(cp.x, cp.y);
+          const sx = originX + uv.u * side;
+          const sy = originY + uv.v * side;
+          const d = Math.hypot(cx - sx, cy - sy);
+          if (d < cappyDist) {
+            cappyDist = d;
+            bestCappy = cp;
+          }
+        }
+        if (bestCappy && bestCappy.item_id) {
+          jumpToHiddenCappy(bestCappy.item_id);
+          return;
+        }
+      }
 
       // 1. Check collectible locations first
       if (appData.locations) {
@@ -8938,6 +8963,20 @@ async function discoverConsoles() {
   } catch (err) {
     if (resEl) resEl.innerText = 'Discovery error: ' + err.message;
   }
+}
+
+function jumpToHiddenCappy(cappyId) {
+  jumpToTab('tabHiddenCappys', 'hidden_cappys');
+  setTimeout(() => {
+    const el = document.getElementById(`cappyCard_${cappyId}`);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      const prevShadow = el.style.boxShadow;
+      el.style.boxShadow = '0 0 18px rgba(255, 215, 0, 0.9)';
+      el.style.borderColor = '#ffd700';
+      setTimeout(() => { el.style.boxShadow = prevShadow; }, 2200);
+    }
+  }, 80);
 }
 
 function jumpToTab(tabId, filterName) {
@@ -10144,8 +10183,8 @@ const NUKA_HIDDEN_CAPPYS = [
   { id: 'cappy_01', zone: 'Nuka-Town U.S.A.', letter: 'G', name: 'Behind Nuka-Cade', where: 'Head behind the Nuka-Cade; check the exterior back wall/alley near the dumpsters and wooden fencing.' },
   { id: 'cappy_02', zone: 'Galactic Zone', letter: 'S', name: 'Nuka-Galaxy Exterior', where: 'Facing Nuka-Galaxy in the main plaza, check the outer right-hand wall/pylon near the queue ramp.' },
   { id: 'cappy_03', zone: 'Galactic Zone', letter: 'R', name: 'Behind Star Control', where: 'Go behind the Star Control hub; check the back exterior maintenance wall near doors facing the robot arena.' },
-  { id: 'cappy_04', zone: 'Dry Rock Gulch', letter: 'E', name: "Mad Mulligan's Mine / Jailhouse", where: "Near Bloodworm Gallery / western theater area, check the back exterior wooden wall of Mad Mulligan's Mine or nearby shacks." },
-  { id: 'cappy_05', zone: 'Dry Rock Gulch', letter: 'H', name: 'Employee Area Hedges', where: "Head north toward the employee house; before entering, turn right and check the wall/fence panel behind the outer bushes." },
+  { id: 'cappy_04', zone: 'Dry Rock Gulch', letter: 'H', name: "Mad Mulligan's Mine (Interior)", where: "Inside Mad Mulligan's Minecart Coaster, on the corrugated metal wall near the wooden crate/bridge." },
+  { id: 'cappy_05', zone: 'Dry Rock Gulch', letter: 'E', name: 'Employee Area Hedges', where: "Head north toward the employee house; before entering, turn right and check the wall/fence panel behind the outer bushes." },
   { id: 'cappy_06', zone: 'Safari Adventure', letter: 'N', name: 'Primate House (Interior)', where: 'Walk inside the main Primate House and check the central keeper/exhibit displays and back interior walls.' },
   { id: 'cappy_07', zone: 'Safari Adventure', letter: 'E', name: "Dr. Hein's Treehouse", where: 'Climb the treehouse walkways at the back of Safari Adventure and check the exterior wall near the main terminal door.' },
   { id: 'cappy_08', zone: 'World of Refreshment', letter: 'R', name: 'Bottling Plant Boat Ride', where: 'Inside the Nuka-Cola Bottling Plant boat ride area, look near the Nuka-Wild billboard close to the Quantum boat dock.' },
@@ -10277,7 +10316,7 @@ function renderHiddenCappysSection() {
     : filtered.map(c => {
         const done = colSet.has(c.id);
         return `
-          <div style="border:1px solid ${done ? '#22ff55' : '#ff6b6b'}; border-radius:7px; padding:11px; background:${done ? 'rgba(14,34,18,0.65)' : 'rgba(28,12,14,0.78)'}; margin-bottom:8px; ${done ? 'opacity:0.72;' : ''}">
+          <div id="cappyCard_${c.id}" style="border:1px solid ${done ? '#22ff55' : '#ff6b6b'}; border-radius:7px; padding:11px; background:${done ? 'rgba(14,34,18,0.65)' : 'rgba(28,12,14,0.78)'}; margin-bottom:8px; ${done ? 'opacity:0.72;' : ''}">
             <div class="loc-header" style="align-items:flex-start;">
               <div>
                 <div style="font-size:0.96rem; font-weight:bold; color:#ffffff;">🤠 ${c.name} <span class="badge" style="background:rgba(255,184,43,0.18); border:1px solid #ffb82b; color:#ffe08a; font-size:0.72rem;">Clue: ${c.letter}</span></div>
@@ -12095,6 +12134,8 @@ class RadarHTTPHandler(BaseHTTPRequestHandler):
     def do_GET(self):
         parsed = urlparse(self.path)
         if parsed.path == "/api/status":
+            global LAST_CLIENT_POLL_AT
+            LAST_CLIENT_POLL_AT = time.time()
             self._send_json(STATE.get_status_snapshot())
             return
 
@@ -12345,6 +12386,9 @@ def kill_competing_radar_instances():
             pass
 
 
+LAST_CLIENT_POLL_AT = 0.0
+
+
 def main():
     """Start the Wasteland Scanner Companion client, save watcher, and multi-threaded web server on port 8080."""
     kill_competing_radar_instances()
@@ -12353,9 +12397,14 @@ def main():
     t = threading.Thread(target=watcher_loop, daemon=True)
     t.start()
 
-    # Automatically open web browser when launched
+    # Automatically open web browser when launched (skip if --no-browser or an existing tab already polled)
     def _open_browser():
-        time.sleep(1.0)
+        if "--no-browser" in sys.argv:
+            return
+        start_ts = time.time()
+        time.sleep(2.5)
+        if LAST_CLIENT_POLL_AT >= start_ts:
+            return
         try:
             webbrowser.open(f"http://localhost:{PORT}")
         except Exception:

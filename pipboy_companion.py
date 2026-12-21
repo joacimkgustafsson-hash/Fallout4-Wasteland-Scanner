@@ -1404,7 +1404,9 @@ class PipBoyCompanionClient:
         max_y = bounds["max_y"]
 
         # Auto-switch between exterior worldspaces and interior dungeons based on worldspace coordinates
-        is_exterior_coords = (abs(min_x) > 15000 or abs(min_y) > 15000 or abs(max_x) > 15000 or abs(max_y) > 15000)
+        # Never override when Channel 3 explicitly reports an interior cell (large dungeons like Nuka-Galaxy exceed 15000)
+        db_is_interior = bool(self.db_state.get("is_interior")) if self.db_state else False
+        is_exterior_coords = (not db_is_interior) and (abs(min_x) > 15000 or abs(min_y) > 15000 or abs(max_x) > 15000 or abs(max_y) > 15000)
         if is_exterior_coords and not self._is_exterior_worldspace(self.active_cell_id):
             logger.info(f"🌍 Detected exterior coordinates (X:{int(min_x)}, Y:{int(min_y)}) - auto-switching active cell to 'Commonwealth'.")
             self.set_active_cell("Commonwealth", "Commonwealth Exterior")

@@ -92,6 +92,15 @@
         "loc_id": "dlc04bottlingplant01",
         "lock_level": "Advanced",
         "lock_kind": "Container"
+      },
+      {
+        "id": "cappy_08",
+        "kind": "cappy",
+        "refr_fid": 88706,
+        "title": "Hidden Cappy [R] (World of Refreshment)",
+        "x": 497.4,
+        "y": 4763.9,
+        "z": 0.0
       }
     ],
     "DLC04KiddieKingdomZ01": [
@@ -180,6 +189,15 @@
         "loc_id": "dlc04nukaworldpowerplant01",
         "lock_level": "Advanced",
         "lock_kind": "Container"
+      },
+      {
+        "id": "nw_rc_4431f",
+        "kind": "collectible",
+        "refr_fid": 279327,
+        "title": "Recipe: Nuka-Power",
+        "x": 3734.7,
+        "y": 1822.6,
+        "z": 0.0
       }
     ],
     "DLC04WWMineCart01": [
@@ -252,6 +270,15 @@
         "loc_id": "dlc04wwminecart01",
         "lock_level": "Advanced",
         "lock_kind": "Container"
+      },
+      {
+        "id": "cappy_04",
+        "kind": "cappy",
+        "refr_fid": 88716,
+        "title": "Hidden Cappy [H] (Mad Mulligan Mine)",
+        "x": 2490.3,
+        "y": 1373.9,
+        "z": -511.0
       }
     ],
     "DLC04BradbertonsOffice01": [
@@ -646,6 +673,15 @@
         "loc_id": "dlc04gztheater01",
         "lock_level": "Advanced",
         "lock_kind": "Container"
+      },
+      {
+        "id": "nw_rc_44317",
+        "kind": "collectible",
+        "refr_fid": 279319,
+        "title": "Recipe: Nuka-Void",
+        "x": 10122.2,
+        "y": -2012.5,
+        "z": 0.0
       }
     ],
     "DLC04Gauntlet01": [
@@ -885,6 +921,15 @@
         "loc_id": "dlc04grandchestermansion01",
         "lock_level": "Master",
         "lock_kind": "Container"
+      },
+      {
+        "id": "nw_rc_4430f",
+        "kind": "collectible",
+        "refr_fid": 279311,
+        "title": "Recipe: Nuka-Punch",
+        "x": 2405.1,
+        "y": 3529.3,
+        "z": 0.0
       }
     ],
     "DLC04GZBattlezone01": [
@@ -943,6 +988,15 @@
         "loc_id": "dlc04gzbattlezone01",
         "lock_level": "Expert",
         "lock_kind": "Container"
+      },
+      {
+        "id": "nw_rc_4431b",
+        "kind": "collectible",
+        "refr_fid": 279323,
+        "title": "Recipe: Nuka-Ray",
+        "x": -1158.8,
+        "y": -3469.4,
+        "z": 0.0
       }
     ],
     "DLC04KiddieKingdomFunHouse01": [
@@ -972,6 +1026,24 @@
         "loc_id": "dlc04kiddiekingdomfunhouse01",
         "lock_level": "Advanced",
         "lock_kind": "Container"
+      },
+      {
+        "id": "cappy_09",
+        "kind": "cappy",
+        "refr_fid": 88725,
+        "title": "Hidden Cappy [I] (Fun House)",
+        "x": 1147.4,
+        "y": -1111.4,
+        "z": 0.0
+      },
+      {
+        "id": "nw_rc_44327",
+        "kind": "collectible",
+        "refr_fid": 279335,
+        "title": "Recipe: Nuka-Lixir",
+        "x": 431.2,
+        "y": -131.6,
+        "z": 0.0
       }
     ],
     "DLC04ColaCars01": [
@@ -988,6 +1060,39 @@
         "loc_id": "dlc04colacars01",
         "lock_level": "Advanced",
         "lock_kind": "Container"
+      }
+    ],
+    "DLC04HubCappysCafe01": [
+      {
+        "id": "nw_rc_4430d",
+        "kind": "collectible",
+        "refr_fid": 279309,
+        "title": "Recipe: Nuka-Cide",
+        "x": 1408.9,
+        "y": 1875.3,
+        "z": 0.0
+      }
+    ],
+    "DLC04SafariWelcomeCenter": [
+      {
+        "id": "nw_rc_44311",
+        "kind": "collectible",
+        "refr_fid": 279313,
+        "title": "Recipe: Nuka-Rush",
+        "x": 1160.3,
+        "y": 1769.6,
+        "z": 0.0
+      }
+    ],
+    "DLC04KiddieKingdomTheater01": [
+      {
+        "id": "nw_rc_4431d",
+        "kind": "collectible",
+        "refr_fid": 279325,
+        "title": "Recipe: Nuka-Berry",
+        "x": 2618.8,
+        "y": 4203.0,
+        "z": 0.0
       }
     ]
   },

@@ -993,8 +993,8 @@
     },
     {
       "low24": 88716,
-      "letter": "E",
-      "name": "Cappy [E]: Mad Mulligan Mine (Interior)",
+      "letter": "H",
+      "name": "Cappy [H]: Mad Mulligan Mine (Interior)",
       "in_exterior": false,
       "x": -11889.1,
       "y": 21329.1,
@@ -1002,8 +1002,8 @@
     },
     {
       "low24": 88713,
-      "letter": "H",
-      "name": "Cappy [H]: Dry Rock Employee Hedges",
+      "letter": "E",
+      "name": "Cappy [E]: Dry Rock Employee Hedges",
       "in_exterior": true,
       "x": -16833.3,
       "y": 16170.2,
