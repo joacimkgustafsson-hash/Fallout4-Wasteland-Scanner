@@ -1,5 +1,5 @@
 @echo off
-title Wasteland Scanner — Live Radar & Automap
+title Wasteland Scanner - Live Radar ^& Automap
 cd /d "%~dp0"
 
 REM Use local virtualenv if present; otherwise fall back to system Python.

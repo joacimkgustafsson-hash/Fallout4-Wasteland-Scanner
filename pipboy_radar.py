@@ -1186,7 +1186,16 @@ def scan_save_binary_state(fos_path: Path) -> tuple[set[str], set[int], set[int]
             else:
                 fid_cnt = 0
 
-        # GlobalDataTable1: read gtype == 3 (GlobalVariables) for Book Return Terminal counters
+        # GlobalDataTable1: read gtype == 3 (GlobalVariables) for Book Return Terminal counters & Nuka-World park flags
+        nuka_idx = plugins.index("DLCNukaWorld.esm") if "DLCNukaWorld.esm" in plugins else -1
+        nuka_park_fids = {
+            0x03E41C: "safari",
+            0x03E41B: "bottling",
+            0x03E41A: "kiddie",
+            0x03E419: "dryrock",
+            0x03E418: "galactic",
+        }
+        nuka_parks_live: dict[str, int] = {}
         gd_pos, gd_cnt = flt[2], flt[6]
         for _ in range(gd_cnt):
             if gd_pos + 8 > n_data:
@@ -1214,8 +1223,17 @@ def scan_save_binary_state(fos_path: Path) -> tuple[set[str], set[int], set[int]
                         overdue_live["total_returned"] = int(round(struct.unpack_from("<f", data, gp + 3)[0]))
                     elif b3 == b"\x40\x00\x39":
                         overdue_live["game_days_passed"] = float(struct.unpack_from("<f", data, gp + 3)[0])
+                    if nuka_idx >= 0 and (data[gp] >> 6) == 0:
+                        rval = ((data[gp] & 0x3F) << 16) | (data[gp + 1] << 8) | data[gp + 2]
+                        if 1 <= rval <= fid_cnt:
+                            full_fid = fids[rval - 1]
+                            if (full_fid >> 24) == nuka_idx:
+                                pk = nuka_park_fids.get(full_fid & 0xFFFFFF)
+                                if pk:
+                                    nuka_parks_live[pk] = int(round(struct.unpack_from("<f", data, gp + 3)[0]))
                     gp += 7
             gd_pos += glen
+        overdue_live["nuka_parks"] = nuka_parks_live
 
         cf_off, cf_count = flt[4], flt[9]
 
@@ -3527,6 +3545,31 @@ class RadarState:
                 for iid in collected_ids
                 if iid in ITEM_FORMIDS and ITEM_FORMIDS[iid].get("refr_fid")
             }
+            dlc_book_low_to_id = {
+                ITEM_FORMIDS[iid]["book_fid"] & 0xFFFFFF: iid
+                for iid in ITEM_FORMIDS
+                if iid.startswith(("mag_islander_", "mag_scav_")) and ITEM_FORMIDS[iid].get("book_fid")
+            }
+            dlc_refr_low_to_id = {
+                ITEM_FORMIDS[iid]["refr_fid"] & 0xFFFFFF: iid
+                for iid in ITEM_FORMIDS
+                if iid.startswith(("mag_islander_", "mag_scav_")) and ITEM_FORMIDS[iid].get("refr_fid")
+            }
+            dlc_refr_low_to_id.setdefault(342131, "mag_scav_3")  # SCAV! (Fun House)
+            dlc_refr_low_to_id.setdefault(342146, "mag_scav_4")  # SCAV! (Grandchester Mystery Mansion)
+
+            def _attach_dlc_mag_id(entry):
+                b_low = entry.get("book_low24")
+                if b_low is None and entry.get("book_fid"):
+                    b_low = entry["book_fid"] & 0xFFFFFF
+                r_low = entry.get("low24")
+                if r_low is None and entry.get("refr_fid"):
+                    r_low = entry["refr_fid"] & 0xFFFFFF
+                iid = dlc_book_low_to_id.get(b_low) or dlc_refr_low_to_id.get(r_low)
+                if iid and not entry.get("item_id"):
+                    return {**entry, "item_id": iid}
+                return entry
+
             farharbor_extras_out = {
                 "power_armors": [
                     {**p, "claimed": (p["refr_fid"] in claimed_pa_set)}
@@ -3534,9 +3577,10 @@ class RadarState:
                     if p["refr_fid"] not in claimed_pa_set
                 ],
                 "almanacs": [
-                    a for a in FARHARBOR_EXTRAS.get("almanacs", [])
+                    _attach_dlc_mag_id(a) for a in FARHARBOR_EXTRAS.get("almanacs", [])
                     if (a.get("book_low24") not in collected_dlc_book_lows)
                     and (a.get("low24") not in collected_dlc_refr_lows)
+                    and (_attach_dlc_mag_id(a).get("item_id") not in collected_ids)
                 ],
                 "locks": [
                     lk for lk in FARHARBOR_EXTRAS.get("locks", [])
@@ -3550,9 +3594,10 @@ class RadarState:
                     if p["refr_fid"] not in claimed_pa_set
                 ],
                 "scav_magazines": [
-                    m for m in NUKAWORLD_EXTRAS.get("scav_magazines", [])
-                    if (m.get("book_low24") not in collected_dlc_book_lows)
+                    _attach_dlc_mag_id(m) for m in NUKAWORLD_EXTRAS.get("scav_magazines", [])
+                    if ((m.get("book_low24") if m.get("book_low24") is not None else ((m["book_fid"] & 0xFFFFFF) if m.get("book_fid") else None)) not in collected_dlc_book_lows)
                     and (m.get("low24") not in collected_dlc_refr_lows)
+                    and (_attach_dlc_mag_id(m).get("item_id") not in collected_ids)
                 ],
                 "locks": [
                     lk for lk in NUKAWORLD_EXTRAS.get("locks", [])
@@ -3569,6 +3614,24 @@ class RadarState:
                 "recipes": [
                     rc for rc in NUKAWORLD_EXTRAS.get("recipes", [])
                     if rc.get("low24") not in ext_unlocked_set
+                ],
+                "park_territories": [
+                    {
+                        "key": pk,
+                        "name": pname,
+                        "gang_id": (gid := int((self.overdue_by_char.get(char_name) or {}).get("nuka_parks", {}).get(pk, 0))),
+                        "gang_name": {0: "Unclaimed", 1: "Disciples", 2: "Operators", 3: "The Pack"}.get(gid, "Unclaimed"),
+                        "color": {0: "#9aa8a0", 1: "#ff5c5c", 2: "#5ce1e6", 3: "#ffb82b"}.get(gid, "#9aa8a0"),
+                        "x": px_park,
+                        "y": py_park,
+                    }
+                    for pk, pname, px_park, py_park in (
+                        ("safari", "Safari Adventure", -1899.5, 37960.1),
+                        ("bottling", "World of Refreshment", 10493.8, 23506.7),
+                        ("galactic", "Galactic Zone", -15265.0, -2598.1),
+                        ("dryrock", "Dry Rock Gulch", -14666.2, 18836.5),
+                        ("kiddie", "Kiddie Kingdom", 11600.0, 10585.3),
+                    )
                 ],
             }
 
@@ -4432,6 +4495,8 @@ HTML_PAGE = r"""<!DOCTYPE html>
       <button id="btnLayerLabels" class="armed" style="padding:4px 9px; font-size:0.75rem; border-color:#ffd700; color:#fff2b2;" onclick="cycleMapLabelsMode()">🏷️ Labels: SMART</button>
     </div>
 
+    <div id="nukaTerritoryBar" style="display:none; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:8px; padding:7px 10px; background:rgba(24, 14, 4, 0.88); border:1px solid rgba(255, 184, 43, 0.45); border-radius:6px;"></div>
+
     <!-- Subtitle legend for World Map -->
     <div id="worldMapLegend" style="font-size:0.8rem; color:#9effb5; margin-bottom:8px; display:flex; flex-wrap:wrap; gap:12px;">
       <span>🔵 <b>YOU (with 100m / 300m radar)</b></span>
@@ -5009,6 +5074,33 @@ function setWorldTheater(theater, manual = false) {
     }
     drawPipboyMap();
   }
+  renderNukaParkTerritories();
+}
+
+function renderNukaParkTerritories() {
+  const bar = document.getElementById('nukaTerritoryBar');
+  if (!bar) return;
+  const parks = appData?.nukaworld_extras?.park_territories;
+  if (activeWorldTheater !== 'nukaworld' || !Array.isArray(parks) || parks.length === 0) {
+    bar.style.display = 'none';
+    return;
+  }
+  const counts = { 'The Pack': 0, 'Operators': 0, 'Disciples': 0, 'Unclaimed': 0 };
+  parks.forEach(p => { counts[p.gang_name] = (counts[p.gang_name] || 0) + 1; });
+  const pills = parks.map(p => {
+    const icon = p.gang_id ? '🚩' : '🏳️';
+    return `<button onclick="centerOnCoords(${p.x}, ${p.y}, 2.4)" style="padding:3px 8px; font-size:0.74rem; border-color:${p.color}; color:${p.color}; background:rgba(0,0,0,0.42); font-weight:bold;" title="Center map on ${p.name}">${icon} ${p.name}: ${p.gang_name}</button>`;
+  }).join('');
+  bar.style.display = 'flex';
+  bar.innerHTML = `
+    <span style="font-size:0.76rem; font-weight:bold; color:#ffd8a6;">🎡 NUKA-WORLD PARKS:</span>
+    <span style="font-size:0.74rem; color:#ffb82b; font-weight:bold;">Pack ${counts['The Pack']}</span>
+    <span style="font-size:0.74rem; color:#5ce1e6; font-weight:bold;">Operators ${counts['Operators']}</span>
+    <span style="font-size:0.74rem; color:#ff5c5c; font-weight:bold;">Disciples ${counts['Disciples']}</span>
+    <span style="font-size:0.74rem; color:#9aa8a0;">Unclaimed ${counts['Unclaimed']}</span>
+    <span style="opacity:0.4;">|</span>
+    ${pills}
+  `;
 }
 
 function toggleWorldTheater() {
@@ -7256,6 +7348,38 @@ function drawPipboyMap() {
         }
       }
     }
+    if (activeWorldTheater === 'nukaworld' && Array.isArray(dlcExtras.park_territories)) {
+      renderNukaParkTerritories();
+      for (const pk of dlcExtras.park_territories) {
+        const uv = worldToUV(pk.x, pk.y);
+        const sx = originX + uv.u * side;
+        const sy = originY + uv.v * side;
+        if (sx < -30 || sx > W + 30 || sy < -30 || sy > H + 30) continue;
+        ctx.save();
+        ctx.fillStyle = pk.color;
+        ctx.strokeStyle = '#071209';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(sx - 6, sy + 7);
+        ctx.lineTo(sx - 6, sy - 8);
+        ctx.lineTo(sx + 7, sy - 4);
+        ctx.lineTo(sx - 6, sy);
+        ctx.stroke();
+        ctx.fill();
+        ctx.restore();
+        labelCandidates.push({
+          id: `nw_park_${pk.key}`,
+          name: pk.name,
+          displayTitle: `${pk.gang_id ? '🚩' : '🏳️'} ${pk.name}: ${pk.gang_name}`,
+          sx, sy,
+          color: pk.color,
+          isSelected: false,
+          priority: 86,
+          kind: 'park_territory',
+          raw: pk
+        });
+      }
+    }
   }
 
   if (activeWorldTheater === 'commonwealth') {
@@ -8284,6 +8408,9 @@ function initMapInteractions() {
         } else if (targetItem.kind === 'cappy' && targetItem.raw && targetItem.raw.item_id) {
           jumpToHiddenCappy(targetItem.raw.item_id);
           return;
+        } else if (targetItem.kind === 'collectible' && targetItem.raw && targetItem.raw.item_id && String(targetItem.id || '').startsWith('dlc_mag_')) {
+          jumpToMagazine(targetItem.raw.item_id);
+          return;
         } else if (targetItem.kind === 'settlement_facility' && targetItem.raw && targetItem.raw.settlement_id) {
           selectedMapLocId = targetItem.raw.settlement_id;
           renderActiveDungeon();
@@ -8322,6 +8449,29 @@ function initMapInteractions() {
         if (bestCappy && bestCappy.item_id) {
           jumpToHiddenCappy(bestCappy.item_id);
           return;
+        }
+      }
+
+      // 0b. Check DLC Magazines (SCAV! on Nuka-World, Islander's Almanac on Far Harbor)
+      if ((activeWorldTheater === 'nukaworld' || activeWorldTheater === 'farharbor') && showCollectibleMarkers) {
+        const dlcMags = (activeWorldTheater === 'farharbor') ? appData?.farharbor_extras?.almanacs : appData?.nukaworld_extras?.scav_magazines;
+        if (Array.isArray(dlcMags)) {
+          let bestMag = null;
+          let magDist = 22;
+          for (const m of dlcMags) {
+            const uv = worldToUV(m.x, m.y);
+            const sx = originX + uv.u * side;
+            const sy = originY + uv.v * side;
+            const d = Math.hypot(cx - sx, cy - sy);
+            if (d < magDist) {
+              magDist = d;
+              bestMag = m;
+            }
+          }
+          if (bestMag && bestMag.item_id) {
+            jumpToMagazine(bestMag.item_id);
+            return;
+          }
         }
       }
 
@@ -8974,6 +9124,29 @@ function jumpToHiddenCappy(cappyId) {
       const prevShadow = el.style.boxShadow;
       el.style.boxShadow = '0 0 18px rgba(255, 215, 0, 0.9)';
       el.style.borderColor = '#ffd700';
+      setTimeout(() => { el.style.boxShadow = prevShadow; }, 2200);
+    }
+  }, 80);
+}
+
+function jumpToMagazine(magId) {
+  activeMagazineSeries = 'ALL';
+  jumpToTab('tabMagazines', 'magazine');
+  setTimeout(() => {
+    let el = document.getElementById(`magCard_${magId}`);
+    if (!el) {
+      const searchEl = document.getElementById('searchInput');
+      if (searchEl && searchEl.value) {
+        searchEl.value = '';
+        renderMagazinesSection();
+        el = document.getElementById(`magCard_${magId}`);
+      }
+    }
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      const prevShadow = el.style.boxShadow;
+      el.style.boxShadow = '0 0 18px rgba(0, 229, 255, 0.9)';
+      el.style.borderColor = '#00e5ff';
       setTimeout(() => { el.style.boxShadow = prevShadow; }, 2200);
     }
   }, 80);
@@ -9964,7 +10137,7 @@ function renderCollectibleCards(items, accentColor, emptyMsg) {
     const toggleBtn = `<button style="padding:4px 9px; font-size:0.74rem;" onclick="toggleItem('${it.id}')">${isCol ? '✓ Collected (Undo)' : 'Mark Collected'}</button>`;
 
     return `
-      <div style="border:1px solid ${borderCol}; border-radius:7px; padding:11px; background:${bgCol}; margin-bottom:8px; ${isCol ? 'opacity:0.72;' : ''}">
+      <div id="magCard_${it.id}" style="border:1px solid ${borderCol}; border-radius:7px; padding:11px; background:${bgCol}; margin-bottom:8px; ${isCol ? 'opacity:0.72;' : ''}">
         <div class="loc-header" style="align-items:flex-start;">
           <div>
             <div style="font-size:0.98rem; font-weight:bold; color:#ffffff;">${it.title}</div>
@@ -10184,7 +10357,7 @@ const NUKA_HIDDEN_CAPPYS = [
   { id: 'cappy_02', zone: 'Galactic Zone', letter: 'S', name: 'Nuka-Galaxy Exterior', where: 'Facing Nuka-Galaxy in the main plaza, check the outer right-hand wall/pylon near the queue ramp.' },
   { id: 'cappy_03', zone: 'Galactic Zone', letter: 'R', name: 'Behind Star Control', where: 'Go behind the Star Control hub; check the back exterior maintenance wall near doors facing the robot arena.' },
   { id: 'cappy_04', zone: 'Dry Rock Gulch', letter: 'H', name: "Mad Mulligan's Mine (Interior)", where: "Inside Mad Mulligan's Minecart Coaster, on the corrugated metal wall near the wooden crate/bridge." },
-  { id: 'cappy_05', zone: 'Dry Rock Gulch', letter: 'E', name: 'Employee Area Hedges', where: "Head north toward the employee house; before entering, turn right and check the wall/fence panel behind the outer bushes." },
+  { id: 'cappy_05', zone: 'Dry Rock Gulch', letter: 'E', name: 'Dry Rock Graveyard', where: "In the small graveyard across from the Giddyup Kid animatronic, check the back of a gravestone near the south/back wall." },
   { id: 'cappy_06', zone: 'Safari Adventure', letter: 'N', name: 'Primate House (Interior)', where: 'Walk inside the main Primate House and check the central keeper/exhibit displays and back interior walls.' },
   { id: 'cappy_07', zone: 'Safari Adventure', letter: 'E', name: "Dr. Hein's Treehouse", where: 'Climb the treehouse walkways at the back of Safari Adventure and check the exterior wall near the main terminal door.' },
   { id: 'cappy_08', zone: 'World of Refreshment', letter: 'R', name: 'Bottling Plant Boat Ride', where: 'Inside the Nuka-Cola Bottling Plant boat ride area, look near the Nuka-Wild billboard close to the Quantum boat dock.' },
