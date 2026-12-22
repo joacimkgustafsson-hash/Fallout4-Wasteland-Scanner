@@ -10353,16 +10353,16 @@ const NUKA_STAR_CORES = [
 ];
 
 const NUKA_HIDDEN_CAPPYS = [
-  { id: 'cappy_01', zone: 'Nuka-Town U.S.A.', letter: 'G', name: 'Behind Nuka-Cade', where: 'Head behind the Nuka-Cade; check the exterior back wall/alley near the dumpsters and wooden fencing.' },
-  { id: 'cappy_02', zone: 'Galactic Zone', letter: 'S', name: 'Nuka-Galaxy Exterior', where: 'Facing Nuka-Galaxy in the main plaza, check the outer right-hand wall/pylon near the queue ramp.' },
-  { id: 'cappy_03', zone: 'Galactic Zone', letter: 'R', name: 'Behind Star Control', where: 'Go behind the Star Control hub; check the back exterior maintenance wall near doors facing the robot arena.' },
+  { id: 'cappy_01', zone: 'Nuka-Town U.S.A.', letter: 'G', name: 'Fizztop Mountain Base', where: 'Near the base of Fizztop Mountain facing the central Nuka-Town fountain (alley/wall behind Nuka-Cade).' },
+  { id: 'cappy_02', zone: 'Galactic Zone', letter: 'S', name: 'Under Starport Nuka', where: 'Under/below Starport Nuka near the Employees Only sign in the lower plaza.' },
+  { id: 'cappy_03', zone: 'Galactic Zone', letter: 'R', name: 'Near Spacewalk / Star Control', where: 'Behind Star Control / near the Spacewalk (Vault-Tec: Among the Stars) entrance, on the exterior maintenance wall.' },
   { id: 'cappy_04', zone: 'Dry Rock Gulch', letter: 'H', name: "Mad Mulligan's Mine (Interior)", where: "Inside Mad Mulligan's Minecart Coaster, on the corrugated metal wall near the wooden crate/bridge." },
   { id: 'cappy_05', zone: 'Dry Rock Gulch', letter: 'E', name: 'Dry Rock Graveyard', where: "In the small graveyard across from the Giddyup Kid animatronic, check the back of a gravestone near the south/back wall." },
-  { id: 'cappy_06', zone: 'Safari Adventure', letter: 'N', name: 'Primate House (Interior)', where: 'Walk inside the main Primate House and check the central keeper/exhibit displays and back interior walls.' },
-  { id: 'cappy_07', zone: 'Safari Adventure', letter: 'E', name: "Dr. Hein's Treehouse", where: 'Climb the treehouse walkways at the back of Safari Adventure and check the exterior wall near the main terminal door.' },
-  { id: 'cappy_08', zone: 'World of Refreshment', letter: 'R', name: 'Bottling Plant Boat Ride', where: 'Inside the Nuka-Cola Bottling Plant boat ride area, look near the Nuka-Wild billboard close to the Quantum boat dock.' },
-  { id: 'cappy_09', zone: 'Kiddie Kingdom', letter: 'I', name: 'Funhouse Entrance', where: 'In the central plaza of Kiddie Kingdom, check near the ticket windows / wall right outside the Funhouse entrance.' },
-  { id: 'cappy_10', zone: 'Kiddie Kingdom', letter: 'F', name: 'King Cola Castle / Red Tower', where: "Near the Theater / Castle ruins close to Oswald's arena, search the lower brick walls near the broken red clocktower." }
+  { id: 'cappy_06', zone: 'Safari Adventure', letter: 'N', name: 'Primate House (Animal Statue)', where: 'Outside the Primate House in Safari Adventure, check near the animal statue by the building.' },
+  { id: 'cappy_07', zone: 'Safari Adventure', letter: 'E', name: 'Safari Hedge Maze', where: 'Inside the Safari Adventure hedge maze near the treehouse, on one of the stone walls.' },
+  { id: 'cappy_08', zone: 'World of Refreshment', letter: 'R', name: 'Bottling Plant Boat Ride', where: 'Inside the Nuka-Cola Bottling Plant boat ride river, in the Old West / Nuka-Wild section.' },
+  { id: 'cappy_09', zone: 'Kiddie Kingdom', letter: 'F', name: 'Funhouse (Interior)', where: 'Inside the Kiddie Kingdom Funhouse, check behind one of the doors off the rotating floor room.' },
+  { id: 'cappy_10', zone: 'Kiddie Kingdom', letter: 'I', name: 'King Cola Castle (Upper)', where: "Head up the stairs at King Cola's Castle and check the upper walls / tower." }
 ];
 
 let activeStarCoreZone = 'ALL';

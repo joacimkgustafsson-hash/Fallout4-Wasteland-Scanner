@@ -976,7 +976,7 @@
     {
       "low24": 88722,
       "letter": "S",
-      "name": "Cappy [S]: Nuka-Galaxy Exterior",
+      "name": "Cappy [S]: Under Starport Nuka",
       "in_exterior": true,
       "x": -17855.2,
       "y": -3880.9,
@@ -1021,7 +1021,7 @@
     {
       "low24": 88734,
       "letter": "E",
-      "name": "Cappy [E]: Safari Treehouse",
+      "name": "Cappy [E]: Safari Hedge Maze",
       "in_exterior": true,
       "x": 483.6,
       "y": 36883.1,
@@ -1038,8 +1038,8 @@
     },
     {
       "low24": 88725,
-      "letter": "I",
-      "name": "Cappy [I]: Funhouse (Interior)",
+      "letter": "F",
+      "name": "Cappy [F]: Funhouse (Interior)",
       "in_exterior": false,
       "x": 11199.5,
       "y": 13870.3,
@@ -1047,8 +1047,8 @@
     },
     {
       "low24": 88728,
-      "letter": "F",
-      "name": "Cappy [F]: King Cola Castle",
+      "letter": "I",
+      "name": "Cappy [I]: King Cola Castle",
       "in_exterior": true,
       "x": 13143.2,
       "y": 8279.7,
