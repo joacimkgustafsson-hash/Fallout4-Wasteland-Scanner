@@ -237,7 +237,19 @@ DLC_SETTLEMENTS: list[dict] = [
     {"refr_fid": 0x03038EA8, "low24": 0x038EA8, "edid": "DLC03DaltonFarmWorkshopRef", "name": "Dalton Farm", "x": 4067.4, "y": 61930.9, "worldspace": "farharbor"},
     {"refr_fid": 0x0300AB20, "low24": 0x00AB20, "edid": "DLC03NationalParkVisitorsCenterWorkshopRef", "name": "National Park Visitor's Center", "x": 24161.5, "y": 44910.0, "worldspace": "farharbor"},
     {"refr_fid": 0x0301C6AA, "low24": 0x01C6AA, "edid": "DLC03EchoLakeLumberWorkshopRef", "name": "Echo Lake Lumber", "x": -21793.1, "y": 4657.2, "worldspace": "farharbor"},
-    {"refr_fid": 0x0600BCE7, "low24": 0x00BCE7, "edid": "DLC04RedRocketWorkshopREF", "name": "Nuka-World Red Rocket", "x": 21882.1, "y": 31540.0, "worldspace": "nukaworld"},
+    {
+        "refr_fid": 0x0600BCE7,
+        "low24": 0x00BCE7,
+        "edid": "DLC04RedRocketWorkshopREF",
+        "name": "Nuka-World Red Rocket",
+        "x": 21882.1,
+        "y": 31540.0,
+        "worldspace": "nukaworld",
+        "vanilla_stations": [
+            {"kind": "power_armor", "label": "Power Armor Station", "x": 22036.4, "y": 31779.8},
+            {"kind": "armor", "label": "Armor Workbench", "x": 21855.0, "y": 32049.0},
+        ],
+    },
 ]
 
 UNMARKED_SECRETS: list = []
@@ -1351,28 +1363,39 @@ def scan_save_binary_state(fos_path: Path) -> tuple[set[str], set[int], set[int]
                     owner_b0 = payload[m_idx + 4]
                     owner_fid = ((owner_b0 & 0x3F) << 16) | (payload[m_idx + 5] << 8) | payload[m_idx + 6]
                     pending_dyn.append((owner_fid, payload))
-                # Crafted settlement Workstations, Stores & Utility objects placed in Commonwealth exterior:
-                # 0x40 0x00 0x3c = Commonwealth worldspace cell ref, followed by (x, y, z) floats and base FormID at byte 28..31
-                if len(payload) >= 31 and payload[0:3] == b"\x40\x00\x3c":
-                    fx, fy = struct.unpack_from("<ff", payload, 3)
-                    rb0, rb1, rb2 = payload[28], payload[29], payload[30]
-                    rrt = rb0 >> 6
-                    rval = ((rb0 & 0x3F) << 16) | (rb1 << 8) | rb2
-                    f_esm = None
-                    f_low24 = None
-                    if rrt == 1:
-                        f_esm = "Fallout4.esm"
-                        f_low24 = rval
-                    elif rrt == 0 and rval < fid_cnt:
-                        ffull = fids[rval]
-                        midx = ffull >> 24
-                        if midx < len(plugins):
-                            f_esm = plugins[midx]
-                            f_low24 = ffull & 0xFFFFFF
-                    if f_esm is not None:
-                        fdef = WORKSHOP_FACILITY_BY_BASE_FID.get((f_esm, f_low24))
-                        if fdef:
-                            built_facilities_raw.append((fx, fy, fdef))
+                # Crafted settlement Workstations, Stores & Utility objects placed in Commonwealth, Nuka-World, or Far Harbor exterior:
+                if len(payload) >= 31:
+                    is_ext_ws = (payload[0:3] == b"\x40\x00\x3c")
+                    if not is_ext_ws and (payload[0] >> 6) == 0:
+                        ws_rval = ((payload[0] & 0x3F) << 16) | (payload[1] << 8) | payload[2]
+                        if 1 <= ws_rval <= fid_cnt:
+                            ws_full = fids[ws_rval - 1]
+                            ws_midx = ws_full >> 24
+                            if ws_midx < len(plugins):
+                                ws_esm = plugins[ws_midx]
+                                ws_low = ws_full & 0xFFFFFF
+                                if (ws_esm == "DLCNukaWorld.esm" and ws_low == 0x00290F) or (ws_esm == "DLCCoast.esm" and ws_low == 0x000B0F):
+                                    is_ext_ws = True
+                    if is_ext_ws:
+                        fx, fy = struct.unpack_from("<ff", payload, 3)
+                        rb0, rb1, rb2 = payload[28], payload[29], payload[30]
+                        rrt = rb0 >> 6
+                        rval = ((rb0 & 0x3F) << 16) | (rb1 << 8) | rb2
+                        f_esm = None
+                        f_low24 = None
+                        if rrt == 1:
+                            f_esm = "Fallout4.esm"
+                            f_low24 = rval
+                        elif rrt == 0 and 1 <= rval <= fid_cnt:
+                            ffull = fids[rval - 1]
+                            midx = ffull >> 24
+                            if midx < len(plugins):
+                                f_esm = plugins[midx]
+                                f_low24 = ffull & 0xFFFFFF
+                        if f_esm is not None:
+                            fdef = WORKSHOP_FACILITY_BY_BASE_FID.get((f_esm, f_low24))
+                            if fdef:
+                                built_facilities_raw.append((fx, fy, fdef))
             elif rt == 2 and rec_type == 1 and (cf_flags & 0x08000020) != 0 and len(payload) > 32:
                 # Workshop-built Armor Mannequins (ACHR with rt==2)
                 picked_dynamic_blobs.append(payload)
@@ -2708,7 +2731,7 @@ class RadarState:
             for m in active_poi_source:
                 refr_fid = m.get("refr_fid", 0)
                 m_name = m["name"].strip()
-                lore_info = {} if in_dlc_ext else ALL_POI_LORE.get(str(refr_fid), {})
+                lore_info = ALL_POI_LORE.get(str(refr_fid), {}) if (not in_dlc_ext or refr_fid >= 0x01000000) else {}
                 matched_el = loc_by_name.get(m_name.lower())
                 if in_dlc_ext:
                     if matched_el:
@@ -3511,15 +3534,16 @@ class RadarState:
                         for it in matched_loc.get("items", []):
                             loc_items.append({**it, "collected": (it["id"] in collected_ids)})
                     loc_meta = LOCATIONS_META.get(matched_loc["id"], {}) if matched_loc else {}
+                    dlc_lore = ALL_POI_LORE.get(str(rfid), {}) if rfid >= 0x01000000 else {}
                     out.append({
                         "id": matched_loc["id"] if matched_loc else f"poi_{rfid}",
                         "quest_advisor": evaluate_dungeon_decision(matched_loc["id"] if matched_loc else f"poi_{rfid}", m_name, user_quests),
                         "refr_fid": rfid,
                         "name": m_name,
                         "category": region_label,
-                        "threat": loc_meta.get("threat", "Moderate"),
-                        "enemies": loc_meta.get("enemies", "Unknown"),
-                        "lore": loc_meta.get("lore", ""),
+                        "threat": loc_meta.get("threat") or dlc_lore.get("threat", "Moderate"),
+                        "enemies": loc_meta.get("enemies") or dlc_lore.get("enemies", "Unknown"),
+                        "lore": loc_meta.get("lore") or dlc_lore.get("lore", ""),
                         "coords": {"x": m["x"], "y": m["y"]},
                         "dist_m": d_m,
                         "direction": d_dir,

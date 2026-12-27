@@ -1,4 +1,15 @@
 {
+  "17091989": {
+    "refr_fid": 17091989,
+    "name": "Bradberton Overpass",
+    "category": "Nuka-World Highway Overpass",
+    "threat": "High",
+    "enemies": "Gunners",
+    "lore": "Elevated highway overpass east of Kiddie Kingdom occupied by Gunners. A leveled suit of Power Armor spawns up on the highway deck (plus a nearby Power Armor frame to the south).",
+    "x": 28955.8,
+    "y": 14969.5,
+    "type": 24
+  },
   "2219449": {
     "refr_fid": 2219449,
     "name": "Vault 81 Atrium",

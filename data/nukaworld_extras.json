@@ -23,6 +23,46 @@
       "in_exterior": false,
       "x": 12094.8,
       "y": 28517.7
+    },
+    {
+      "refr_fid": 17056767,
+      "low24": 279551,
+      "name": "Power Armor (Morton Residence / West of Dry Rock Gulch)",
+      "in_exterior": true,
+      "x": -25412.8,
+      "y": 15080.2
+    },
+    {
+      "refr_fid": 17041285,
+      "low24": 264069,
+      "name": "Power Armor (Nuka-World Power Plant Overpass)",
+      "in_exterior": true,
+      "x": -51994.6,
+      "y": 61.3
+    },
+    {
+      "refr_fid": 17073618,
+      "low24": 296402,
+      "name": "Power Armor (Bradberton Overpass)",
+      "in_exterior": true,
+      "x": -8467.6,
+      "y": 30713.2
+    },
+    {
+      "refr_fid": 17132811,
+      "low24": 355595,
+      "name": "Power Armor (East of Kiddie Kingdom)",
+      "in_exterior": true,
+      "x": 28304.2,
+      "y": 5610.1
+    },
+    {
+      "refr_fid": 17131154,
+      "low24": 353938,
+      "name": "Power Armor (Northeast Nuka-World)",
+      "in_exterior": true,
+      "x": 38038.4,
+      "y": 40909.4
     }
   ],
   "scav_magazines": [
