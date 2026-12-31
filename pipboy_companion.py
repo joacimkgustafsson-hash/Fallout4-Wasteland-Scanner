@@ -682,6 +682,8 @@ class PipBoyCompanionClient:
 
             manifest_file = cell_dir / "manifest.json"
             with self.lock:
+                if self.active_cell_id != cell_id:
+                    return
                 manifest_data = {
                     "cell_id": cell_id,
                     "location_name": self.active_cell_name,

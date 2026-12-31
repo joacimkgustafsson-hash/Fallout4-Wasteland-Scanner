@@ -86,7 +86,7 @@ Open that URL in **Chrome / Safari** on any iPad, Android tablet, or phone conne
 Everything you discover is created fresh beside the `.exe` (or scripts):
 - **`local_maps_db/`** — Captured automap PNG tiles and floor composites per cell (`Commonwealth`, `MuseumOfFreedom01`, etc.).
 - **`collected_state.json`** — Your checked collectibles, manually completed quests, and saved Target IP / notification settings.
-- **`worldmap_extracted.png` *(PC Fallout 4 auto-cache)* ** — If Fallout 4 is installed locally on this Windows PC, Wasteland Scanner automatically extracts and caches your own copy of `WorldMap_d.DDS` from your local `Data/Fallout4 - Textures6.ba2` on first launch (never packaged or redistributed). PS5/console users without a PC install automatically use the bundled public-domain Boston GIS tactical map.
+- **`worldmap_extracted.png`, `worldmap_farharbor_extracted.png`, `worldmap_nukaworld_extracted.png` *(PC Fallout 4 auto-cache)* ** — If Fallout 4 (and Far Harbor / Nuka-World) is installed locally on this Windows PC, Wasteland Scanner automatically extracts and caches your own copy of the world maps from your local `Data/*.ba2` archives on first launch (never packaged or redistributed). PS5/console users without a PC install automatically use the bundled public-domain Boston GIS tactical map.
 - **`worldmap.png` *(optional override)* ** — Drop any custom `2048x2048` `worldmap.png` next to `Wasteland_Scanner.exe` to override both maps automatically.
 
 *(Want to start a brand-new playthrough cleanly? Click **Reset / Clear** per map in the UI, or back up/delete `local_maps_db/` and `collected_state.json`.)*

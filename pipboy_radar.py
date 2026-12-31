@@ -5145,6 +5145,7 @@ let dragStartX = 0, dragStartY = 0;
 let dragMoved = false;
 
 function setMapMode(mode) {
+  const prevMode = currentMapMode;
   currentMapMode = mode;
   const isWorld = (mode === 'world');
   const btnWorld = document.getElementById('btnModeWorld');
@@ -5166,7 +5167,11 @@ function setMapMode(mode) {
 
   if (isWorld) {
     userManuallySelectedLocal = false;
-    drawPipboyMap();
+    if (prevMode === 'local') {
+      centerOnPlayer(activeWorldTheater === 'commonwealth' ? 16.0 : 8.0);
+    } else {
+      drawPipboyMap();
+    }
   } else {
     renderLocalInteriorMap();
     setTimeout(() => {
@@ -5222,11 +5227,12 @@ function exitToWorldMap(locId) {
     }
   }
 
+  const exitZoom = (activeWorldTheater === 'commonwealth') ? 16.0 : 8.0;
   if (targetLoc && targetLoc.coords) {
-    centerOnCoords(targetLoc.coords.x, targetLoc.coords.y, 3.4);
+    centerOnCoords(targetLoc.coords.x, targetLoc.coords.y, exitZoom);
     selectedMapLocId = targetLoc.id;
   } else {
-    centerOnPlayer(3.2);
+    centerOnPlayer(exitZoom);
   }
 }
 
@@ -9517,6 +9523,20 @@ function renderActiveDungeon() {
     itemsHtml = loc.items.map(renderItemCard).join('');
   } else {
     itemsHtml = `<div style="padding:8px; color:#8cd89e; font-size:0.83rem;">ℹ️ No unique perk magazines or bobbleheads cataloged here. Free to scavenge for ammo, scrap, and pre-war loot!</div>`;
+  }
+
+  if (loc.coords && loc.coords.x !== null && loc.coords.y !== null) {
+    const catLower = String(loc.category || '').toLowerCase();
+    const paPool = catLower.includes('nuka-world')
+      ? (appData?.nukaworld_extras?.power_armors || [])
+      : (catLower.includes('far harbor') ? (appData?.farharbor_extras?.power_armors || []) : (appData?.power_armors || []));
+    const nearbyPAs = paPool.filter(pa => !pa.claimed && pa.x != null && pa.y != null && Math.hypot(pa.x - loc.coords.x, pa.y - loc.coords.y) <= 5000);
+    if (nearbyPAs.length > 0) {
+      itemsHtml += nearbyPAs.map(pa => {
+        const distM = Math.round(Math.hypot(pa.x - loc.coords.x, pa.y - loc.coords.y) / 70);
+        return `<div style="margin-top:6px; padding:7px 10px; background:rgba(36, 14, 56, 0.72); border:1px solid #c466ff; border-radius:5px; font-size:0.83rem; color:#edd6ff;">🛡️ <b>Power Armor Nearby:</b> ${pa.name}${pa.suit_label ? ` (${pa.suit_label})` : ''} <span style="opacity:0.75;">(${distM} m from marker)</span></div>`;
+      }).join('');
+    }
   }
 
   const locksHtml = renderLocksBar(loc.locks);

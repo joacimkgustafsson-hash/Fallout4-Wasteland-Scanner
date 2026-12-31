@@ -27,7 +27,7 @@
     {
       "refr_fid": 17056767,
       "low24": 279551,
-      "name": "Power Armor (Morton Residence / West of Dry Rock Gulch)",
+      "name": "Power Armor (West of Dry Rock Gulch / Highway)",
       "in_exterior": true,
       "x": -25412.8,
       "y": 15080.2
@@ -59,7 +59,7 @@
     {
       "refr_fid": 17131154,
       "low24": 353938,
-      "name": "Power Armor (Northeast Nuka-World)",
+      "name": "Power Armor (Morton Residence)",
       "in_exterior": true,
       "x": 38038.4,
       "y": 40909.4

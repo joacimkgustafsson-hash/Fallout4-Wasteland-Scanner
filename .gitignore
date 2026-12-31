@@ -18,6 +18,8 @@ dist/
 # Local automap database & per-user extracted/playthrough state
 local_maps_db/
 worldmap_extracted.png
+worldmap_*_extracted.png
+data/worldmap_*_extracted.png
 
 # Logs and scratch files
 *.log

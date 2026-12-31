@@ -245,7 +245,7 @@ def extract_nukaworld_worldmap_png(dest_path: Path) -> bool:
 if __name__ == "__main__":
     import time
     t0 = time.perf_counter()
-    test_out = Path(r"C:\Users\joaci\.gemini\antigravity\brain\da92eaa1-cbd3-4e68-a5b9-5ab3bf1eb5f1\scratch\test_extracted_worldmap.png")
+    test_out = Path("test_extracted_worldmap.png")
     test_out.unlink(missing_ok=True)
     ok = extract_local_worldmap_png(test_out)
     dt = time.perf_counter() - t0
