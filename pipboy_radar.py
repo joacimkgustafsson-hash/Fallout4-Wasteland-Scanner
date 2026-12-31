@@ -102,9 +102,9 @@ CAPS_STASHES_FILE = STATIC_DATA_DIR / "caps_stashes.json"
 EXTERIOR_LOCKS_FILE = STATIC_DATA_DIR / "exterior_locks.json"
 EXTERIOR_COLLECTIBLES_FILE = STATIC_DATA_DIR / "exterior_collectibles.json"
 RESPAWN_META_FILE = STATIC_DATA_DIR / "location_respawn_meta.json"
-WORLDMAP_PNG = BUNDLE_DIR / "worldmap.png"
-FARHARBOR_WORLDMAP_PNG = BUNDLE_DIR / "worldmap_farharbor.png"
-NUKAWORLD_WORLDMAP_PNG = BUNDLE_DIR / "worldmap_nukaworld.png"
+WORLDMAP_PNG = BUNDLE_DIR / "maps" / "worldmap.png"
+FARHARBOR_WORLDMAP_PNG = BUNDLE_DIR / "maps" / "worldmap_farharbor.png"
+NUKAWORLD_WORLDMAP_PNG = BUNDLE_DIR / "maps" / "worldmap_nukaworld.png"
 _BA2_MAP_CHECKED = False
 _BA2_FH_MAP_CHECKED = False
 _BA2_NW_MAP_CHECKED = False
@@ -12410,7 +12410,9 @@ class RadarHTTPHandler(BaseHTTPRequestHandler):
             }
             out_docs = {}
             for key, (fname, fallback) in doc_files.items():
-                p = BUNDLE_DIR / fname
+                p = BUNDLE_DIR / "docs" / fname
+                if not p.exists():
+                    p = BUNDLE_DIR / fname
                 if not p.exists():
                     p = BASE_DIR / fname
                 try:
@@ -12642,7 +12644,7 @@ def main():
     if STATE.latest_save:
         s = STATE.latest_save
         print(f"  Active Character (Local Save):    {s['player_name']} (Level {s['level']}) @ {s['location_name']}")
-    print("  Notice:                           Unofficial Fan Tool (AS IS) - see DISCLAIMER.md / EULA.md")
+    print("  Notice:                           Unofficial Fan Tool (AS IS) - see docs/DISCLAIMER.md / docs/EULA.md")
     print("=" * 68)
     server.serve_forever()
 

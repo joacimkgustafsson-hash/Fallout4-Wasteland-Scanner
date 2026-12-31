@@ -122,9 +122,9 @@ All source files are documented with docstrings and inline comments:
 ## Legal, Disclaimers & Privacy
 
 Before distributing or using this tool, please review the bundled legal notices:
-- **[`DISCLAIMER.md`](DISCLAIMER.md)** — Unofficial third-party companion notice, Bethesda/ZeniMax/Sony/Microsoft non-affiliation statement, read-only save safety, "AS IS" no-warranty disclaimer, and limitation of liability.
-- **[`EULA.md`](EULA.md)** — End-User License Agreement covering personal gameplay/LAN usage and redistribution restrictions.
-- **[`PRIVACY_AND_TELEMETRY.md`](PRIVACY_AND_TELEMETRY.md)** — Local-first data transparency (zero tracking/analytics, LAN `TCP 8080` firewall guidance, and opt-in `ntfy` disclosure).
-- **[`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)** — Open-source attributions (Python PSF-2.0, `requests` Apache-2.0, PyInstaller GPLv2 + Bootloader Exception) and game asset notices.
+- **[`docs/DISCLAIMER.md`](docs/DISCLAIMER.md)** — Unofficial third-party companion notice, Bethesda/ZeniMax/Sony/Microsoft non-affiliation statement, read-only save safety, "AS IS" no-warranty disclaimer, and limitation of liability.
+- **[`docs/EULA.md`](docs/EULA.md)** — End-User License Agreement covering personal gameplay/LAN usage and redistribution restrictions.
+- **[`docs/PRIVACY_AND_TELEMETRY.md`](docs/PRIVACY_AND_TELEMETRY.md)** — Local-first data transparency (zero tracking/analytics, LAN `TCP 8080` firewall guidance, and opt-in `ntfy` disclosure).
+- **[`docs/THIRD_PARTY_NOTICES.md`](docs/THIRD_PARTY_NOTICES.md)** — Open-source attributions (Python PSF-2.0, `requests` Apache-2.0, PyInstaller GPLv2 + Bootloader Exception) and game asset notices.
 
 You can also view all legal notices directly inside the running dashboard via the **`📜 Legal, EULA & Privacy`** button in the page footer.
